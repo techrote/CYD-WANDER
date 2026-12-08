@@ -14,15 +14,22 @@ const char* storyEnding="Across the flooded crystal, the silent halls and the fa
 }
 
 bool Game::initialize(const uint8_t* saveData,size_t size) {
+  // Stage the small campaign before replacing the world or clearing live
+  // input/UI. Explicit invalid imports and failed scene allocation leave the
+  // current expedition usable without a second Game or terrain arena.
+  Campaign candidate=campaign_;
+  const bool importing=saveData||size;
+  if(importing&&(!saveData||!size||!candidate.deserialize(saveData,size)))return false;
+  const auto& candidatePose=candidate.state();
+  if(!world_.enter(candidatePose.region,candidate.seedForRegion(candidatePose.region),candidatePose.xQ8,candidatePose.laneQ8))return false;
+  campaign_=candidate;
   walking_=reverse_=false;pressed_=needsRelease_=dragged_=false;touchSteer_=0;
   accumulator_=ticks_=clockMs_=saveClockMs_=0;savePending_=saveFailed_=false;notice_="";noticeUntil_=0;
   std::fill_n(keys_,static_cast<unsigned>(Key::Count),false);
   std::fill_n(blockedKeys_,static_cast<unsigned>(Key::Count),false);
   endingContinuation_=false;mechanismFeedback_="";selectedChoice_=0;
-  hasSave_=saveData && size && campaign_.deserialize(saveData,size);
-  if(saveData && size && !hasSave_)showNotice("Save unreadable. A new journey is available.",10000);
+  hasSave_=importing;
   const auto& p=campaign_.state();
-  if(!world_.enter(p.region,campaign_.seedForRegion(p.region),p.xQ8,p.laneQ8))return false;
   selectedRegion_=p.region;atlasPage_=p.region>=kOriginalRegionCount?1:0;screen_=Screen::Title;syncUi();return true;
 }
 void Game::showNotice(const char* text,uint32_t duration){notice_=text;noticeUntil_=clockMs_+duration;}
@@ -35,8 +42,9 @@ void Game::changeScreen(Screen screen) {
   screen_=screen;walking_=false;cancelInput();syncUi();
 }
 void Game::newJourney() {
-  campaign_.newJourney();
-  if(!world_.enter(0,campaign_.seedForRegion(0))) {showNotice("Unable to open this reach.");return;}
+  Campaign candidate;candidate.newJourney();
+  if(!world_.enter(0,candidate.seedForRegion(0))) {showNotice("Unable to open this reach.");return;}
+  campaign_=candidate;
   selectedRegion_=0;journalPage_=settingsPage_=atlasPage_=selectedChoice_=0;reverse_=false;endingContinuation_=false;
   messageTitle_="THE LANTERN ATLAS";messageBody_=storyPrologue;
   campaign_.markHelpSeen();savePending_=true;returnScreen_=Screen::Help;

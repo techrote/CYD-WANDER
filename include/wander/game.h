@@ -12,6 +12,8 @@ enum class Key : uint8_t { Forward, Backward, Left, Right, Interact, Menu, Atlas
 // Drawing is pure; only this controller may change camera, menus or progress.
 class Game {
  public:
+  // Explicit invalid payloads or scene allocation failure preserve the live
+  // campaign, world, input and UI. A successful load opens the title screen.
   bool initialize(const uint8_t* save=nullptr,size_t size=0);
   void advance(uint32_t elapsedMs);
   void pointer(bool down,int x,int y,bool valid=true);

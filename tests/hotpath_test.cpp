@@ -1,11 +1,14 @@
 #include "wander/game.h"
+#include "wander/journal_transfer.h"
 #include <array>
 #include <cstdlib>
+#include <cstring>
 #include <iostream>
 #include <new>
 
 namespace {
 bool counting=false;
+bool failNothrow=false;
 unsigned allocations=0;
 }
 void* operator new(std::size_t n){if(counting)++allocations;if(void* p=std::malloc(n?n:1))return p;throw std::bad_alloc();}
@@ -13,7 +16,7 @@ void* operator new[](std::size_t n){return ::operator new(n);}
 // Keep nothrow construction on the same malloc/free path. Otherwise sanitizer
 // runtimes may provide their own nothrow new while our ordinary delete uses
 // free, reporting a genuine allocator-family mismatch in this test harness.
-void* operator new(std::size_t n,const std::nothrow_t&) noexcept{if(counting)++allocations;return std::malloc(n?n:1);}
+void* operator new(std::size_t n,const std::nothrow_t&) noexcept{if(failNothrow){failNothrow=false;return nullptr;}if(counting)++allocations;return std::malloc(n?n:1);}
 void* operator new[](std::size_t n,const std::nothrow_t& tag) noexcept{return ::operator new(n,tag);}
 void operator delete(void* p) noexcept{std::free(p);}
 void operator delete[](void* p) noexcept{std::free(p);}
@@ -33,8 +36,44 @@ Campaign completed(){
   for(unsigned r=6;r<10;++r){CHECK(c.enterRegion(r));for(unsigned i=0;i<3;++i){at(c,i);if(r==7)c.chooseMechanism(i==0?2:i==1?1:0);else if(i<2)c.interact();else if(r==8){c.chooseMechanism(0);c.chooseMechanism(2);c.chooseMechanism(1);}else c.chooseMechanism(r==6?1:0);}light(c);}
   CHECK(c.enterRegion(6));c.interact();return c;
 }
+void initializationIsAtomic(){
+  Game game;CHECK(game.initialize());game.activate(UiAction::NewJourney);
+  game.activate(UiAction::Back);game.activate(UiAction::Back);
+  CHECK(game.ui().screen==Screen::Explore);game.key(Key::Forward,true);game.advance(17);game.prepareFrame();
+  std::array<uint8_t,kSaveSize> before{},incoming{},after{};
+  CHECK(game.save(before.data(),before.size())==before.size());
+  const auto pose=game.world().pose();const auto worldHash=game.world().stateHash();const auto ticks=game.simulationTicks();
+  Campaign other;other.newJourney(0x12345678u);CHECK(other.serialize(incoming.data(),incoming.size())==incoming.size());CHECK(before!=incoming);
+  failNothrow=true;CHECK(!game.initialize(incoming.data(),incoming.size()));CHECK(!failNothrow);
+  CHECK(game.save(after.data(),after.size())==after.size()&&after==before);
+  CHECK(game.ui().screen==Screen::Explore&&game.ui().walking&&game.simulationTicks()==ticks);
+  CHECK(game.world().stateHash()==worldHash&&game.world().pose().xQ8==pose.xQ8);
+  auto corrupt=incoming;corrupt[12]^=1;
+  CHECK(!game.initialize(corrupt.data(),corrupt.size()));CHECK(!game.initialize(nullptr,kSaveSize));CHECK(!game.initialize(incoming.data(),0));
+  CHECK(game.save(after.data(),after.size())==after.size()&&after==before);CHECK(game.world().stateHash()==worldHash);
+  game.advance(17);CHECK(game.world().pose().xQ8>pose.xQ8);game.key(Key::Forward,false);
+  CHECK(game.initialize(incoming.data(),incoming.size()));CHECK(game.ui().screen==Screen::Title&&game.ui().hasSave);
+  CHECK(game.save(after.data(),after.size())==after.size()&&after==incoming);
+}
+void transferDoesNotAllocate(){
+  Campaign campaign;std::array<uint8_t,kSaveSize> payload{};std::array<uint8_t,kLegacySaveSize> old{};
+  std::array<uint8_t,storage::kRecordSize> current{};std::array<uint8_t,storage::kLegacyRecordSize> legacy{};
+  CHECK(campaign.serialize(payload.data(),payload.size())==payload.size());CHECK(campaign.serializeLegacy(old.data(),old.size())==old.size());
+  CHECK(storage::encodeRecord(current.data(),current.size(),payload.data(),17)==current.size());CHECK(storage::encodeLegacyRecord(legacy.data(),legacy.size(),old.data(),16)==legacy.size());
+  journal_transfer::Parser parser;constexpr char hex[]="0123456789abcdef";
+  counting=true;
+  for(unsigned which=0;which<2;++which){
+    for(char c:"IMPORT ")if(c)CHECK(parser.feed(c)==journal_transfer::Command::None);
+    const uint8_t* bytes=which?legacy.data():current.data();const size_t size=which?legacy.size():current.size();
+    for(size_t i=0;i<size;++i){CHECK(parser.feed(hex[bytes[i]>>4])==journal_transfer::Command::None);CHECK(parser.feed(hex[bytes[i]&15])==journal_transfer::Command::None);}
+    CHECK(parser.feed('\n')==journal_transfer::Command::Import);CHECK(std::memcmp(parser.payload(),payload.data(),payload.size())==0);parser.reset();
+  }
+  counting=false;CHECK(allocations==0);
+}
 }
 int main(){
+  initializationIsAtomic();
+  transferDoesNotAllocate();
   Campaign c=completed();std::array<uint8_t,kSaveSize> bytes{};std::array<uint16_t,kWidth+2> row{};
   unsigned frames=0;
   for(unsigned region=0;region<kRegionCount;++region){
@@ -48,5 +87,5 @@ int main(){
     }
     counting=false;CHECK(allocations==0);
   }
-  std::cout<<"PASS hot paths: "<<frames<<" full frames across all ten reaches, zero C++ heap allocations during input/tick/projection/overlay/row/save spans; sizeof(Game)="<<sizeof(Game)<<", sizeof(Campaign)="<<sizeof(Campaign)<<", sizeof(Progress)="<<sizeof(Progress)<<'\n';
+  std::cout<<"PASS hot paths: "<<frames<<" full frames across all ten reaches, zero C++ heap allocations during input/tick/projection/overlay/row/save and journal parsing; failed-load atomicity; sizeof(Game)="<<sizeof(Game)<<", sizeof(Campaign)="<<sizeof(Campaign)<<", sizeof(Progress)="<<sizeof(Progress)<<'\n';
 }
