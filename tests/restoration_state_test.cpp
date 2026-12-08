@@ -50,6 +50,14 @@ void hydraulicMatrix(){
     else{choose(c,1);CHECK(c.state().flowIntake==0&&c.state().flowBypass==0);roundTrip(c);}
   }
 }
+void rejectUndercount(const Campaign& c,unsigned validCount){
+  CHECK(c.state().interactions==validCount);auto bad=save(c);
+  for(unsigned n=0;n<4;++n)bad[20+n]=uint8_t((validCount-1)>>(n*8));
+  uint32_t crc=0xffffffffu;for(size_t n=0;n<bad.size()-4;++n){crc^=bad[n];for(unsigned k=0;k<8;++k)crc=(crc>>1)^(0xedb88320u&(0u-(crc&1u)));}crc=~crc;
+  for(unsigned n=0;n<4;++n)bad[bad.size()-4+n]=uint8_t(crc>>(n*8));
+  Campaign unchanged=c;const auto before=save(unchanged);
+  CHECK(!unchanged.deserialize(bad.data(),bad.size()));CHECK(save(unchanged)==before);
+}
 void alignmentAndNotes(){
   Campaign c=original();
   CHECK(c.enterRegion(8));at(c,2);fit(c.mechanism());CHECK(c.mechanism().enabledMask==0);
@@ -58,7 +66,7 @@ void alignmentAndNotes(){
   for(unsigned correct : {0u,2u,1u}){
     const auto before=save(c);
     for(unsigned wrong=0;wrong<3;++wrong)if(wrong!=correct){CHECK(!choose(c,wrong).changed);CHECK(save(c)==before);}
-    CHECK(choose(c,correct).changed);
+    CHECK(choose(c,correct).changed);rejectUndercount(c,32+c.state().resonanceStep);
   }
   CHECK(c.restorationReady(8));light(c);CHECK(c.enterRegion(7));
   at(c,0);choose(c,2);at(c,1);choose(c,1);at(c,2);choose(c,0);light(c);

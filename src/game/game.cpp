@@ -245,6 +245,8 @@ void Game::syncUi() {
   ui_.unlockedMask=campaign_.unlockedMask();ui_.visitedMask=p.visitedMask;ui_.beaconMask=p.beaconMask;
   ui_.surveys=ui_.relics=0;
   for(unsigned r=0;r<kOriginalRegionCount;++r){ui_.surveys=uint8_t(ui_.surveys+campaign_.surveyCount(r));ui_.relics=uint8_t(ui_.relics+unsigned(campaign_.hasRelic(r)));}
+  ui_.continuationSurveys=ui_.continuationBeacons=ui_.continuationRelics=0;
+  for(unsigned r=kOriginalRegionCount;r<kRegionCount;++r){ui_.continuationSurveys=uint8_t(ui_.continuationSurveys+campaign_.surveyCount(r));ui_.continuationBeacons=uint8_t(ui_.continuationBeacons+unsigned(campaign_.lit(r)));ui_.continuationRelics=uint8_t(ui_.continuationRelics+unsigned(campaign_.hasRelic(r)));}
   ui_.regionSurveys=uint8_t(campaign_.surveyCount(screen_==Screen::Atlas?selectedRegion_:p.region));
   ui_.heading=world_.pose().heading;ui_.distance=uint16_t(std::abs(campaign_.objectiveXQ8()-p.xQ8)/256);
   ui_.playSeconds=p.elapsedMs/1000;ui_.tick=clockMs_/16;

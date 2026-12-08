@@ -4,6 +4,9 @@
 #include <cstdlib>
 #include <cstring>
 #include <iostream>
+#include <fstream>
+#include <string>
+#include <cstdio>
 
 namespace {
 unsigned checks = 0;
@@ -15,6 +18,23 @@ using wander::Key;
 using wander::Screen;
 using wander::UiAction;
 using Save = std::array<uint8_t, wander::kSaveSize>;
+const char* captureRoot=nullptr;
+unsigned captures=0;
+void capture(Game& game,const char* label){
+  if(!captureRoot)return;
+  game.prepareFrame();char name[160];std::snprintf(name,sizeof(name),"%03u-%s.ppm",captures++,label);
+  std::ofstream out(std::string(captureRoot)+"/"+name,std::ios::binary);CHECK(out.good());out<<"P6\n320 240\n255\n";
+  std::array<uint16_t,wander::kWidth> row{};uint64_t hash=14695981039346656037ull;
+  for(int y=0;y<wander::kHeight;++y){game.renderSpan(0,y,wander::kWidth,row.data());for(uint16_t p:row){
+    hash^=p;hash*=1099511628211ull;
+    const char rgb[]={char(((p>>11)*255+15)/31),char((((p>>5)&63)*255+31)/63),char(((p&31)*255+15)/31)};out.write(rgb,3);
+  }}
+  CHECK(out.good());
+  const auto& p=game.campaign().state();
+  std::ofstream manifest(std::string(captureRoot)+"/manifest.csv",std::ios::app);CHECK(manifest.good());
+  manifest<<name<<','<<unsigned(p.region)<<','<<p.xQ8<<','<<p.laneQ8<<','<<unsigned(game.ui().screen)<<','<<p.beaconMask<<','<<unsigned(p.alignmentMask)<<','<<unsigned(p.flowIntake)<<','<<unsigned(p.flowBypass)<<','<<unsigned(p.resonanceStep)<<','<<hash<<'\n';
+}
+
 
 void press(Game& game, Key key) { game.key(key, true); game.key(key, false); }
 void click(Game& game, UiAction action) {
@@ -111,7 +131,7 @@ void openInstrument(Game& game,unsigned site) {
   const auto& point=game.campaign().region().landmarks[site];
   drive(game,point.xQ8,point.laneQ8);
   CHECK(game.campaign().nearby().kind==wander::InteractionKind::Instrument);
-  press(game,Key::Interact);CHECK(game.ui().screen==Screen::Mechanism);
+  press(game,Key::Interact);CHECK(game.ui().screen==Screen::Mechanism);capture(game,"instrument-open");
   const auto before=save(game);game.advance(100);CHECK(save(game)==before);
 }
 void closeInstrument(Game& game) {
@@ -120,13 +140,13 @@ void closeInstrument(Game& game) {
 void choose(Game& game,unsigned option) {
   CHECK(game.ui().screen==Screen::Mechanism);
   click(game,UiAction(unsigned(UiAction::Choice0)+option));
-  CHECK(game.ui().screen==Screen::Mechanism);
+  CHECK(game.ui().screen==Screen::Mechanism);capture(game,"instrument-choice");
 }
 void reload(Game& game) {
   const auto before=save(game);
   CHECK(game.initialize(before.data(),before.size()));
   click(game,UiAction::Continue);CHECK(save(game)==before);
-  CHECK(!game.ui().walking&&game.ui().screen==Screen::Explore);
+  CHECK(!game.ui().walking&&game.ui().screen==Screen::Explore);capture(game,"restored-save");
   std::cout<<"  save/reload region="<<game.campaign().currentRegion()<<" x="<<game.campaign().state().xQ8<<" lane="<<game.campaign().state().laneQ8<<'\n';
 }
 void collect(Game& game) {
@@ -140,7 +160,7 @@ void beacon(Game& game) {
   CHECK(game.campaign().lit(game.campaign().currentRegion()));
 }
 void restoreReach(Game& game,unsigned region,bool optional) {
-  travel(game,region);
+  travel(game,region);capture(game,"reach-entry");
   if(region==7){
     openInstrument(game,0);choose(game,1);closeInstrument(game);
     openInstrument(game,1);choose(game,2);closeInstrument(game);
@@ -193,13 +213,13 @@ void completeJourney(bool optional,bool oppositeOrder) {
     survey(game,0);survey(game,1);if(optional)collect(game);survey(game,2);beacon(game);
   }
   travel(game,0);press(game,Key::Interact);
-  CHECK(game.ui().screen==Screen::Ending&&game.campaign().state().completed);
+  CHECK(game.ui().screen==Screen::Ending&&game.campaign().state().completed);capture(game,"original-ending");
   CHECK(!game.campaign().state().continuationStarted&&!game.campaign().unlocked(6));closeStory(game);
   const unsigned originalPercent=game.campaign().completionPercent();
   CHECK(originalPercent==(optional?100u:80u));
   press(game,Key::Atlas);click(game,UiAction::AtlasContinuation);
   CHECK(game.ui().atlasPage==1&&game.ui().continuationAvailable&&!game.ui().canTravel);
-  click(game,UiAction::BeginContinuation);closeStory(game);
+  click(game,UiAction::BeginContinuation);capture(game,"far-lanterns-intro");closeStory(game);
   CHECK(game.campaign().currentRegion()==6&&game.campaign().state().continuationStarted);
   CHECK(game.campaign().state().completed&&game.campaign().completionPercent()==originalPercent);
   CHECK(!game.campaign().unlocked(7)&&!game.campaign().unlocked(8)&&!game.campaign().unlocked(9));
@@ -211,7 +231,7 @@ void completeJourney(bool optional,bool oppositeOrder) {
   CHECK(game.campaign().allContinuationBeaconsLit()&&!game.campaign().state().continuationCompleted);
   CHECK(game.campaign().objectiveRegion()==6);
   travel(game,6);CHECK(std::strcmp(game.ui().action,"COMPLETE FAR LANTERNS")==0);press(game,Key::Interact);
-  CHECK(game.ui().screen==Screen::Ending&&game.campaign().state().continuationCompleted);
+  CHECK(game.ui().screen==Screen::Ending&&game.campaign().state().continuationCompleted);capture(game,"far-lanterns-ending");
   CHECK(std::strcmp(game.ui().title,"ROOM FOR THE NEXT LIGHT")==0);closeStory(game);reload(game);
   CHECK(game.campaign().state().completed&&game.campaign().completionPercent()==originalPercent);
   CHECK(game.campaign().continuationCompletionPercent()==(optional?100u:80u));
@@ -242,7 +262,8 @@ void heldKeysAreFenced() {
   game.key(Key::Enter,false);
 }
 } // namespace
-int main(){
-  heldKeysAreFenced();completeJourney(true,false);completeJourney(false,true);
+int main(int argc,char** argv){
+  if(argc>1){captureRoot=argv[1];std::ofstream manifest(std::string(captureRoot)+"/manifest.csv");CHECK(manifest.good());manifest<<"file,region,x_q8,lane_q8,screen,beacon_mask,alignment_mask,intake,bypass,resonance_step,rgb565_fnv64\n";}
+  heldKeysAreFenced();completeJourney(true,false);captureRoot=nullptr;completeJourney(false,true);
   std::cout<<"PASS continuation: "<<checks<<" checks; both original and expanded branch orders, optional-free ending, all keepsakes, three physical mechanisms, interruption/reload, reversible flow and postgame\n";
 }

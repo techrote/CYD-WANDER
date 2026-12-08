@@ -489,7 +489,9 @@ bool Campaign::deserialize(const uint8_t* input, size_t size) {
   if (candidate.continuationCompleted && (!candidate.continuationStarted ||
       (candidate.beaconMask & kAllContinuationRegions) != kAllContinuationRegions)) return false;
   const unsigned milestones = unsigned(candidate.completed) + unsigned(candidate.continuationStarted) + unsigned(candidate.continuationCompleted);
-  if (candidate.interactions < discoveries + milestones) return false;
+  // The first two remembered notes change persistent sequence state without
+  // adding a survey page. Their accepted transitions must still be counted.
+  if (candidate.interactions < discoveries + milestones + std::min(unsigned(candidate.resonanceStep), 2u)) return false;
   options.brightness = input[39]; options.sensitivity = input[40]; options.speed = input[41];
   if (options.brightness < 20 || options.brightness > 100 || options.sensitivity < 1 || options.sensitivity > 5 || options.speed > 2) return false;
   options.reducedMotion = input[42] & 1; options.leftHanded = input[42] & 2;
