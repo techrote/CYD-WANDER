@@ -41,7 +41,7 @@ int main(){
   Game game;assert(game.initialize());game.activate(UiAction::NewJourney);
   assert(game.ui().screen==Screen::Dialogue);fit(game.ui().title,game.ui().body);
   Campaign campaign;
-  for(unsigned region=0;region<kRegionCount;++region){
+  for(unsigned region=0;region<kOriginalRegionCount;++region){
     const auto& def=kRegions[region];assert(campaign.enterRegion(region));
     fit(def.name,def.introduction);fit(campaign.interact());
     campaign.updateLocation(def.beaconXQ8,0,0);const auto locked=campaign.interact();
