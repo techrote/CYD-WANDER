@@ -23,6 +23,9 @@ class World {
   WorldPose pose() const;
   ProjectedPoint projectPoint(int xQ8,int laneQ8,int elevation=0) const;
   void setProgress(uint8_t surveys,bool beacon,bool relic);
+  // Visual response to authoritative campaign state; never changes progression.
+  void setRestoration(uint8_t kind,uint8_t state);
+  static size_t sceneObjectBytes();
   bool ready() const { return scene_!=nullptr; }
   bool blocked() const { return blocked_; }
   unsigned region() const { return region_; }

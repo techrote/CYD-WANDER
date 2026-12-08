@@ -115,10 +115,36 @@ class Worlds final : public Scene {
   int travel_yaw_=0, travel_lane_=0;
   uint8_t game_surveys_=255;
   bool game_beacon_=false, game_relic_=false, game_calm_=false;
+  uint8_t restoration_kind_=0, restoration_state_=0;
 #if !defined(ARDUINO)
   const bool grouped_columns_;
 #endif
 
+
+  // Four authored trail curves; the original six retain their exact donor path.
+  int routeCenterCell(unsigned x) const {
+    if (preset_ < 9) return riftCenterCell(route_phase_, x);
+    static constexpr int8_t offsets[4][9] = {
+      {0,0,-3,-5,1,5,2,0,0}, {0,0,3,3,-3,-3,1,0,0},
+      {0,0,-4,0,5,1,-3,0,0}, {0,0,-2,-4,0,4,2,0,0}
+    };
+    x &= 127u;
+    const unsigned segment=x/16u, fraction=x%16u;
+    const auto& knots=offsets[preset_-9];
+    return 64+(knots[segment]*int(16-fraction)+knots[segment+1]*int(fraction))/16;
+  }
+  int routeCenterQ8(int xQ8) const {
+    if (preset_ < 9) return riftCenterQ8(route_phase_, xQ8);
+    const unsigned x=unsigned(xQ8)&32767u, fraction=x&255u;
+    return routeCenterCell(x>>8)*int(256-fraction)+routeCenterCell((x>>8)+1)*int(fraction);
+  }
+  uint32_t routeTangent(int xQ8) const {
+    if (preset_ < 9) return riftTangent(route_phase_, xQ8);
+    static constexpr int16_t angles[17]={-8192,-7498,-6712,-5826,-4836,-3742,-2555,-1297,0,1297,2555,3742,4836,5826,6712,7498,8192};
+    const int delta=std::clamp(routeCenterQ8(xQ8+4*256)-routeCenterQ8(xQ8-4*256),-8*256,8*256);
+    const unsigned scaled=unsigned(delta+8*256), index=std::min(scaled>>8,15u), fraction=scaled-index*256;
+    return uint16_t((int(angles[index])*int(256-fraction)+int(angles[index+1])*int(fraction))/256);
+  }
 
   void storeMaterial(unsigned index, unsigned material) {
     uint8_t& packed = material_[index >> 1];
@@ -253,6 +279,10 @@ class Worlds final : public Scene {
     x &= 127u;
     if (preset_ == 4 || preset_ == 6)
       return x <= 96 ? 78 - int(x * 44u / 96u) : 34 + int((x - 96u) * 44u / 32u);
+    if (preset_ == 9) return 34 + int(std::min(x,128u-x))/4;
+    if (preset_ == 10) return 44 - std::abs(int(x)-64)/10;
+    if (preset_ == 11) return 42 + sine(x*512u)/8192;
+    if (preset_ == 12) return 50 + int(std::min(x,128u-x))/5;
     return preset_ == 8 ? 36 : 48;
   }
 
@@ -261,7 +291,8 @@ class Worlds final : public Scene {
     const unsigned f = x & 255u;
     const int floor = (expeditionFloorCell(x >> 8) * int(256u - f) +
                        expeditionFloorCell((x >> 8) + 1u) * int(f)) / 256;
-    const int margin = preset_ == 8 ? 48 : preset_ == 5 ? 34 :
+    const int margin = preset_ >= 9 ? (preset_ == 10 ? 26 : 34) :
+                       preset_ == 8 ? 48 : preset_ == 5 ? 34 :
                        preset_ == 7 ? 32 : preset_ == 3 ? 26 : 18;
     return floor + margin + int(unit(altitude) * 24.0f + 0.5f);
   }
@@ -356,16 +387,151 @@ class Worlds final : public Scene {
     }
   }
 
+
+  // Solid heightfield landforms. These functions never imply unsupported
+  // overhangs or bridges; every authored column is solid down to its base.
+  void terrace(int cx,int side,int rx,int ry,int relief,unsigned material,bool rounded=false) {
+    const int cy=routeCenterCell(unsigned(cx))+side;
+    for(int dy=-ry;dy<=ry;++dy)for(int dx=-rx;dx<=rx;++dx) {
+      const int x=(cx+dx)&127,y=(cy+dy)&127;
+      if(wrappedDistance(y,routeCenterCell(unsigned(x)))<=4)continue;
+      const int q=rounded?dx*dx*256/(rx*rx)+dy*dy*256/(ry*ry):
+        std::max(std::abs(dx)*256/rx,std::abs(dy)*256/ry);
+      if(q>256)continue;
+      const int rise=rounded?relief*(320-q)/320:relief*(384-(q/64)*48)/384;
+      const unsigned index=unsigned(y*128+x);
+      height_[index]=uint8_t(std::clamp(expeditionFloorCell(unsigned(x))+rise,1,250));
+      storeMaterial(index,material);
+    }
+  }
+  void buildContinuation(uint32_t seed) {
+    for(int y=0;y<128;++y)for(int x=0;x<128;++x) {
+      const int center=routeCenterCell(unsigned(x)),d=wrappedDistance(y,center);
+      const int floor=expeditionFloorCell(unsigned(x));
+      const int noise=int(worldNoise(seed,x,y,32));
+      const int detail=int(worldNoise(seed^0x61c88647u,x,y,8));
+      int h=floor;unsigned material=Sand;
+      switch(preset_) {
+        case 9: { // Mineral shelves with open sightlines between distant pylons.
+          const int tier=std::min(7,std::max(0,d-6)/6);
+          h=floor+tier*7+noise/80;
+          material=tier%3==0?Sand:Stone;
+          if(d>22)h+=std::max(0,sine(unsigned(x*768+y*256))/3600);
+          if(x>43&&x<58&&d<26){h=floor+std::max(0,d-7)/2;material=Sand;}
+          break;
+        }
+        case 10: { // Cooling channels, retaining walls and separate factory yards.
+          h=floor+std::min(30,std::max(0,d-8)*2)+noise/100;
+          material=d>18?Stone:Avenue;
+          if(d==5||d==6){h=floor-2;material=WetBank;}
+          if(d>34)h+=detail/14;
+          break;
+        }
+        case 11: { // Broad rooted crowns and terraces, not floating mushroom caps.
+          const int fringe=std::min(20,std::max(0,d-5));
+          h=floor+std::max(0,noise-76)*fringe/90+detail/90;
+          material=d<7?Sand:Verdant;
+          if(d>10&&(detail&31)<5)material=Stone;
+          if(d==6){h=floor;material=WetBank;}
+          break;
+        }
+        default: { // A breached crater rim surrounds the meridian instruments.
+          const int dx=wrappedDistance(x,82),dy=wrappedDistance(y,64);
+          const int radius=std::max(dx,dy)+std::min(dx,dy)/2;
+          const int rim=std::max(0,10-std::abs(radius-27));
+          h=floor+rim*8+noise/96;
+          material=rim>4?Stone:Sand;
+          if(radius<20){h=floor+2;material=Avenue;}
+          if(d>36)h+=detail/20;
+          break;
+        }
+      }
+      // A nine-cell low corridor protects every legal side lane, including
+      // steering transitions at curved centerlines. Landmarks sit beside it.
+      if(d<=4){h=floor;material=preset_==11?Sand:Avenue;}
+      const unsigned index=unsigned(y*128+x);
+      height_[index]=uint8_t(std::clamp(h,1,250));storeMaterial(index,material);
+    }
+    switch(preset_) {
+      case 9:
+        terrace(33,-10,7,3,16,Sand);terrace(52,10,7,3,16,Sand);
+        terrace(41,-24,3,3,85,Spire);terrace(60,26,3,3,110,Spire);
+        terrace(76,-16,6,5,60,Stone);terrace(79,16,4,5,98,Spire);
+        break;
+      case 10:
+        terrace(34,-18,10,7,64,Building);terrace(54,20,9,8,90,Stone);
+        terrace(77,-23,13,6,85,Building);terrace(88,18,8,8,144,Spire);
+        for(int x=34;x<=58;x+=6)terrace(x,31,1,4,70,Building);
+        break;
+      case 11:
+        terrace(37,-24,12,8,85,Verdant,true);terrace(51,24,10,10,76,Verdant,true);
+        terrace(70,-27,13,9,106,Verdant,true);terrace(83,24,14,11,114,Verdant,true);
+        terrace(100,-18,8,11,72,Verdant,true);
+        break;
+      default:
+        terrace(90,-20,3,3,110,Spire);terrace(90,20,3,3,126,Spire);
+        terrace(108,-11,5,6,151,Stone);terrace(108,11,5,6,151,Stone);
+        terrace(74,-11,1,7,62,Spire);terrace(74,11,1,7,62,Spire);
+        break;
+    }
+  }
+
+  void continuationProgress() {
+    const unsigned regionIndex=preset_-3;
+    const auto& region=wander::kRegions[regionIndex];
+    const auto patch=[&](int xcell,int side,int radius,unsigned material) {
+      const int cy=routeCenterCell(unsigned(xcell))+side;
+      for(int dy=-radius;dy<=radius;++dy)for(int dx=-radius;dx<=radius;++dx) {
+        const unsigned index=unsigned(((cy+dy)&127)*128+((xcell+dx)&127));
+        storeMaterial(index,material);
+      }
+    };
+    for(unsigned i=0;i<3;++i) {
+      const int x=region.landmarks[i].xQ8/256;
+      const unsigned material=(game_surveys_&(1u<<i))?Crystal:Stone;
+      patch(x,-7,1,material);patch(x,7,1,material);
+    }
+    patch(region.beaconXQ8/256,-7,1,game_beacon_?Crystal:Spire);
+    patch(region.beaconXQ8/256,7,1,game_beacon_?Crystal:Spire);
+    patch(region.relicXQ8/256,region.relicLaneQ8<0?-7:7,1,game_relic_?Stone:Crystal);
+    if(preset_==9||preset_==12) {
+      const bool aligned=restoration_state_!=0;
+      const int start=region.landmarks[2].xQ8/256;
+      for(int x=start;x<=region.beaconXQ8/256;++x)
+        for(int side:{-5,5})
+          storeMaterial(unsigned(((routeCenterCell(unsigned(x))+side)&127)*128+x),aligned?Crystal:Avenue);
+    } else if(preset_==10) {
+      const unsigned intake=restoration_state_&3u,bypass=(restoration_state_>>2)&3u;
+      for(int x=33;x<=91;++x) {
+        const bool upstream=x<49;
+        const bool flowing=upstream?intake!=0:(intake==2&&bypass==1);
+        for(int side:{-5,-6,5,6})
+          storeMaterial(unsigned(((routeCenterCell(unsigned(x))+side)&127)*128+x),flowing?River:WetBank);
+      }
+      // Only the tested, persisted gauge state lights the kiln. Moving water
+      // itself is presentation and cannot award any campaign state.
+      terrace(88,18,3,3,145,(game_surveys_&4u)?Crystal:Spire);
+    } else {
+      constexpr int beds[3][2]={{69,-8},{77,9},{84,-9}};
+      for(unsigned i=0;i<3;++i) {
+        const bool alive=restoration_state_>i;
+        terrace(beds[i][0],beds[i][1],2,2,alive?31:7,alive?Verdant:WetBank,true);
+        patch(beds[i][0],beds[i][1],0,alive?Crystal:WetBank);
+      }
+    }
+    max_height_=*std::max_element(height_,height_+16384);
+  }
+
   void updateRenaissance(float altitude, float travel) {
     const int speed = 9 + int(unit(travel) * 12.0f + 0.5f);
     const int next_x = (camera_x_ + speed) & 32767;
-    const int next_y = riftCenterQ8(route_phase_, next_x);
+    const int next_y = routeCenterQ8( next_x);
     const int target_eye = expeditionEye(next_x, altitude);
     const int eye = std::max(camera_eye_ - 2, std::min(camera_eye_ + 2, target_eye));
     if (!blocksCamera(next_x, next_y, eye)) {
       camera_x_ = next_x; camera_y_ = next_y;
       camera_eye_ = eye;
-      turnToward(riftTangent(route_phase_, camera_x_));
+      turnToward(routeTangent( camera_x_));
     }
   }
 
@@ -576,12 +742,12 @@ class Worlds final : public Scene {
     // camera follows bends and the map seam without stepping between lanes.
     const unsigned speed = 16u + unsigned(steering * 16.0f + 0.5f);
     const int next_x = (camera_x_ + int(speed)) & 32767;
-    const int next_y = riftCenterQ8(route_phase_, next_x);
+    const int next_y = routeCenterQ8( next_x);
     const int eye = cameraEye(altitude);
     if (!blocksCamera(next_x, next_y, eye)) {
       camera_x_ = next_x;
       camera_y_ = next_y;
-      turnToward(riftTangent(route_phase_, camera_x_));
+      turnToward(routeTangent( camera_x_));
     }
   }
 
@@ -660,16 +826,16 @@ class Worlds final : public Scene {
   void gameStart(int x,int lane) {
     camera_x_=std::clamp(x,wander::kRouteStartQ8,wander::kRouteEndQ8);
     travel_lane_=std::clamp(lane,-wander::kMaxLaneQ8,wander::kMaxLaneQ8);
-    camera_y_=riftCenterQ8(route_phase_,camera_x_)+travel_lane_;
+    camera_y_=routeCenterQ8(camera_x_)+travel_lane_;
     camera_eye_=expeditionEye(camera_x_,0.5f);
     if(blocksCamera(camera_x_,camera_y_,camera_eye_)) {
-      travel_lane_=0;camera_y_=riftCenterQ8(route_phase_,camera_x_);
+      travel_lane_=0;camera_y_=routeCenterQ8(camera_x_);
     }
-    angle_=riftTangent(route_phase_,camera_x_);travel_yaw_=0;
+    angle_=routeTangent(camera_x_);travel_yaw_=0;
     // Authored structures stand beside the continuous safe trail. The six
     // original landscapes remain the terrain; landmarks are real height cells.
     const auto pillar=[&](int xcell,int side,int height,unsigned material) {
-      const int cy=riftCenterCell(route_phase_,unsigned(xcell));
+      const int cy=routeCenterCell(unsigned(xcell));
       for(int dx=-1;dx<=1;++dx)for(int dy=-1;dy<=1;++dy) {
         const unsigned i=unsigned(((cy+side+dy)&127)*128+((xcell+dx)&127));
         height_[i]=uint8_t(std::min(250,expeditionFloorCell(unsigned(xcell))+height-std::abs(dx)*3-std::abs(dy)*3));
@@ -699,15 +865,15 @@ class Worlds final : public Scene {
     const int x=std::clamp(camera_x_+delta,wander::kRouteStartQ8,wander::kRouteEndQ8);
     const int lane=std::clamp(travel_lane_+delta*sine(uint32_t(travel_yaw_))/32768,
                               -wander::kMaxLaneQ8,wander::kMaxLaneQ8);
-    const int y=riftCenterQ8(route_phase_,x)+lane;
+    const int y=routeCenterQ8(x)+lane;
     const int eye=std::clamp(expeditionEye(x,0.5f),camera_eye_-2,camera_eye_+2);
     bool blocked=direction && x==camera_x_;
     if(!blocksCamera(x,y,eye)) {
       camera_x_=x;camera_y_=y;camera_eye_=eye;travel_lane_=lane;
-    } else if(!blocksCamera(x,riftCenterQ8(route_phase_,x)+travel_lane_,eye)) {
-      camera_x_=x;camera_y_=riftCenterQ8(route_phase_,x)+travel_lane_;camera_eye_=eye;
+    } else if(!blocksCamera(x,routeCenterQ8(x)+travel_lane_,eye)) {
+      camera_x_=x;camera_y_=routeCenterQ8(x)+travel_lane_;camera_eye_=eye;
     } else blocked=direction!=0;
-    turnToward(riftTangent(route_phase_,camera_x_)+uint32_t(travel_yaw_));
+    turnToward(routeTangent(camera_x_)+uint32_t(travel_yaw_));
     ++frame_;return blocked;
   }
   void gameProject(ComputeExecutor* compute,bool calm) {
@@ -724,7 +890,7 @@ class Worlds final : public Scene {
     return {camera_x_,travel_lane_,camera_eye_,uint16_t(angle_)};
   }
   wander::ProjectedPoint gamePoint(int x,int lane,int elevation) const {
-    const int y=riftCenterQ8(route_phase_,x)+lane;
+    const int y=routeCenterQ8(x)+lane;
     const int dx=x-camera_x_,dy=y-camera_y_;
     const int co=sine(angle_+16384u),si=sine(angle_);
     const int forward=int((int64_t(dx)*co+int64_t(dy)*si)/32768);
@@ -748,9 +914,13 @@ class Worlds final : public Scene {
   }
   void gameProgress(uint8_t surveys,bool beacon,bool relic) {
     if(surveys==game_surveys_&&beacon==game_beacon_&&relic==game_relic_)return;
+    if(preset_>=9) {
+      game_surveys_=surveys;game_beacon_=beacon;game_relic_=relic;
+      continuationProgress();return;
+    }
     const auto& region=wander::kRegions[preset_-3];
     const auto repaint=[&](int xcell,int side,unsigned material) {
-      const int cy=riftCenterCell(route_phase_,unsigned(xcell));
+      const int cy=routeCenterCell(unsigned(xcell));
       for(int dx=-1;dx<=1;++dx)for(int dy=-1;dy<=1;++dy)
         storeMaterial(unsigned(((cy+side+dy)&127)*128+((xcell+dx)&127)),material);
     };
@@ -764,6 +934,10 @@ class Worlds final : public Scene {
     repaint(region.relicXQ8/256,region.relicLaneQ8<0?-7:7,relic?Stone:Crystal);
     game_surveys_=surveys;game_beacon_=beacon;game_relic_=relic;
   }
+  void gameRestoration(uint8_t kind,uint8_t state) {
+    if(preset_<9||(restoration_kind_==kind&&restoration_state_==state))return;
+    restoration_kind_=kind;restoration_state_=state;continuationProgress();
+  }
   const SceneInfo& info() const override {
     return kInfo[family_ == 1 ? RenaissanceIndex : family_ == 2 ? ExpeditionIndex : WorldsIndex];
   }
@@ -774,14 +948,17 @@ class Worlds final : public Scene {
     material_ = arena.array<uint8_t>(8192);
     image_ = arena.array<uint8_t>(kWidth * kHeight);
     if (!height_ || !material_ || !image_) return false;
-    preset_ = preset % 3 + family_ * 3; angle_ = 0; frame_ = 0; horizon_override_ = -1;
+    preset_ = family_ == 3 ? 9u + std::min(preset,3u) : preset % 3 + family_ * 3; angle_ = 0; frame_ = 0; horizon_override_ = -1;
     if (preset_ >= 3) {
       route_phase_ = seed ? seed : info().default_seed;
       horizon_base_ = preset_ == 4 || preset_ == 6 ? 67 : preset_ == 7 ? 83 : 105;
-      buildRenaissance(route_phase_);
+      if(preset_>=9) {
+        constexpr int horizons[4]={96,82,100,92};
+        horizon_base_=horizons[preset_-9];buildContinuation(route_phase_);
+      } else buildRenaissance(route_phase_);
       camera_x_ = 9 * 256;
-      camera_y_ = riftCenterQ8(route_phase_, camera_x_);
-      angle_ = riftTangent(route_phase_, camera_x_);
+      camera_y_ = routeCenterQ8( camera_x_);
+      angle_ = routeTangent( camera_x_);
       camera_eye_ = expeditionEye(camera_x_, 0.5f);
     } else if (preset_ == 0) {
       camera_datum_ = 92; horizon_base_ = 52; angle_ = 3650;
@@ -931,10 +1108,10 @@ visions::population::Worlds* native(visions::Scene* scene) {
 World::~World(){ delete scene_; }
 bool World::enter(unsigned region,uint32_t seed,int xQ8,int laneQ8) {
   if(region>=kRegionCount)return false;
-  auto* next=new(std::nothrow) visions::population::Worlds(region<3?1:2);
+  auto* next=new(std::nothrow) visions::population::Worlds(region<3?1:region<6?2:3);
   if(!next)return false;
   visions::Arena arena(arena_,sizeof(arena_));
-  if(!next->init(arena,seed,region%3)){delete next;return false;}
+  if(!next->init(arena,seed,region<6?region%3:region-6)){delete next;return false;}
   next->gameStart(xQ8,laneQ8);delete scene_;scene_=next;region_=region;arenaUsed_=arena.used();blocked_=false;
   visions::population::makePalette(kRegions[region].palette,palette_);
   return true;
@@ -958,5 +1135,9 @@ ProjectedPoint World::projectPoint(int x,int lane,int elevation) const {
 void World::setProgress(uint8_t surveys,bool beacon,bool relic) {
   if(scene_)native(scene_)->gameProgress(surveys,beacon,relic);
 }
+void World::setRestoration(uint8_t kind,uint8_t state) {
+  if(scene_)native(scene_)->gameRestoration(kind,state);
+}
+size_t World::sceneObjectBytes() {return sizeof(visions::population::Worlds);}
 uint64_t World::stateHash() const {return scene_?scene_->stateHash():0;}
 } // namespace wander
