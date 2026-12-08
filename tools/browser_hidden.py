@@ -367,6 +367,11 @@ def exercise_hidden_upgrade(browser, url, output, ready, check):
     page.locator("#game").scroll_into_view_if_needed(); box = page.locator("#game").bounding_box()
     page.touchscreen.tap(box["x"] + 300 * box["width"] / 320, box["y"] + 12 * box["height"] / 240)
     page.wait_for_function("window.wanderTest.module._wander_screen() === 2")
+    # The pause action happens on pointer-up and fences the next contact until
+    # the normal adapter samples that physical release. Observe ordinary
+    # animation frames; do not inject a release or change the controller fence.
+    page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+    box = page.locator("#game").bounding_box()
     page.touchscreen.tap(box["x"] + 240 * box["width"] / 320, box["y"] + 146 * box["height"] / 240)
     page.wait_for_function("window.wanderTest.module._wander_screen() === 11")
     check(True, "Hidden v2 upgrade: actual single touchscreen taps open pause and the authoritative local map")

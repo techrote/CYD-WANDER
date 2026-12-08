@@ -1,0 +1,2509 @@
+{
+  "ordinary_input": true,
+  "progress_mutation": false,
+  "teleportation": false,
+  "accelerated_fixed_ticks": 10800,
+  "middle_order": [
+    11,
+    12
+  ],
+  "optional_discoveries": true,
+  "final_state": {
+    "region": 10,
+    "x": 6560,
+    "lane": -376,
+    "screen": 1,
+    "edge": 0,
+    "lateral": -376,
+    "solved": 15,
+    "started": 1,
+    "ended": 1,
+    "found": [
+      31,
+      31,
+      63,
+      31
+    ],
+    "routes": [
+      127,
+      247,
+      375,
+      379
+    ],
+    "settings": [
+      1,
+      0,
+      0,
+      1,
+      2
+    ],
+    "flags": 12,
+    "original": [
+      1,
+      6,
+      18,
+      6
+    ],
+    "far": [
+      1,
+      4,
+      12,
+      4
+    ]
+  },
+  "captures": [
+    "campaign-hidden-meridian-entry.png",
+    "campaign-hidden-local-map.png",
+    "campaign-hidden-meridian-restored.png",
+    "campaign-hidden-delta-entry.png",
+    "campaign-hidden-delta-open-causeway.png",
+    "campaign-hidden-works-entry.png",
+    "campaign-hidden-works-connecting-path.png",
+    "campaign-hidden-works-restored.png",
+    "campaign-hidden-crossing-entry.png",
+    "campaign-hidden-crossing-open.png",
+    "campaign-hidden-third-ending.png",
+    "campaign-hidden-legacy-journal-access.png",
+    "campaign-hidden-single-pointer-fork.png"
+  ],
+  "trace": [
+    {
+      "action": "capture",
+      "file": "campaign-hidden-meridian-entry.png",
+      "region": 10,
+      "x": 6144,
+      "lane": 0,
+      "screen": 1,
+      "edge": 0,
+      "lateral": 0,
+      "solved": 0,
+      "started": 1,
+      "ended": 0,
+      "found": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "routes": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "settings": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "flags": 12,
+      "original": [
+        1,
+        6,
+        18,
+        6
+      ],
+      "far": [
+        1,
+        4,
+        12,
+        4
+      ]
+    },
+    {
+      "action": "capture",
+      "file": "campaign-hidden-local-map.png",
+      "region": 10,
+      "x": 6144,
+      "lane": 0,
+      "screen": 11,
+      "edge": 0,
+      "lateral": 0,
+      "solved": 0,
+      "started": 1,
+      "ended": 0,
+      "found": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "routes": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "settings": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "flags": 12,
+      "original": [
+        1,
+        6,
+        18,
+        6
+      ],
+      "far": [
+        1,
+        4,
+        12,
+        4
+      ]
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 10,
+      "goal_x": null,
+      "target_edge": 2,
+      "steps": 189,
+      "from": 0,
+      "to": 2,
+      "x": 9232,
+      "lateral": 62,
+      "maxStep": 32,
+      "maxTurn": 250
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 10,
+      "goal_x": 12288,
+      "target_edge": null,
+      "steps": 180,
+      "from": 2,
+      "to": 2,
+      "x": 12176,
+      "lateral": 28,
+      "maxStep": 61,
+      "maxTurn": 321
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 10,
+      "goal_x": null,
+      "target_edge": 4,
+      "steps": 164,
+      "from": 2,
+      "to": 4,
+      "x": 14864,
+      "lateral": 28,
+      "maxStep": 60,
+      "maxTurn": 129
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 10,
+      "goal_x": null,
+      "target_edge": 5,
+      "steps": 345,
+      "from": 4,
+      "to": 5,
+      "x": 20496,
+      "lateral": 28,
+      "maxStep": 61,
+      "maxTurn": 271
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 10,
+      "goal_x": 23040,
+      "target_edge": null,
+      "steps": 149,
+      "from": 5,
+      "to": 5,
+      "x": 22928,
+      "lateral": 28,
+      "maxStep": 32,
+      "maxTurn": 0
+    },
+    {
+      "action": "visible mechanism choice",
+      "choice": 0,
+      "region": 10,
+      "x": 22928,
+      "lane": 28,
+      "screen": 10,
+      "edge": 5,
+      "lateral": 28,
+      "solved": 0,
+      "started": 1,
+      "ended": 0,
+      "found": [
+        6,
+        0,
+        0,
+        0
+      ],
+      "routes": [
+        53,
+        0,
+        0,
+        0
+      ],
+      "settings": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "flags": 12,
+      "original": [
+        1,
+        6,
+        18,
+        6
+      ],
+      "far": [
+        1,
+        4,
+        12,
+        4
+      ]
+    },
+    {
+      "action": "persist and reopen",
+      "region": 10,
+      "x": 22928,
+      "lane": 28,
+      "screen": 0,
+      "edge": 5,
+      "lateral": 28,
+      "solved": 0,
+      "started": 1,
+      "ended": 0,
+      "found": [
+        6,
+        0,
+        0,
+        0
+      ],
+      "routes": [
+        53,
+        0,
+        0,
+        0
+      ],
+      "settings": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "flags": 12,
+      "original": [
+        1,
+        6,
+        18,
+        6
+      ],
+      "far": [
+        1,
+        4,
+        12,
+        4
+      ]
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 10,
+      "goal_x": 23040,
+      "target_edge": null,
+      "steps": 0,
+      "from": 5,
+      "to": 5,
+      "x": 22928,
+      "lateral": 28,
+      "maxStep": 0,
+      "maxTurn": 0
+    },
+    {
+      "action": "visible mechanism choice",
+      "choice": 1,
+      "region": 10,
+      "x": 22928,
+      "lane": 28,
+      "screen": 10,
+      "edge": 5,
+      "lateral": 28,
+      "solved": 1,
+      "started": 1,
+      "ended": 0,
+      "found": [
+        6,
+        0,
+        0,
+        0
+      ],
+      "routes": [
+        53,
+        0,
+        0,
+        0
+      ],
+      "settings": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "flags": 12,
+      "original": [
+        1,
+        6,
+        18,
+        6
+      ],
+      "far": [
+        1,
+        4,
+        12,
+        4
+      ]
+    },
+    {
+      "action": "capture",
+      "file": "campaign-hidden-meridian-restored.png",
+      "region": 10,
+      "x": 22928,
+      "lane": 28,
+      "screen": 1,
+      "edge": 5,
+      "lateral": 28,
+      "solved": 1,
+      "started": 1,
+      "ended": 0,
+      "found": [
+        6,
+        0,
+        0,
+        0
+      ],
+      "routes": [
+        53,
+        0,
+        0,
+        0
+      ],
+      "settings": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "flags": 12,
+      "original": [
+        1,
+        6,
+        18,
+        6
+      ],
+      "far": [
+        1,
+        4,
+        12,
+        4
+      ]
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 10,
+      "goal_x": null,
+      "target_edge": 3,
+      "steps": 151,
+      "from": 5,
+      "to": 3,
+      "x": 20464,
+      "lateral": -34,
+      "maxStep": 32,
+      "maxTurn": 275
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 10,
+      "goal_x": null,
+      "target_edge": 1,
+      "steps": 346,
+      "from": 3,
+      "to": 1,
+      "x": 14832,
+      "lateral": -28,
+      "maxStep": 68,
+      "maxTurn": 245
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 10,
+      "goal_x": 12288,
+      "target_edge": null,
+      "steps": 149,
+      "from": 1,
+      "to": 1,
+      "x": 12400,
+      "lateral": -28,
+      "maxStep": 57,
+      "maxTurn": 180
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 10,
+      "goal_x": null,
+      "target_edge": 6,
+      "steps": 151,
+      "from": 1,
+      "to": 6,
+      "x": 14864,
+      "lateral": -90,
+      "maxStep": 57,
+      "maxTurn": 403
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 10,
+      "goal_x": 16896,
+      "target_edge": null,
+      "steps": 118,
+      "from": 6,
+      "to": 6,
+      "x": 16784,
+      "lateral": -33,
+      "maxStep": 73,
+      "maxTurn": 205
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 10,
+      "goal_x": 18688,
+      "target_edge": null,
+      "steps": 110,
+      "from": 6,
+      "to": 6,
+      "x": 18576,
+      "lateral": -28,
+      "maxStep": 65,
+      "maxTurn": 216
+    },
+    {
+      "action": "capture",
+      "file": "campaign-hidden-delta-entry.png",
+      "region": 11,
+      "x": 6144,
+      "lane": 0,
+      "screen": 1,
+      "edge": 0,
+      "lateral": 0,
+      "solved": 1,
+      "started": 1,
+      "ended": 0,
+      "found": [
+        31,
+        0,
+        0,
+        0
+      ],
+      "routes": [
+        127,
+        1,
+        0,
+        0
+      ],
+      "settings": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "flags": 12,
+      "original": [
+        1,
+        6,
+        18,
+        6
+      ],
+      "far": [
+        1,
+        4,
+        12,
+        4
+      ]
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 11,
+      "goal_x": 7680,
+      "target_edge": null,
+      "steps": 88,
+      "from": 0,
+      "to": 0,
+      "x": 7568,
+      "lateral": 0,
+      "maxStep": 32,
+      "maxTurn": 0
+    },
+    {
+      "action": "visible mechanism choice",
+      "choice": 2,
+      "region": 11,
+      "x": 7568,
+      "lane": 0,
+      "screen": 10,
+      "edge": 0,
+      "lateral": 0,
+      "solved": 1,
+      "started": 1,
+      "ended": 0,
+      "found": [
+        31,
+        1,
+        0,
+        0
+      ],
+      "routes": [
+        127,
+        1,
+        0,
+        0
+      ],
+      "settings": [
+        1,
+        2,
+        0,
+        0,
+        0
+      ],
+      "flags": 12,
+      "original": [
+        1,
+        6,
+        18,
+        6
+      ],
+      "far": [
+        1,
+        4,
+        12,
+        4
+      ]
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 11,
+      "goal_x": null,
+      "target_edge": 2,
+      "steps": 102,
+      "from": 0,
+      "to": 2,
+      "x": 9232,
+      "lateral": 62,
+      "maxStep": 40,
+      "maxTurn": 302
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 11,
+      "goal_x": null,
+      "target_edge": 4,
+      "steps": 346,
+      "from": 2,
+      "to": 4,
+      "x": 14864,
+      "lateral": 28,
+      "maxStep": 65,
+      "maxTurn": 177
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 11,
+      "goal_x": 16384,
+      "target_edge": null,
+      "steps": 86,
+      "from": 4,
+      "to": 4,
+      "x": 16272,
+      "lateral": 28,
+      "maxStep": 43,
+      "maxTurn": 147
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 11,
+      "goal_x": null,
+      "target_edge": 5,
+      "steps": 258,
+      "from": 4,
+      "to": 5,
+      "x": 20496,
+      "lateral": 28,
+      "maxStep": 64,
+      "maxTurn": 299
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 11,
+      "goal_x": 23040,
+      "target_edge": null,
+      "steps": 149,
+      "from": 5,
+      "to": 5,
+      "x": 22928,
+      "lateral": 28,
+      "maxStep": 32,
+      "maxTurn": 0
+    },
+    {
+      "action": "visible mechanism choice",
+      "choice": 1,
+      "region": 11,
+      "x": 22928,
+      "lane": 28,
+      "screen": 10,
+      "edge": 5,
+      "lateral": 28,
+      "solved": 1,
+      "started": 1,
+      "ended": 0,
+      "found": [
+        31,
+        7,
+        0,
+        0
+      ],
+      "routes": [
+        127,
+        53,
+        0,
+        0
+      ],
+      "settings": [
+        1,
+        2,
+        0,
+        0,
+        0
+      ],
+      "flags": 12,
+      "original": [
+        1,
+        6,
+        18,
+        6
+      ],
+      "far": [
+        1,
+        4,
+        12,
+        4
+      ]
+    },
+    {
+      "action": "persist and reopen",
+      "region": 11,
+      "x": 22928,
+      "lane": 28,
+      "screen": 0,
+      "edge": 5,
+      "lateral": 28,
+      "solved": 1,
+      "started": 1,
+      "ended": 0,
+      "found": [
+        31,
+        7,
+        0,
+        0
+      ],
+      "routes": [
+        127,
+        53,
+        0,
+        0
+      ],
+      "settings": [
+        1,
+        2,
+        0,
+        0,
+        0
+      ],
+      "flags": 12,
+      "original": [
+        1,
+        6,
+        18,
+        6
+      ],
+      "far": [
+        1,
+        4,
+        12,
+        4
+      ]
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 11,
+      "goal_x": 7680,
+      "target_edge": null,
+      "steps": 88,
+      "from": 0,
+      "to": 0,
+      "x": 7568,
+      "lateral": 0,
+      "maxStep": 32,
+      "maxTurn": 0
+    },
+    {
+      "action": "visible mechanism choice",
+      "choice": 1,
+      "region": 11,
+      "x": 7568,
+      "lane": 0,
+      "screen": 10,
+      "edge": 0,
+      "lateral": 0,
+      "solved": 1,
+      "started": 1,
+      "ended": 0,
+      "found": [
+        31,
+        7,
+        0,
+        0
+      ],
+      "routes": [
+        127,
+        53,
+        0,
+        0
+      ],
+      "settings": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "flags": 12,
+      "original": [
+        1,
+        6,
+        18,
+        6
+      ],
+      "far": [
+        1,
+        4,
+        12,
+        4
+      ]
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 11,
+      "goal_x": null,
+      "target_edge": 7,
+      "steps": 102,
+      "from": 0,
+      "to": 7,
+      "x": 9232,
+      "lateral": 0,
+      "maxStep": 32,
+      "maxTurn": 0
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 11,
+      "goal_x": 14080,
+      "target_edge": null,
+      "steps": 291,
+      "from": 7,
+      "to": 7,
+      "x": 13968,
+      "lateral": 0,
+      "maxStep": 32,
+      "maxTurn": 0
+    },
+    {
+      "action": "persist and reopen",
+      "region": 11,
+      "x": 13968,
+      "lane": 0,
+      "screen": 0,
+      "edge": 7,
+      "lateral": 0,
+      "solved": 1,
+      "started": 1,
+      "ended": 0,
+      "found": [
+        31,
+        7,
+        0,
+        0
+      ],
+      "routes": [
+        127,
+        181,
+        0,
+        0
+      ],
+      "settings": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "flags": 12,
+      "original": [
+        1,
+        6,
+        18,
+        6
+      ],
+      "far": [
+        1,
+        4,
+        12,
+        4
+      ]
+    },
+    {
+      "action": "capture",
+      "file": "campaign-hidden-delta-open-causeway.png",
+      "region": 11,
+      "x": 13968,
+      "lane": 0,
+      "screen": 1,
+      "edge": 7,
+      "lateral": 0,
+      "solved": 1,
+      "started": 1,
+      "ended": 0,
+      "found": [
+        31,
+        7,
+        0,
+        0
+      ],
+      "routes": [
+        127,
+        181,
+        0,
+        0
+      ],
+      "settings": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "flags": 12,
+      "original": [
+        1,
+        6,
+        18,
+        6
+      ],
+      "far": [
+        1,
+        4,
+        12,
+        4
+      ]
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 11,
+      "goal_x": null,
+      "target_edge": 5,
+      "steps": 400,
+      "from": 7,
+      "to": 5,
+      "x": 20496,
+      "lateral": 0,
+      "maxStep": 32,
+      "maxTurn": 0
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 11,
+      "goal_x": 23040,
+      "target_edge": null,
+      "steps": 149,
+      "from": 5,
+      "to": 5,
+      "x": 22928,
+      "lateral": 0,
+      "maxStep": 32,
+      "maxTurn": 0
+    },
+    {
+      "action": "visible mechanism choice",
+      "choice": 1,
+      "region": 11,
+      "x": 22928,
+      "lane": 0,
+      "screen": 10,
+      "edge": 5,
+      "lateral": 0,
+      "solved": 3,
+      "started": 1,
+      "ended": 0,
+      "found": [
+        31,
+        7,
+        0,
+        0
+      ],
+      "routes": [
+        127,
+        181,
+        0,
+        0
+      ],
+      "settings": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "flags": 12,
+      "original": [
+        1,
+        6,
+        18,
+        6
+      ],
+      "far": [
+        1,
+        4,
+        12,
+        4
+      ]
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 11,
+      "goal_x": 7680,
+      "target_edge": null,
+      "steps": 88,
+      "from": 0,
+      "to": 0,
+      "x": 7568,
+      "lateral": 0,
+      "maxStep": 32,
+      "maxTurn": 0
+    },
+    {
+      "action": "visible mechanism choice",
+      "choice": 0,
+      "region": 11,
+      "x": 7568,
+      "lane": 0,
+      "screen": 10,
+      "edge": 0,
+      "lateral": 0,
+      "solved": 3,
+      "started": 1,
+      "ended": 0,
+      "found": [
+        31,
+        7,
+        0,
+        0
+      ],
+      "routes": [
+        127,
+        181,
+        0,
+        0
+      ],
+      "settings": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "flags": 12,
+      "original": [
+        1,
+        6,
+        18,
+        6
+      ],
+      "far": [
+        1,
+        4,
+        12,
+        4
+      ]
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 11,
+      "goal_x": null,
+      "target_edge": 1,
+      "steps": 101,
+      "from": 0,
+      "to": 1,
+      "x": 9232,
+      "lateral": -62,
+      "maxStep": 40,
+      "maxTurn": 383
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 11,
+      "goal_x": null,
+      "target_edge": 6,
+      "steps": 345,
+      "from": 1,
+      "to": 6,
+      "x": 14864,
+      "lateral": -90,
+      "maxStep": 62,
+      "maxTurn": 435
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 11,
+      "goal_x": 16896,
+      "target_edge": null,
+      "steps": 117,
+      "from": 6,
+      "to": 6,
+      "x": 16784,
+      "lateral": -32,
+      "maxStep": 81,
+      "maxTurn": 443
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 11,
+      "goal_x": 18688,
+      "target_edge": null,
+      "steps": 109,
+      "from": 6,
+      "to": 6,
+      "x": 18576,
+      "lateral": -28,
+      "maxStep": 81,
+      "maxTurn": 250
+    },
+    {
+      "action": "persist and reopen",
+      "region": 11,
+      "x": 18576,
+      "lane": -7130,
+      "screen": 0,
+      "edge": 6,
+      "lateral": -28,
+      "solved": 3,
+      "started": 1,
+      "ended": 0,
+      "found": [
+        31,
+        31,
+        0,
+        0
+      ],
+      "routes": [
+        127,
+        247,
+        0,
+        0
+      ],
+      "settings": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "flags": 12,
+      "original": [
+        1,
+        6,
+        18,
+        6
+      ],
+      "far": [
+        1,
+        4,
+        12,
+        4
+      ]
+    },
+    {
+      "action": "capture",
+      "file": "campaign-hidden-works-entry.png",
+      "region": 12,
+      "x": 6144,
+      "lane": 0,
+      "screen": 1,
+      "edge": 0,
+      "lateral": 0,
+      "solved": 3,
+      "started": 1,
+      "ended": 0,
+      "found": [
+        31,
+        31,
+        0,
+        0
+      ],
+      "routes": [
+        127,
+        247,
+        1,
+        0
+      ],
+      "settings": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "flags": 12,
+      "original": [
+        1,
+        6,
+        18,
+        6
+      ],
+      "far": [
+        1,
+        4,
+        12,
+        4
+      ]
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 12,
+      "goal_x": null,
+      "target_edge": 1,
+      "steps": 189,
+      "from": 0,
+      "to": 1,
+      "x": 9232,
+      "lateral": -62,
+      "maxStep": 32,
+      "maxTurn": 388
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 12,
+      "goal_x": 12288,
+      "target_edge": null,
+      "steps": 180,
+      "from": 1,
+      "to": 1,
+      "x": 12176,
+      "lateral": -28,
+      "maxStep": 80,
+      "maxTurn": 321
+    },
+    {
+      "action": "visible mechanism choice",
+      "choice": 0,
+      "region": 12,
+      "x": 12176,
+      "lane": -3505,
+      "screen": 10,
+      "edge": 1,
+      "lateral": -28,
+      "solved": 3,
+      "started": 1,
+      "ended": 0,
+      "found": [
+        31,
+        31,
+        1,
+        0
+      ],
+      "routes": [
+        127,
+        247,
+        3,
+        0
+      ],
+      "settings": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "flags": 12,
+      "original": [
+        1,
+        6,
+        18,
+        6
+      ],
+      "far": [
+        1,
+        4,
+        12,
+        4
+      ]
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 12,
+      "goal_x": null,
+      "target_edge": 8,
+      "steps": 101,
+      "from": 1,
+      "to": 8,
+      "x": 13840,
+      "lateral": 34,
+      "maxStep": 72,
+      "maxTurn": 767
+    },
+    {
+      "action": "capture",
+      "file": "campaign-hidden-works-connecting-path.png",
+      "region": 12,
+      "x": 13840,
+      "lane": -4574,
+      "screen": 1,
+      "edge": 8,
+      "lateral": 34,
+      "solved": 3,
+      "started": 1,
+      "ended": 0,
+      "found": [
+        31,
+        31,
+        1,
+        0
+      ],
+      "routes": [
+        127,
+        247,
+        259,
+        0
+      ],
+      "settings": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "flags": 12,
+      "original": [
+        1,
+        6,
+        18,
+        6
+      ],
+      "far": [
+        1,
+        4,
+        12,
+        4
+      ]
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 12,
+      "goal_x": null,
+      "target_edge": 4,
+      "steps": 283,
+      "from": 8,
+      "to": 4,
+      "x": 18448,
+      "lateral": 28,
+      "maxStep": 123,
+      "maxTurn": 453
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 12,
+      "goal_x": 20992,
+      "target_edge": null,
+      "steps": 149,
+      "from": 4,
+      "to": 4,
+      "x": 20880,
+      "lateral": 28,
+      "maxStep": 78,
+      "maxTurn": 301
+    },
+    {
+      "action": "visible mechanism choice",
+      "choice": 2,
+      "region": 12,
+      "x": 20880,
+      "lane": 1721,
+      "screen": 10,
+      "edge": 4,
+      "lateral": 28,
+      "solved": 3,
+      "started": 1,
+      "ended": 0,
+      "found": [
+        31,
+        31,
+        3,
+        0
+      ],
+      "routes": [
+        127,
+        247,
+        275,
+        0
+      ],
+      "settings": [
+        1,
+        0,
+        0,
+        2,
+        0
+      ],
+      "flags": 12,
+      "original": [
+        1,
+        6,
+        18,
+        6
+      ],
+      "far": [
+        1,
+        4,
+        12,
+        4
+      ]
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 12,
+      "goal_x": null,
+      "target_edge": 5,
+      "steps": 102,
+      "from": 4,
+      "to": 5,
+      "x": 22560,
+      "lateral": 28,
+      "maxStep": 81,
+      "maxTurn": 339
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 12,
+      "goal_x": 25088,
+      "target_edge": null,
+      "steps": 148,
+      "from": 5,
+      "to": 5,
+      "x": 24976,
+      "lateral": 28,
+      "maxStep": 32,
+      "maxTurn": 0
+    },
+    {
+      "action": "visible mechanism choice",
+      "choice": 0,
+      "region": 12,
+      "x": 24976,
+      "lane": 28,
+      "screen": 10,
+      "edge": 5,
+      "lateral": 28,
+      "solved": 3,
+      "started": 1,
+      "ended": 0,
+      "found": [
+        31,
+        31,
+        7,
+        0
+      ],
+      "routes": [
+        127,
+        247,
+        307,
+        0
+      ],
+      "settings": [
+        1,
+        0,
+        0,
+        2,
+        0
+      ],
+      "flags": 12,
+      "original": [
+        1,
+        6,
+        18,
+        6
+      ],
+      "far": [
+        1,
+        4,
+        12,
+        4
+      ]
+    },
+    {
+      "action": "persist and reopen",
+      "region": 12,
+      "x": 24976,
+      "lane": 28,
+      "screen": 0,
+      "edge": 5,
+      "lateral": 28,
+      "solved": 3,
+      "started": 1,
+      "ended": 0,
+      "found": [
+        31,
+        31,
+        7,
+        0
+      ],
+      "routes": [
+        127,
+        247,
+        307,
+        0
+      ],
+      "settings": [
+        1,
+        0,
+        0,
+        2,
+        0
+      ],
+      "flags": 12,
+      "original": [
+        1,
+        6,
+        18,
+        6
+      ],
+      "far": [
+        1,
+        4,
+        12,
+        4
+      ]
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 12,
+      "goal_x": null,
+      "target_edge": 4,
+      "steps": 151,
+      "from": 5,
+      "to": 4,
+      "x": 22512,
+      "lateral": 90,
+      "maxStep": 32,
+      "maxTurn": 435
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 12,
+      "goal_x": 20992,
+      "target_edge": null,
+      "steps": 86,
+      "from": 4,
+      "to": 4,
+      "x": 21104,
+      "lateral": 48,
+      "maxStep": 64,
+      "maxTurn": 460
+    },
+    {
+      "action": "visible mechanism choice",
+      "choice": 1,
+      "region": 12,
+      "x": 21104,
+      "lane": 1400,
+      "screen": 10,
+      "edge": 4,
+      "lateral": 48,
+      "solved": 3,
+      "started": 1,
+      "ended": 0,
+      "found": [
+        31,
+        31,
+        7,
+        0
+      ],
+      "routes": [
+        127,
+        247,
+        307,
+        0
+      ],
+      "settings": [
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "flags": 12,
+      "original": [
+        1,
+        6,
+        18,
+        6
+      ],
+      "far": [
+        1,
+        4,
+        12,
+        4
+      ]
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 12,
+      "goal_x": null,
+      "target_edge": 5,
+      "steps": 89,
+      "from": 4,
+      "to": 5,
+      "x": 22544,
+      "lateral": 26,
+      "maxStep": 66,
+      "maxTurn": 339
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 12,
+      "goal_x": 25088,
+      "target_edge": null,
+      "steps": 149,
+      "from": 5,
+      "to": 5,
+      "x": 24976,
+      "lateral": 26,
+      "maxStep": 32,
+      "maxTurn": 0
+    },
+    {
+      "action": "visible mechanism choice",
+      "choice": 0,
+      "region": 12,
+      "x": 24976,
+      "lane": 26,
+      "screen": 10,
+      "edge": 5,
+      "lateral": 26,
+      "solved": 7,
+      "started": 1,
+      "ended": 0,
+      "found": [
+        31,
+        31,
+        7,
+        0
+      ],
+      "routes": [
+        127,
+        247,
+        307,
+        0
+      ],
+      "settings": [
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "flags": 12,
+      "original": [
+        1,
+        6,
+        18,
+        6
+      ],
+      "far": [
+        1,
+        4,
+        12,
+        4
+      ]
+    },
+    {
+      "action": "capture",
+      "file": "campaign-hidden-works-restored.png",
+      "region": 12,
+      "x": 24976,
+      "lane": 26,
+      "screen": 1,
+      "edge": 5,
+      "lateral": 26,
+      "solved": 7,
+      "started": 1,
+      "ended": 0,
+      "found": [
+        31,
+        31,
+        7,
+        0
+      ],
+      "routes": [
+        127,
+        247,
+        307,
+        0
+      ],
+      "settings": [
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "flags": 12,
+      "original": [
+        1,
+        6,
+        18,
+        6
+      ],
+      "far": [
+        1,
+        4,
+        12,
+        4
+      ]
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 12,
+      "goal_x": null,
+      "target_edge": 4,
+      "steps": 151,
+      "from": 5,
+      "to": 4,
+      "x": 22512,
+      "lateral": 88,
+      "maxStep": 32,
+      "maxTurn": 435
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 12,
+      "goal_x": null,
+      "target_edge": 2,
+      "steps": 251,
+      "from": 4,
+      "to": 2,
+      "x": 18416,
+      "lateral": 90,
+      "maxStep": 79,
+      "maxTurn": 235
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 12,
+      "goal_x": 12032,
+      "target_edge": null,
+      "steps": 385,
+      "from": 2,
+      "to": 2,
+      "x": 12144,
+      "lateral": 28,
+      "maxStep": 54,
+      "maxTurn": 168
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 12,
+      "goal_x": null,
+      "target_edge": 0,
+      "steps": 180,
+      "from": 2,
+      "to": 0,
+      "x": 9200,
+      "lateral": 28,
+      "maxStep": 52,
+      "maxTurn": 106
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 12,
+      "goal_x": null,
+      "target_edge": 1,
+      "steps": 2,
+      "from": 0,
+      "to": 1,
+      "x": 9232,
+      "lateral": 28,
+      "maxStep": 16,
+      "maxTurn": 388
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 12,
+      "goal_x": null,
+      "target_edge": 6,
+      "steps": 282,
+      "from": 1,
+      "to": 6,
+      "x": 13840,
+      "lateral": -34,
+      "maxStep": 81,
+      "maxTurn": 350
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 12,
+      "goal_x": 16896,
+      "target_edge": null,
+      "steps": 181,
+      "from": 6,
+      "to": 6,
+      "x": 16784,
+      "lateral": -28,
+      "maxStep": 76,
+      "maxTurn": 248
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 12,
+      "goal_x": 18688,
+      "target_edge": null,
+      "steps": 109,
+      "from": 6,
+      "to": 6,
+      "x": 18576,
+      "lateral": -28,
+      "maxStep": 71,
+      "maxTurn": 202
+    },
+    {
+      "action": "persist and reopen",
+      "region": 12,
+      "x": 18576,
+      "lane": -9194,
+      "screen": 0,
+      "edge": 6,
+      "lateral": -28,
+      "solved": 7,
+      "started": 1,
+      "ended": 0,
+      "found": [
+        31,
+        31,
+        63,
+        0
+      ],
+      "routes": [
+        127,
+        247,
+        375,
+        0
+      ],
+      "settings": [
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "flags": 12,
+      "original": [
+        1,
+        6,
+        18,
+        6
+      ],
+      "far": [
+        1,
+        4,
+        12,
+        4
+      ]
+    },
+    {
+      "action": "capture",
+      "file": "campaign-hidden-crossing-entry.png",
+      "region": 13,
+      "x": 6144,
+      "lane": 0,
+      "screen": 1,
+      "edge": 0,
+      "lateral": 0,
+      "solved": 7,
+      "started": 1,
+      "ended": 0,
+      "found": [
+        31,
+        31,
+        63,
+        0
+      ],
+      "routes": [
+        127,
+        247,
+        375,
+        1
+      ],
+      "settings": [
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "flags": 12,
+      "original": [
+        1,
+        6,
+        18,
+        6
+      ],
+      "far": [
+        1,
+        4,
+        12,
+        4
+      ]
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 13,
+      "goal_x": null,
+      "target_edge": 1,
+      "steps": 190,
+      "from": 0,
+      "to": 1,
+      "x": 9232,
+      "lateral": -62,
+      "maxStep": 32,
+      "maxTurn": 300
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 13,
+      "goal_x": 12288,
+      "target_edge": null,
+      "steps": 180,
+      "from": 1,
+      "to": 1,
+      "x": 12176,
+      "lateral": -28,
+      "maxStep": 60,
+      "maxTurn": 192
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 13,
+      "goal_x": null,
+      "target_edge": 8,
+      "steps": 102,
+      "from": 1,
+      "to": 8,
+      "x": 13840,
+      "lateral": 34,
+      "maxStep": 45,
+      "maxTurn": 360
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 13,
+      "goal_x": null,
+      "target_edge": 4,
+      "steps": 283,
+      "from": 8,
+      "to": 4,
+      "x": 18448,
+      "lateral": 27,
+      "maxStep": 88,
+      "maxTurn": 282
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 13,
+      "goal_x": 20992,
+      "target_edge": null,
+      "steps": 149,
+      "from": 4,
+      "to": 4,
+      "x": 20880,
+      "lateral": 27,
+      "maxStep": 59,
+      "maxTurn": 157
+    },
+    {
+      "action": "visible mechanism choice",
+      "choice": 0,
+      "region": 13,
+      "x": 20880,
+      "lane": 1174,
+      "screen": 10,
+      "edge": 4,
+      "lateral": 27,
+      "solved": 7,
+      "started": 1,
+      "ended": 0,
+      "found": [
+        31,
+        31,
+        63,
+        3
+      ],
+      "routes": [
+        127,
+        247,
+        375,
+        275
+      ],
+      "settings": [
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "flags": 12,
+      "original": [
+        1,
+        6,
+        18,
+        6
+      ],
+      "far": [
+        1,
+        4,
+        12,
+        4
+      ]
+    },
+    {
+      "action": "visible mechanism choice",
+      "choice": 1,
+      "region": 13,
+      "x": 20880,
+      "lane": 1174,
+      "screen": 10,
+      "edge": 4,
+      "lateral": 27,
+      "solved": 7,
+      "started": 1,
+      "ended": 0,
+      "found": [
+        31,
+        31,
+        63,
+        3
+      ],
+      "routes": [
+        127,
+        247,
+        375,
+        275
+      ],
+      "settings": [
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "flags": 12,
+      "original": [
+        1,
+        6,
+        18,
+        6
+      ],
+      "far": [
+        1,
+        4,
+        12,
+        4
+      ]
+    },
+    {
+      "action": "visible mechanism choice",
+      "choice": 2,
+      "region": 13,
+      "x": 20880,
+      "lane": 1174,
+      "screen": 10,
+      "edge": 4,
+      "lateral": 27,
+      "solved": 15,
+      "started": 1,
+      "ended": 0,
+      "found": [
+        31,
+        31,
+        63,
+        3
+      ],
+      "routes": [
+        127,
+        247,
+        375,
+        275
+      ],
+      "settings": [
+        1,
+        0,
+        0,
+        1,
+        2
+      ],
+      "flags": 12,
+      "original": [
+        1,
+        6,
+        18,
+        6
+      ],
+      "far": [
+        1,
+        4,
+        12,
+        4
+      ]
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 13,
+      "goal_x": null,
+      "target_edge": 5,
+      "steps": 102,
+      "from": 4,
+      "to": 5,
+      "x": 22544,
+      "lateral": 27,
+      "maxStep": 59,
+      "maxTurn": 427
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 13,
+      "goal_x": 24320,
+      "target_edge": null,
+      "steps": 102,
+      "from": 5,
+      "to": 5,
+      "x": 24208,
+      "lateral": 27,
+      "maxStep": 32,
+      "maxTurn": 0
+    },
+    {
+      "action": "persist and reopen",
+      "region": 13,
+      "x": 24208,
+      "lane": 27,
+      "screen": 0,
+      "edge": 5,
+      "lateral": 27,
+      "solved": 15,
+      "started": 1,
+      "ended": 0,
+      "found": [
+        31,
+        31,
+        63,
+        3
+      ],
+      "routes": [
+        127,
+        247,
+        375,
+        307
+      ],
+      "settings": [
+        1,
+        0,
+        0,
+        1,
+        2
+      ],
+      "flags": 12,
+      "original": [
+        1,
+        6,
+        18,
+        6
+      ],
+      "far": [
+        1,
+        4,
+        12,
+        4
+      ]
+    },
+    {
+      "action": "capture",
+      "file": "campaign-hidden-crossing-open.png",
+      "region": 13,
+      "x": 24208,
+      "lane": 27,
+      "screen": 1,
+      "edge": 5,
+      "lateral": 27,
+      "solved": 15,
+      "started": 1,
+      "ended": 0,
+      "found": [
+        31,
+        31,
+        63,
+        3
+      ],
+      "routes": [
+        127,
+        247,
+        375,
+        307
+      ],
+      "settings": [
+        1,
+        0,
+        0,
+        1,
+        2
+      ],
+      "flags": 12,
+      "original": [
+        1,
+        6,
+        18,
+        6
+      ],
+      "far": [
+        1,
+        4,
+        12,
+        4
+      ]
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 13,
+      "goal_x": 26112,
+      "target_edge": null,
+      "steps": 110,
+      "from": 5,
+      "to": 5,
+      "x": 26000,
+      "lateral": 27,
+      "maxStep": 32,
+      "maxTurn": 0
+    },
+    {
+      "action": "capture",
+      "file": "campaign-hidden-third-ending.png",
+      "region": 13,
+      "x": 26000,
+      "lane": 27,
+      "screen": 7,
+      "edge": 5,
+      "lateral": 27,
+      "solved": 15,
+      "started": 1,
+      "ended": 1,
+      "found": [
+        31,
+        31,
+        63,
+        7
+      ],
+      "routes": [
+        127,
+        247,
+        375,
+        307
+      ],
+      "settings": [
+        1,
+        0,
+        0,
+        1,
+        2
+      ],
+      "flags": 12,
+      "original": [
+        1,
+        6,
+        18,
+        6
+      ],
+      "far": [
+        1,
+        4,
+        12,
+        4
+      ]
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 13,
+      "goal_x": null,
+      "target_edge": 3,
+      "steps": 214,
+      "from": 5,
+      "to": 3,
+      "x": 22512,
+      "lateral": -35,
+      "maxStep": 36,
+      "maxTurn": 192
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 13,
+      "goal_x": null,
+      "target_edge": 1,
+      "steps": 534,
+      "from": 3,
+      "to": 1,
+      "x": 13792,
+      "lateral": -28,
+      "maxStep": 49,
+      "maxTurn": 270
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 13,
+      "goal_x": null,
+      "target_edge": 6,
+      "steps": 2,
+      "from": 1,
+      "to": 6,
+      "x": 13840,
+      "lateral": -28,
+      "maxStep": 33,
+      "maxTurn": 307
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 13,
+      "goal_x": 16896,
+      "target_edge": null,
+      "steps": 181,
+      "from": 6,
+      "to": 6,
+      "x": 16784,
+      "lateral": -28,
+      "maxStep": 64,
+      "maxTurn": 183
+    },
+    {
+      "action": "held-key graph travel",
+      "region": 13,
+      "goal_x": 18688,
+      "target_edge": null,
+      "steps": 109,
+      "from": 6,
+      "to": 6,
+      "x": 18576,
+      "lateral": -28,
+      "maxStep": 60,
+      "maxTurn": 146
+    },
+    {
+      "action": "persist and reopen",
+      "region": 13,
+      "x": 18576,
+      "lane": -6141,
+      "screen": 0,
+      "edge": 6,
+      "lateral": -28,
+      "solved": 15,
+      "started": 1,
+      "ended": 1,
+      "found": [
+        31,
+        31,
+        63,
+        31
+      ],
+      "routes": [
+        127,
+        247,
+        375,
+        379
+      ],
+      "settings": [
+        1,
+        0,
+        0,
+        1,
+        2
+      ],
+      "flags": 12,
+      "original": [
+        1,
+        6,
+        18,
+        6
+      ],
+      "far": [
+        1,
+        4,
+        12,
+        4
+      ]
+    },
+    {
+      "action": "capture",
+      "file": "campaign-hidden-legacy-journal-access.png",
+      "region": 10,
+      "x": 6144,
+      "lane": 0,
+      "screen": 4,
+      "edge": 0,
+      "lateral": 0,
+      "solved": 15,
+      "started": 1,
+      "ended": 1,
+      "found": [
+        31,
+        31,
+        63,
+        31
+      ],
+      "routes": [
+        127,
+        247,
+        375,
+        379
+      ],
+      "settings": [
+        1,
+        0,
+        0,
+        1,
+        2
+      ],
+      "flags": 12,
+      "original": [
+        1,
+        6,
+        18,
+        6
+      ],
+      "far": [
+        1,
+        4,
+        12,
+        4
+      ]
+    },
+    {
+      "action": "capture",
+      "file": "campaign-hidden-single-pointer-fork.png",
+      "region": 10,
+      "x": 10576,
+      "lane": -1122,
+      "screen": 1,
+      "edge": 1,
+      "lateral": -384,
+      "solved": 15,
+      "started": 1,
+      "ended": 1,
+      "found": [
+        31,
+        31,
+        63,
+        31
+      ],
+      "routes": [
+        127,
+        247,
+        375,
+        379
+      ],
+      "settings": [
+        1,
+        0,
+        0,
+        1,
+        2
+      ],
+      "flags": 12,
+      "original": [
+        1,
+        6,
+        18,
+        6
+      ],
+      "far": [
+        1,
+        4,
+        12,
+        4
+      ]
+    },
+    {
+      "action": "persist and reopen",
+      "region": 10,
+      "x": 6560,
+      "lane": -376,
+      "screen": 0,
+      "edge": 0,
+      "lateral": -376,
+      "solved": 15,
+      "started": 1,
+      "ended": 1,
+      "found": [
+        31,
+        31,
+        63,
+        31
+      ],
+      "routes": [
+        127,
+        247,
+        375,
+        379
+      ],
+      "settings": [
+        1,
+        0,
+        0,
+        1,
+        2
+      ],
+      "flags": 12,
+      "original": [
+        1,
+        6,
+        18,
+        6
+      ],
+      "far": [
+        1,
+        4,
+        12,
+        4
+      ]
+    }
+  ],
+  "driver_sha256": "cef2d66dd3d4e5aad69eda4cef0c516741809f6361da2bfc790f549dc6ed10da",
+  "backup_sha256": "080cfb86e509f93245aafee2dd7e7a088dca30abd7379b9da7b0b05665cc5d06"
+}
