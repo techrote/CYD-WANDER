@@ -24,6 +24,7 @@ uint32_t saveSequence=0;
 unsigned saveSlot=1;
 uint32_t lastStepMs=0,lastTouchMs=0,lastFrameMs=0,frames=0;
 uint32_t maxTouchGap=0;
+uint64_t inputUs=0,tickUs=0,projectionUs=0,saveUs=0;
 uint8_t brightness=0;
 constexpr unsigned kStripRows=8;
 
@@ -44,8 +45,9 @@ void failure(const char* message) {
 size_t readSlot(unsigned slot,uint8_t* bytes) {
   if(!storageReady)return 0;
   const char* name=slot?"save1":"save0";
-  if(preferences.getBytesLength(name)!=wander::storage::kRecordSize)return 0;
-  return preferences.getBytes(name,bytes,wander::storage::kRecordSize);
+  const size_t bytesStored=preferences.getBytesLength(name);
+  if(bytesStored!=wander::storage::kRecordSize&&bytesStored!=wander::storage::kLegacyRecordSize)return 0;
+  return preferences.getBytes(name,bytes,bytesStored);
 }
 void persist() {
   if(!game->needsSave())return;
@@ -84,6 +86,16 @@ void status(){
   Serial.printf("{\"type\":\"status\",\"ready\":true,\"region\":%u,\"x_q8\":%d,\"lane_q8\":%d,\"beacons\":%u,\"surveys\":%u,\"relics\":%u,\"complete\":%s,\"frames\":%u,\"present_us\":%llu,\"heap_free\":%u,\"heap_min\":%u,\"arena_bytes\":%u,\"strip_bytes\":%u,\"parallel_projection\":%s,\"touch_ready\":%s,\"touch_gap_ms_max\":%u,\"input_drops\":%u}\n",
     p.region,p.xQ8,p.laneQ8,game->campaign().beaconCount(),game->campaign().totalSurveys(),game->campaign().relicCount(),p.completed?"true":"false",unsigned(frames),
     (unsigned long long)frameStats.present_us,unsigned(ESP.getFreeHeap()),unsigned(ESP.getMinFreeHeap()),unsigned(game->world().arenaUsed()),unsigned(pipeline.scratchBytes()),compute.ready()?"true":"false",touchReady?"true":"false",unsigned(maxTouchGap),unsigned(inputDrops));
+  Serial.printf("{\"type\":\"frame_budget\",\"input_dispatch_us\":%llu,\"tick_us\":%llu,\"projection_and_markers_us\":%llu,\"save_us\":%llu,\"row_raster_us\":%llu,\"submit_us\":%llu,\"explicit_wait_us\":%llu,\"transfer_ownership_us\":%llu,\"service_us\":%llu,\"service_gap_us_max\":%llu,\"submissions\":%u,\"generated_pixels\":%u,\"transmitted_pixels\":%u}\n",
+    (unsigned long long)inputUs,(unsigned long long)tickUs,(unsigned long long)projectionUs,(unsigned long long)saveUs,
+    (unsigned long long)frameStats.raster_us,(unsigned long long)frameStats.submit_us,(unsigned long long)frameStats.wait_us,
+    (unsigned long long)frameStats.transfer_ownership_us,(unsigned long long)frameStats.service_us,
+    (unsigned long long)frameStats.max_service_gap_us,unsigned(frameStats.submissions),unsigned(frameStats.generated_pixels),unsigned(frameStats.transmitted_pixels));
+  Serial.printf("{\"type\":\"memory_budget\",\"game_owner_bytes_including_arena\":%u,\"campaign_bytes\":%u,\"progress_bytes\":%u,\"dma_free\":%u,\"dma_largest_free\":%u,\"internal_free\":%u,\"internal_largest_free\":%u,\"projection_stack_request\":4096,\"projection_stack_free_min\":%u,\"loop_stack_free_min\":%u,\"save_payload_bytes\":%u,\"journal_record_bytes\":%u}\n",
+    unsigned(sizeof(wander::Game)),unsigned(sizeof(wander::Campaign)),unsigned(sizeof(wander::Progress)),
+    unsigned(heap_caps_get_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_DMA)),unsigned(heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL|MALLOC_CAP_DMA)),
+    unsigned(heap_caps_get_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT)),unsigned(heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT)),
+    compute.stackHighWaterBytes(),unsigned(uxTaskGetStackHighWaterMark(nullptr)),unsigned(wander::kSaveSize),unsigned(wander::storage::kRecordSize));
 }
 }
 void setup(){
@@ -113,7 +125,8 @@ void setup(){
 }
 void loop(){
   if(!ready){delay(20);return;}
-  pollTouch(nullptr);dispatchTouch();
+  const uint64_t inputStart=esp_timer_get_time();
+  pollTouch(nullptr);dispatchTouch();inputUs=esp_timer_get_time()-inputStart;
   static bool bootRaw=false,bootStable=false;static uint32_t bootChanged=0;
   const uint32_t now=millis();const bool boot=digitalRead(0)==LOW;
   if(boot!=bootRaw){bootRaw=boot;bootChanged=now;}
@@ -130,14 +143,16 @@ void loop(){
     if(c=='t')game->activate(wander::UiAction::Atlas);
     if(c=='s')game->activate(wander::UiAction::Save);
   }
-  game->advance(now-lastStepMs);lastStepMs=now;
+  const uint64_t tickStart=esp_timer_get_time();
+  game->advance(now-lastStepMs);lastStepMs=now;tickUs=esp_timer_get_time()-tickStart;
   const auto requested=game->campaign().settings().brightness;
   if(brightness!=requested){brightness=requested;ledcWrite(0,unsigned(brightness)*255/100);}
-  persist();
+  const uint64_t saveStart=esp_timer_get_time();persist();saveUs=esp_timer_get_time()-saveStart;
   // 30 Hz ceiling; the actual rate is measured on the device, not promised.
   if(now-lastFrameMs<33){delay(1);return;}
   lastFrameMs=now;
-  game->prepareFrame(compute.ready()?&compute:nullptr);
+  const uint64_t projectionStart=esp_timer_get_time();
+  game->prepareFrame(compute.ready()?&compute:nullptr);projectionUs=esp_timer_get_time()-projectionStart;
   const bool okay=pipeline.present(gameScene,{unusedPalette,{},-1},streamSink,rows,frameStats,
     {visions::display::esp32Micros,nullptr},nullptr,{pollTouch,nullptr});
   if(!okay){failure("Display transfer stopped safely");return;}

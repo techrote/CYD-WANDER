@@ -311,6 +311,10 @@ void pauseScreen(const Canvas& c,const UiModel& m) {
   c.button(12,170,142,36,"SAVE JOURNEY",kMuted);c.button(166,170,142,36,"RETURN TO CAMP",kAmber);
   progress(c,m,219);
   if(m.notice&&*m.notice)c.centered(160,232,m.notice,m.saveFailed?kAmber:kMint,1,308);
+  else if(m.continuationStarted){
+    char detail[64];std::snprintf(detail,sizeof(detail),"FAR: %u/4 LIGHTS  %u/12 SITES  %u/4 KEEPSAKES",unsigned(m.continuationBeacons),unsigned(m.continuationSurveys),unsigned(m.continuationRelics));
+    c.centered(160,232,detail,kMint,1,308);
+  }
 }
 void atlasScreen(const Canvas& c,const UiModel& m) {
   backdrop(c);
@@ -407,6 +411,14 @@ void dialogueScreen(const Canvas& c,const UiModel& m) {
   c.button(40,205,240,28,"CONTINUE EXPLORING",kMint,true);
 }
 void endingScreen(const Canvas& c,const UiModel& m) {
+  if(m.continuationCompleted){
+    backdrop(c,true);c.centered(160,12,"ROOM FOR THE NEXT LIGHT",kMint);
+    c.centered(160,33,"FAR LIGHTS",kText,3);c.centered(160,61,"ANSWER",kText,3);
+    for(unsigned i=0;i<4;++i){const int px=70+int(i)*60;c.diamond(px,98,7,kColors[6+i],true);if(i<3)c.line(px+11,98,px+49,98,kBorder);}
+    c.wrapped(18,115,284,6,m.body,kText,1,5);
+    c.centered(160,191,"BOTH ATLASES REMAIN OPEN",kMint,1,300);
+    c.button(16,204,288,29,"KEEP WANDERING",kMint,true);return;
+  }
   backdrop(c,true);
   c.centered(160,14,"THE SIGNAL HAS COME HOME",kMint);
   c.centered(160,36,"THE REACH",kText,3);
@@ -428,19 +440,19 @@ void confirmScreen(const Canvas& c) {
   c.button(12,201,145,32,"KEEP JOURNEY",kMint,true);
   c.button(165,201,143,32,"START NEW",kAmber);
 }
-void helpScreen(const Canvas& c) {
+void helpScreen(const Canvas& c,const UiModel& m) {
   backdrop(c);header(c,"HOW TO WANDER");
   c.text(14,43,"TOUCH THE WORLD",kMint);
   c.text(14,58,"LEFT / RIGHT: HOLD TO STEER",kText);
   c.text(14,71,"MIDDLE: TAP TO WALK OR STOP",kText);
   c.text(14,84,"REVERSE: CHANGE TRAVEL DIRECTION",kText);
-  c.text(14,106,"LOOK CLOSER",kAmber);
+  c.text(14,106,m.continuationStarted?"QUIET INSTRUMENTS":"LOOK CLOSER",kAmber);
   c.text(14,121,"APPROACH MARKERS; TAP THE ACTION",kText);
-  c.text(14,134,"SURVEY 3 SITES, THEN LIGHT THE BEACON",kText);
-  c.text(14,147,"NEW ROUTES OPEN IN YOUR ATLAS",kText);
+  c.text(14,134,m.continuationStarted?"READ CLUES, TRY SETTINGS, THEN RESTORE":"SURVEY 3 SITES, THEN LIGHT THE BEACON",kText);
+  c.text(14,147,m.continuationStarted?"NO TIMER. YOUR EARLIER NOTES STAY SAFE.":"NEW ROUTES OPEN IN YOUR ATLAS",kText);
   c.text(14,159,"KEEPSAKES WAIT IN THE SIDE LANES",kAmber);
   c.text(14,173,"BOOT PAUSES. YOUR JOURNEY AUTOSAVES.",kMuted);
-  c.text(14,186,"RETURN TO THE FIRST CAMP AT THE END.",kMuted);
+  c.text(14,186,m.continuationStarted?"RETURN THE FAR LIGHTS TO TERRACE CAMP.":"RETURN TO THE FIRST CAMP AT THE END.",kMuted);
   footer(c,"BACK");
 }
 void mechanismScreen(const Canvas& c,const UiModel& m) {
@@ -558,7 +570,7 @@ void drawSpan(const UiModel& m,int x,int y,int count,uint16_t* output) {
     case Screen::Dialogue:dialogueScreen(c,m);break;
     case Screen::Ending:endingScreen(c,m);break;
     case Screen::ConfirmNew:confirmScreen(c);break;
-    case Screen::Help:helpScreen(c);break;
+    case Screen::Help:helpScreen(c,m);break;
     case Screen::Mechanism:mechanismScreen(c,m);break;
   }
 }

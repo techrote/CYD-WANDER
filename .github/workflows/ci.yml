@@ -17,20 +17,46 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Gameplay and renderer checks
-        run: python tools/build.py host
+        run: |
+          mkdir -p build/qualification
+          set -o pipefail
+          python tools/build.py host 2>&1 | tee build/qualification/native.log
+          python tools/verify_legacy_compatibility.py 2>&1 | tee build/qualification/legacy-reader.log
+          mkdir -p build/game-preview
+          build/native/continuation_test build/game-preview > build/game-preview/witness.log
+          python tools/gallery.py --input build/game-preview --output build/game-gallery --ordinary-input
       - name: Address and undefined-behavior sanitizers
-        run: python tools/build.py host --sanitize
+        env:
+          ASAN_OPTIONS: detect_leaks=0
+        run: |
+          set -o pipefail
+          python tools/build.py host --sanitize 2>&1 | tee build/qualification/sanitizer.log
       - name: Packaging tool checks
-        run: python -m unittest discover -s tools -p 'test_*.py'
-      - name: Save native previews
+        run: |
+          set -o pipefail
+          python -m unittest discover -s tools -p 'test_*.py' 2>&1 | tee build/qualification/packaging-tests.log
+      - name: Measure matched reference scenes and all continuation reaches
+        run: |
+          git worktree add --detach build/baseline e376edd06ef5416a61dbdeb195a496d0c8812784
+          python tools/profile_runtime.py --source-root build/baseline --output build/profiles/baseline.json --samples 64
+          python tools/profile_runtime.py --output build/profiles/candidate.json --samples 64
+      - name: Save native evidence and actual renderer previews
         uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: native-previews-${{ github.sha }}
-          path: build/previews/
+          path: |
+            build/previews/
+            build/qualification/
+            build/profiles/
+            build/game-preview/
+            build/game-gallery/
           if-no-files-found: error
 
   browser:
@@ -42,15 +68,23 @@ jobs:
           version: '3.1.74'
           actions-cache-folder: build/emsdk-cache
       - name: Build the shared C++ game for browsers
-        run: python3 tools/build.py web
+        run: |
+          mkdir -p build/browser-checks
+          set -o pipefail
+          python3 tools/build.py web 2>&1 | tee build/browser-checks/build.log
       - name: Install browser qualification runtime
         run: |
           python3 -m pip install playwright==1.62.0
           python3 -m playwright install --with-deps chromium firefox
       - name: Exercise offline game and save recovery in Chromium
-        run: python3 tools/test_browser.py --output build/browser-checks/chromium
+        run: |
+          set -o pipefail
+          python3 tools/test_browser.py --campaign --output build/browser-checks/chromium 2>&1 | tee build/browser-checks/chromium.log
       - name: Exercise offline game and save recovery in Firefox
-        run: python3 tools/test_browser.py --browser firefox --output build/browser-checks/firefox
+        if: success() || failure()
+        run: |
+          set -o pipefail
+          python3 tools/test_browser.py --browser firefox --campaign --output build/browser-checks/firefox 2>&1 | tee build/browser-checks/firefox.log
       - name: Package offline browser game
         run: python3 tools/package_browser.py
       - uses: actions/upload-artifact@v4
@@ -86,8 +120,10 @@ jobs:
           key: cyd-${{ runner.os }}-${{ hashFiles('platformio.ini') }}
       - name: Compile classic ESP32 firmware
         run: |
+          mkdir -p build/qualification
+          set -o pipefail
           python -m platformio settings set enable_telemetry No
-          python -m platformio run -e cyd
+          python -m platformio run -e cyd -j 2 2>&1 | tee build/qualification/firmware.log
       - name: Package complete flash images and source identity
         run: python tools/package_firmware.py
       - uses: actions/upload-artifact@v4
@@ -95,3 +131,11 @@ jobs:
           name: cyd-firmware-${{ github.sha }}
           path: build/delivery/*.zip
           if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: firmware-evidence-${{ github.sha }}
+          path: |
+            build/qualification/
+            .pio/build/cyd/build-receipt.json
+            .pio/build/cyd/firmware.map

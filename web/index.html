@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#091c20">
-  <meta name="description" content="A pocket expedition through six forgotten landscapes. Survey the quiet reaches. Bring the beacons home.">
+  <meta name="description" content="A complete six-reach expedition, followed by four optional Far Lanterns. Survey the quiet reaches, restore their instruments, and bring the beacons home.">
   <title>WANDER — The Lantern Atlas</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -49,6 +49,7 @@
       </div>
       <div class="control-note"><span>W A S D / ARROWS <b>MOVE</b></span><span>SPACE <b>INTERACT</b></span><span>R <b>REVERSE</b></span></div>
       <p class="touch-note">Using touch? Tap the centre to walk or stop. Hold either side to steer. The lower edge holds your context action and atlas.</p>
+      <p class="touch-note">In the atlas: Left/Right selects a reach, Up/Down changes the chart after homecoming, Enter travels. At an instrument: Left/Right chooses a setting, Enter or Space applies it, Escape returns to the trail.</p>
     </section>
   </main>
 
@@ -63,6 +64,17 @@
       <div class="region" data-region="5"><i></i><span>06</span><strong>Spectral<br>Dunes</strong></div>
     </div>
   </section>
+  <section class="reaches far-reaches" id="far-reaches" aria-label="The optional Far Lanterns" hidden>
+    <div class="reaches-title"><span>THE FAR LANTERNS</span><span>ANOTHER CHART, AFTER HOMECOMING</span></div>
+    <p id="far-progress">A NEW EXPEDITION IS WAITING IN THE ATLAS.</p>
+    <div class="region-list far-list">
+      <div class="region" data-region="6"><i></i><span>07</span><strong>Aether<br>Terraces</strong></div>
+      <div class="region" data-region="7"><i></i><span>08</span><strong>Silent<br>Foundry</strong></div>
+      <div class="region" data-region="8"><i></i><span>09</span><strong>Verdant<br>Mechanism</strong></div>
+      <div class="region" data-region="9"><i></i><span>10</span><strong>Far Lantern<br>Observatory</strong></div>
+    </div>
+  </section>
+  <section class="save-notes"><p>Back up your journal before moving this folder or clearing browser data. Restore accepts both original and expanded journals.</p><details><summary>Recovery for an older game version</summary><p>Export original only preserves the first six reaches and their ending for the original game. It excludes Far Lanterns progress and places a traveller from a new reach at Shore Camp. Keep a full journal backup as well.</p><button id="export-legacy">EXPORT ORIGINAL ONLY ↗</button></details></section>
   <footer><span>A SMALL WORLD. A COMPLETE JOURNEY.</span><div><button id="export-save">BACK UP JOURNAL ↗</button><button id="import-save">RESTORE JOURNAL ↙</button><input id="save-file" type="file" accept=".wander" hidden></div><span>MADE FOR CYD · PLAYABLE HERE</span></footer>
   <div id="announcement" class="sr-only" aria-live="polite"></div>
   <script src="wander.js"></script>

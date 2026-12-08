@@ -31,6 +31,9 @@ struct UiModel {
   uint8_t atlasPage = 0;
   uint8_t choiceEnabledMask = 7;
   uint8_t selectedChoice = 0;
+  uint8_t continuationSurveys = 0;
+  uint8_t continuationBeacons = 0;
+  uint8_t continuationRelics = 0;
   uint8_t surveys = 0;
   uint8_t surveyTotal = 18;
   uint8_t relics = 0;

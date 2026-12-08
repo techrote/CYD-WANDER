@@ -11,6 +11,26 @@ constexpr uint16_t guard=0xa65b;
 using Row=std::array<uint16_t,kUiWidth>;
 void seed(Row& row,int y){for(unsigned x=0;x<row.size();++x)row[x]=uint16_t(x*193u+unsigned(y)*71u);}
 void assertAction(const UiModel& m,int x,int y,UiAction expected){assert(hitTest(m,x,y)==expected);}
+uint64_t frameHash(const UiModel& m){
+  uint64_t hash=1469598103934665603ull;Row row{};
+  for(int y=0;y<kUiHeight;++y){drawRow(m,y,row.data());for(uint16_t p:row){
+    hash^=uint8_t(p);hash*=1099511628211ull;
+    hash^=uint8_t(p>>8);hash*=1099511628211ull;
+  }}return hash;
+}
+void endings(){
+  UiModel original;original.screen=Screen::Ending;
+  original.beaconMask=63;original.surveys=18;original.relics=6;
+  // Captured from unchanged e376edd06ef5416a61dbdeb195a496d0c8812784
+  // ui.cpp, same model and little-endian RGB565 byte stream.
+  assert(frameHash(original)==3732190068609581791ull);
+  UiModel continuation=original;continuation.continuationCompleted=true;
+  continuation.body="The far lanterns answer the first six. Both journeys remain open.";
+  const auto expanded=frameHash(continuation);
+  assert(expanded!=frameHash(original));
+  continuation.body="Leave an empty page for the next traveller.";
+  assert(frameHash(continuation)!=expanded); // The actual supplied story is drawn.
+}
 void spans(){
   for(unsigned mode=0;mode<=unsigned(Screen::Mechanism);++mode){
     for(unsigned variant=0;variant<6;++variant){
@@ -106,4 +126,4 @@ void buttons(){
   for(int i=0;i<320;++i){assertAction(m,i,-1,UiAction::None);assertAction(m,i,240,UiAction::None);}
 }
 }
-int main(){spans();buttons();std::cout<<"PASS UI: 15,840 full/segmented rows, guarded clipping, both atlases, explicit continuation, three-choice instruments, handedness and settings pages\n";}
+int main(){spans();buttons();endings();std::cout<<"PASS UI: 15,840 full/segmented rows, guarded clipping, both atlases, explicit continuation, three-choice instruments, handedness, settings pages, original ending golden and distinct authored continuation ending\n";}
