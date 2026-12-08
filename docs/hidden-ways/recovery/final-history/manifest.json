@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "purpose": "Exact original local engineering history plus actual published candidate; this is not a browser or firmware package.",
+  "qualified_prerequisite": "3254d833604b06a920aeffe15b0194da48108d91",
+  "qualified_tree": "9b2dd7202f1c742aa6ca06b892bbbeddea493ba1",
+  "published_candidate": "9a2068a58410f474e3df8bc3e4e457bd9d35254a",
+  "candidate_tree": "af8e6a1ed3c5e7e3e15b11d503eef86cc69e20e6",
+  "original_local_candidate": "d2b0f51ae9a79ad5cd5c2d608ab0f4b32af2b065",
+  "heads": {
+    "refs/heads/renaissance/hidden-ways-002": "e6febee8941ce8ca4891ed4524a11f14fb22b698",
+    "refs/heads/specialist/hidden-platform-002": "3b31096541bba927b1df7027d22e7d9144eb1977",
+    "refs/heads/specialist/hidden-routes-002": "d92944d5be355ec648b9b85ce22a28cb81b6412e",
+    "refs/heads/specialist/hidden-worlds-002": "b1970076fda34a58c2d690f7077772d23cafc8c0",
+    "refs/heads/integration/hidden-ways-002-recovered": "4ec06758c91b601fd9ceb7c11fe9c97461920174",
+    "refs/heads/integration/hidden-ways-002-candidate": "d2b0f51ae9a79ad5cd5c2d608ab0f4b32af2b065",
+    "refs/remotes/published/hidden-ways-002": "9a2068a58410f474e3df8bc3e4e457bd9d35254a"
+  },
+  "bundle": {
+    "file": "CYD-WANDER-hidden-ways-002-recovered-history.bundle",
+    "bytes": 3674973,
+    "sha256": "94dce786a6d2b6b2821e9f073904c893712c2b2edf83b6da913b88b5b30b65d1",
+    "git_blob_sha": "7f38a892d2342e4e64c96600f36ace83399a6753"
+  },
+  "physical_device_tested": false
+}
