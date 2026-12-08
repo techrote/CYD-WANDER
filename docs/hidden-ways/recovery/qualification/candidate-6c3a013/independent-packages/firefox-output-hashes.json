@@ -1,0 +1,215 @@
+{
+  "source_commit": "6c3a013c1957daa47b718a858ca4d8a9f75ece2d",
+  "actual_downloaded_package": "CYD-WANDER-Browser-6c3a013c1957.zip",
+  "files": {
+    "campaign-aether-alignment.png": {
+      "bytes": 232356,
+      "sha256": "aa7110fd97279c32d988a57fa5dd37a2c1015d58a63f04f1c8eb8b2945e4e4b8"
+    },
+    "campaign-aether-arrival.png": {
+      "bytes": 263676,
+      "sha256": "2b5c567c7d26aaf5c32fe20735a8ca5b3d45c5df0c97e19617d450d024334dc4"
+    },
+    "campaign-far-ending.png": {
+      "bytes": 240538,
+      "sha256": "f71fbfc61b8e41305b80db2098e077e310addc982c087b70579b91bf2333534d"
+    },
+    "campaign-foundry-arrival.png": {
+      "bytes": 258415,
+      "sha256": "f7dd62ad3138d76228e95c466e715d7c5ecba532c76bf6b5ce0af4c6b6d31b43"
+    },
+    "campaign-foundry-balanced.png": {
+      "bytes": 234604,
+      "sha256": "2676a838fa3275df327030811e63e94bf3f7bfe8e976e91ed03f659c038926cc"
+    },
+    "campaign-hidden-completed-three-journeys.wander": {
+      "bytes": 176,
+      "sha256": "f4c202be2668b25456b38461554aaa0515a1ceb262e4f76f18d9e8fb370024c0"
+    },
+    "campaign-hidden-crossing-entry.png": {
+      "bytes": 258331,
+      "sha256": "97d25de8fbb274f5c0736339224bc6e1c8efd55546b95a2e05cb908eb0cd2759"
+    },
+    "campaign-hidden-crossing-open.png": {
+      "bytes": 255831,
+      "sha256": "0be1ff68b225bb9fa78abecc3251163999a9ce73cf57c4db263a08d538c53fe1"
+    },
+    "campaign-hidden-delta-entry.png": {
+      "bytes": 257929,
+      "sha256": "da5707c8a471669fa8c94e93be8c485626ae04a193db29f77701593a894ceefa"
+    },
+    "campaign-hidden-delta-open-causeway.png": {
+      "bytes": 259709,
+      "sha256": "4b01c323f7fee530e4b920878f273430a00f23512fa6931b66aced0c5707b53c"
+    },
+    "campaign-hidden-legacy-journal-access.png": {
+      "bytes": 237356,
+      "sha256": "7a4579998f86a624f427906cec6f497c229aebf513ef2d874d9eccd26f019f27"
+    },
+    "campaign-hidden-local-map.png": {
+      "bytes": 227738,
+      "sha256": "01571a9372794f7a5356c9d5a7b480b5aeaf0ab1ff2a03a31bc740ec1f949bc6"
+    },
+    "campaign-hidden-meridian-entry.png": {
+      "bytes": 269071,
+      "sha256": "717f0750973b631942aad54fbf792523f9f28dc1472e6657ddcc785bb6468551"
+    },
+    "campaign-hidden-meridian-restored.png": {
+      "bytes": 264725,
+      "sha256": "3655a06407b04bf74727d8d609003f26bb3397cbfd52edd83cca7a8237f00d6d"
+    },
+    "campaign-hidden-single-pointer-fork.png": {
+      "bytes": 260455,
+      "sha256": "b629fe8c8a031d6388faf45a08e7bf42b6c37d7dc98d0cde4815941f0d2e53f8"
+    },
+    "campaign-hidden-third-ending.png": {
+      "bytes": 237630,
+      "sha256": "75e7a336fffd2a0373ef111e060603428a14052850039ff6fd8611ce0d0e193a"
+    },
+    "campaign-hidden-witness.json": {
+      "bytes": 40200,
+      "sha256": "640d9a203dff0001b08f2735ae1a01467565db307d6ace0009e2793579f2c7f4"
+    },
+    "campaign-hidden-works-connecting-path.png": {
+      "bytes": 262515,
+      "sha256": "24d16ad246d213c7e1ad0cf7a80f9ac497d5a5da9d44de3989937d7c5aab9e3e"
+    },
+    "campaign-hidden-works-entry.png": {
+      "bytes": 262237,
+      "sha256": "26f765285f240034fbedfa976099f422dbb0dd9c7ab5bdc50212e23033280add"
+    },
+    "campaign-hidden-works-restored.png": {
+      "bytes": 262058,
+      "sha256": "be4c9ac785b0fad450497f8747207d807e5388dd892dc80894886e30aaba3c88"
+    },
+    "campaign-observatory-arrival.png": {
+      "bytes": 260434,
+      "sha256": "fc1e0dbc8a6eedc995b71455255d510bc1b3a6ede921e35ba6246a23cec99051"
+    },
+    "campaign-original-ending.png": {
+      "bytes": 233916,
+      "sha256": "14456be41b2fcee8ca6e8a6ebb2bb8a9c60a297c460684dc61f6e1bd19acd111"
+    },
+    "campaign-verdant-arrival.png": {
+      "bytes": 264124,
+      "sha256": "ac05750626e6b72b66838b5777f08fde57ba1a84a8175a142aa0284f4a4fe849"
+    },
+    "campaign-verdant-restoration.png": {
+      "bytes": 232752,
+      "sha256": "93cf28389365ed72be4d36862a6493f01618868865bf72bdc333049878df2ed9"
+    },
+    "campaign-witness.json": {
+      "bytes": 75432,
+      "sha256": "de386693e7135d7554c2c36acb9143ae9743bdab4a6fa157f3e2e27dc616f0b9"
+    },
+    "completed-both-journeys.wander": {
+      "bytes": 176,
+      "sha256": "8ce81a0bab0600281f227e2fe6a246d501702ff63e71ca809916d1bbf0b466f3"
+    },
+    "completed-original-recovery.wander": {
+      "bytes": 96,
+      "sha256": "932c2f49e41e615b74d145f390a0b5683b23840fcd66eb47ad1f5b3f56d087bd"
+    },
+    "completed-postgame.wander-migrated.wander": {
+      "bytes": 176,
+      "sha256": "c87eac72928e246e347610bfdb0008240be4031f27310d7a5035d6e2ff5b9f87"
+    },
+    "exploration.png": {
+      "bytes": 1082407,
+      "sha256": "8976931d4257afef0874472f754617cbb8b53508d02ba41f8f255298a8bc7b0d"
+    },
+    "hidden-v2-upgrade-completed-three-journeys.wander": {
+      "bytes": 176,
+      "sha256": "2b81368c4ea81627c5afd8c5e4fb6c63ac65ab90bc56a31d2100f1b9bacca89f"
+    },
+    "hidden-v2-upgrade-crossing-entry.png": {
+      "bytes": 79892,
+      "sha256": "b6111adf1c996a3cc7d3c1be04ec873cddc6f3606e93e149875036fe725108a4"
+    },
+    "hidden-v2-upgrade-crossing-open.png": {
+      "bytes": 79385,
+      "sha256": "97b60737fc79df1fca288b238a7e00e190ef16e94ca7a18e67823bf47a2043af"
+    },
+    "hidden-v2-upgrade-delta-entry.png": {
+      "bytes": 80407,
+      "sha256": "27ccb763664152bfad54e9cba7ae19d919731940a4e86b5eec57c17cbacb0eef"
+    },
+    "hidden-v2-upgrade-delta-open-causeway.png": {
+      "bytes": 79976,
+      "sha256": "316935628cff7ee6637387b33aa32bf7d6e0c9ab391fba169b2144c36ad1a6e1"
+    },
+    "hidden-v2-upgrade-legacy-journal-access.png": {
+      "bytes": 72016,
+      "sha256": "84fbb24783e030d042d6c955d9579d7ee0368a741bb585c7f88869446978ac2b"
+    },
+    "hidden-v2-upgrade-local-map.png": {
+      "bytes": 69488,
+      "sha256": "7a6ac751390b78f1fadb88552691d6d251744e3bf8a66d708466b99fa598daf0"
+    },
+    "hidden-v2-upgrade-meridian-entry.png": {
+      "bytes": 85590,
+      "sha256": "d72adf258cc24089a3a9263667bf3a8c764041bff9f252d788ec2a1947679c4c"
+    },
+    "hidden-v2-upgrade-meridian-restored.png": {
+      "bytes": 82334,
+      "sha256": "3dd00b1b55e17831e3d93aa9a4ce2100c96255b9cc5383793833584cddb44fe4"
+    },
+    "hidden-v2-upgrade-single-pointer-fork.png": {
+      "bytes": 81037,
+      "sha256": "f43f6ff04a84ccb9428fb51c1478a2ebb38415ef9296d7160805e8c28bb38602"
+    },
+    "hidden-v2-upgrade-third-ending.png": {
+      "bytes": 72297,
+      "sha256": "2ad263571203764fad060b29f8de68aeb6c0102b8d84b0913d4f1ecdb04b7527"
+    },
+    "hidden-v2-upgrade-witness.json": {
+      "bytes": 34438,
+      "sha256": "93481e210c7c9295496af049be8ee9eac7c7ad39ee055fd80d2759fe617db1eb"
+    },
+    "hidden-v2-upgrade-works-connecting-path.png": {
+      "bytes": 82650,
+      "sha256": "ce04475b8a89a0f0d427ef24d2dde953c07fb434859288f7666b823c36af204b"
+    },
+    "hidden-v2-upgrade-works-entry.png": {
+      "bytes": 82123,
+      "sha256": "a78ec25184f07f29303171f05fc2852f20078fc3a8e1a76b7ea6a9c4edae3299"
+    },
+    "hidden-v2-upgrade-works-restored.png": {
+      "bytes": 82141,
+      "sha256": "bb9d091bd5559469f604a4a1b0616a524ff2ee476a85ef1a2493e3febfe0a115"
+    },
+    "mobile-touch.png": {
+      "bytes": 379259,
+      "sha256": "c9534aaca6e089a32ae5f73fb90bfd191430feffd4a05b99facbe5f59cd1e696"
+    },
+    "mobile.png": {
+      "bytes": 375659,
+      "sha256": "a493012f191e32a88a06c4b8fca4d9ff2d0a211512659e33af962e65f33bf1a1"
+    },
+    "new-journey.wander-migrated.wander": {
+      "bytes": 176,
+      "sha256": "9f8a1f194e25ee9f02d76a1ef225806d2e7a461d2048a6e80001979c1f2e9863"
+    },
+    "opening.png": {
+      "bytes": 1077599,
+      "sha256": "6e6e8ca1fd20dda407b48226e2c3196251c8d345cd54fdf7c3e3b0f354a11c7d"
+    },
+    "partial-side-lane.wander-migrated.wander": {
+      "bytes": 176,
+      "sha256": "90f7d3e94d04efe5893f2365521066f830916a35a7ffe53dc34d7a0ba7c3f34f"
+    },
+    "report.json": {
+      "bytes": 29730,
+      "sha256": "8f657e6aff5a7d9862fb12fe0b7c6bd6e415c1077ad7dd5086389a24fbd8ec67"
+    },
+    "required-only.wander-migrated.wander": {
+      "bytes": 176,
+      "sha256": "ad38e4c5a4959ea88015757ce35b34adde2f54515dfcac83218506ab730d5283"
+    },
+    "roundtrip.wander": {
+      "bytes": 176,
+      "sha256": "756320c8f133ec61613f14b61bc1c8cf9c64135262479450bf0ad5c785245074"
+    }
+  },
+  "note": "Complete output identities of the independent actual Firefox run; selected JSON witnesses and command log retained in this text audit. Full analogous hosted captures remain in browser-checks artifact16223654713."
+}

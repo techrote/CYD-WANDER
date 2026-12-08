@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "source_commit": "9a2068a58410f474e3df8bc3e4e457bd9d35254a",
+  "source_tree": "af8e6a1ed3c5e7e3e15b11d503eef86cc69e20e6",
+  "source_dirty": false,
+  "native_artifact_source": "Actual native-previews artifact from run48174081997, independently downloaded by Specialist A",
+  "source_receipt_inputs_verified_against_git": 40,
+  "receipt_outputs_verified": 195,
+  "actual_frames": 186,
+  "hidden_frames": 106,
+  "graph_input_steps": 10711,
+  "input_result": "PASS hidden ordinary-input campaign: 213069 assertions; two fresh full three-journey chains, both middle orders, optional-free/all-discoveries, wrong settings, physical fork/spur/connector/shortcut, interrupted resume and three endings. Graph ticks=17139 max Manhattan Q8 step=123 max heading units=652",
+  "comparison_with_retained_gameplay_gallery": {
+    "retained_source": "7ca6450e84358a15e97ac94415ae942602840cdc",
+    "identical_pngs": 186,
+    "different_pngs": []
+  },
+  "visually_reviewed": [
+    "hidden-reaches.png",
+    "hidden-mechanisms.png",
+    "hidden-route-witnesses.png",
+    "098-hidden-site-approach.png",
+    "101-instrument-result.png",
+    "113-instrument-result.png",
+    "143-instrument-result.png",
+    "152-instrument-result.png",
+    "163-hidden-site-approach.png",
+    "168-instrument-result.png",
+    "085-instrument-result.png",
+    "090-instrument-result.png"
+  ],
+  "review_scope": "Independent actual320x240 HUD composition review; four entry landscapes, four mechanism cards, authoritative local map, opened causeway, cross-yard path and single-contact fork. No physical LCD claim.",
+  "visual_findings": [
+    "Four entry compositions remain distinct: split mineral landmark; stepped channel and sluice; industrial relay yard; low crater plateau and night sky.",
+    "Mechanism cards fit actual rows and provide prose plus named choices; current state and refusals are readable without relying on colour.",
+    "Delta matched input poses show the central blocker removed and drained centre path after CHANNEL; RELEASE remains blocked.",
+    "Works matched return-board poses show dormant and restored signal windows; cross-yard connecting path is visibly on solid terrain.",
+    "Local map distinguishes visited double lines, closed dashed lines with X and the player diamond; it represents the same graph as movement.",
+    "Meridian and Last Crossing console poses show chiefly local status; their changed crossings are best seen at the actual opened-route viewpoints. No new clipping or layout regression found."
+  ]
+}

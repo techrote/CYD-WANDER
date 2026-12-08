@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "source_commit": "6c3a013c1957daa47b718a858ca4d8a9f75ece2d",
+  "source_tree": "cc00462366b02fe02903b5cac60c943941e16299",
+  "source_dirty": false,
+  "source_archive_scope": "committed HEAD",
+  "build_input_fingerprint": "47d1b209b651cbf9ded21890d3ef2ac0ee0ef4ee881e28618857dafe91b8b9c3",
+  "environment": "cyd",
+  "board": "ESP32-2432S028R",
+  "flash_bytes": 4194304,
+  "application_partition_bytes": 1310720,
+  "flash_mode": "dio",
+  "flash_frequency_hz": 40000000,
+  "lcd_frequency_hz": 40000000,
+  "physical_board_tested": false,
+  "segments": [
+    {
+      "offset": "0x1000",
+      "file": "bootloader.bin"
+    },
+    {
+      "offset": "0x8000",
+      "file": "partitions.bin"
+    },
+    {
+      "offset": "0xe000",
+      "file": "boot_app0.bin"
+    },
+    {
+      "offset": "0x10000",
+      "file": "firmware.bin"
+    }
+  ],
+  "files": {
+    "PHYSICAL-TESTS.md": {
+      "bytes": 5259,
+      "sha256": "69c7c548943bff53d5ceb5f7f236b3f8f73a1acdb1ac19c59c6e6bca800fa1d5"
+    },
+    "README-FLASH.md": {
+      "bytes": 2181,
+      "sha256": "286658c5ece04ec4e0f26401c5f84445c24d919b0ad6f2a560ac035c746bbc0a"
+    },
+    "START-HERE.md": {
+      "bytes": 15219,
+      "sha256": "2efecb1d8bff038e5efb91bb98ebc415a85087610015a90cbb10bbf71c85ca8d"
+    },
+    "THIRD_PARTY_NOTICES.md": {
+      "bytes": 2637,
+      "sha256": "0b8f6c5a01ae874d0f2435d2ac9cfd14abfca6be2bff44fa7059784569701eab"
+    },
+    "boot_app0.bin": {
+      "bytes": 8192,
+      "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+    },
+    "bootloader.bin": {
+      "bytes": 17536,
+      "sha256": "3d234a7471f67b013686dabd4dee7c1fa915c9928463616a94bc9297acf1abf8"
+    },
+    "build-receipt.json": {
+      "bytes": 4703,
+      "sha256": "65b479df2132a3d699f3b150b42e8fb8d299f435a8555ae46522cfaa74ce89c7"
+    },
+    "docs/hidden-ways/PHYSICAL-TESTS.md": {
+      "bytes": 5259,
+      "sha256": "69c7c548943bff53d5ceb5f7f236b3f8f73a1acdb1ac19c59c6e6bca800fa1d5"
+    },
+    "docs/hidden-ways/QUALIFICATION.md": {
+      "bytes": 10246,
+      "sha256": "6231024213f3b0c5da7f076a878e7f5340d762e612ec973f435e441cfe87c779"
+    },
+    "docs/hidden-ways/SAVE-FORMAT.md": {
+      "bytes": 9385,
+      "sha256": "7788e7e368c9f3d97ac37066a2b4746e693ed408116509b8f13236aa1858e7e7"
+    },
+    "docs/renaissance/PHYSICAL-TESTS.md": {
+      "bytes": 3673,
+      "sha256": "15f8dd21513d9578c63091eec5b2091615785eba18844b26566039e39c836f03"
+    },
+    "firmware.bin": {
+      "bytes": 558272,
+      "sha256": "ca842f543b7f7a36b37cd4bf170e65f631a77e46a7e31852546ab4fadcbb49a0"
+    },
+    "firmware.elf": {
+      "bytes": 14021672,
+      "sha256": "f043d75b792f4e89b971b125626a1438a7e9d49c7483f315b8c42eaebaa6680c"
+    },
+    "flash.bat": {
+      "bytes": 462,
+      "sha256": "ae194ffe1d46600632ce9e758226796e03bfaa9744889629c3e95a8b577634d2"
+    },
+    "flash.sh": {
+      "bytes": 389,
+      "sha256": "00335e99d0b3884e3556853d4b74213c2968e079d6c02b7256594fbedd24b47f"
+    },
+    "partitions.bin": {
+      "bytes": 3072,
+      "sha256": "148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1"
+    },
+    "platformio.ini": {
+      "bytes": 997,
+      "sha256": "ec47be00b43867fd3c999241f210d7ed410825881c6a824a5a4e18a792725abe"
+    },
+    "resource-report.json": {
+      "bytes": 33311,
+      "sha256": "b8c8388c0b340173da7c8ed189c17cca8e9a5d2e348d2b3d444b0793df202716"
+    },
+    "source.tar.gz": {
+      "bytes": 4298292,
+      "sha256": "2825436b26d2929d792a920d6c7dd910c57bf4648f838937f4e17ad9a676e179"
+    },
+    "third_party/notices/Apache-2.0.txt": {
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "third_party/notices/Diviner-MIT.txt": {
+      "bytes": 1371,
+      "sha256": "ebc50b5f0709592ca3e774d7780ce1e27ba6cee5f4ed4c4f1d064bcb43185273"
+    },
+    "third_party/notices/Emscripten-3.1.74.txt": {
+      "bytes": 5093,
+      "sha256": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86"
+    },
+    "third_party/notices/LGPL-2.1.txt": {
+      "bytes": 26419,
+      "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95"
+    },
+    "third_party/notices/LovyanGFX-1.2.32.txt": {
+      "bytes": 5952,
+      "sha256": "ec7c22d763503f016c1e743e6089042e780fbb1c118ebcc0b1eb72232e8903b3"
+    },
+    "third_party/notices/XPT2046-v1.4.txt": {
+      "bytes": 1219,
+      "sha256": "b8ec4147c6cca38187fb77f216fefa2eb59247e2543022ac1d692346cbcb3159"
+    },
+    "tools/transfer_journal.py": {
+      "bytes": 8961,
+      "sha256": "d3a9452ffed8d6bc5f92184a900cf2332cec4dc4a6fa70da96e9b9c5254eb5c4"
+    },
+    "verify.py": {
+      "bytes": 1794,
+      "sha256": "40e725bb0420a18c88a48191d35ff446404d394ab78930ecf0c9ef41d643371e"
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "reviewed_source_commit": "9a2068a58410f474e3df8bc3e4e457bd9d35254a",
+  "reviewed_source_tree": "af8e6a1ed3c5e7e3e15b11d503eef86cc69e20e6",
+  "reviewer": "Specialist B, independently downloaded packages and source comparison",
+  "scope": "Actual9a archives; independent Firefox; hosted all engines; Windows launcher observation failed",
+  "files": {
+    "README.md": {
+      "bytes": 4673,
+      "sha256": "f70ba052ef8eb95423c2e7078d623a849bc86e00df099f03ad7f70a3cdf66683"
+    },
+    "adverse-local-chromium-install.log": {
+      "bytes": 1185,
+      "sha256": "faf6c35cc75b91dd2cb3cbc2f87a736e32e2ebc6e5f3e277617ee33b6a4ee425"
+    },
+    "browser-build-receipt.json": {
+      "bytes": 4728,
+      "sha256": "1e4100a4b9e17d540f60dc36d4661fb136f0d0e96b140287a7cf5a988325e347"
+    },
+    "browser-download.json": {
+      "bytes": 480,
+      "sha256": "57f0b24692150c2cdee6f4f8b51820f7b95edc953579b5779e5dfbb753bf85ae"
+    },
+    "browser-git-source.json": {
+      "bytes": 396,
+      "sha256": "bd26519f9fb7c7846daf286ae93794d211ddf6ba7d6b5b223ab03a6fcae18c35"
+    },
+    "browser-inspection.json": {
+      "bytes": 1352,
+      "sha256": "0ba39996095885c7aa3bb5092730cef06dfff46bc15e770581ab6562fc40ec9d"
+    },
+    "browser-manifest.json": {
+      "bytes": 3387,
+      "sha256": "c584aacd39c5b2f2e1378ffd61f3c16df3d2ac116b4b7f663a8392d5cd0f8d29"
+    },
+    "firefox-campaign-hidden-witness.json": {
+      "bytes": 40200,
+      "sha256": "d01dce76fb52e10620c7f45462e7ec755faa883fb18f74059e544693f9c1397d"
+    },
+    "firefox-campaign-witness.json": {
+      "bytes": 75424,
+      "sha256": "70786cbdec1b54fe530afe3f5a4d91b6a880d1ffb49501f4de709551b75b3269"
+    },
+    "firefox-extracted.log": {
+      "bytes": 29730,
+      "sha256": "8f657e6aff5a7d9862fb12fe0b7c6bd6e415c1077ad7dd5086389a24fbd8ec67"
+    },
+    "firefox-hidden-v2-upgrade-witness.json": {
+      "bytes": 34438,
+      "sha256": "96454f7447ef7315a0dafd885ed20d2d839185b70d881e9bab7ae48a8405ca19"
+    },
+    "firefox-report.json": {
+      "bytes": 29730,
+      "sha256": "8f657e6aff5a7d9862fb12fe0b7c6bd6e415c1077ad7dd5086389a24fbd8ec67"
+    },
+    "firmware-build-receipt.json": {
+      "bytes": 4703,
+      "sha256": "65b479df2132a3d699f3b150b42e8fb8d299f435a8555ae46522cfaa74ce89c7"
+    },
+    "firmware-download.json": {
+      "bytes": 471,
+      "sha256": "f7d11ef6ea400392ec9324a902eccabb11c0ebc70589fe3c44c38e126196bd0b"
+    },
+    "firmware-git-source.json": {
+      "bytes": 398,
+      "sha256": "e3594d475d6ddc93c08e67f5b22c91159764d1e02c822da5988e51ffd25df58b"
+    },
+    "firmware-inspection.json": {
+      "bytes": 1489,
+      "sha256": "2729e2d2cc64a872383953114be518c93f3f13bd6015070cecd10e76d00a33d1"
+    },
+    "firmware-manifest.json": {
+      "bytes": 4745,
+      "sha256": "9b935c1f09688e8c87992619257649a33670731ebf6fb8d5e94e408fb6fdc5ba"
+    },
+    "firmware-resource-report.json": {
+      "bytes": 33311,
+      "sha256": "f1ab4841ced1b0ad2a8a829026e77555d0ed94aeb45de3ddfda294a1c6f3ed92"
+    },
+    "firmware-review-summary.json": {
+      "bytes": 1291,
+      "sha256": "0c207bfc08054fde5fb3f0a7ffa6c054e1f8993caaa83d1c4053541b5b832137"
+    },
+    "native-gallery-review.json": {
+      "bytes": 2535,
+      "sha256": "0f1f8e4f0bd3b1ac756cf8a9a1857c9297b44d2dfe60beae866372f9fec5bafd"
+    },
+    "source-identity.json": {
+      "bytes": 313,
+      "sha256": "6a67136c9fab3a1a32d91785a673cae578a031a5e368cda7421522cad346102b"
+    },
+    "windows-job-147861541947.log": {
+      "bytes": 79800,
+      "sha256": "6b6f343e2166eb92e3972ebd6b358c0528111e9747c91c99e4806e398b2cc3d0"
+    },
+    "workflow-artifacts.json": {
+      "bytes": 6031,
+      "sha256": "84eeea414a0ab3b4e8ddc195b2fc0836e944c8091d7a90e913a7a0e6b54edcdf"
+    },
+    "workflow-jobs.json": {
+      "bytes": 9617,
+      "sha256": "68af5aff52e30272203b391e23cbcd64498d30dfadd8258aab6a5fa460ea62f8"
+    }
+  }
+}

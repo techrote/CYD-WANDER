@@ -1,0 +1,311 @@
+{
+  "schema": 1,
+  "source_commit": "6c3a013c1957daa47b718a858ca4d8a9f75ece2d",
+  "source_tree": "cc00462366b02fe02903b5cac60c943941e16299",
+  "run_id": 48175316137,
+  "all_four_jobs_passed": true,
+  "draft_pr": 2,
+  "physical_device_tested": false,
+  "files": {
+    "README.md": {
+      "bytes": 7380,
+      "sha256": "46f4e38b28decb4c8ebe6582c6687ddc58853e8963d115bb0e20cd84f2214fec"
+    },
+    "candidate-6c3a013/a-6c-runtime-equivalence.json": {
+      "bytes": 1454,
+      "sha256": "b765651c66f7e8bc9d931e51ee8656805c036cc795034d7b1dd91545c8c47986"
+    },
+    "candidate-6c3a013/hosted-browser/artifact-review.json": {
+      "bytes": 41523,
+      "sha256": "70b39a8a0df533c96f01393ee5a56942576167610d42b3a090e9f07407ad97f8"
+    },
+    "candidate-6c3a013/hosted-browser/chromium-extracted-report.json": {
+      "bytes": 29792,
+      "sha256": "edfb9d7891fc16c36328655d0fbb5fba6807c43839aa1cf41698847839d01ebf"
+    },
+    "candidate-6c3a013/hosted-browser/chromium-report.json": {
+      "bytes": 29792,
+      "sha256": "edfb9d7891fc16c36328655d0fbb5fba6807c43839aa1cf41698847839d01ebf"
+    },
+    "candidate-6c3a013/hosted-browser/firefox-extracted-report.json": {
+      "bytes": 29730,
+      "sha256": "8f657e6aff5a7d9862fb12fe0b7c6bd6e415c1077ad7dd5086389a24fbd8ec67"
+    },
+    "candidate-6c3a013/hosted-browser/firefox-report.json": {
+      "bytes": 29730,
+      "sha256": "8f657e6aff5a7d9862fb12fe0b7c6bd6e415c1077ad7dd5086389a24fbd8ec67"
+    },
+    "candidate-6c3a013/hosted-windows/artifact-review.json": {
+      "bytes": 11805,
+      "sha256": "1fda425097ec5f4d6d13556066151fadda2eea3e0d6d6819f875bfca3fc2a7a0"
+    },
+    "candidate-6c3a013/hosted-windows/browser-report.json": {
+      "bytes": 30240,
+      "sha256": "c6ac2f44f537e14e882e959b6d94e9d2e008d42dda0a31937aefeec3830ffe25"
+    },
+    "candidate-6c3a013/hosted-windows/inspection.json": {
+      "bytes": 1382,
+      "sha256": "ccd383e95b24551854ed63f9f5b5735f870add7fb332ac6630e3bf9f4dc5bb22"
+    },
+    "candidate-6c3a013/hosted-windows/launcher.json": {
+      "bytes": 1130,
+      "sha256": "a087ffb6031875388ff9203cf56bb9b48a1658a7f3ba765bac7564a5d38bc490"
+    },
+    "candidate-6c3a013/independent-native/A-6C-NATIVE-REVIEW.md": {
+      "bytes": 5169,
+      "sha256": "e3c1bc723068bf30d3ac4fd05ba82b904b4cdb110ff8a2bfcff1939a7f05da29"
+    },
+    "candidate-6c3a013/independent-native/a-6c-native-review.json": {
+      "bytes": 83093,
+      "sha256": "384237110ad32ddc7e4455200058e953483c4a974b44681a018e15269871c6e7"
+    },
+    "candidate-6c3a013/independent-packages/README.md": {
+      "bytes": 6793,
+      "sha256": "f9338f2d0b104513da0fb8f7543765b9e62087ab9cd35cf723bb18f19e7c530a"
+    },
+    "candidate-6c3a013/independent-packages/audit-receipt.json": {
+      "bytes": 5150,
+      "sha256": "321920efccbba53fa4c1b14777b1e91f13559ccc04a45f85a32817a0a3dea09b"
+    },
+    "candidate-6c3a013/independent-packages/browser-build-receipt.json": {
+      "bytes": 4728,
+      "sha256": "1e4100a4b9e17d540f60dc36d4661fb136f0d0e96b140287a7cf5a988325e347"
+    },
+    "candidate-6c3a013/independent-packages/browser-download.json": {
+      "bytes": 480,
+      "sha256": "04d680b4f97790dfd8b123a6a6b2ff05014c305f54f5a0bed88f60da32de3c39"
+    },
+    "candidate-6c3a013/independent-packages/browser-git-source.json": {
+      "bytes": 396,
+      "sha256": "cdd4cbee6cfaef70fc0d64c23481dbbb204b0c21386c78227bbdd8f11616c483"
+    },
+    "candidate-6c3a013/independent-packages/browser-inspection.json": {
+      "bytes": 1352,
+      "sha256": "cd52a3581f503329adc8749a5c914ed643e014021a8767f78d606277f7351d32"
+    },
+    "candidate-6c3a013/independent-packages/browser-manifest.json": {
+      "bytes": 3387,
+      "sha256": "3ce200449a334b09ae03e8d912c3c4a8be691f0afa41f772ecf956e3c60fd31e"
+    },
+    "candidate-6c3a013/independent-packages/firefox-campaign-hidden-witness.json": {
+      "bytes": 40200,
+      "sha256": "640d9a203dff0001b08f2735ae1a01467565db307d6ace0009e2793579f2c7f4"
+    },
+    "candidate-6c3a013/independent-packages/firefox-campaign-witness.json": {
+      "bytes": 75432,
+      "sha256": "de386693e7135d7554c2c36acb9143ae9743bdab4a6fa157f3e2e27dc616f0b9"
+    },
+    "candidate-6c3a013/independent-packages/firefox-extracted.log": {
+      "bytes": 29730,
+      "sha256": "8f657e6aff5a7d9862fb12fe0b7c6bd6e415c1077ad7dd5086389a24fbd8ec67"
+    },
+    "candidate-6c3a013/independent-packages/firefox-hidden-v2-upgrade-witness.json": {
+      "bytes": 34438,
+      "sha256": "93481e210c7c9295496af049be8ee9eac7c7ad39ee055fd80d2759fe617db1eb"
+    },
+    "candidate-6c3a013/independent-packages/firefox-output-hashes.json": {
+      "bytes": 8392,
+      "sha256": "cf214d394eb3e08b67928631db53f8255f3b4ecb4b455b2a80b6fd3625760d66"
+    },
+    "candidate-6c3a013/independent-packages/firefox-report.json": {
+      "bytes": 29730,
+      "sha256": "8f657e6aff5a7d9862fb12fe0b7c6bd6e415c1077ad7dd5086389a24fbd8ec67"
+    },
+    "candidate-6c3a013/independent-packages/firmware-build-receipt.json": {
+      "bytes": 4703,
+      "sha256": "65b479df2132a3d699f3b150b42e8fb8d299f435a8555ae46522cfaa74ce89c7"
+    },
+    "candidate-6c3a013/independent-packages/firmware-download.json": {
+      "bytes": 471,
+      "sha256": "8f14c9ff673e8023ff33fd3f3e3915e361f28bb97bf46a606a85507ae9e179a2"
+    },
+    "candidate-6c3a013/independent-packages/firmware-git-source.json": {
+      "bytes": 398,
+      "sha256": "456ac7a30bc4febea51d8f5ba99d1382277306e1cf1919a1b4fc06ec68367ceb"
+    },
+    "candidate-6c3a013/independent-packages/firmware-inspection.json": {
+      "bytes": 1489,
+      "sha256": "24fd8beee86ac172f7b683b35840dfa344c7eaf960de3433a954a99594c55580"
+    },
+    "candidate-6c3a013/independent-packages/firmware-manifest.json": {
+      "bytes": 4745,
+      "sha256": "9af9ee04454e04c4a185f8bafd787387b76e4f5a5ecf4d5573eccf5ece46d60c"
+    },
+    "candidate-6c3a013/independent-packages/firmware-resource-report.json": {
+      "bytes": 33311,
+      "sha256": "b8c8388c0b340173da7c8ed189c17cca8e9a5d2e348d2b3d444b0793df202716"
+    },
+    "candidate-6c3a013/independent-packages/firmware-review-summary.json": {
+      "bytes": 1291,
+      "sha256": "b01703add3794ccca97eb1154cd476c5702cee7d44f4e01277d5367cdd66c33e"
+    },
+    "candidate-6c3a013/independent-packages/native-gallery-review.json": {
+      "bytes": 2256,
+      "sha256": "8ea96bc3cfc078c8e33cdb85aa9e9a42253e2dfb3f65e8816c1ef0788cd04382"
+    },
+    "candidate-6c3a013/independent-packages/source-identity.json": {
+      "bytes": 416,
+      "sha256": "aad315c04f5738c663a2fdbc9130e79d5c327d9474db366ee7fc772ca27b5a6f"
+    },
+    "candidate-6c3a013/independent-packages/windows-campaign-hidden-witness.json": {
+      "bytes": 42711,
+      "sha256": "48a027778f33e46c06f66da6e3827b65bd91aa7168afb9e2703203dd8ee80974"
+    },
+    "candidate-6c3a013/independent-packages/windows-campaign-witness.json": {
+      "bytes": 79607,
+      "sha256": "0ca7f958f8a4f4a6753f57fdbde11cf9cb5865f1b6ced4468d72fa93d174f411"
+    },
+    "candidate-6c3a013/independent-packages/windows-chromium-report.json": {
+      "bytes": 30240,
+      "sha256": "c6ac2f44f537e14e882e959b6d94e9d2e008d42dda0a31937aefeec3830ffe25"
+    },
+    "candidate-6c3a013/independent-packages/windows-download.json": {
+      "bytes": 293,
+      "sha256": "f8477577efa670dceb6cc931878542ae5b350ff896fbd23efcfa732327e51393"
+    },
+    "candidate-6c3a013/independent-packages/windows-hidden-v2-upgrade-witness.json": {
+      "bytes": 36655,
+      "sha256": "284955979aa65836cc89f3d42cfa42e66042fda53a12f133019f3ccf12910afc"
+    },
+    "candidate-6c3a013/independent-packages/windows-launcher.json": {
+      "bytes": 1130,
+      "sha256": "a087ffb6031875388ff9203cf56bb9b48a1658a7f3ba765bac7564a5d38bc490"
+    },
+    "candidate-6c3a013/independent-packages/windows-launcher.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "candidate-6c3a013/independent-packages/windows-package-inspection.json": {
+      "bytes": 1382,
+      "sha256": "ccd383e95b24551854ed63f9f5b5735f870add7fb332ac6630e3bf9f4dc5bb22"
+    },
+    "candidate-6c3a013/independent-packages/workflow-artifacts.json": {
+      "bytes": 6031,
+      "sha256": "8106605d4197dfb3cee90a9a8d166b7b9916f80fc7537fa631c1dbdb3fd2457a"
+    },
+    "candidate-6c3a013/independent-packages/workflow-jobs.json": {
+      "bytes": 9617,
+      "sha256": "1175d47deb13d1d1ffd39eea8d6e1842fe48146e8e2f371ad3e2e51fa8897e42"
+    },
+    "candidate-6c3a013/workflow-artifacts.json": {
+      "bytes": 6031,
+      "sha256": "8106605d4197dfb3cee90a9a8d166b7b9916f80fc7537fa631c1dbdb3fd2457a"
+    },
+    "candidate-6c3a013/workflow-jobs.json": {
+      "bytes": 9617,
+      "sha256": "1175d47deb13d1d1ffd39eea8d6e1842fe48146e8e2f371ad3e2e51fa8897e42"
+    },
+    "candidate-6c3a013/workflow-run.json": {
+      "bytes": 14869,
+      "sha256": "dca48dbdc2983e8230a7cecf74e95518e54599e7c043934769674f62f1442c65"
+    },
+    "candidate-9a2068a/independent-native/A-FINAL-NATIVE-REVIEW.md": {
+      "bytes": 5313,
+      "sha256": "8c40891867636ad2b749cfe79c3999e4ae20e0aa559e08caed3f075b28631611"
+    },
+    "candidate-9a2068a/independent-native/a-final-native-review.json": {
+      "bytes": 81727,
+      "sha256": "ca2d871a7d6b84f1b955ff3354d3a7bf28d54a52665732786795efb90f7b6873"
+    },
+    "candidate-9a2068a/independent-packages/README.md": {
+      "bytes": 4673,
+      "sha256": "f70ba052ef8eb95423c2e7078d623a849bc86e00df099f03ad7f70a3cdf66683"
+    },
+    "candidate-9a2068a/independent-packages/adverse-local-chromium-install.log": {
+      "bytes": 1185,
+      "sha256": "faf6c35cc75b91dd2cb3cbc2f87a736e32e2ebc6e5f3e277617ee33b6a4ee425"
+    },
+    "candidate-9a2068a/independent-packages/audit-receipt.json": {
+      "bytes": 3871,
+      "sha256": "56aa69a17a72f32f43dcfeef0c2dd35947ad1d3bee583ce1d79be67b6fce5daf"
+    },
+    "candidate-9a2068a/independent-packages/browser-build-receipt.json": {
+      "bytes": 4728,
+      "sha256": "1e4100a4b9e17d540f60dc36d4661fb136f0d0e96b140287a7cf5a988325e347"
+    },
+    "candidate-9a2068a/independent-packages/browser-download.json": {
+      "bytes": 480,
+      "sha256": "57f0b24692150c2cdee6f4f8b51820f7b95edc953579b5779e5dfbb753bf85ae"
+    },
+    "candidate-9a2068a/independent-packages/browser-git-source.json": {
+      "bytes": 396,
+      "sha256": "bd26519f9fb7c7846daf286ae93794d211ddf6ba7d6b5b223ab03a6fcae18c35"
+    },
+    "candidate-9a2068a/independent-packages/browser-inspection.json": {
+      "bytes": 1352,
+      "sha256": "0ba39996095885c7aa3bb5092730cef06dfff46bc15e770581ab6562fc40ec9d"
+    },
+    "candidate-9a2068a/independent-packages/browser-manifest.json": {
+      "bytes": 3387,
+      "sha256": "c584aacd39c5b2f2e1378ffd61f3c16df3d2ac116b4b7f663a8392d5cd0f8d29"
+    },
+    "candidate-9a2068a/independent-packages/firefox-campaign-hidden-witness.json": {
+      "bytes": 40200,
+      "sha256": "d01dce76fb52e10620c7f45462e7ec755faa883fb18f74059e544693f9c1397d"
+    },
+    "candidate-9a2068a/independent-packages/firefox-campaign-witness.json": {
+      "bytes": 75424,
+      "sha256": "70786cbdec1b54fe530afe3f5a4d91b6a880d1ffb49501f4de709551b75b3269"
+    },
+    "candidate-9a2068a/independent-packages/firefox-extracted.log": {
+      "bytes": 29730,
+      "sha256": "8f657e6aff5a7d9862fb12fe0b7c6bd6e415c1077ad7dd5086389a24fbd8ec67"
+    },
+    "candidate-9a2068a/independent-packages/firefox-hidden-v2-upgrade-witness.json": {
+      "bytes": 34438,
+      "sha256": "96454f7447ef7315a0dafd885ed20d2d839185b70d881e9bab7ae48a8405ca19"
+    },
+    "candidate-9a2068a/independent-packages/firefox-report.json": {
+      "bytes": 29730,
+      "sha256": "8f657e6aff5a7d9862fb12fe0b7c6bd6e415c1077ad7dd5086389a24fbd8ec67"
+    },
+    "candidate-9a2068a/independent-packages/firmware-build-receipt.json": {
+      "bytes": 4703,
+      "sha256": "65b479df2132a3d699f3b150b42e8fb8d299f435a8555ae46522cfaa74ce89c7"
+    },
+    "candidate-9a2068a/independent-packages/firmware-download.json": {
+      "bytes": 471,
+      "sha256": "f7d11ef6ea400392ec9324a902eccabb11c0ebc70589fe3c44c38e126196bd0b"
+    },
+    "candidate-9a2068a/independent-packages/firmware-git-source.json": {
+      "bytes": 398,
+      "sha256": "e3594d475d6ddc93c08e67f5b22c91159764d1e02c822da5988e51ffd25df58b"
+    },
+    "candidate-9a2068a/independent-packages/firmware-inspection.json": {
+      "bytes": 1489,
+      "sha256": "2729e2d2cc64a872383953114be518c93f3f13bd6015070cecd10e76d00a33d1"
+    },
+    "candidate-9a2068a/independent-packages/firmware-manifest.json": {
+      "bytes": 4745,
+      "sha256": "9b935c1f09688e8c87992619257649a33670731ebf6fb8d5e94e408fb6fdc5ba"
+    },
+    "candidate-9a2068a/independent-packages/firmware-resource-report.json": {
+      "bytes": 33311,
+      "sha256": "f1ab4841ced1b0ad2a8a829026e77555d0ed94aeb45de3ddfda294a1c6f3ed92"
+    },
+    "candidate-9a2068a/independent-packages/firmware-review-summary.json": {
+      "bytes": 1291,
+      "sha256": "0c207bfc08054fde5fb3f0a7ffa6c054e1f8993caaa83d1c4053541b5b832137"
+    },
+    "candidate-9a2068a/independent-packages/native-gallery-review.json": {
+      "bytes": 2535,
+      "sha256": "0f1f8e4f0bd3b1ac756cf8a9a1857c9297b44d2dfe60beae866372f9fec5bafd"
+    },
+    "candidate-9a2068a/independent-packages/source-identity.json": {
+      "bytes": 313,
+      "sha256": "6a67136c9fab3a1a32d91785a673cae578a031a5e368cda7421522cad346102b"
+    },
+    "candidate-9a2068a/independent-packages/windows-job-147861541947.log": {
+      "bytes": 79800,
+      "sha256": "6b6f343e2166eb92e3972ebd6b358c0528111e9747c91c99e4806e398b2cc3d0"
+    },
+    "candidate-9a2068a/independent-packages/workflow-artifacts.json": {
+      "bytes": 6031,
+      "sha256": "84eeea414a0ab3b4e8ddc195b2fc0836e944c8091d7a90e913a7a0e6b54edcdf"
+    },
+    "candidate-9a2068a/independent-packages/workflow-jobs.json": {
+      "bytes": 9617,
+      "sha256": "68af5aff52e30272203b391e23cbcd64498d30dfadd8258aab6a5fa460ea62f8"
+    }
+  }
+}

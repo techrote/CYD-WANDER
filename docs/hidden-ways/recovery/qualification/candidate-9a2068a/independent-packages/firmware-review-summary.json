@@ -1,0 +1,51 @@
+{
+  "source_commit": "9a2068a58410f474e3df8bc3e4e457bd9d35254a",
+  "source_tree": "af8e6a1ed3c5e7e3e15b11d503eef86cc69e20e6",
+  "segments": [
+    {
+      "offset": "0x1000",
+      "file": "bootloader.bin"
+    },
+    {
+      "offset": "0x8000",
+      "file": "partitions.bin"
+    },
+    {
+      "offset": "0xe000",
+      "file": "boot_app0.bin"
+    },
+    {
+      "offset": "0x10000",
+      "file": "firmware.bin"
+    }
+  ],
+  "partition_bytes": 1310720,
+  "firmware": {
+    "bytes": 558272,
+    "sha256": "ca842f543b7f7a36b37cd4bf170e65f631a77e46a7e31852546ab4fadcbb49a0"
+  },
+  "elf": {
+    "bytes": 14021672,
+    "sha256": "f043d75b792f4e89b971b125626a1438a7e9d49c7483f315b8c42eaebaa6680c"
+  },
+  "target_layout": {
+    "game_including_world_arena": 103344,
+    "world_including_arena": 101904,
+    "campaign": 172,
+    "progress": 80,
+    "ui_model": 144,
+    "terrain_scene_object": 88,
+    "terrain_arena": 101376,
+    "dma_strip_pair": 10240,
+    "worker_stack_requested": 4096,
+    "save_payload": 160,
+    "journal_record": 176,
+    "save_adapter_local_arrays": 512,
+    "load_adapter_local_arrays": 512,
+    "serial_parser": 184,
+    "serial_receive_buffer_requested": 512
+  },
+  "static_dram": 25512,
+  "known_persistent_heap_requests": 118280,
+  "physical_device_tested": false
+}

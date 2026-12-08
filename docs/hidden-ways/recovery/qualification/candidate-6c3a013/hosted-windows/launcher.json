@@ -1,0 +1,27 @@
+{
+  "kind": "actual-extracted-windows-launcher",
+  "package": "D:\\a\\CYD-WANDER\\CYD-WANDER\\build\\windows-package\\CYD-WANDER-Browser-6c3a013c1957",
+  "launcher_sha256": "0edbd8f5b22789c3f11971244871f1b36e23f9e710fdc8b25ca6429165ec81be",
+  "index_sha256": "894d0e3d12286afe16141357089c57deccbc5b1ede56c252de757d0768613491",
+  "source_commit": "6c3a013c1957daa47b718a858ca4d8a9f75ece2d",
+  "browser_route_tested_by_this_smoke": false,
+  "physical_device_tested": false,
+  "package_verifier": "Verified 21 package files; source 6c3a013c1957daa47b718a858ca4d8a9f75ece2d\n",
+  "launcher_exit_code": 0,
+  "launcher_output": "",
+  "process_query_attempts": [
+    {
+      "seconds": 14.406000000000006,
+      "timed_out": false,
+      "browser_process_count": 12
+    }
+  ],
+  "observed_browser_processes": [
+    {
+      "ProcessId": 4176,
+      "Name": "msedge.exe",
+      "CommandLine": "\"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\" --single-argument D:\\a\\CYD-WANDER\\CYD-WANDER\\build\\windows-package\\CYD-WANDER-Browser-6c3a013c1957\\index.html"
+    }
+  ],
+  "passed": true
+}

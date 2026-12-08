@@ -1,0 +1,2006 @@
+{
+  "schema": 1,
+  "kind": "independent_final_hosted_native_and_profile_review",
+  "run_id": 48174081997,
+  "run_url": "https://github.com/techrote/CYD-WANDER/actions/runs/48174081997",
+  "source_commit": "9a2068a58410f474e3df8bc3e4e457bd9d35254a",
+  "source_tree": "af8e6a1ed3c5e7e3e15b11d503eef86cc69e20e6",
+  "native_job": {
+    "id": 147859346944,
+    "conclusion": "success"
+  },
+  "remaining_run_boundary_at_review": "Native, firmware and Linux browser jobs succeeded; Windows browser job still running when statuses were retrieved.",
+  "artifact": {
+    "id": 16223143827,
+    "url": "https://github.com/techrote/CYD-WANDER/actions/runs/48174081997/artifacts/16223143827",
+    "bytes": 3018409,
+    "sha256": "24245095d292a284f8a481679593c67ce59bee262bfeeff23f88db32c2362690",
+    "archive_entries": 416,
+    "files": {
+      "far-decoder/include/wander/campaign.h": {
+        "bytes": 6360,
+        "sha256": "331deed6447b9dcaffa94a1278414820f3f791d31b85f7dbc55aa2b07eefe5e8"
+      },
+      "far-decoder/include/wander/storage.h": {
+        "bytes": 1823,
+        "sha256": "bde5f2d70bb252d5f0dfd4a9fab9f42d6ba4e46520799120130f120f9c5b3dc7"
+      },
+      "far-decoder/reader": {
+        "bytes": 54488,
+        "sha256": "7b1bb3fec7f99869ce779ac2ee70b94656844e8d476d11d2d2d7a41ba3945f0b"
+      },
+      "far-decoder/reader.cpp": {
+        "bytes": 1211,
+        "sha256": "5de86b4ca9c00abe0469dca0adb74626df86e74fc61f87195bb6595a8a1cae14"
+      },
+      "far-decoder/report.json": {
+        "bytes": 1859,
+        "sha256": "3c000294a6f4d2c1edae36d95769811adcb773e3ca17fea17cb25611044d85d1"
+      },
+      "far-decoder/src/game/campaign.cpp": {
+        "bytes": 29392,
+        "sha256": "bba060da230303fad6b781cc1e49f300e26533196fa377ee0025b8653fc8aeff"
+      },
+      "far-decoder/src/game/content.cpp": {
+        "bytes": 14772,
+        "sha256": "3471b0f8f8c2131b0bbe127713c690cc16a7d2b8594acfc4ac90f7231de594c8"
+      },
+      "far-decoder/src/game/storage.cpp": {
+        "bytes": 4597,
+        "sha256": "ff791d5a0955655228ecc509cc4522f6b24d208ebcfdccd838e27fa670c023bd"
+      },
+      "game-gallery/000-original-ending.png": {
+        "bytes": 3647,
+        "sha256": "139221e4699c303b300af1f082c50d38c314c16cee774f38117bd8a870891911"
+      },
+      "game-gallery/001-far-lanterns-intro.png": {
+        "bytes": 4567,
+        "sha256": "c67af3e2e795d735fc29205cf896303abe7f09d868c229d758db5a8ccc0063ba"
+      },
+      "game-gallery/002-reach-entry.png": {
+        "bytes": 9964,
+        "sha256": "b851802142d55d1125c5554419a9f98a567be67185dfb8979135f135c251fd51"
+      },
+      "game-gallery/003-instrument-approach.png": {
+        "bytes": 11875,
+        "sha256": "90fba8eb288a6fc0e1fda2b9d88d4add252514b5dd1d993495daa220915dadcc"
+      },
+      "game-gallery/004-instrument-open.png": {
+        "bytes": 2677,
+        "sha256": "93e72549677d8151884510eb1c794a8fffc78ac54239c7218a388ee292fcde78"
+      },
+      "game-gallery/005-instrument-result.png": {
+        "bytes": 11875,
+        "sha256": "90fba8eb288a6fc0e1fda2b9d88d4add252514b5dd1d993495daa220915dadcc"
+      },
+      "game-gallery/006-instrument-approach.png": {
+        "bytes": 11994,
+        "sha256": "25b1bf77ba8cd4dcf6898a66e00fd4303cb1fefdd13858cbf4ca29bdcf7aefbb"
+      },
+      "game-gallery/007-instrument-open.png": {
+        "bytes": 2694,
+        "sha256": "bdabcb4572d4db04a5afd342ac5e4460c754eae2d6a262d2385b68d30e3a012a"
+      },
+      "game-gallery/008-instrument-choice.png": {
+        "bytes": 2961,
+        "sha256": "f15d8cb67047dbc775744dcc5b7ef385e88e9e3492cbef71b2f24698de950b79"
+      },
+      "game-gallery/009-instrument-choice.png": {
+        "bytes": 2834,
+        "sha256": "0382fd6371511264780d8466d9677fcdcade70c27b89411749b9c6c61d840626"
+      },
+      "game-gallery/010-instrument-result.png": {
+        "bytes": 11979,
+        "sha256": "b3d190f405bb8cc5ff2b9ec65359c9e07f741ba6ac00dc360b40672d9bed546f"
+      },
+      "game-gallery/011-restored-save.png": {
+        "bytes": 12096,
+        "sha256": "ad2be2e69225dc3e8a15fdbc27a3bf2898f6c7b6be90d86fe7a441cd0685ea88"
+      },
+      "game-gallery/012-reach-entry.png": {
+        "bytes": 8958,
+        "sha256": "c6098c3c2fd5cc469b720c1ec44394babb74f62eab26dd6d86516c369a2e1560"
+      },
+      "game-gallery/013-instrument-approach.png": {
+        "bytes": 8486,
+        "sha256": "2fb273abf0468b9e42280e697684956610742bcf89acba1bc2a798a83a094797"
+      },
+      "game-gallery/014-instrument-open.png": {
+        "bytes": 2654,
+        "sha256": "b9890b888d348e767428cea6c2dc72255b7be8b735e518b90f654ae710ab3e1e"
+      },
+      "game-gallery/015-instrument-choice.png": {
+        "bytes": 2671,
+        "sha256": "5a3ee39b36117f659ad19538e86a1a9d8bbd3d69efb4d76bf10323aaa3e96914"
+      },
+      "game-gallery/016-instrument-result.png": {
+        "bytes": 8517,
+        "sha256": "a8dedd6f65ffeb2a927ec859221e3004c0bd9c4ebc29057cb673adbae3fea840"
+      },
+      "game-gallery/017-instrument-approach.png": {
+        "bytes": 9632,
+        "sha256": "df1d2f827b1b5c428ad5d7e886d057d8695dabf159cebda994c44e0d6b095180"
+      },
+      "game-gallery/018-instrument-open.png": {
+        "bytes": 2628,
+        "sha256": "49bd9ffa7c6dab08a928c2115ce8272405b5f8da253745042d22b807e8fff0cc"
+      },
+      "game-gallery/019-instrument-choice.png": {
+        "bytes": 2658,
+        "sha256": "b69cbd039170e6b618ca46e0863e9effbb7c3f916ce3c4a82d2a9355c343471b"
+      },
+      "game-gallery/020-instrument-result.png": {
+        "bytes": 9703,
+        "sha256": "ebe38cf6824a5351fc09dd34d9d3caa5e694e50a7dff898dc049a47895c9880e"
+      },
+      "game-gallery/021-instrument-approach.png": {
+        "bytes": 8813,
+        "sha256": "ae19429d2bbf1935b35cfbb4c3ab06b0570af187e9f84b2f320a1aa71541cef3"
+      },
+      "game-gallery/022-instrument-open.png": {
+        "bytes": 2802,
+        "sha256": "aedf74078d981d7a4949a3660be6706ffddf0a712486b62a48b3a239d6f904aa"
+      },
+      "game-gallery/023-instrument-choice.png": {
+        "bytes": 3016,
+        "sha256": "2569d63ffe79718a4e6e62cc2484625e99ef50617852af1bf5d0d726edba8e04"
+      },
+      "game-gallery/024-instrument-choice.png": {
+        "bytes": 3014,
+        "sha256": "bef8b17e5bc8cc0437aa2439028eb6450707376150d01b1107f5b478d002cb13"
+      },
+      "game-gallery/025-instrument-result.png": {
+        "bytes": 8832,
+        "sha256": "c900da3b6006628f9871f286197373f0a1b3f9979418c2ca2cf65e3f50129981"
+      },
+      "game-gallery/026-restored-save.png": {
+        "bytes": 8966,
+        "sha256": "0f6c180d73531c2b1477874610d0096dbbb37f45263c186b9c312b99379588dd"
+      },
+      "game-gallery/027-instrument-approach.png": {
+        "bytes": 9575,
+        "sha256": "114d7911559fbe9257ce6e37d4fd0dd3ff662f37926e6c5c7ce4ac64698c646a"
+      },
+      "game-gallery/028-instrument-open.png": {
+        "bytes": 2617,
+        "sha256": "41e97ce0add31dca25b78ae6345019c548170e99d1c3a013dfb75c67014828af"
+      },
+      "game-gallery/029-instrument-choice.png": {
+        "bytes": 2628,
+        "sha256": "7dccc95a1739e7143da119ce4830c0ba01273b8e6dba1a713dfcf5c9d49c29d1"
+      },
+      "game-gallery/030-instrument-result.png": {
+        "bytes": 9575,
+        "sha256": "114d7911559fbe9257ce6e37d4fd0dd3ff662f37926e6c5c7ce4ac64698c646a"
+      },
+      "game-gallery/031-instrument-approach.png": {
+        "bytes": 8596,
+        "sha256": "bd9e23d2f2f081a86af78803a3cdad876145caf7ed93b357431970c1deb95bec"
+      },
+      "game-gallery/032-instrument-open.png": {
+        "bytes": 2653,
+        "sha256": "3ca2581e270f1ec21c894c535af5c3cd79bcdff5a6b30b86a85135a90631d1c0"
+      },
+      "game-gallery/033-instrument-choice.png": {
+        "bytes": 2676,
+        "sha256": "cae1d952b3232327d9b510b7eadcb0c107faa61bc74c4ceef55756cc51ef8319"
+      },
+      "game-gallery/034-instrument-result.png": {
+        "bytes": 8280,
+        "sha256": "3e3d947bcaa7ec96c7ba19d7e12d5eabc9efbefeba68ba502ce769cc019405db"
+      },
+      "game-gallery/035-instrument-approach.png": {
+        "bytes": 8699,
+        "sha256": "1b9bb2bb1ec30e44a1200c8549018955506866bfadc18b9bef4445f5484e59fe"
+      },
+      "game-gallery/036-instrument-open.png": {
+        "bytes": 2791,
+        "sha256": "c1b15ed6bc77d805bc63e8215af3c660a3de511bbbb98cc6084b91575e0265d2"
+      },
+      "game-gallery/037-instrument-choice.png": {
+        "bytes": 3030,
+        "sha256": "a0cb514e7cda8008452b481dd0d01765029c3d9764ebd74726671e019404bda7"
+      },
+      "game-gallery/038-instrument-result.png": {
+        "bytes": 8746,
+        "sha256": "a9a0ba64071b233653432c2be825eb992dde7e1e4a71e97decbcb01fe39ce3ec"
+      },
+      "game-gallery/039-instrument-approach.png": {
+        "bytes": 8192,
+        "sha256": "d8a15de21ceb87a3d3003902332f4911d168ec4290962004b952e834d86fb445"
+      },
+      "game-gallery/040-instrument-open.png": {
+        "bytes": 2680,
+        "sha256": "df00382012e12f821b05d768483e3aa6fa4217347795e09b1e3dc2b8eb52a4de"
+      },
+      "game-gallery/041-instrument-choice.png": {
+        "bytes": 2653,
+        "sha256": "3ca2581e270f1ec21c894c535af5c3cd79bcdff5a6b30b86a85135a90631d1c0"
+      },
+      "game-gallery/042-instrument-result.png": {
+        "bytes": 8427,
+        "sha256": "bae6391fae664a0a54b2f803e5a5742cb4db20a551eed40a06cf486840155fc5"
+      },
+      "game-gallery/043-instrument-approach.png": {
+        "bytes": 8427,
+        "sha256": "bae6391fae664a0a54b2f803e5a5742cb4db20a551eed40a06cf486840155fc5"
+      },
+      "game-gallery/044-instrument-open.png": {
+        "bytes": 2653,
+        "sha256": "3ca2581e270f1ec21c894c535af5c3cd79bcdff5a6b30b86a85135a90631d1c0"
+      },
+      "game-gallery/045-instrument-choice.png": {
+        "bytes": 2676,
+        "sha256": "cae1d952b3232327d9b510b7eadcb0c107faa61bc74c4ceef55756cc51ef8319"
+      },
+      "game-gallery/046-instrument-result.png": {
+        "bytes": 8192,
+        "sha256": "d8a15de21ceb87a3d3003902332f4911d168ec4290962004b952e834d86fb445"
+      },
+      "game-gallery/047-restored-save.png": {
+        "bytes": 8644,
+        "sha256": "8c777fd4e1dfcd9e90c92d70ab804fa2415d6084d7d3ad2d7da322963785aa2d"
+      },
+      "game-gallery/048-reach-entry.png": {
+        "bytes": 11354,
+        "sha256": "5155f4a608f5b92010f5138c95cc96c6d39c41587ba6630c5e141c2a3f8c0706"
+      },
+      "game-gallery/049-instrument-approach.png": {
+        "bytes": 12487,
+        "sha256": "b68c80b2623eab8145a2a23a243e9e5f21cf9a0bb99d5769b521d9240edfbbb3"
+      },
+      "game-gallery/050-instrument-open.png": {
+        "bytes": 2708,
+        "sha256": "a18cd13ff4c2385c3421b8ea94ca25462102da65ef91b42a2974222f71610b73"
+      },
+      "game-gallery/051-instrument-result.png": {
+        "bytes": 12487,
+        "sha256": "b68c80b2623eab8145a2a23a243e9e5f21cf9a0bb99d5769b521d9240edfbbb3"
+      },
+      "game-gallery/052-instrument-approach.png": {
+        "bytes": 12565,
+        "sha256": "17694f2cf83e83c4b7181cbac5eda7beb200e658adcece7cab7a94fafcacaf7f"
+      },
+      "game-gallery/053-instrument-open.png": {
+        "bytes": 2689,
+        "sha256": "b46fbc0337bd562021892179fbac59e97bcd39b2937f42e18302756f162c53b8"
+      },
+      "game-gallery/054-instrument-choice.png": {
+        "bytes": 2885,
+        "sha256": "6b4c357cc102dc13ddd12817ef0d1461c47cef711d47575d71cda04be304d12d"
+      },
+      "game-gallery/055-instrument-choice.png": {
+        "bytes": 2743,
+        "sha256": "44c1981548c8a8b0f91202116645f681dbdb96e326fd59e7cc884ba09263c99a"
+      },
+      "game-gallery/056-instrument-result.png": {
+        "bytes": 12617,
+        "sha256": "11dbc3766e126abd752c611bfac91071c807c7ee4ea86291fc2c6872f89bc7a0"
+      },
+      "game-gallery/057-restored-save.png": {
+        "bytes": 12465,
+        "sha256": "dba66c3d482b59528e26033440d89133f61987ba66e9711685bb9c7a9a700944"
+      },
+      "game-gallery/058-instrument-approach.png": {
+        "bytes": 12465,
+        "sha256": "dba66c3d482b59528e26033440d89133f61987ba66e9711685bb9c7a9a700944"
+      },
+      "game-gallery/059-instrument-open.png": {
+        "bytes": 2743,
+        "sha256": "44c1981548c8a8b0f91202116645f681dbdb96e326fd59e7cc884ba09263c99a"
+      },
+      "game-gallery/060-instrument-choice.png": {
+        "bytes": 2885,
+        "sha256": "6b4c357cc102dc13ddd12817ef0d1461c47cef711d47575d71cda04be304d12d"
+      },
+      "game-gallery/061-instrument-result.png": {
+        "bytes": 12521,
+        "sha256": "a84eb1e5c77155e12cec5f8b26433f0ca30811053c5fca7e38d3312585d6991a"
+      },
+      "game-gallery/062-restored-save.png": {
+        "bytes": 12190,
+        "sha256": "8e4ebbcaf88f4af0d53cc1b7be805b218a3f066f092775600983be8538e6f74b"
+      },
+      "game-gallery/063-reach-entry.png": {
+        "bytes": 9116,
+        "sha256": "634407365f0f11b8e7ce313f2b7851a5855e0bd47411069ae0b4aefaa8d57269"
+      },
+      "game-gallery/064-instrument-approach.png": {
+        "bytes": 9970,
+        "sha256": "e2559c9ecbffa36c5c4dbba23fda629091d5862985a5f4156913b85dac302855"
+      },
+      "game-gallery/065-instrument-open.png": {
+        "bytes": 2704,
+        "sha256": "764863158e2f9b13fe35ebac49a106b809640fe31d1b281e4cc730643b323d38"
+      },
+      "game-gallery/066-instrument-result.png": {
+        "bytes": 9970,
+        "sha256": "e2559c9ecbffa36c5c4dbba23fda629091d5862985a5f4156913b85dac302855"
+      },
+      "game-gallery/067-instrument-approach.png": {
+        "bytes": 10025,
+        "sha256": "16f0604b8e463ad706b4041d1aac7fe8e4bae2cb80d9c4667b711c608f54bf9a"
+      },
+      "game-gallery/068-instrument-open.png": {
+        "bytes": 2719,
+        "sha256": "47158666859443c038825cf3bc1c49acfb08b6b77a3c2c1ccff11885b9be862d"
+      },
+      "game-gallery/069-instrument-choice.png": {
+        "bytes": 2987,
+        "sha256": "65105fde74a310283a6f4976f032a4cd40454390961a9dcfa8ddf2de16177d0b"
+      },
+      "game-gallery/070-instrument-choice.png": {
+        "bytes": 2857,
+        "sha256": "cf50b61258cfc0641a7e6e9d70174b76de7aa6eabd235159694c3cad93418f0b"
+      },
+      "game-gallery/071-instrument-result.png": {
+        "bytes": 10009,
+        "sha256": "8431a0c107371aa8b810f4d65fa99c8ecb4a84eea7b838e8be6778c3002cd117"
+      },
+      "game-gallery/072-restored-save.png": {
+        "bytes": 8902,
+        "sha256": "2d66236f6b961a441810a1b08c13515342275a51bc7720a99a0a0c14af99782a"
+      },
+      "game-gallery/073-far-lanterns-ending.png": {
+        "bytes": 4285,
+        "sha256": "f4e8b16650dee54f05a9c2a65a5e0e82f2d482386b7c622bff162a9df38dc8c6"
+      },
+      "game-gallery/074-restored-save.png": {
+        "bytes": 11162,
+        "sha256": "0e1d01fc419fd6736fe3605e3743aaf75f46c1e095f8889e92c86f05380ee7f5"
+      },
+      "game-gallery/075-instrument-approach.png": {
+        "bytes": 7429,
+        "sha256": "2bebbc8ab2117beb7255d0897bb1e273d654e5c1a1fff0ee90b5749d1578a849"
+      },
+      "game-gallery/076-instrument-open.png": {
+        "bytes": 2630,
+        "sha256": "50eeb1d164f166a4e0a45521cf0ffd30ace044263e7e7aba5f8f01e7c524a7ff"
+      },
+      "game-gallery/077-instrument-result.png": {
+        "bytes": 7429,
+        "sha256": "2bebbc8ab2117beb7255d0897bb1e273d654e5c1a1fff0ee90b5749d1578a849"
+      },
+      "game-gallery/expedition.png": {
+        "bytes": 8373,
+        "sha256": "cf38298e8645503e84ff6ac378f51cf54cff47e2c147283b6be3f71c4b72c24e"
+      },
+      "game-gallery/index.html": {
+        "bytes": 47437,
+        "sha256": "6eacaba9d09efb1c36d9e66e07a085dee635321e4c05fd3a589d8f8cce24d03a"
+      },
+      "game-gallery/manifest.csv": {
+        "bytes": 7569,
+        "sha256": "6d54d8db0865478ca39a4dde65debafc96bc2cfe1cb3a4e1ce133f87a1a97ed8"
+      },
+      "game-preview/000-original-ending.ppm": {
+        "bytes": 230415,
+        "sha256": "63635f96759b55566fa084346b95106043dfd2300744be66ba21524adbc9cf2f"
+      },
+      "game-preview/001-far-lanterns-intro.ppm": {
+        "bytes": 230415,
+        "sha256": "f9a9a7604721b2fcf3df164847309c476fcf635232fd6ed9c6e3a8586692b056"
+      },
+      "game-preview/002-reach-entry.ppm": {
+        "bytes": 230415,
+        "sha256": "a567c5de1577fef37dacd41bfb85c7255cf83fce63c0846d544fb546aeaacaec"
+      },
+      "game-preview/003-instrument-approach.ppm": {
+        "bytes": 230415,
+        "sha256": "59a3d78369ed8b66c7d45e1e1348c944a0077061f31704698adfabb2f4323525"
+      },
+      "game-preview/004-instrument-open.ppm": {
+        "bytes": 230415,
+        "sha256": "514b1e8de57c2ffab7da09e2370cb2ef0fe953aa073f614ae0f047664f8ac366"
+      },
+      "game-preview/005-instrument-result.ppm": {
+        "bytes": 230415,
+        "sha256": "59a3d78369ed8b66c7d45e1e1348c944a0077061f31704698adfabb2f4323525"
+      },
+      "game-preview/006-instrument-approach.ppm": {
+        "bytes": 230415,
+        "sha256": "d9b7c5e141793723f82b19a6e89d5ddac5630cb8a0d0874832bac59269e697d7"
+      },
+      "game-preview/007-instrument-open.ppm": {
+        "bytes": 230415,
+        "sha256": "b31e9f3bd8b0b221fe0c8377f64457a815df709775df4dfaf56fe04bd88fc8d5"
+      },
+      "game-preview/008-instrument-choice.ppm": {
+        "bytes": 230415,
+        "sha256": "6c8b6261849320bb046f0c9dd7630c1c9dc773511fa0c748a8007e2cfc3f8a61"
+      },
+      "game-preview/009-instrument-choice.ppm": {
+        "bytes": 230415,
+        "sha256": "ae606ab082a4481229b675a05137c6062726bc60536339c59a3fdb187c36f0cf"
+      },
+      "game-preview/010-instrument-result.ppm": {
+        "bytes": 230415,
+        "sha256": "56d1dab2611d0d4a579ea7fd4c20a7158c8fd006f1270c29ba123a31701cb30e"
+      },
+      "game-preview/011-restored-save.ppm": {
+        "bytes": 230415,
+        "sha256": "8cae91b0dc93f3a51660c8341eba98dbf536009de64a3d048099cbbf0c259790"
+      },
+      "game-preview/012-reach-entry.ppm": {
+        "bytes": 230415,
+        "sha256": "96e1adccbeeaec1f0a290294b30fe2008ff6f69e58606fc404a0a19c0700401a"
+      },
+      "game-preview/013-instrument-approach.ppm": {
+        "bytes": 230415,
+        "sha256": "d251c56894e3d087312cef8399913952d644557832286018849c5c4d99a9ef92"
+      },
+      "game-preview/014-instrument-open.ppm": {
+        "bytes": 230415,
+        "sha256": "145018486fcc8c9c536df20e05e8eb0920ff203c6395b1516d6e9f653085d177"
+      },
+      "game-preview/015-instrument-choice.ppm": {
+        "bytes": 230415,
+        "sha256": "81937db2aff3276f7e17dabdd566486cb5685e16a821ba23ce2746c9f1bf80fc"
+      },
+      "game-preview/016-instrument-result.ppm": {
+        "bytes": 230415,
+        "sha256": "8f31f992e627f370c8bc87f3da0acf374e6142f5c4bdb7d79b340d48df1dca14"
+      },
+      "game-preview/017-instrument-approach.ppm": {
+        "bytes": 230415,
+        "sha256": "c45fbcaf59e9425257acfa17e02bc397a7048339a7b2664ed44887e19fbd8d63"
+      },
+      "game-preview/018-instrument-open.ppm": {
+        "bytes": 230415,
+        "sha256": "ec808bdac44fee16cb29edff2e717b6983bd17cc7221d3bfd7b001b728c8602f"
+      },
+      "game-preview/019-instrument-choice.ppm": {
+        "bytes": 230415,
+        "sha256": "c6fca5096d70779573af07d72fc629942d7bbaaf8745e153cde766bad3564b07"
+      },
+      "game-preview/020-instrument-result.ppm": {
+        "bytes": 230415,
+        "sha256": "154eded3fb9bc0a5d02c64516d67606e4acd7002ddc0f54835f2ec488e8f366f"
+      },
+      "game-preview/021-instrument-approach.ppm": {
+        "bytes": 230415,
+        "sha256": "78d4a2d2968af23ccdb854334af032b21db3c3e42a222cc233788a3c8848019f"
+      },
+      "game-preview/022-instrument-open.ppm": {
+        "bytes": 230415,
+        "sha256": "bf6b6de37bb28703ec172716afdec3fb586eeef62af16076af9e77ed8d89b949"
+      },
+      "game-preview/023-instrument-choice.ppm": {
+        "bytes": 230415,
+        "sha256": "b28591343d3355fd26f33ed03d4efed1560bc943eebffa79a1df39107403baeb"
+      },
+      "game-preview/024-instrument-choice.ppm": {
+        "bytes": 230415,
+        "sha256": "7faa87db789ea6931772201d9b1d4431f3a5a42a99a39c9c98f89eaf27091bb1"
+      },
+      "game-preview/025-instrument-result.ppm": {
+        "bytes": 230415,
+        "sha256": "94b4d7e571a43c3eeb5e9177521fac3f0f57735b59f4c95d5bef155848132814"
+      },
+      "game-preview/026-restored-save.ppm": {
+        "bytes": 230415,
+        "sha256": "9fac11b0af0b7843c8df93e637fdd119656a898b3e5f213948018dabe9aa1ccb"
+      },
+      "game-preview/027-instrument-approach.ppm": {
+        "bytes": 230415,
+        "sha256": "88f53c989b42ed09e2e80659cd8f2fe2c8aa05da93d0798abdfceab78933f8f4"
+      },
+      "game-preview/028-instrument-open.ppm": {
+        "bytes": 230415,
+        "sha256": "b58e83896fae536441a1b4734ca1bd408c4c829c5acbfc0b9af6df9f710ed7d9"
+      },
+      "game-preview/029-instrument-choice.ppm": {
+        "bytes": 230415,
+        "sha256": "85d47bb1be359f3fc39a400070e263a21c56ab4153b13737de3019ee507ef5e3"
+      },
+      "game-preview/030-instrument-result.ppm": {
+        "bytes": 230415,
+        "sha256": "88f53c989b42ed09e2e80659cd8f2fe2c8aa05da93d0798abdfceab78933f8f4"
+      },
+      "game-preview/031-instrument-approach.ppm": {
+        "bytes": 230415,
+        "sha256": "e58998856babf2b8270aeea03d8e67a75aa07af4e4c3ec6fdcbf7c4d3b2b7116"
+      },
+      "game-preview/032-instrument-open.ppm": {
+        "bytes": 230415,
+        "sha256": "88c31a8ca3130b8488be80e68a6a34134d85bf48bdb415236ca3624e94fda351"
+      },
+      "game-preview/033-instrument-choice.ppm": {
+        "bytes": 230415,
+        "sha256": "adcbf77df1b94d2a9e8bdedec66d684da717436f1be018179304051f19d4f269"
+      },
+      "game-preview/034-instrument-result.ppm": {
+        "bytes": 230415,
+        "sha256": "5f31f9f5c0eec13c3c81d5b8db03b9fdee35d758c497d3ce1d8c32d996d6bb58"
+      },
+      "game-preview/035-instrument-approach.ppm": {
+        "bytes": 230415,
+        "sha256": "9ba9db8bccf6532e6b3e3e031da9645931c3282b35c4c782e67e07bb0b83ccd4"
+      },
+      "game-preview/036-instrument-open.ppm": {
+        "bytes": 230415,
+        "sha256": "a423c223f57ee8e5f19f401e4bb48ba527ec948eeecf5e835920087ce9f830f0"
+      },
+      "game-preview/037-instrument-choice.ppm": {
+        "bytes": 230415,
+        "sha256": "90c6cee8eaada2c52000bc7f5c17d06b102a5f388dbf4e86f09c315d7f8f3200"
+      },
+      "game-preview/038-instrument-result.ppm": {
+        "bytes": 230415,
+        "sha256": "191830687e259456bcb41e795f34fcd450cf3e534e8329e6e3aa89b3b020a383"
+      },
+      "game-preview/039-instrument-approach.ppm": {
+        "bytes": 230415,
+        "sha256": "7959248ca89974d656023cc4f8086d5eed2eaf89a4b2100b35593b17dc883f83"
+      },
+      "game-preview/040-instrument-open.ppm": {
+        "bytes": 230415,
+        "sha256": "0b0fe9eb70fde84ad5a17bce91fafe5c060540fc02e32a480d512b291b58150a"
+      },
+      "game-preview/041-instrument-choice.ppm": {
+        "bytes": 230415,
+        "sha256": "88c31a8ca3130b8488be80e68a6a34134d85bf48bdb415236ca3624e94fda351"
+      },
+      "game-preview/042-instrument-result.ppm": {
+        "bytes": 230415,
+        "sha256": "83c9281101f75c6aa434c595c039dd7a54b9316066bc5144bba5f76a0c74b4f1"
+      },
+      "game-preview/043-instrument-approach.ppm": {
+        "bytes": 230415,
+        "sha256": "83c9281101f75c6aa434c595c039dd7a54b9316066bc5144bba5f76a0c74b4f1"
+      },
+      "game-preview/044-instrument-open.ppm": {
+        "bytes": 230415,
+        "sha256": "88c31a8ca3130b8488be80e68a6a34134d85bf48bdb415236ca3624e94fda351"
+      },
+      "game-preview/045-instrument-choice.ppm": {
+        "bytes": 230415,
+        "sha256": "adcbf77df1b94d2a9e8bdedec66d684da717436f1be018179304051f19d4f269"
+      },
+      "game-preview/046-instrument-result.ppm": {
+        "bytes": 230415,
+        "sha256": "7959248ca89974d656023cc4f8086d5eed2eaf89a4b2100b35593b17dc883f83"
+      },
+      "game-preview/047-restored-save.ppm": {
+        "bytes": 230415,
+        "sha256": "0edc2b12eaabf1c3c6cf29cfca8b477f005699df86653727e2b9fbb694661b0b"
+      },
+      "game-preview/048-reach-entry.ppm": {
+        "bytes": 230415,
+        "sha256": "599e98253d7cd74abaf6a300c16286c014671f21ada68cb4b91cf7e98bdbcf02"
+      },
+      "game-preview/049-instrument-approach.ppm": {
+        "bytes": 230415,
+        "sha256": "cf714d7ee7bede557ea96c5138858d9f598871de65f692fad4bd2a696ffd4954"
+      },
+      "game-preview/050-instrument-open.ppm": {
+        "bytes": 230415,
+        "sha256": "0ec3c6cb4de7ef8cd2d90883d0a99d16f889063f23dc8abe023e500605d9b36a"
+      },
+      "game-preview/051-instrument-result.ppm": {
+        "bytes": 230415,
+        "sha256": "cf714d7ee7bede557ea96c5138858d9f598871de65f692fad4bd2a696ffd4954"
+      },
+      "game-preview/052-instrument-approach.ppm": {
+        "bytes": 230415,
+        "sha256": "db2fc4fa6ded200fa7412cc29da2ac2005ad60459f94b4eff94536449bf3ac2e"
+      },
+      "game-preview/053-instrument-open.ppm": {
+        "bytes": 230415,
+        "sha256": "869b47e721c301ec581010fc10d07be83d0650eb718f82e96170f47adcc0920e"
+      },
+      "game-preview/054-instrument-choice.ppm": {
+        "bytes": 230415,
+        "sha256": "7e98fe45172bd14c14fd9e4622b042a20ba6be7d7a74967f9b6779503a0d88c3"
+      },
+      "game-preview/055-instrument-choice.ppm": {
+        "bytes": 230415,
+        "sha256": "f5b801a1a66c8a023ffea936a7d275d95d729c919b21f80b69c81969d0d2d39c"
+      },
+      "game-preview/056-instrument-result.ppm": {
+        "bytes": 230415,
+        "sha256": "b55439afa8642734d9ece532c2a9e73e2380020ef20ff447c6e8caa7aa3cddd5"
+      },
+      "game-preview/057-restored-save.ppm": {
+        "bytes": 230415,
+        "sha256": "3bd54f3080f8f386312d87016489b33034bad79f75cce999d6689f5c1ad8350b"
+      },
+      "game-preview/058-instrument-approach.ppm": {
+        "bytes": 230415,
+        "sha256": "3bd54f3080f8f386312d87016489b33034bad79f75cce999d6689f5c1ad8350b"
+      },
+      "game-preview/059-instrument-open.ppm": {
+        "bytes": 230415,
+        "sha256": "f5b801a1a66c8a023ffea936a7d275d95d729c919b21f80b69c81969d0d2d39c"
+      },
+      "game-preview/060-instrument-choice.ppm": {
+        "bytes": 230415,
+        "sha256": "7e98fe45172bd14c14fd9e4622b042a20ba6be7d7a74967f9b6779503a0d88c3"
+      },
+      "game-preview/061-instrument-result.ppm": {
+        "bytes": 230415,
+        "sha256": "f6b9f30feba1f429f5e7f5234b7fbf01d185c57a606c7906dfe067fa6ee71992"
+      },
+      "game-preview/062-restored-save.ppm": {
+        "bytes": 230415,
+        "sha256": "f134f8d29bcc6addfcb0c7dde94855907bc413491bf16925558c09197f1f20ff"
+      },
+      "game-preview/063-reach-entry.ppm": {
+        "bytes": 230415,
+        "sha256": "68ff84e6d009abd5375ae5c1af4f7192e09acdf095e246b823839e33621631e7"
+      },
+      "game-preview/064-instrument-approach.ppm": {
+        "bytes": 230415,
+        "sha256": "9398fbd31ea48b171e6126d48ffb555053a4c238048c5db575fa47676d42f9b7"
+      },
+      "game-preview/065-instrument-open.ppm": {
+        "bytes": 230415,
+        "sha256": "47f91b0fbc3a860e0b1f672c864bdee893ae71036d24fe90d93e452f28651da9"
+      },
+      "game-preview/066-instrument-result.ppm": {
+        "bytes": 230415,
+        "sha256": "9398fbd31ea48b171e6126d48ffb555053a4c238048c5db575fa47676d42f9b7"
+      },
+      "game-preview/067-instrument-approach.ppm": {
+        "bytes": 230415,
+        "sha256": "c3b735acbe02cb06ad4e64a450691071f3b796e09534716802d7c2a8647a7081"
+      },
+      "game-preview/068-instrument-open.ppm": {
+        "bytes": 230415,
+        "sha256": "75195acf8cc65bada8b6583f918861d1813e152cd4efc2933f36c8932a2b46bf"
+      },
+      "game-preview/069-instrument-choice.ppm": {
+        "bytes": 230415,
+        "sha256": "c4035e8f2382b34ebaf8f9699a70a8bb77682b6befb0812123db87333f128523"
+      },
+      "game-preview/070-instrument-choice.ppm": {
+        "bytes": 230415,
+        "sha256": "9653f9d5a69f2bc003b7030eb820580cf373b8d5a401fa85c843443ea42df6f0"
+      },
+      "game-preview/071-instrument-result.ppm": {
+        "bytes": 230415,
+        "sha256": "7924eff0cd05d97d9dea5d3c8c093f52b5dcbf08da7aaef682582c3c61d48c21"
+      },
+      "game-preview/072-restored-save.ppm": {
+        "bytes": 230415,
+        "sha256": "6677e11feeacde4535764ff22c65ca49d6fbcca1b27f39b825ffcb017144a373"
+      },
+      "game-preview/073-far-lanterns-ending.ppm": {
+        "bytes": 230415,
+        "sha256": "6d1fec53bcc75cbcef2f3d276a02007a9a2e863baa1b7c7465176a8f6e8031d3"
+      },
+      "game-preview/074-restored-save.ppm": {
+        "bytes": 230415,
+        "sha256": "ee892a086a485871e605530bbc6b9dd0bf811c6efcbfba1495c43ce5cd48b117"
+      },
+      "game-preview/075-instrument-approach.ppm": {
+        "bytes": 230415,
+        "sha256": "14050f152809c9be576009193dde3e753d90a1f057485c60850500af6395329d"
+      },
+      "game-preview/076-instrument-open.ppm": {
+        "bytes": 230415,
+        "sha256": "59bfe7dc8dd01816a0dfaaa098e2f2a2ba82cd6a07f7404342b9cbf5df0866a4"
+      },
+      "game-preview/077-instrument-result.ppm": {
+        "bytes": 230415,
+        "sha256": "14050f152809c9be576009193dde3e753d90a1f057485c60850500af6395329d"
+      },
+      "game-preview/manifest.csv": {
+        "bytes": 7569,
+        "sha256": "6d54d8db0865478ca39a4dde65debafc96bc2cfe1cb3a4e1ce133f87a1a97ed8"
+      },
+      "game-preview/witness.log": {
+        "bytes": 1284,
+        "sha256": "8d76eec3bbab5ba4729bfe47c4e30813dc3e51d9667ea969343729fedf655535"
+      },
+      "hidden-game-gallery/000-original-ending.png": {
+        "bytes": 3647,
+        "sha256": "139221e4699c303b300af1f082c50d38c314c16cee774f38117bd8a870891911"
+      },
+      "hidden-game-gallery/001-far-lanterns-intro.png": {
+        "bytes": 4567,
+        "sha256": "c67af3e2e795d735fc29205cf896303abe7f09d868c229d758db5a8ccc0063ba"
+      },
+      "hidden-game-gallery/002-reach-entry.png": {
+        "bytes": 9964,
+        "sha256": "b851802142d55d1125c5554419a9f98a567be67185dfb8979135f135c251fd51"
+      },
+      "hidden-game-gallery/003-instrument-approach.png": {
+        "bytes": 11875,
+        "sha256": "90fba8eb288a6fc0e1fda2b9d88d4add252514b5dd1d993495daa220915dadcc"
+      },
+      "hidden-game-gallery/004-instrument-open.png": {
+        "bytes": 2677,
+        "sha256": "93e72549677d8151884510eb1c794a8fffc78ac54239c7218a388ee292fcde78"
+      },
+      "hidden-game-gallery/005-instrument-result.png": {
+        "bytes": 11875,
+        "sha256": "90fba8eb288a6fc0e1fda2b9d88d4add252514b5dd1d993495daa220915dadcc"
+      },
+      "hidden-game-gallery/006-instrument-approach.png": {
+        "bytes": 11994,
+        "sha256": "25b1bf77ba8cd4dcf6898a66e00fd4303cb1fefdd13858cbf4ca29bdcf7aefbb"
+      },
+      "hidden-game-gallery/007-instrument-open.png": {
+        "bytes": 2694,
+        "sha256": "bdabcb4572d4db04a5afd342ac5e4460c754eae2d6a262d2385b68d30e3a012a"
+      },
+      "hidden-game-gallery/008-instrument-choice.png": {
+        "bytes": 2961,
+        "sha256": "f15d8cb67047dbc775744dcc5b7ef385e88e9e3492cbef71b2f24698de950b79"
+      },
+      "hidden-game-gallery/009-instrument-choice.png": {
+        "bytes": 2834,
+        "sha256": "0382fd6371511264780d8466d9677fcdcade70c27b89411749b9c6c61d840626"
+      },
+      "hidden-game-gallery/010-instrument-result.png": {
+        "bytes": 11979,
+        "sha256": "b3d190f405bb8cc5ff2b9ec65359c9e07f741ba6ac00dc360b40672d9bed546f"
+      },
+      "hidden-game-gallery/011-restored-save.png": {
+        "bytes": 12096,
+        "sha256": "ad2be2e69225dc3e8a15fdbc27a3bf2898f6c7b6be90d86fe7a441cd0685ea88"
+      },
+      "hidden-game-gallery/012-reach-entry.png": {
+        "bytes": 8958,
+        "sha256": "c6098c3c2fd5cc469b720c1ec44394babb74f62eab26dd6d86516c369a2e1560"
+      },
+      "hidden-game-gallery/013-instrument-approach.png": {
+        "bytes": 8486,
+        "sha256": "2fb273abf0468b9e42280e697684956610742bcf89acba1bc2a798a83a094797"
+      },
+      "hidden-game-gallery/014-instrument-open.png": {
+        "bytes": 2654,
+        "sha256": "b9890b888d348e767428cea6c2dc72255b7be8b735e518b90f654ae710ab3e1e"
+      },
+      "hidden-game-gallery/015-instrument-choice.png": {
+        "bytes": 2671,
+        "sha256": "5a3ee39b36117f659ad19538e86a1a9d8bbd3d69efb4d76bf10323aaa3e96914"
+      },
+      "hidden-game-gallery/016-instrument-result.png": {
+        "bytes": 8517,
+        "sha256": "a8dedd6f65ffeb2a927ec859221e3004c0bd9c4ebc29057cb673adbae3fea840"
+      },
+      "hidden-game-gallery/017-instrument-approach.png": {
+        "bytes": 9632,
+        "sha256": "df1d2f827b1b5c428ad5d7e886d057d8695dabf159cebda994c44e0d6b095180"
+      },
+      "hidden-game-gallery/018-instrument-open.png": {
+        "bytes": 2628,
+        "sha256": "49bd9ffa7c6dab08a928c2115ce8272405b5f8da253745042d22b807e8fff0cc"
+      },
+      "hidden-game-gallery/019-instrument-choice.png": {
+        "bytes": 2658,
+        "sha256": "b69cbd039170e6b618ca46e0863e9effbb7c3f916ce3c4a82d2a9355c343471b"
+      },
+      "hidden-game-gallery/020-instrument-result.png": {
+        "bytes": 9703,
+        "sha256": "ebe38cf6824a5351fc09dd34d9d3caa5e694e50a7dff898dc049a47895c9880e"
+      },
+      "hidden-game-gallery/021-instrument-approach.png": {
+        "bytes": 8813,
+        "sha256": "ae19429d2bbf1935b35cfbb4c3ab06b0570af187e9f84b2f320a1aa71541cef3"
+      },
+      "hidden-game-gallery/022-instrument-open.png": {
+        "bytes": 2802,
+        "sha256": "aedf74078d981d7a4949a3660be6706ffddf0a712486b62a48b3a239d6f904aa"
+      },
+      "hidden-game-gallery/023-instrument-choice.png": {
+        "bytes": 3016,
+        "sha256": "2569d63ffe79718a4e6e62cc2484625e99ef50617852af1bf5d0d726edba8e04"
+      },
+      "hidden-game-gallery/024-instrument-choice.png": {
+        "bytes": 3014,
+        "sha256": "bef8b17e5bc8cc0437aa2439028eb6450707376150d01b1107f5b478d002cb13"
+      },
+      "hidden-game-gallery/025-instrument-result.png": {
+        "bytes": 8832,
+        "sha256": "c900da3b6006628f9871f286197373f0a1b3f9979418c2ca2cf65e3f50129981"
+      },
+      "hidden-game-gallery/026-restored-save.png": {
+        "bytes": 8966,
+        "sha256": "0f6c180d73531c2b1477874610d0096dbbb37f45263c186b9c312b99379588dd"
+      },
+      "hidden-game-gallery/027-instrument-approach.png": {
+        "bytes": 9575,
+        "sha256": "114d7911559fbe9257ce6e37d4fd0dd3ff662f37926e6c5c7ce4ac64698c646a"
+      },
+      "hidden-game-gallery/028-instrument-open.png": {
+        "bytes": 2617,
+        "sha256": "41e97ce0add31dca25b78ae6345019c548170e99d1c3a013dfb75c67014828af"
+      },
+      "hidden-game-gallery/029-instrument-choice.png": {
+        "bytes": 2628,
+        "sha256": "7dccc95a1739e7143da119ce4830c0ba01273b8e6dba1a713dfcf5c9d49c29d1"
+      },
+      "hidden-game-gallery/030-instrument-result.png": {
+        "bytes": 9575,
+        "sha256": "114d7911559fbe9257ce6e37d4fd0dd3ff662f37926e6c5c7ce4ac64698c646a"
+      },
+      "hidden-game-gallery/031-instrument-approach.png": {
+        "bytes": 8596,
+        "sha256": "bd9e23d2f2f081a86af78803a3cdad876145caf7ed93b357431970c1deb95bec"
+      },
+      "hidden-game-gallery/032-instrument-open.png": {
+        "bytes": 2653,
+        "sha256": "3ca2581e270f1ec21c894c535af5c3cd79bcdff5a6b30b86a85135a90631d1c0"
+      },
+      "hidden-game-gallery/033-instrument-choice.png": {
+        "bytes": 2676,
+        "sha256": "cae1d952b3232327d9b510b7eadcb0c107faa61bc74c4ceef55756cc51ef8319"
+      },
+      "hidden-game-gallery/034-instrument-result.png": {
+        "bytes": 8280,
+        "sha256": "3e3d947bcaa7ec96c7ba19d7e12d5eabc9efbefeba68ba502ce769cc019405db"
+      },
+      "hidden-game-gallery/035-instrument-approach.png": {
+        "bytes": 8699,
+        "sha256": "1b9bb2bb1ec30e44a1200c8549018955506866bfadc18b9bef4445f5484e59fe"
+      },
+      "hidden-game-gallery/036-instrument-open.png": {
+        "bytes": 2791,
+        "sha256": "c1b15ed6bc77d805bc63e8215af3c660a3de511bbbb98cc6084b91575e0265d2"
+      },
+      "hidden-game-gallery/037-instrument-choice.png": {
+        "bytes": 3030,
+        "sha256": "a0cb514e7cda8008452b481dd0d01765029c3d9764ebd74726671e019404bda7"
+      },
+      "hidden-game-gallery/038-instrument-result.png": {
+        "bytes": 8746,
+        "sha256": "a9a0ba64071b233653432c2be825eb992dde7e1e4a71e97decbcb01fe39ce3ec"
+      },
+      "hidden-game-gallery/039-instrument-approach.png": {
+        "bytes": 8192,
+        "sha256": "d8a15de21ceb87a3d3003902332f4911d168ec4290962004b952e834d86fb445"
+      },
+      "hidden-game-gallery/040-instrument-open.png": {
+        "bytes": 2680,
+        "sha256": "df00382012e12f821b05d768483e3aa6fa4217347795e09b1e3dc2b8eb52a4de"
+      },
+      "hidden-game-gallery/041-instrument-choice.png": {
+        "bytes": 2653,
+        "sha256": "3ca2581e270f1ec21c894c535af5c3cd79bcdff5a6b30b86a85135a90631d1c0"
+      },
+      "hidden-game-gallery/042-instrument-result.png": {
+        "bytes": 8427,
+        "sha256": "bae6391fae664a0a54b2f803e5a5742cb4db20a551eed40a06cf486840155fc5"
+      },
+      "hidden-game-gallery/043-instrument-approach.png": {
+        "bytes": 8427,
+        "sha256": "bae6391fae664a0a54b2f803e5a5742cb4db20a551eed40a06cf486840155fc5"
+      },
+      "hidden-game-gallery/044-instrument-open.png": {
+        "bytes": 2653,
+        "sha256": "3ca2581e270f1ec21c894c535af5c3cd79bcdff5a6b30b86a85135a90631d1c0"
+      },
+      "hidden-game-gallery/045-instrument-choice.png": {
+        "bytes": 2676,
+        "sha256": "cae1d952b3232327d9b510b7eadcb0c107faa61bc74c4ceef55756cc51ef8319"
+      },
+      "hidden-game-gallery/046-instrument-result.png": {
+        "bytes": 8192,
+        "sha256": "d8a15de21ceb87a3d3003902332f4911d168ec4290962004b952e834d86fb445"
+      },
+      "hidden-game-gallery/047-restored-save.png": {
+        "bytes": 8644,
+        "sha256": "8c777fd4e1dfcd9e90c92d70ab804fa2415d6084d7d3ad2d7da322963785aa2d"
+      },
+      "hidden-game-gallery/048-reach-entry.png": {
+        "bytes": 11354,
+        "sha256": "5155f4a608f5b92010f5138c95cc96c6d39c41587ba6630c5e141c2a3f8c0706"
+      },
+      "hidden-game-gallery/049-instrument-approach.png": {
+        "bytes": 12487,
+        "sha256": "b68c80b2623eab8145a2a23a243e9e5f21cf9a0bb99d5769b521d9240edfbbb3"
+      },
+      "hidden-game-gallery/050-instrument-open.png": {
+        "bytes": 2708,
+        "sha256": "a18cd13ff4c2385c3421b8ea94ca25462102da65ef91b42a2974222f71610b73"
+      },
+      "hidden-game-gallery/051-instrument-result.png": {
+        "bytes": 12487,
+        "sha256": "b68c80b2623eab8145a2a23a243e9e5f21cf9a0bb99d5769b521d9240edfbbb3"
+      },
+      "hidden-game-gallery/052-instrument-approach.png": {
+        "bytes": 12565,
+        "sha256": "17694f2cf83e83c4b7181cbac5eda7beb200e658adcece7cab7a94fafcacaf7f"
+      },
+      "hidden-game-gallery/053-instrument-open.png": {
+        "bytes": 2689,
+        "sha256": "b46fbc0337bd562021892179fbac59e97bcd39b2937f42e18302756f162c53b8"
+      },
+      "hidden-game-gallery/054-instrument-choice.png": {
+        "bytes": 2885,
+        "sha256": "6b4c357cc102dc13ddd12817ef0d1461c47cef711d47575d71cda04be304d12d"
+      },
+      "hidden-game-gallery/055-instrument-choice.png": {
+        "bytes": 2743,
+        "sha256": "44c1981548c8a8b0f91202116645f681dbdb96e326fd59e7cc884ba09263c99a"
+      },
+      "hidden-game-gallery/056-instrument-result.png": {
+        "bytes": 12617,
+        "sha256": "11dbc3766e126abd752c611bfac91071c807c7ee4ea86291fc2c6872f89bc7a0"
+      },
+      "hidden-game-gallery/057-restored-save.png": {
+        "bytes": 12465,
+        "sha256": "dba66c3d482b59528e26033440d89133f61987ba66e9711685bb9c7a9a700944"
+      },
+      "hidden-game-gallery/058-instrument-approach.png": {
+        "bytes": 12465,
+        "sha256": "dba66c3d482b59528e26033440d89133f61987ba66e9711685bb9c7a9a700944"
+      },
+      "hidden-game-gallery/059-instrument-open.png": {
+        "bytes": 2743,
+        "sha256": "44c1981548c8a8b0f91202116645f681dbdb96e326fd59e7cc884ba09263c99a"
+      },
+      "hidden-game-gallery/060-instrument-choice.png": {
+        "bytes": 2885,
+        "sha256": "6b4c357cc102dc13ddd12817ef0d1461c47cef711d47575d71cda04be304d12d"
+      },
+      "hidden-game-gallery/061-instrument-result.png": {
+        "bytes": 12521,
+        "sha256": "a84eb1e5c77155e12cec5f8b26433f0ca30811053c5fca7e38d3312585d6991a"
+      },
+      "hidden-game-gallery/062-restored-save.png": {
+        "bytes": 12190,
+        "sha256": "8e4ebbcaf88f4af0d53cc1b7be805b218a3f066f092775600983be8538e6f74b"
+      },
+      "hidden-game-gallery/063-reach-entry.png": {
+        "bytes": 9116,
+        "sha256": "634407365f0f11b8e7ce313f2b7851a5855e0bd47411069ae0b4aefaa8d57269"
+      },
+      "hidden-game-gallery/064-instrument-approach.png": {
+        "bytes": 9970,
+        "sha256": "e2559c9ecbffa36c5c4dbba23fda629091d5862985a5f4156913b85dac302855"
+      },
+      "hidden-game-gallery/065-instrument-open.png": {
+        "bytes": 2704,
+        "sha256": "764863158e2f9b13fe35ebac49a106b809640fe31d1b281e4cc730643b323d38"
+      },
+      "hidden-game-gallery/066-instrument-result.png": {
+        "bytes": 9970,
+        "sha256": "e2559c9ecbffa36c5c4dbba23fda629091d5862985a5f4156913b85dac302855"
+      },
+      "hidden-game-gallery/067-instrument-approach.png": {
+        "bytes": 10025,
+        "sha256": "16f0604b8e463ad706b4041d1aac7fe8e4bae2cb80d9c4667b711c608f54bf9a"
+      },
+      "hidden-game-gallery/068-instrument-open.png": {
+        "bytes": 2719,
+        "sha256": "47158666859443c038825cf3bc1c49acfb08b6b77a3c2c1ccff11885b9be862d"
+      },
+      "hidden-game-gallery/069-instrument-choice.png": {
+        "bytes": 2987,
+        "sha256": "65105fde74a310283a6f4976f032a4cd40454390961a9dcfa8ddf2de16177d0b"
+      },
+      "hidden-game-gallery/070-instrument-choice.png": {
+        "bytes": 2857,
+        "sha256": "cf50b61258cfc0641a7e6e9d70174b76de7aa6eabd235159694c3cad93418f0b"
+      },
+      "hidden-game-gallery/071-instrument-result.png": {
+        "bytes": 10009,
+        "sha256": "8431a0c107371aa8b810f4d65fa99c8ecb4a84eea7b838e8be6778c3002cd117"
+      },
+      "hidden-game-gallery/072-restored-save.png": {
+        "bytes": 8902,
+        "sha256": "2d66236f6b961a441810a1b08c13515342275a51bc7720a99a0a0c14af99782a"
+      },
+      "hidden-game-gallery/073-far-lanterns-ending.png": {
+        "bytes": 4285,
+        "sha256": "f4e8b16650dee54f05a9c2a65a5e0e82f2d482386b7c622bff162a9df38dc8c6"
+      },
+      "hidden-game-gallery/074-restored-save.png": {
+        "bytes": 11162,
+        "sha256": "0e1d01fc419fd6736fe3605e3743aaf75f46c1e095f8889e92c86f05380ee7f5"
+      },
+      "hidden-game-gallery/075-instrument-approach.png": {
+        "bytes": 7429,
+        "sha256": "2bebbc8ab2117beb7255d0897bb1e273d654e5c1a1fff0ee90b5749d1578a849"
+      },
+      "hidden-game-gallery/076-instrument-open.png": {
+        "bytes": 2630,
+        "sha256": "50eeb1d164f166a4e0a45521cf0ffd30ace044263e7e7aba5f8f01e7c524a7ff"
+      },
+      "hidden-game-gallery/077-instrument-result.png": {
+        "bytes": 7429,
+        "sha256": "2bebbc8ab2117beb7255d0897bb1e273d654e5c1a1fff0ee90b5749d1578a849"
+      },
+      "hidden-game-gallery/078-hidden-expedition-begins.png": {
+        "bytes": 10943,
+        "sha256": "8e3e2de782039343f08a0927a3ca8cefdfd3a83bf9d19dcf12bad6f09d09af63"
+      },
+      "hidden-game-gallery/079-hidden-local-map.png": {
+        "bytes": 2620,
+        "sha256": "46f19b105adbb5c59f6737ad34cea78c7a6d009875635fa8f8983fe52828d590"
+      },
+      "hidden-game-gallery/080-hidden-site-approach.png": {
+        "bytes": 8104,
+        "sha256": "62c982cde435dfbb4012c251062815544ac5f7f41a4f5b80df99d48285c533a1"
+      },
+      "hidden-game-gallery/081-hidden-record.png": {
+        "bytes": 4133,
+        "sha256": "0e1b2ec6bc0f018cb39e369ea233d4757668412789a9f72b19f62e842a32ca30"
+      },
+      "hidden-game-gallery/082-hidden-site-approach.png": {
+        "bytes": 9229,
+        "sha256": "1e4e131ea00a5911434773f499acdab8a4dc0cd999e2766ca685b06f35f73aa9"
+      },
+      "hidden-game-gallery/083-hidden-mechanism.png": {
+        "bytes": 2719,
+        "sha256": "cb19ace2ca92fcb6f401bc78f38ef8cbc64747bdc5a1989ae0b2f20e09081c90"
+      },
+      "hidden-game-gallery/084-instrument-choice.png": {
+        "bytes": 2753,
+        "sha256": "444cdfd306a44f717ed9b6f19f664106a02109804782604c1cbce26e924a2304"
+      },
+      "hidden-game-gallery/085-instrument-result.png": {
+        "bytes": 9230,
+        "sha256": "701a6f64f8a32de2e91af977bed01362c37628d4bca4cd21f5b7af322efbc762"
+      },
+      "hidden-game-gallery/086-restored-save.png": {
+        "bytes": 9261,
+        "sha256": "51b902be6c6c694b951720f3316aac904137dcc40d3465ff2a8dddd41203ebba"
+      },
+      "hidden-game-gallery/087-hidden-site-approach.png": {
+        "bytes": 9261,
+        "sha256": "51b902be6c6c694b951720f3316aac904137dcc40d3465ff2a8dddd41203ebba"
+      },
+      "hidden-game-gallery/088-hidden-mechanism.png": {
+        "bytes": 2719,
+        "sha256": "cb19ace2ca92fcb6f401bc78f38ef8cbc64747bdc5a1989ae0b2f20e09081c90"
+      },
+      "hidden-game-gallery/089-instrument-choice.png": {
+        "bytes": 2960,
+        "sha256": "9efad130be0f9293b21739140fd14782ec45abba9f290bd3bacad6e4131267ae"
+      },
+      "hidden-game-gallery/090-instrument-result.png": {
+        "bytes": 9252,
+        "sha256": "b0bbf0d8512aec8c219f5e97b274cc28e32a2d54d3347c61f9fc24e43d07d04d"
+      },
+      "hidden-game-gallery/091-hidden-site-approach.png": {
+        "bytes": 9579,
+        "sha256": "32948ecb3a02560e5805e322717ec92325f4b2a470e6af82166608189889ce70"
+      },
+      "hidden-game-gallery/092-hidden-record.png": {
+        "bytes": 3928,
+        "sha256": "aee8ffa6e990334b1a8fb06dd2eb4129fa7ea9d7eb1567afa421b90b5f3942be"
+      },
+      "hidden-game-gallery/093-hidden-site-approach.png": {
+        "bytes": 6057,
+        "sha256": "6811a96af23a1437384c03202a3dcbd803a15b90bae2e0b5690b6b1446ae68ca"
+      },
+      "hidden-game-gallery/094-hidden-record.png": {
+        "bytes": 3033,
+        "sha256": "0b26f3c3953428a9cad603cafff1379de8c67eddfaec350d1d9715c6c700fa5e"
+      },
+      "hidden-game-gallery/095-hidden-site-approach.png": {
+        "bytes": 5732,
+        "sha256": "267c1f0c85ac431821c926458dbe1fda2eded6912744a9642aa346d67fd2553e"
+      },
+      "hidden-game-gallery/096-hidden-record.png": {
+        "bytes": 2915,
+        "sha256": "8d2d9a592eeb45ca26e67c6d0f2c6508631b78791e72b2af5bb6240f02c40ec9"
+      },
+      "hidden-game-gallery/097-hidden-reach-entry.png": {
+        "bytes": 9150,
+        "sha256": "4fee3c1d4e514a704594717662a9be29b7b3230a5c34dc951b36b4f5641b30b5"
+      },
+      "hidden-game-gallery/098-hidden-site-approach.png": {
+        "bytes": 8974,
+        "sha256": "9c22de3585efbd93d31e6e199bee9fc471fdd0c952ac2c1380dce4de214af1e7"
+      },
+      "hidden-game-gallery/099-hidden-mechanism.png": {
+        "bytes": 2642,
+        "sha256": "ab62c95628546c29307b4f00f73e52cf692bf9a0df52583e43b600f0e7e46684"
+      },
+      "hidden-game-gallery/100-instrument-choice.png": {
+        "bytes": 2621,
+        "sha256": "a2e9b58ab7b34a15e784f66515f3b7d607cd77ea6620856dded53be7a94dac8e"
+      },
+      "hidden-game-gallery/101-instrument-result.png": {
+        "bytes": 9091,
+        "sha256": "2cdb933117e6682e5385822f362f3b15484dd8535c68eaa2fb0849323dd62555"
+      },
+      "hidden-game-gallery/102-hidden-site-approach.png": {
+        "bytes": 9185,
+        "sha256": "f8322a49b5f07291a449c45faafde7adce92272a24ea1c744eff01dabe5acde4"
+      },
+      "hidden-game-gallery/103-hidden-record.png": {
+        "bytes": 3912,
+        "sha256": "6c8cead2f6260ddd815cced012bab07a2d23e75fb07e6a11141b283bfbcf43a7"
+      },
+      "hidden-game-gallery/104-hidden-site-approach.png": {
+        "bytes": 8439,
+        "sha256": "0adfef3afb88c76572dfb523d6adeb6d4096ee95aad75946994bb57baf7d1efc"
+      },
+      "hidden-game-gallery/105-hidden-mechanism.png": {
+        "bytes": 2821,
+        "sha256": "295514781a34e37573d78f83042364e02b1e7aeed0bb1fb400ff882c2042a6c6"
+      },
+      "hidden-game-gallery/106-instrument-choice.png": {
+        "bytes": 2974,
+        "sha256": "bdaa51b2a3959ca2af5fe6cb0f5f17ad2251b01b3c119101301a61a1d288c3a5"
+      },
+      "hidden-game-gallery/107-instrument-result.png": {
+        "bytes": 8439,
+        "sha256": "5598a9b5af3775d39df21818729e069758e18085d0bcfadcf2fe0f1353531c8c"
+      },
+      "hidden-game-gallery/108-restored-save.png": {
+        "bytes": 8382,
+        "sha256": "e862a489d95e9121627726d36bcce813e2fa73fa7ae54a661e06bd8f38a623e0"
+      },
+      "hidden-game-gallery/109-hidden-reach-entry.png": {
+        "bytes": 8606,
+        "sha256": "005e4bb1c736478c6744ccd183fdcfef17311e8dee6092b0dedf6088c64655ba"
+      },
+      "hidden-game-gallery/110-hidden-site-approach.png": {
+        "bytes": 8315,
+        "sha256": "60ce6cad5cf4f6530a0b8e8f2afb73f4ecab7dfd4b51f3b674cc03063e505af9"
+      },
+      "hidden-game-gallery/111-hidden-mechanism.png": {
+        "bytes": 2620,
+        "sha256": "777eb221a29e5d5f78b7bd7c3e1a998be66d6d84e45b58d3f1565ddd9a4c8212"
+      },
+      "hidden-game-gallery/112-instrument-choice.png": {
+        "bytes": 2626,
+        "sha256": "d0c3fdcfecb45a89318a8ed15ba79683fa000f406a4159f00e5c921370477bdb"
+      },
+      "hidden-game-gallery/113-instrument-result.png": {
+        "bytes": 8624,
+        "sha256": "4fc3995bc3ef4243bb5c6fddac5163c08db73a931b6a880872c4493596843298"
+      },
+      "hidden-game-gallery/114-restored-save.png": {
+        "bytes": 8332,
+        "sha256": "8efdab8cd8584d9ffc7e29a1f58dba64e71fbae44d2d2a52d2981a8ffbdba7a8"
+      },
+      "hidden-game-gallery/115-opened-delta-shortcut.png": {
+        "bytes": 8332,
+        "sha256": "8efdab8cd8584d9ffc7e29a1f58dba64e71fbae44d2d2a52d2981a8ffbdba7a8"
+      },
+      "hidden-game-gallery/116-hidden-site-approach.png": {
+        "bytes": 8472,
+        "sha256": "7387ce854034d7b641fe04ef85bdba575d519423dd2678d0f0889bf27e493fa0"
+      },
+      "hidden-game-gallery/117-hidden-mechanism.png": {
+        "bytes": 2824,
+        "sha256": "c11d28be7632c28c9982b546b9fc94e4ba80f92bb02a6b19e2a77a072b76ac17"
+      },
+      "hidden-game-gallery/118-instrument-choice.png": {
+        "bytes": 3035,
+        "sha256": "cee054b73fbca98a7bea9459f427ff7252cc08507e7613e82ec2066c5d667d18"
+      },
+      "hidden-game-gallery/119-instrument-result.png": {
+        "bytes": 8496,
+        "sha256": "e53f03007042f2d2a22f2d085e16c1509289ba238dc2548f45c79ff1893c4ce2"
+      },
+      "hidden-game-gallery/120-hidden-reach-entry.png": {
+        "bytes": 8793,
+        "sha256": "609a70f23e9f2162fdbeae808c1e5c51a1fc163b7a107680074f540adfcd78bd"
+      },
+      "hidden-game-gallery/121-hidden-site-approach.png": {
+        "bytes": 8529,
+        "sha256": "d2c8c18b6cdc3fb5ddafae837af927d91ef64bfcbbcdbc2ff3dd903bf2fd40fd"
+      },
+      "hidden-game-gallery/122-hidden-mechanism.png": {
+        "bytes": 2670,
+        "sha256": "f8e80ea319fe984a730a5e6d399befd83a0b9a765d9c85a6c0530dfc06b82774"
+      },
+      "hidden-game-gallery/123-instrument-choice.png": {
+        "bytes": 2670,
+        "sha256": "f8e80ea319fe984a730a5e6d399befd83a0b9a765d9c85a6c0530dfc06b82774"
+      },
+      "hidden-game-gallery/124-instrument-result.png": {
+        "bytes": 8436,
+        "sha256": "e40c35df40845fe02235df6605dad3339c9ead606bc18b02bd4f000d4174a41c"
+      },
+      "hidden-game-gallery/125-hidden-site-approach.png": {
+        "bytes": 7535,
+        "sha256": "3a1252f49243761a24c15ef295221ffd11270bef2a3ff2fd51e6acef83d4263e"
+      },
+      "hidden-game-gallery/126-hidden-record.png": {
+        "bytes": 3313,
+        "sha256": "4bd1e8a4a43d914b00983bca220ca49cb088b30329ac57fbe80cae2c3815a3dc"
+      },
+      "hidden-game-gallery/127-hidden-site-approach.png": {
+        "bytes": 6395,
+        "sha256": "8761bba6cc785572512eac947e478c9dc2d683ff18fc88a18715c292a42e7851"
+      },
+      "hidden-game-gallery/128-hidden-record.png": {
+        "bytes": 3591,
+        "sha256": "25d80669713950eabad9256a9a8fefbc8b8c5e55a3a84db79e10eecf7937d522"
+      },
+      "hidden-game-gallery/129-restored-save.png": {
+        "bytes": 6435,
+        "sha256": "5e59b4557fc2152acde2779787d9b3604837a26ee5818db5a75a8a7a2a06e4b7"
+      },
+      "hidden-game-gallery/130-hidden-reach-entry.png": {
+        "bytes": 8833,
+        "sha256": "76e1448e0501a2b9459c9ad7b5afbba443b0763cedecad9fb7141f3155ab33b5"
+      },
+      "hidden-game-gallery/131-hidden-site-approach.png": {
+        "bytes": 6215,
+        "sha256": "a305490d55b6392d28b1cdf8b2851ff62de3db7d2ca79e4cc71665b2306612ca"
+      },
+      "hidden-game-gallery/132-hidden-mechanism.png": {
+        "bytes": 2630,
+        "sha256": "30c2def8229625b6a3b672db4bda4a69caa367640556280bd903a6911c56aac4"
+      },
+      "hidden-game-gallery/133-instrument-choice.png": {
+        "bytes": 2583,
+        "sha256": "177099c65baa6c7ca3eb09c0fb247c500babdb5795cc869cec178246944285a7"
+      },
+      "hidden-game-gallery/134-instrument-result.png": {
+        "bytes": 6218,
+        "sha256": "7ceb965dc823539aa891465000cb11c642dc7727cc278fe2ae92f9cbbc5bd093"
+      },
+      "hidden-game-gallery/135-cross-yard-link.png": {
+        "bytes": 8771,
+        "sha256": "1ace776379cec1d1ddf8370f8b8a127bb6ff02ebe9cea78840def041faf08c25"
+      },
+      "hidden-game-gallery/136-hidden-site-approach.png": {
+        "bytes": 7705,
+        "sha256": "c989b22b7f56aa93066edcd3390190a4d643a4787bcee0bc53d347a9175ebecb"
+      },
+      "hidden-game-gallery/137-hidden-mechanism.png": {
+        "bytes": 2488,
+        "sha256": "dcb9a64fbc824296b323b2ec35b03d619418fcd2efd8c8aa823989479ac8db45"
+      },
+      "hidden-game-gallery/138-instrument-choice.png": {
+        "bytes": 2496,
+        "sha256": "79564445666974f75194c81068dda6c6b64ddea18628444b8326dbc63b334bb6"
+      },
+      "hidden-game-gallery/139-instrument-result.png": {
+        "bytes": 7705,
+        "sha256": "d0727b4e341745d88d2b3f1fe95b1e11713f2be82d002ec94e9d88fadbe653ff"
+      },
+      "hidden-game-gallery/140-hidden-site-approach.png": {
+        "bytes": 9602,
+        "sha256": "d75445721b6aad70dd362daf44211e9410c4a109cd1d2a699d2acebb2afd4792"
+      },
+      "hidden-game-gallery/141-hidden-mechanism.png": {
+        "bytes": 2712,
+        "sha256": "921e5d45be0c610f20e14f8d72c679cfd83bd6da82092f43ac298f03f93a1d23"
+      },
+      "hidden-game-gallery/142-instrument-choice.png": {
+        "bytes": 2712,
+        "sha256": "921e5d45be0c610f20e14f8d72c679cfd83bd6da82092f43ac298f03f93a1d23"
+      },
+      "hidden-game-gallery/143-instrument-result.png": {
+        "bytes": 9598,
+        "sha256": "af3a3bd29ef222231415cba5040c6fc3fa97655ec1b36adf2009d348fa04207e"
+      },
+      "hidden-game-gallery/144-restored-save.png": {
+        "bytes": 9483,
+        "sha256": "ed644e602c107bde0f9b263ed1217074e398a6b31d4d939b245d9468b1226d54"
+      },
+      "hidden-game-gallery/145-hidden-site-approach.png": {
+        "bytes": 7896,
+        "sha256": "25828d86600164592b2339dc5eea28b344287d8764b3a2afd6d872c9218c96df"
+      },
+      "hidden-game-gallery/146-hidden-mechanism.png": {
+        "bytes": 2488,
+        "sha256": "dcb9a64fbc824296b323b2ec35b03d619418fcd2efd8c8aa823989479ac8db45"
+      },
+      "hidden-game-gallery/147-instrument-choice.png": {
+        "bytes": 2462,
+        "sha256": "2301d50e4a51ac567e434f8d32767fdb18a33a2262163bbcc32aa13d1c3012c8"
+      },
+      "hidden-game-gallery/148-instrument-result.png": {
+        "bytes": 7945,
+        "sha256": "6a34e14cd8c53127963eaf69b92f1e25067ea1915feecc7f54a40402976132a6"
+      },
+      "hidden-game-gallery/149-hidden-site-approach.png": {
+        "bytes": 9565,
+        "sha256": "1474f8da0dba2cbdd82074122305b168f22f88704ed1251314807371cf985dbd"
+      },
+      "hidden-game-gallery/150-hidden-mechanism.png": {
+        "bytes": 2679,
+        "sha256": "5cb86f1b4030d92eb2cd9972c4c47298f370858f5c1c9d19bdeb4e3b0f0bb7f5"
+      },
+      "hidden-game-gallery/151-instrument-choice.png": {
+        "bytes": 2939,
+        "sha256": "8d517ffe1c19ab85c8b9a73accb58e8936c513c75664c25cdfe966037efac202"
+      },
+      "hidden-game-gallery/152-instrument-result.png": {
+        "bytes": 9716,
+        "sha256": "c8acc32831daff2d9aa90660e4bc84b7fc9607b87db95d3fa178bd4049c04e8e"
+      },
+      "hidden-game-gallery/153-hidden-site-approach.png": {
+        "bytes": 7715,
+        "sha256": "e95ec09170b26b893d36ec08906548b25ab3fb01729bd41ead373c843574fc60"
+      },
+      "hidden-game-gallery/154-hidden-record.png": {
+        "bytes": 3966,
+        "sha256": "ad8fd23486ffe1ff0a74c12c7636aeef867b628c8e49e82fc6fa861e86f017bb"
+      },
+      "hidden-game-gallery/155-hidden-site-approach.png": {
+        "bytes": 3449,
+        "sha256": "7ee6dcfb72f6d08c9dea849e3d03487f0bd3ae4a342209797f6672ce391b2140"
+      },
+      "hidden-game-gallery/156-hidden-record.png": {
+        "bytes": 3000,
+        "sha256": "a4c9ba3dd0dbe38e4e8ae3d24c24dac58eedbe7cbd3e1c8e9952201d952392b5"
+      },
+      "hidden-game-gallery/157-hidden-site-approach.png": {
+        "bytes": 3628,
+        "sha256": "7155250fbcaed4904bf9c51854754b4caa283813ed28dda6602ce41283472fe6"
+      },
+      "hidden-game-gallery/158-hidden-record.png": {
+        "bytes": 3421,
+        "sha256": "a3f23f14f5843fa1d52f10dbf5c9c8d7848ce2cda8e3ccdf82113c1b10284a5e"
+      },
+      "hidden-game-gallery/159-restored-save.png": {
+        "bytes": 3669,
+        "sha256": "01d29d55b3172fc79361eea520dff9168ba2c1021ca172a382f3fedc42cbb322"
+      },
+      "hidden-game-gallery/160-hidden-reach-entry.png": {
+        "bytes": 9927,
+        "sha256": "6042b302df10d35a23c284b6762e9bf3783d039f7b073b256ef3cfa7b9215158"
+      },
+      "hidden-game-gallery/161-hidden-site-approach.png": {
+        "bytes": 11302,
+        "sha256": "51b9b6dad33bc18ff4f8f871ce199ef96c8bdf1c0eb47b8f446f3099588d489b"
+      },
+      "hidden-game-gallery/162-hidden-record.png": {
+        "bytes": 4647,
+        "sha256": "16fff1c3aeed26c8d0aa1a77befcdaeef629bb3d61334b5b6f14323a1f9cb2df"
+      },
+      "hidden-game-gallery/163-hidden-site-approach.png": {
+        "bytes": 12518,
+        "sha256": "1dbd35b98e161b9f7745b6a2ef8176f0455b99f7652d2557e010252ffb12d2f9"
+      },
+      "hidden-game-gallery/164-hidden-mechanism.png": {
+        "bytes": 2658,
+        "sha256": "12f044b10488e6eb21edad2557b6103c592fd6ae11e971148813a633466cfe00"
+      },
+      "hidden-game-gallery/165-instrument-choice.png": {
+        "bytes": 2781,
+        "sha256": "e7c4dced484e173d73e1ddf1ac2e5dfdacd3f3e8178ef7347813604001eb799c"
+      },
+      "hidden-game-gallery/166-instrument-choice.png": {
+        "bytes": 2783,
+        "sha256": "3d8482ef1ae8a91b817bb51abbde0db597aa735b503e751cdfbc09a9c09d4c5c"
+      },
+      "hidden-game-gallery/167-instrument-choice.png": {
+        "bytes": 2810,
+        "sha256": "62884af1f60c8ef0db9acc7f6ab1d4b00acf1981c24562abd3e75350bb14dfe5"
+      },
+      "hidden-game-gallery/168-instrument-result.png": {
+        "bytes": 12606,
+        "sha256": "111ee285d962a17eb62b8dfd210a2192cf8a131bae856d42874865db205b22ac"
+      },
+      "hidden-game-gallery/169-restored-save.png": {
+        "bytes": 8986,
+        "sha256": "54db8a1849d4f882e5094d7e8bf2d4b9d440b973182271c9fbf67705a7b7af52"
+      },
+      "hidden-game-gallery/170-the-last-crossing.png": {
+        "bytes": 8986,
+        "sha256": "54db8a1849d4f882e5094d7e8bf2d4b9d440b973182271c9fbf67705a7b7af52"
+      },
+      "hidden-game-gallery/171-hidden-site-approach.png": {
+        "bytes": 8346,
+        "sha256": "d19ead9f102aad2678b0ee8525c61ad2258c0350a108800a7e248d762c983602"
+      },
+      "hidden-game-gallery/172-hidden-ending.png": {
+        "bytes": 4040,
+        "sha256": "5c8fbffe4cec96702d5ca3cffa7ea89d4b03a105deba842526837d6f0bc19a2a"
+      },
+      "hidden-game-gallery/173-hidden-site-approach.png": {
+        "bytes": 11769,
+        "sha256": "f562622e258aadb828f39a4e70d25e67f1071d41750743e9b33c299a315be53e"
+      },
+      "hidden-game-gallery/174-hidden-record.png": {
+        "bytes": 4746,
+        "sha256": "ee958a372020c879ee35c126129eb78911b783c50a5dee768c151857caf0d6f0"
+      },
+      "hidden-game-gallery/175-hidden-site-approach.png": {
+        "bytes": 10380,
+        "sha256": "aa405d4987f0803b88af7304332d202b9170e795624ae9d055622c09f2bfe1ad"
+      },
+      "hidden-game-gallery/176-hidden-record.png": {
+        "bytes": 4314,
+        "sha256": "f474e673eec821afc281b8e2cbf71dbe6e544124c51b37f75939998ccda1b4c3"
+      },
+      "hidden-game-gallery/177-restored-save.png": {
+        "bytes": 10306,
+        "sha256": "c22241445b6d4a990d09200a6d3078aa0f77d377f8862e96182e667569a07740"
+      },
+      "hidden-game-gallery/178-hidden-reach-entry.png": {
+        "bytes": 7312,
+        "sha256": "24398b870a29a9b395af5c71276c4b3dcf746b9f60e90c74d6c608c1b41d5d15"
+      },
+      "hidden-game-gallery/179-hidden-reach-entry.png": {
+        "bytes": 8415,
+        "sha256": "63876d607202e1ef24a716db7ca9916536ba203264f66e7f2d4ecf335f53eafc"
+      },
+      "hidden-game-gallery/180-hidden-reach-entry.png": {
+        "bytes": 11283,
+        "sha256": "9433b9c158534b4bb2fbe9f5416176d06c04e607a20e9cc868575c3690b7f167"
+      },
+      "hidden-game-gallery/181-restored-save.png": {
+        "bytes": 9580,
+        "sha256": "8267cfc20cc25c66bc3b759ec1eab07f7b2b83308c78b69e16b01ac454b66a69"
+      },
+      "hidden-game-gallery/182-calm-hints-off-route.png": {
+        "bytes": 9580,
+        "sha256": "8267cfc20cc25c66bc3b759ec1eab07f7b2b83308c78b69e16b01ac454b66a69"
+      },
+      "hidden-game-gallery/183-hidden-reach-entry.png": {
+        "bytes": 10890,
+        "sha256": "6330fc718b6357f4b1011d72b8603e726aac24f3a30e5ce663249d8a43093368"
+      },
+      "hidden-game-gallery/184-single-contact-left-fork.png": {
+        "bytes": 7170,
+        "sha256": "80b60b2a7d73cef8c29ad493cc6acacbb0ba6ee824cea116c39f522ef0b5c1f8"
+      },
+      "hidden-game-gallery/185-single-contact-return.png": {
+        "bytes": 11370,
+        "sha256": "824b439741c5dde954545cc31bf7b6956800f66a3f31c746b113ba5c555d7201"
+      },
+      "hidden-game-gallery/compile.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "hidden-game-gallery/expedition.png": {
+        "bytes": 10613,
+        "sha256": "ce42a8d5a80b57a2bca46d05db69f517958443351210a20ff419f97b45a2984f"
+      },
+      "hidden-game-gallery/graph-driver-key-input.csv": {
+        "bytes": 432001,
+        "sha256": "7510ce55d326a91f3870489675870a9b5dbdb9d4d07e164d83a985fc0cf847b6"
+      },
+      "hidden-game-gallery/hidden-mechanisms.png": {
+        "bytes": 9311,
+        "sha256": "aeb08879fad2bd31adeb13eae02c4b2204045b03bfe40a041e03325e56d02f24"
+      },
+      "hidden-game-gallery/hidden-reaches.png": {
+        "bytes": 39161,
+        "sha256": "ef169a011872c984e37b202f6edf3cc901090351b10b77a810e1de54a3049edc"
+      },
+      "hidden-game-gallery/hidden-route-witnesses.png": {
+        "bytes": 27705,
+        "sha256": "ffc7e3679d5fb847d48ac47c6083e3ea8952ec7e0fb541d5fb03dde168695506"
+      },
+      "hidden-game-gallery/index.html": {
+        "bytes": 112257,
+        "sha256": "585a3806b50175c4ed83ddf6c1d9d60a26c5cbc446eca84592cb921f74e7d915"
+      },
+      "hidden-game-gallery/input.log": {
+        "bytes": 2128,
+        "sha256": "6609f772ed2ea5f738f42aed8757ad905e6b067fce66d426e8c0252b579a5bee"
+      },
+      "hidden-game-gallery/manifest.csv": {
+        "bytes": 18583,
+        "sha256": "f3110b290e656902ec46fc9eb96f65d8d27643375b7f5cc12a233bdb26fd0ea5"
+      },
+      "hidden-game-gallery/source-receipt.json": {
+        "bytes": 34425,
+        "sha256": "96f60e2195bb27d88f511283225dcccf666e94506fefccd828631643ff77f0b7"
+      },
+      "legacy-decoder/include/wander/campaign.h": {
+        "bytes": 4553,
+        "sha256": "e82595b3cc6b8b0b3623b5d57f95490ac9d74b3a603ec9c55d9749f3d5dc7008"
+      },
+      "legacy-decoder/include/wander/storage.h": {
+        "bytes": 1347,
+        "sha256": "cc58d6120c942dead494a9a7cd290960fadada33964466f6d6d82fc70af9286e"
+      },
+      "legacy-decoder/reader": {
+        "bytes": 41232,
+        "sha256": "94aa287eab1d4204d5124cc819ecd91ecda2a7f9cc881ce8d54d4f80ef470ce7"
+      },
+      "legacy-decoder/reader.cpp": {
+        "bytes": 1211,
+        "sha256": "5de86b4ca9c00abe0469dca0adb74626df86e74fc61f87195bb6595a8a1cae14"
+      },
+      "legacy-decoder/report.json": {
+        "bytes": 1678,
+        "sha256": "d7ddd04ae2fa1bb492573b01f7a599dbe4b839ffaab48bd463ff935929e20c56"
+      },
+      "legacy-decoder/src/game/campaign.cpp": {
+        "bytes": 22628,
+        "sha256": "fdfc04d73efb16a716ca06ebb82213b61ef90a2da3c9756db6e9817d3612ebcb"
+      },
+      "legacy-decoder/src/game/storage.cpp": {
+        "bytes": 3334,
+        "sha256": "f6268541888e5739814585a72ff67600377a767497a78344e26ca9d5c59a30d0"
+      },
+      "previews/00-title.ppm": {
+        "bytes": 230415,
+        "sha256": "0e3d84171c3932964f4536b717ad9f602e6d853538645eb18ca999381963f51c"
+      },
+      "previews/01-prologue.ppm": {
+        "bytes": 230415,
+        "sha256": "1514eeb789af42f5797c29301993e2e573fe4afd946d62ed9e132e499cd08370"
+      },
+      "previews/02-how-to-play.ppm": {
+        "bytes": 230415,
+        "sha256": "aea3acadcada92fe529eb2f0cfa41b0f34c37144f406ac721a2456ba9c73b9ef"
+      },
+      "previews/03-first-steps.ppm": {
+        "bytes": 230415,
+        "sha256": "3bda39bb5d4f823c4867b05160a82373a2f79902a386ff99caa887cd222d6372"
+      },
+      "previews/10-basalt-entry.ppm": {
+        "bytes": 230415,
+        "sha256": "1e2f09cae9d456df162bce07e3aaa399a136d9a19d7e81371270c06a167fcab0"
+      },
+      "previews/10-cloudfall-entry.ppm": {
+        "bytes": 230415,
+        "sha256": "cba1050320d0533dd5a6262cb7240a87b49824c781834f4f7ad359b3256005e3"
+      },
+      "previews/10-crystal-entry.ppm": {
+        "bytes": 230415,
+        "sha256": "3bda39bb5d4f823c4867b05160a82373a2f79902a386ff99caa887cd222d6372"
+      },
+      "previews/10-mycelial-entry.ppm": {
+        "bytes": 230415,
+        "sha256": "7143be6119a4211bba28c15f36fac5904198bccd090ca41451139c7ea86aebe3"
+      },
+      "previews/10-obsidian-entry.ppm": {
+        "bytes": 230415,
+        "sha256": "591ffe6dd8b4660592d0e937e5a7d2607319d8a76ed81afcdd6bdc841319c94f"
+      },
+      "previews/10-spectral-entry.ppm": {
+        "bytes": 230415,
+        "sha256": "00563449977066f774d1d2ea714cb6fd2f6097a7ce601e53d57569de97a5323e"
+      },
+      "previews/20-basalt-trail.ppm": {
+        "bytes": 230415,
+        "sha256": "fa5da62344e5f2d45455b3b5334a4f50a4b309d9263c6bc5a780b26383e8e57f"
+      },
+      "previews/20-cloudfall-trail.ppm": {
+        "bytes": 230415,
+        "sha256": "ffcf38cb1321e01f8c3c0c3ae7db5ee93e67d3c9b6815083810dff21175070c4"
+      },
+      "previews/20-crystal-trail.ppm": {
+        "bytes": 230415,
+        "sha256": "7659379b6f8e0c2438675f041b876e88baa6d516f9272c60337c680239abc889"
+      },
+      "previews/20-mycelial-trail.ppm": {
+        "bytes": 230415,
+        "sha256": "5aeb3dba772af9e2bedb26f722553704cd6ddabd7975636e5d4a13e33b109b63"
+      },
+      "previews/20-obsidian-trail.ppm": {
+        "bytes": 230415,
+        "sha256": "ec1de777cc212d6ea91bf7414420dc62b11ac451320549752465b99fc03d3fb8"
+      },
+      "previews/20-spectral-trail.ppm": {
+        "bytes": 230415,
+        "sha256": "52e585d2aba7e61df76e1daab7be34240c8cadb9c88085f3fa2a65c26870a551"
+      },
+      "previews/30-first-discovery.ppm": {
+        "bytes": 230415,
+        "sha256": "45e4e5b822dfe95ad213a65ed53f55f706b1f4e2f42526844e5fd1c4dae0951c"
+      },
+      "previews/31-atlas-first-routes.ppm": {
+        "bytes": 230415,
+        "sha256": "07371787a20adc43f0ff7a29b6d2f962c41475221d14ceacf9a48c06c59217de"
+      },
+      "previews/32-pause.ppm": {
+        "bytes": 230415,
+        "sha256": "795fcbb22c5284885b648bb346dbab9487c2e83a22d2cd345880bc4f6b2b493f"
+      },
+      "previews/33-settings-movement.ppm": {
+        "bytes": 230415,
+        "sha256": "2bb503d0b887007ffb2e46ad422278cb4419320911ae6cc45e2aae8ab76731b3"
+      },
+      "previews/34-settings-comfort.ppm": {
+        "bytes": 230415,
+        "sha256": "18a7bb88f5a0fcb69b70f7527f607f8471a09b3bf54b9dfdc48186f7edd5a4ac"
+      },
+      "previews/35-journal.ppm": {
+        "bytes": 230415,
+        "sha256": "b0cc0059a926bcd024bd26c003007af203cf7a0b52d5ae4cb926390ecec94d00"
+      },
+      "previews/40-homecoming.ppm": {
+        "bytes": 230415,
+        "sha256": "099276f6ac2fef8177c83d5db26b4b53917d274bdb01d7c5ff9203daf35c3845"
+      },
+      "previews/41-atlas-complete.ppm": {
+        "bytes": 230415,
+        "sha256": "aff3dc2bccce2d8b02589eba23e580e588cb85fcaf8f88afcd607a11b9aca068"
+      },
+      "previews/README.txt": {
+        "bytes": 647,
+        "sha256": "ba3ad760ed182d424b8234436b3759f8f695edb159c03224e8b47384bf48bf4c"
+      },
+      "previews/manifest.csv": {
+        "bytes": 2044,
+        "sha256": "e0fbe954c6740a3089bda5b4d70ba491aa3cc8d54a09501420088621db981311"
+      },
+      "profiles/baseline.json": {
+        "bytes": 33711,
+        "sha256": "940ec74c1ebe5248442bbdb55c98a79e176e2e6b6c86298df782b9dc90a87995"
+      },
+      "profiles/candidate.json": {
+        "bytes": 51486,
+        "sha256": "5dd73da3bb66cf5d30a4e119b4a8dce13103207b9bdc1b06e73340ccf3dbe9f8"
+      },
+      "profiles/profile-build/profile-runtime": {
+        "bytes": 332864,
+        "sha256": "7582e5634af1579120239311a2d85f4467157570063d1d298a8e10180993aada"
+      },
+      "qualification/far-reader.log": {
+        "bytes": 1859,
+        "sha256": "3c000294a6f4d2c1edae36d95769811adcb773e3ca17fea17cb25611044d85d1"
+      },
+      "qualification/hidden-game-capture.log": {
+        "bytes": 533,
+        "sha256": "805e6ccd0fc2fe0e28f568a62eb8291b5203f2342fdf2de3a22371b9025f8184"
+      },
+      "qualification/journal-cli-tests.log": {
+        "bytes": 114,
+        "sha256": "474dae795f951822d9efb3cb10d4f6cb5ba05f2e84b3534f42c92c4745add0d8"
+      },
+      "qualification/legacy-reader.log": {
+        "bytes": 1678,
+        "sha256": "d7ddd04ae2fa1bb492573b01f7a599dbe4b839ffaab48bd463ff935929e20c56"
+      },
+      "qualification/native.log": {
+        "bytes": 41342,
+        "sha256": "492762303ddd3df4451f728d5678c2085be08ea86c9b45bcddca65c5d8838dbd"
+      },
+      "qualification/packaging-tests.log": {
+        "bytes": 175,
+        "sha256": "def753c691ba7d0faadf014891755a326ced518d7325bff0f244611aa7650a8f"
+      },
+      "qualification/sanitizer.log": {
+        "bytes": 42255,
+        "sha256": "2afed3acc5d6dc65a681588c0e10a2ef8bd23206bdb38fd73bb84b29dcc350a4"
+      },
+      "qualification/serial-dispatch-sanitized.log": {
+        "bytes": 382,
+        "sha256": "99f0c421085828c103f5f962d532e0c3fc8691333dd169470b0615deff836032"
+      },
+      "qualification/serial-dispatch.log": {
+        "bytes": 382,
+        "sha256": "99f0c421085828c103f5f962d532e0c3fc8691333dd169470b0615deff836032"
+      },
+      "serial-review/a5a9b3e11ed2-d3a9452ffed8/native/serial_dispatch.cpp": {
+        "bytes": 13647,
+        "sha256": "a235d3474a2ab943e47dc158bd5c4630f5cb5aaf319b94b20ca247d5032bbca6"
+      },
+      "serial-review/a5a9b3e11ed2-d3a9452ffed8/sanitize/serial_dispatch.cpp": {
+        "bytes": 13647,
+        "sha256": "a235d3474a2ab943e47dc158bd5c4630f5cb5aaf319b94b20ca247d5032bbca6"
+      },
+      "v3-current-journal.hex": {
+        "bytes": 353,
+        "sha256": "cf5fa04a207295c70c0c2981b364c6cc095ff8915d5fa576feaa71456d054088"
+      },
+      "v3-current-payload.hex": {
+        "bytes": 321,
+        "sha256": "177109053bfd419b47749cc30a2666cc24c4ab70d1c739f6bd3b7571e0853b7f"
+      },
+      "v3-far-recovery-journal.hex": {
+        "bytes": 289,
+        "sha256": "1f84c8a0d372905e70ffe1b7219955cbbd76f1fa544ad1e5dc15e4f462c9f4da"
+      },
+      "v3-far-recovery-payload.hex": {
+        "bytes": 257,
+        "sha256": "30cbe669f2c9d57d9de15a9f3ac5f5f95a0dc07e5ad9293b516b1b58a358670f"
+      }
+    }
+  },
+  "profiles": {
+    "baseline": {
+      "source_commit": "3254d833604b06a920aeffe15b0194da48108d91",
+      "source_tree": "9b2dd7202f1c742aa6ca06b892bbbeddea493ba1",
+      "source_dirty": false,
+      "samples": 64,
+      "harness_sha256": "6e969c080678063976da332010a84bc47ddcc02fd82beaa8b2572b7c4f287773",
+      "compiler": "c++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+      "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43"
+    },
+    "candidate": {
+      "source_commit": "9a2068a58410f474e3df8bc3e4e457bd9d35254a",
+      "source_tree": "af8e6a1ed3c5e7e3e15b11d503eef86cc69e20e6",
+      "source_dirty": false,
+      "samples": 64,
+      "harness_sha256": "6e969c080678063976da332010a84bc47ddcc02fd82beaa8b2572b7c4f287773",
+      "compiler": "c++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+      "host": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43"
+    },
+    "baseline_scenes": 28,
+    "candidate_scenes": 44,
+    "matched_scene_count": 28,
+    "matched_fields": [
+      "scene_hash",
+      "terrain_rgb565_hash",
+      "terrain_ui_rgb565_hash",
+      "moving_tick_pose_delta_q8",
+      "arena_used"
+    ],
+    "matched_mismatches": [],
+    "hidden_scenes": 16,
+    "hidden_phase_timings": {
+      "projection": {
+        "scene_p50_min_us": 318.648,
+        "scene_p50_max_us": 389.3,
+        "maximum_scene_p95_us": 671.048,
+        "maximum_scene_p99_us": 675.025,
+        "maximum_sample_us": 684.654
+      },
+      "terrain_rows": {
+        "scene_p50_min_us": 164.699,
+        "scene_p50_max_us": 276.178,
+        "maximum_scene_p95_us": 322.204,
+        "maximum_scene_p99_us": 391.273,
+        "maximum_sample_us": 410.309
+      },
+      "ui_overlay": {
+        "scene_p50_min_us": 69.691,
+        "scene_p50_max_us": 70.833,
+        "maximum_scene_p95_us": 131.376,
+        "maximum_scene_p99_us": 141.636,
+        "maximum_sample_us": 146.334
+      },
+      "serial_strip_cpu_without_lcd": {
+        "scene_p50_min_us": 240.962,
+        "scene_p50_max_us": 358.703,
+        "maximum_scene_p95_us": 455.454,
+        "maximum_scene_p99_us": 563.056,
+        "maximum_sample_us": 563.697
+      },
+      "moving_world_tick": {
+        "scene_p50_min_us": 0.09,
+        "scene_p50_max_us": 0.1,
+        "maximum_scene_p95_us": 0.101,
+        "maximum_scene_p99_us": 0.18,
+        "maximum_sample_us": 1.563
+      }
+    },
+    "matched_p50_ratios": {
+      "projection": {
+        "median_scene_p50_ratio": 0.9880963205202725,
+        "min_scene_p50_ratio": 0.9604575357519416,
+        "max_scene_p50_ratio": 1.013131877211677
+      },
+      "terrain_rows": {
+        "median_scene_p50_ratio": 1.0442482934543942,
+        "min_scene_p50_ratio": 0.9867555813279211,
+        "max_scene_p50_ratio": 1.3604344725664266
+      },
+      "ui_overlay": {
+        "median_scene_p50_ratio": 1.0748400465625956,
+        "min_scene_p50_ratio": 1.0588871473354233,
+        "max_scene_p50_ratio": 1.0834183246312392
+      },
+      "serial_strip_cpu_without_lcd": {
+        "median_scene_p50_ratio": 1.0702933733323403,
+        "min_scene_p50_ratio": 1.0118304899669348,
+        "max_scene_p50_ratio": 1.1748148718258833
+      },
+      "moving_world_tick": {
+        "median_scene_p50_ratio": 1.0055555555555555,
+        "min_scene_p50_ratio": 1.0,
+        "max_scene_p50_ratio": 1.2
+      }
+    },
+    "per_reach": [
+      {
+        "region": 10,
+        "name": "Broken Meridian",
+        "generation_call_min_us": 1928.064,
+        "generation_call_max_us": 1969.292,
+        "projection_max_scene_p99_us": 546.374,
+        "projection_max_sample_us": 561.954
+      },
+      {
+        "region": 11,
+        "name": "Copperglass Delta",
+        "generation_call_min_us": 2042.819,
+        "generation_call_max_us": 2118.28,
+        "projection_max_scene_p99_us": 407.123,
+        "projection_max_sample_us": 477.135
+      },
+      {
+        "region": 12,
+        "name": "Ashen Signal Works",
+        "generation_call_min_us": 2312.635,
+        "generation_call_max_us": 2370.494,
+        "projection_max_scene_p99_us": 675.025,
+        "projection_max_sample_us": 675.797
+      },
+      {
+        "region": 13,
+        "name": "The Last Crossing",
+        "generation_call_min_us": 2324.437,
+        "generation_call_max_us": 2402.744,
+        "projection_max_scene_p99_us": 666.099,
+        "projection_max_sample_us": 684.654
+      }
+    ],
+    "source_files": {
+      "profiles/baseline.json": "940ec74c1ebe5248442bbdb55c98a79e176e2e6b6c86298df782b9dc90a87995",
+      "profiles/candidate.json": "5dd73da3bb66cf5d30a4e119b4a8dce13103207b9bdc1b06e73340ccf3dbe9f8"
+    }
+  },
+  "capture": {
+    "commit": "9a2068a58410f474e3df8bc3e4e457bd9d35254a",
+    "tree": "af8e6a1ed3c5e7e3e15b11d503eef86cc69e20e6",
+    "dirty": false,
+    "verified_source_inputs": 40,
+    "verified_outputs": 195,
+    "actual_frames": 186,
+    "hidden_frames": 106,
+    "graph_input_steps": 10711,
+    "input_assertions": 213069,
+    "total_graph_ticks": 17139,
+    "notes": [
+      "Inputs were checked against local d2b0f51, whose Git tree equals the exact remote9a tree.",
+      "Every supplied output byte count and SHA-256 was recomputed.",
+      "The capture receipt records an executable SHA; that temporary capture executable is not retained in the artifact and was not independently rebuilt here."
+    ]
+  },
+  "immutable_far_reader": {
+    "commit": "3254d833604b06a920aeffe15b0194da48108d91",
+    "tree": "9b2dd7202f1c742aa6ca06b892bbbeddea493ba1",
+    "source_files_byte_exact_against_git": 5,
+    "cases": [
+      {
+        "file": "far-beginning-v2.wander.hex",
+        "frozen_v2_reader": "accepted",
+        "byte_exact": true
+      },
+      {
+        "file": "far-complete-v2.wander.hex",
+        "frozen_v2_reader": "accepted",
+        "byte_exact": true
+      },
+      {
+        "file": "foundry-incorrect-full-open-v2.wander.hex",
+        "frozen_v2_reader": "accepted",
+        "byte_exact": true
+      },
+      {
+        "file": "garden-prefix-one-v2.wander.hex",
+        "frozen_v2_reader": "accepted",
+        "byte_exact": true
+      },
+      {
+        "file": "original-complete-v2.wander.hex",
+        "frozen_v2_reader": "accepted",
+        "byte_exact": true
+      },
+      {
+        "file": "v3-far-recovery-payload.hex",
+        "frozen_v2_reader": "accepted",
+        "byte_exact": true
+      },
+      {
+        "file": "v3-far-recovery-journal.hex",
+        "frozen_v2_reader": "accepted",
+        "byte_exact": true
+      },
+      {
+        "file": "v3-current-payload.hex",
+        "frozen_v2_reader": "rejected",
+        "byte_exact": false
+      },
+      {
+        "file": "v3-current-journal.hex",
+        "frozen_v2_reader": "rejected",
+        "byte_exact": false
+      }
+    ],
+    "checks_passed": 9,
+    "full_v3_readable_by_v2": false
+  },
+  "firmware_receipt_review": {
+    "source_commit": "9a2068a58410f474e3df8bc3e4e457bd9d35254a",
+    "source_tree": "af8e6a1ed3c5e7e3e15b11d503eef86cc69e20e6",
+    "source_dirty": false,
+    "physical_device_tested": false,
+    "firmware_job": 147859346408,
+    "source": "Actual9a firmware package independently downloaded/extracted by Specialist B; A independently reread receipt and hashed ELF/BIN, and fetched final firmware job logs.",
+    "platformio_flash_usage_bytes": 557901,
+    "binary_sha256": "ca842f543b7f7a36b37cd4bf170e65f631a77e46a7e31852546ab4fadcbb49a0",
+    "elf_sha256": "f043d75b792f4e89b971b125626a1438a7e9d49c7483f315b8c42eaebaa6680c",
+    "target_comparison": {
+      "static_dram_bytes": {
+        "qualified3254": 25480,
+        "candidate9a": 25512,
+        "delta": 32
+      },
+      "application_usage_bytes": {
+        "qualified3254": 534125,
+        "candidate9a": 557901,
+        "delta": 23776
+      },
+      "binary_bytes": {
+        "qualified3254": 534496,
+        "candidate9a": 558272,
+        "delta": 23776
+      },
+      "game": {
+        "qualified3254": 103216,
+        "candidate9a": 103344,
+        "delta": 128
+      },
+      "world": {
+        "qualified3254": 101904,
+        "candidate9a": 101904,
+        "delta": 0
+      },
+      "campaign": {
+        "qualified3254": 140,
+        "candidate9a": 172,
+        "delta": 32
+      },
+      "progress": {
+        "qualified3254": 48,
+        "candidate9a": 80,
+        "delta": 32
+      },
+      "ui_model": {
+        "qualified3254": 116,
+        "candidate9a": 144,
+        "delta": 28
+      },
+      "terrain_scene": {
+        "qualified3254": 80,
+        "candidate9a": 88,
+        "delta": 8
+      },
+      "terrain_arena": {
+        "qualified3254": 101376,
+        "candidate9a": 101376,
+        "delta": 0
+      },
+      "dma_strip_pair": {
+        "qualified3254": 10240,
+        "candidate9a": 10240,
+        "delta": 0
+      },
+      "worker_stack_request": {
+        "qualified3254": 4096,
+        "candidate9a": 4096,
+        "delta": 0
+      },
+      "save_payload": {
+        "qualified3254": 128,
+        "candidate9a": 160,
+        "delta": 32
+      },
+      "journal_record": {
+        "qualified3254": 144,
+        "candidate9a": 176,
+        "delta": 32
+      },
+      "save_load_adapter_arrays": {
+        "qualified3254": 416,
+        "candidate9a": 512,
+        "delta": 96
+      },
+      "serial_parser": {
+        "qualified3254": 152,
+        "candidate9a": 184,
+        "delta": 32
+      },
+      "uart_receive_request": {
+        "qualified3254": 512,
+        "candidate9a": 512,
+        "delta": 0
+      },
+      "known_persistent_requests": {
+        "qualified3254": 118144,
+        "candidate9a": 118280,
+        "delta": 136
+      }
+    },
+    "binary_budget_headroom": 15168,
+    "binary_partition_headroom": 752448,
+    "game_budget_headroom": 3152
+  },
+  "limits": [
+    "The main candidate remains9a; this review does not modify its code or relabel predecessor evidence.",
+    "64 timing samples per fixed scene/phase. Empirical p99 is index62 of64 sorted observations; maxima are the largest measured samples, not upper bounds on future latency.",
+    "Matched overhead is retained: scene-median UI and strip CPU were about7% higher in this run. No general optimization or speedup claim is made.",
+    "World tick is isolated from the full Game controller, UI synchronization, journal and platform input.",
+    "Strip CPU uses a discard sink; no LCD transfer, actual DMA, worker scheduling, touch latency or CYD FPS was measured.",
+    "The terrain arena is already inside Game; static parser is already in linked DRAM. Known explicit heap requests are not total real runtime memory.",
+    "ASan/UBSan lane excludes LeakSanitizer via detect_leaks=0."
+  ]
+}

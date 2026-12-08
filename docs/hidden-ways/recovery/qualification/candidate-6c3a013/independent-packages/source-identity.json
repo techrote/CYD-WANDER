@@ -1,0 +1,12 @@
+{
+  "source_commit": "6c3a013c1957daa47b718a858ca4d8a9f75ece2d",
+  "source_tree": "cc00462366b02fe02903b5cac60c943941e16299",
+  "local_integrated_commit": "c02cb0c6b86f8f2a9057937dab10bce5b09a086d",
+  "local_tree": "cc00462366b02fe02903b5cac60c943941e16299",
+  "tree_equal": true,
+  "workflow_run": 48175316137,
+  "compiled_inputs_unchanged_from_downloaded_9a_package": {
+    "browser": 40,
+    "firmware": 39
+  }
+}

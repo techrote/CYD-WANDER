@@ -1,0 +1,137 @@
+{
+  "artifacts": [
+    {
+      "id": 16224550437,
+      "name": "cyd-firmware-9a2068a58410f474e3df8bc3e4e457bd9d35254a",
+      "size_in_bytes": 9650916,
+      "url": "https://api.github.com/repos/techrote/CYD-WANDER/actions/artifacts/16224550437",
+      "archive_download_url": "https://api.github.com/repos/techrote/CYD-WANDER/actions/artifacts/16224550437/zip",
+      "expired": false,
+      "created_at": "2026-12-08T22:14:51Z",
+      "expires_at": "2027-03-08T22:13:51Z",
+      "updated_at": "2026-12-08T22:14:51Z",
+      "digest": "sha256:e1a44241bbf5adddd69a0a52f5b5a765c7c67c93a8c373580e07ebc811b7f15f",
+      "workflow_run": {
+        "id": 48174081997,
+        "repository_id": 1487810246,
+        "head_repository_id": 1487810246,
+        "head_branch": "renaissance/hidden-ways-002",
+        "head_sha": "9a2068a58410f474e3df8bc3e4e457bd9d35254a"
+      }
+    },
+    {
+      "id": 16224151016,
+      "name": "firmware-evidence-9a2068a58410f474e3df8bc3e4e457bd9d35254a",
+      "size_in_bytes": 724513,
+      "url": "https://api.github.com/repos/techrote/CYD-WANDER/actions/artifacts/16224151016",
+      "archive_download_url": "https://api.github.com/repos/techrote/CYD-WANDER/actions/artifacts/16224151016/zip",
+      "expired": false,
+      "created_at": "2026-12-08T22:14:52Z",
+      "expires_at": "2027-03-08T22:13:51Z",
+      "updated_at": "2026-12-08T22:14:52Z",
+      "digest": "sha256:4ecada1f16e60defe50c142637b9757a4421e69eb1ad9b15f17636857bfe5222",
+      "workflow_run": {
+        "id": 48174081997,
+        "repository_id": 1487810246,
+        "head_repository_id": 1487810246,
+        "head_branch": "renaissance/hidden-ways-002",
+        "head_sha": "9a2068a58410f474e3df8bc3e4e457bd9d35254a"
+      }
+    },
+    {
+      "id": 16223733132,
+      "name": "browser-game-9a2068a58410f474e3df8bc3e4e457bd9d35254a",
+      "size_in_bytes": 128807,
+      "url": "https://api.github.com/repos/techrote/CYD-WANDER/actions/artifacts/16223733132",
+      "archive_download_url": "https://api.github.com/repos/techrote/CYD-WANDER/actions/artifacts/16223733132/zip",
+      "expired": false,
+      "created_at": "2026-12-08T22:17:08Z",
+      "expires_at": "2027-03-08T22:13:51Z",
+      "updated_at": "2026-12-08T22:17:08Z",
+      "digest": "sha256:c3b192640f97ead2fcb2cc8bdb5e5f595343da65f3c213d1ab778ede1d2f0563",
+      "workflow_run": {
+        "id": 48174081997,
+        "repository_id": 1487810246,
+        "head_repository_id": 1487810246,
+        "head_branch": "renaissance/hidden-ways-002",
+        "head_sha": "9a2068a58410f474e3df8bc3e4e457bd9d35254a"
+      }
+    },
+    {
+      "id": 16223143827,
+      "name": "native-previews-9a2068a58410f474e3df8bc3e4e457bd9d35254a",
+      "size_in_bytes": 3018409,
+      "url": "https://api.github.com/repos/techrote/CYD-WANDER/actions/artifacts/16223143827",
+      "archive_download_url": "https://api.github.com/repos/techrote/CYD-WANDER/actions/artifacts/16223143827/zip",
+      "expired": false,
+      "created_at": "2026-12-08T22:17:01Z",
+      "expires_at": "2027-03-08T22:13:51Z",
+      "updated_at": "2026-12-08T22:17:01Z",
+      "digest": "sha256:24245095d292a284f8a481679593c67ce59bee262bfeeff23f88db32c2362690",
+      "workflow_run": {
+        "id": 48174081997,
+        "repository_id": 1487810246,
+        "head_repository_id": 1487810246,
+        "head_branch": "renaissance/hidden-ways-002",
+        "head_sha": "9a2068a58410f474e3df8bc3e4e457bd9d35254a"
+      }
+    },
+    {
+      "id": 16223093818,
+      "name": "browser-offline-package-9a2068a58410f474e3df8bc3e4e457bd9d35254a",
+      "size_in_bytes": 176642,
+      "url": "https://api.github.com/repos/techrote/CYD-WANDER/actions/artifacts/16223093818",
+      "archive_download_url": "https://api.github.com/repos/techrote/CYD-WANDER/actions/artifacts/16223093818/zip",
+      "expired": false,
+      "created_at": "2026-12-08T22:17:09Z",
+      "expires_at": "2027-03-08T22:13:51Z",
+      "updated_at": "2026-12-08T22:17:09Z",
+      "digest": "sha256:e004e7846426c989e833b94b29a94e4971dcabb6bff7ff36d9d31967d24b56c2",
+      "workflow_run": {
+        "id": 48174081997,
+        "repository_id": 1487810246,
+        "head_repository_id": 1487810246,
+        "head_branch": "renaissance/hidden-ways-002",
+        "head_sha": "9a2068a58410f474e3df8bc3e4e457bd9d35254a"
+      }
+    },
+    {
+      "id": 16222974196,
+      "name": "windows-browser-checks-9a2068a58410f474e3df8bc3e4e457bd9d35254a",
+      "size_in_bytes": 8335068,
+      "url": "https://api.github.com/repos/techrote/CYD-WANDER/actions/artifacts/16222974196",
+      "archive_download_url": "https://api.github.com/repos/techrote/CYD-WANDER/actions/artifacts/16222974196/zip",
+      "expired": false,
+      "created_at": "2026-12-08T22:18:40Z",
+      "expires_at": "2027-03-08T22:13:51Z",
+      "updated_at": "2026-12-08T22:18:40Z",
+      "digest": "sha256:6d9102878338490e4324fa32eed053d77d098c429afd0c8b7988dc9e29d12521",
+      "workflow_run": {
+        "id": 48174081997,
+        "repository_id": 1487810246,
+        "head_repository_id": 1487810246,
+        "head_branch": "renaissance/hidden-ways-002",
+        "head_sha": "9a2068a58410f474e3df8bc3e4e457bd9d35254a"
+      }
+    },
+    {
+      "id": 16222919061,
+      "name": "browser-checks-9a2068a58410f474e3df8bc3e4e457bd9d35254a",
+      "size_in_bytes": 35778420,
+      "url": "https://api.github.com/repos/techrote/CYD-WANDER/actions/artifacts/16222919061",
+      "archive_download_url": "https://api.github.com/repos/techrote/CYD-WANDER/actions/artifacts/16222919061/zip",
+      "expired": false,
+      "created_at": "2026-12-08T22:17:12Z",
+      "expires_at": "2027-03-08T22:13:51Z",
+      "updated_at": "2026-12-08T22:17:12Z",
+      "digest": "sha256:14fb8d51238cf4b088c9590fabe67053ce3f17f27484208a5b9eec5aa6d9a3cd",
+      "workflow_run": {
+        "id": 48174081997,
+        "repository_id": 1487810246,
+        "head_repository_id": 1487810246,
+        "head_branch": "renaissance/hidden-ways-002",
+        "head_sha": "9a2068a58410f474e3df8bc3e4e457bd9d35254a"
+      }
+    }
+  ]
+}

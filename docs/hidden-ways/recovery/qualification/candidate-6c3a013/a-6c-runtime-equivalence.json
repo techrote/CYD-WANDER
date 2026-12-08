@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "prior_remote_commit": "9a2068a58410f474e3df8bc3e4e457bd9d35254a",
+  "prior_tree": "af8e6a1ed3c5e7e3e15b11d503eef86cc69e20e6",
+  "corrected_remote_commit": "6c3a013c1957daa47b718a858ca4d8a9f75ece2d",
+  "corrected_tree": "cc00462366b02fe02903b5cac60c943941e16299",
+  "new_run_id": 48175316137,
+  "changed_paths": [
+    "docs/hidden-ways/evidence/windows-9a-timeout/receipt.json",
+    "docs/hidden-ways/evidence/windows-9a-timeout/windows-job-147861541947.log",
+    "tools/windows_launcher_smoke.py"
+  ],
+  "artifact_input_equivalence": {
+    "firmware": {
+      "prior_actual_artifact_inputs": 39,
+      "all_match_corrected_source": true,
+      "mismatches": [],
+      "prior_receipt_sha256": "65b479df2132a3d699f3b150b42e8fb8d299f435a8555ae46522cfaa74ce89c7"
+    },
+    "browser": {
+      "prior_actual_artifact_inputs": 40,
+      "all_match_corrected_source": true,
+      "mismatches": [],
+      "prior_receipt_sha256": "1e4100a4b9e17d540f60dc36d4661fb136f0d0e96b140287a7cf5a988325e347"
+    },
+    "capture": {
+      "prior_actual_artifact_inputs": 40,
+      "all_match_corrected_source": true,
+      "mismatches": [],
+      "prior_receipt_sha256": "96f60e2195bb27d88f511283225dcccf666e94506fefccd828631643ff77f0b7"
+    }
+  },
+  "profile_harness_unchanged": true,
+  "boundary": "This proves unchanged compiled/capture inputs. It does not relabel9a outputs or substitute for6c-specific hosted outcomes and package/source receipts."
+}

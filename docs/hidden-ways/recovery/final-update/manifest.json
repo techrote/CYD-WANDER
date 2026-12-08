@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "purpose": "Final source and independent-review history update; apply after recovered-history bundle.",
+  "source_commit": "6c3a013c1957daa47b718a858ca4d8a9f75ece2d",
+  "source_tree": "cc00462366b02fe02903b5cac60c943941e16299",
+  "original_local_source": "c02cb0c6b86f8f2a9057937dab10bce5b09a086d",
+  "heads": {
+    "refs/heads/integration/hidden-ways-002-candidate": "c02cb0c6b86f8f2a9057937dab10bce5b09a086d",
+    "refs/heads/specialist/hidden-routes-002": "a3fc90d4648216300a69de38852ef6f04b64e607",
+    "refs/heads/specialist/hidden-worlds-002": "4c812a011fde6827328cde521c3c3cec7ac1bb1b",
+    "refs/remotes/published/hidden-ways-002": "6c3a013c1957daa47b718a858ca4d8a9f75ece2d"
+  },
+  "preceding_bundle_sha256": "94dce786a6d2b6b2821e9f073904c893712c2b2edf83b6da913b88b5b30b65d1",
+  "bundle": {
+    "file": "CYD-WANDER-hidden-ways-002-final-update.bundle",
+    "bytes": 114255,
+    "sha256": "5d45604399353754d4fbecbfe5f8f7bca48a0fdc2ca24fe9f8c41d48387d8361",
+    "git_blob_sha": "f42af64cd1d3ba74b7e6acfb4f06c5011c5c3194"
+  },
+  "verified_prerequisites_log": "The bundle contains these 4 refs:\nc02cb0c6b86f8f2a9057937dab10bce5b09a086d refs/heads/integration/hidden-ways-002-candidate\na3fc90d4648216300a69de38852ef6f04b64e607 refs/heads/specialist/hidden-routes-002\n4c812a011fde6827328cde521c3c3cec7ac1bb1b refs/heads/specialist/hidden-worlds-002\n6c3a013c1957daa47b718a858ca4d8a9f75ece2d refs/remotes/published/hidden-ways-002\nThe bundle requires these 4 refs:\nd2b0f51ae9a79ad5cd5c2d608ab0f4b32af2b065 \n9a2068a58410f474e3df8bc3e4e457bd9d35254a \nd92944d5be355ec648b9b85ce22a28cb81b6412e \nb1970076fda34a58c2d690f7077772d23cafc8c0 \nThe bundle uses this hash algorithm: sha1\n/tmp/hidden-ways-recovery-final/CYD-WANDER-hidden-ways-002-final-update.bundle is okay\n",
+  "physical_device_tested": false
+}

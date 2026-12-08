@@ -1,0 +1,14 @@
+{
+  "artifact_id": 16223729492,
+  "artifact_url": "https://github.com/techrote/CYD-WANDER/actions/runs/48175316137/artifacts/16223729492",
+  "outer": {
+    "file": "browser-offline-6c3a013-outer.zip",
+    "bytes": 176645,
+    "sha256": "9f9dcf4ee25aa4c1a563767d49ba1b6f81a6c7dd29e364c8c9ee81be67a39a2e"
+  },
+  "inner": {
+    "file": "CYD-WANDER-Browser-6c3a013c1957.zip",
+    "bytes": 178777,
+    "sha256": "32288c3176b050d08ef4b26d6f7f3665c4fbe902aa858062528e74f6e7d61e4b"
+  }
+}

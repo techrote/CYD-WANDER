@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "source_commit": "9a2068a58410f474e3df8bc3e4e457bd9d35254a",
+  "source_tree": "af8e6a1ed3c5e7e3e15b11d503eef86cc69e20e6",
+  "source_dirty": false,
+  "build_input_fingerprint": "c9a1d5d7161c7d5a9f378d934f98257e2e2958be2beb9d18f29a047a9374712b",
+  "runtime": "Emscripten 3.1.74, C++17, embedded WebAssembly",
+  "files": {
+    "000PLAY.bat": {
+      "bytes": 39,
+      "sha256": "0edbd8f5b22789c3f11971244871f1b36e23f9e710fdc8b25ca6429165ec81be"
+    },
+    "README-PLAY.md": {
+      "bytes": 2373,
+      "sha256": "ab4ff405c7d5b3ba891311194603bc39492d32f87304d81200cef0ffa476714b"
+    },
+    "START-HERE.md": {
+      "bytes": 15219,
+      "sha256": "2efecb1d8bff038e5efb91bb98ebc415a85087610015a90cbb10bbf71c85ca8d"
+    },
+    "THIRD_PARTY_NOTICES.md": {
+      "bytes": 2637,
+      "sha256": "0b8f6c5a01ae874d0f2435d2ac9cfd14abfca6be2bff44fa7059784569701eab"
+    },
+    "app.js": {
+      "bytes": 13509,
+      "sha256": "9a0a0e8e534f77c2c662b8ae52e4ab3690931907b16af29887a4a9a4063d69f4"
+    },
+    "build-receipt.json": {
+      "bytes": 4728,
+      "sha256": "1e4100a4b9e17d540f60dc36d4661fb136f0d0e96b140287a7cf5a988325e347"
+    },
+    "docs/hidden-ways/PHYSICAL-TESTS.md": {
+      "bytes": 5259,
+      "sha256": "69c7c548943bff53d5ceb5f7f236b3f8f73a1acdb1ac19c59c6e6bca800fa1d5"
+    },
+    "docs/hidden-ways/QUALIFICATION.md": {
+      "bytes": 10246,
+      "sha256": "6231024213f3b0c5da7f076a878e7f5340d762e612ec973f435e441cfe87c779"
+    },
+    "docs/hidden-ways/SAVE-FORMAT.md": {
+      "bytes": 9385,
+      "sha256": "7788e7e368c9f3d97ac37066a2b4746e693ed408116509b8f13236aa1858e7e7"
+    },
+    "docs/renaissance/PHYSICAL-TESTS.md": {
+      "bytes": 3673,
+      "sha256": "15f8dd21513d9578c63091eec5b2091615785eba18844b26566039e39c836f03"
+    },
+    "index.html": {
+      "bytes": 8295,
+      "sha256": "894d0e3d12286afe16141357089c57deccbc5b1ede56c252de757d0768613491"
+    },
+    "style.css": {
+      "bytes": 12913,
+      "sha256": "797e3ac336a7b13c940175770a56656082fdc15cb891fc33d187b4d3c185c6d9"
+    },
+    "third_party/notices/Apache-2.0.txt": {
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "third_party/notices/Diviner-MIT.txt": {
+      "bytes": 1371,
+      "sha256": "ebc50b5f0709592ca3e774d7780ce1e27ba6cee5f4ed4c4f1d064bcb43185273"
+    },
+    "third_party/notices/Emscripten-3.1.74.txt": {
+      "bytes": 5093,
+      "sha256": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86"
+    },
+    "third_party/notices/LGPL-2.1.txt": {
+      "bytes": 26419,
+      "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95"
+    },
+    "third_party/notices/LovyanGFX-1.2.32.txt": {
+      "bytes": 5952,
+      "sha256": "ec7c22d763503f016c1e743e6089042e780fbb1c118ebcc0b1eb72232e8903b3"
+    },
+    "third_party/notices/XPT2046-v1.4.txt": {
+      "bytes": 1219,
+      "sha256": "b8ec4147c6cca38187fb77f216fefa2eb59247e2543022ac1d692346cbcb3159"
+    },
+    "tools/transfer_journal.py": {
+      "bytes": 8961,
+      "sha256": "d3a9452ffed8d6bc5f92184a900cf2332cec4dc4a6fa70da96e9b9c5254eb5c4"
+    },
+    "verify.py": {
+      "bytes": 1794,
+      "sha256": "40e725bb0420a18c88a48191d35ff446404d394ab78930ecf0c9ef41d643371e"
+    },
+    "wander.js": {
+      "bytes": 292832,
+      "sha256": "b2529eb94f0b2b8eed5d17322824c65fa66ec37396af26245836eae639202a26"
+    }
+  }
+}

@@ -1,0 +1,805 @@
+﻿2026-12-08T22:17:20.7425349Z Current runner version: '2.338.2'
+2026-12-08T22:17:20.7447051Z ##[group]Runner Image Provisioner
+2026-12-08T22:17:20.7447719Z Hosted Compute Agent
+2026-12-08T22:17:20.7448149Z Version: 20261111.635
+2026-12-08T22:17:20.7448628Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-08T22:17:20.7449204Z Build Date: 2026-11-11T01:49:01Z
+2026-12-08T22:17:20.7449708Z Worker ID: {89c0fec5-372e-4dc4-b2b2-bb76f7f03882}
+2026-12-08T22:17:20.7450261Z Region: westus
+2026-12-08T22:17:20.7450730Z Cloud: Azure
+2026-12-08T22:17:20.7451161Z ##[endgroup]
+2026-12-08T22:17:20.7452150Z ##[group]Operating System
+2026-12-08T22:17:20.7452606Z Microsoft Windows Server 2025
+2026-12-08T22:17:20.7453150Z 10.0.26100
+2026-12-08T22:17:20.7453555Z Datacenter
+2026-12-08T22:17:20.7453951Z ##[endgroup]
+2026-12-08T22:17:20.7454368Z ##[group]Runner Image
+2026-12-08T22:17:20.7454806Z Image: windows-2025-vs2026
+2026-12-08T22:17:20.7455323Z Version: 20261129.326.1
+2026-12-08T22:17:20.7456977Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261129.326/images/windows/Windows2025-VS2026-Readme.md
+2026-12-08T22:17:20.7458245Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261129.326
+2026-12-08T22:17:20.7458971Z ##[endgroup]
+2026-12-08T22:17:20.7459864Z ##[group]GITHUB_TOKEN Permissions
+2026-12-08T22:17:20.7461398Z Contents: read
+2026-12-08T22:17:20.7461885Z Metadata: read
+2026-12-08T22:17:20.7462291Z ##[endgroup]
+2026-12-08T22:17:20.7463959Z Secret source: Actions
+2026-12-08T22:17:20.7464646Z Cache mode: write
+2026-12-08T22:17:20.7465222Z Prepare workflow directory
+2026-12-08T22:17:20.7751307Z Prepare all required actions
+2026-12-08T22:17:20.7791517Z Getting action download info
+2026-12-08T22:17:21.1508061Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-08T22:17:21.2486354Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-08T22:17:21.3699752Z Download action repository 'actions/download-artifact@v4' (SHA:d3f86a106a0bac45b974a628896c90dbdf5c8093)
+2026-12-08T22:17:21.7773351Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-08T22:17:22.0750011Z Complete job name: windows-browser
+2026-12-08T22:17:22.2169919Z ##[group]Run actions/checkout@v4
+2026-12-08T22:17:22.2170864Z with:
+2026-12-08T22:17:22.2171212Z   repository: techrote/CYD-WANDER
+2026-12-08T22:17:22.2174545Z   token: ***
+2026-12-08T22:17:22.2174889Z   ssh-strict: true
+2026-12-08T22:17:22.2175218Z   ssh-user: git
+2026-12-08T22:17:22.2175553Z   persist-credentials: true
+2026-12-08T22:17:22.2175931Z   clean: true
+2026-12-08T22:17:22.2176281Z   sparse-checkout-cone-mode: true
+2026-12-08T22:17:22.2176691Z   fetch-depth: 1
+2026-12-08T22:17:22.2177033Z   fetch-tags: false
+2026-12-08T22:17:22.2177382Z   show-progress: true
+2026-12-08T22:17:22.2177725Z   lfs: false
+2026-12-08T22:17:22.2178040Z   submodules: false
+2026-12-08T22:17:22.2178444Z   set-safe-directory: true
+2026-12-08T22:17:22.2178831Z   allow-unsafe-pr-checkout: false
+2026-12-08T22:17:22.2179390Z ##[endgroup]
+2026-12-08T22:17:22.3562207Z Syncing repository: techrote/CYD-WANDER
+2026-12-08T22:17:22.3564452Z ##[group]Getting Git version info
+2026-12-08T22:17:22.3565422Z Working directory is 'D:\a\CYD-WANDER\CYD-WANDER'
+2026-12-08T22:17:22.4290847Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-08T22:17:22.7143839Z git version 2.56.1.windows.1
+2026-12-08T22:17:22.7173940Z ##[endgroup]
+2026-12-08T22:17:22.7193909Z Temporarily overriding HOME='D:\a\_temp\3e629d7b-e0dd-4cb4-8518-0291085a12a8' before making global git config changes
+2026-12-08T22:17:22.7196343Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T22:17:22.7204455Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\CYD-WANDER\CYD-WANDER
+2026-12-08T22:17:22.7955396Z Deleting the contents of 'D:\a\CYD-WANDER\CYD-WANDER'
+2026-12-08T22:17:22.7963371Z ##[group]Initializing the repository
+2026-12-08T22:17:22.7972334Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\CYD-WANDER\CYD-WANDER
+2026-12-08T22:17:22.8707631Z Initialized empty Git repository in D:/a/CYD-WANDER/CYD-WANDER/.git/
+2026-12-08T22:17:22.8766059Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/techrote/CYD-WANDER
+2026-12-08T22:17:22.9546631Z ##[endgroup]
+2026-12-08T22:17:22.9548741Z ##[group]Disabling automatic garbage collection
+2026-12-08T22:17:22.9556353Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-08T22:17:22.9895898Z ##[endgroup]
+2026-12-08T22:17:22.9897762Z ##[group]Setting up auth
+2026-12-08T22:17:22.9906579Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T22:17:23.0248955Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-08T22:17:24.3607208Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T22:17:24.4069227Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-08T22:17:24.9476455Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T22:17:24.9801497Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-08T22:17:25.4969539Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-08T22:17:25.5272478Z ##[endgroup]
+2026-12-08T22:17:25.5273094Z ##[group]Fetching the repository
+2026-12-08T22:17:25.5284746Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +9a2068a58410f474e3df8bc3e4e457bd9d35254a:refs/remotes/origin/renaissance/hidden-ways-002
+2026-12-08T22:17:26.9069683Z From https://github.com/techrote/CYD-WANDER
+2026-12-08T22:17:26.9070804Z  * [new ref]         9a2068a58410f474e3df8bc3e4e457bd9d35254a -> origin/renaissance/hidden-ways-002
+2026-12-08T22:17:26.9111277Z ##[endgroup]
+2026-12-08T22:17:26.9111629Z ##[group]Determining the checkout info
+2026-12-08T22:17:26.9113907Z ##[endgroup]
+2026-12-08T22:17:26.9125993Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-08T22:17:26.9558920Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-08T22:17:26.9933439Z ##[group]Checking out the ref
+2026-12-08T22:17:26.9941158Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B renaissance/hidden-ways-002 refs/remotes/origin/renaissance/hidden-ways-002
+2026-12-08T22:17:27.1772481Z Switched to a new branch 'renaissance/hidden-ways-002'
+2026-12-08T22:17:27.1790718Z branch 'renaissance/hidden-ways-002' set up to track 'origin/renaissance/hidden-ways-002'.
+2026-12-08T22:17:27.1837146Z ##[endgroup]
+2026-12-08T22:17:27.2234210Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-08T22:17:27.2518287Z 9a2068a58410f474e3df8bc3e4e457bd9d35254a
+2026-12-08T22:17:27.2929256Z ##[group]Run actions/setup-python@v5
+2026-12-08T22:17:27.2929605Z with:
+2026-12-08T22:17:27.2929778Z   python-version: 3.12
+2026-12-08T22:17:27.2930003Z   check-latest: false
+2026-12-08T22:17:27.2931911Z   token: ***
+2026-12-08T22:17:27.2932090Z   update-environment: true
+2026-12-08T22:17:27.2932291Z   allow-prereleases: false
+2026-12-08T22:17:27.2932508Z   freethreaded: false
+2026-12-08T22:17:27.2932723Z ##[endgroup]
+2026-12-08T22:17:27.4275105Z ##[group]Installed versions
+2026-12-08T22:17:27.4452410Z (node:7632) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-08T22:17:27.4453005Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-08T22:17:27.4453953Z Successfully set up CPython (3.12.10)
+2026-12-08T22:17:27.4457088Z ##[endgroup]
+2026-12-08T22:17:27.4736938Z ##[group]Run actions/download-artifact@v4
+2026-12-08T22:17:27.4737271Z with:
+2026-12-08T22:17:27.4737533Z   name: browser-offline-package-9a2068a58410f474e3df8bc3e4e457bd9d35254a
+2026-12-08T22:17:27.4737851Z   path: build/windows-input
+2026-12-08T22:17:27.4738051Z   merge-multiple: false
+2026-12-08T22:17:27.4738245Z   repository: techrote/CYD-WANDER
+2026-12-08T22:17:27.4738449Z   run-id: 48174081997
+2026-12-08T22:17:27.4738605Z env:
+2026-12-08T22:17:27.4738859Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-08T22:17:27.4739250Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-08T22:17:27.4739643Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-08T22:17:27.4739962Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-08T22:17:27.4740279Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-08T22:17:27.4740524Z ##[endgroup]
+2026-12-08T22:17:27.6238846Z Downloading single artifact
+2026-12-08T22:17:27.6429120Z (node:3172) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-08T22:17:27.6430430Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-08T22:17:27.9272177Z Preparing to download the following artifacts:
+2026-12-08T22:17:27.9273150Z - browser-offline-package-9a2068a58410f474e3df8bc3e4e457bd9d35254a (ID: 16223093818, Size: 176642, Expected Digest: sha256:e004e7846426c989e833b94b29a94e4971dcabb6bff7ff36d9d31967d24b56c2)
+2026-12-08T22:17:28.2021535Z Redirecting to blob download url: https://productionresultssa32.blob.core.windows.net/actions-results/3e1b5f53-1e7b-87a7-ab37-0f25801f055f/workflow-job-run-4e5e82c4-0e62-59e2-9b62-ed2401929063/artifacts/c85db140015d394859e38e0c76281cffdaa481706a15f5340135a1219d995963.zip
+2026-12-08T22:17:28.2023149Z Starting download of artifact to: D:\a\CYD-WANDER\CYD-WANDER\build\windows-input
+2026-12-08T22:17:28.4943371Z (node:3172) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-08T22:17:28.6949967Z SHA256 digest of downloaded artifact is e004e7846426c989e833b94b29a94e4971dcabb6bff7ff36d9d31967d24b56c2
+2026-12-08T22:17:28.6950558Z Artifact download completed successfully.
+2026-12-08T22:17:28.6950987Z Total of 1 artifact(s) downloaded
+2026-12-08T22:17:28.6958697Z Download artifact has finished successfully
+2026-12-08T22:17:28.7235051Z ##[group]Run $archives = @(Get-ChildItem build/windows-input -Filter '*Browser*.zip')
+2026-12-08T22:17:28.7235659Z [36;1m$archives = @(Get-ChildItem build/windows-input -Filter '*Browser*.zip')[0m
+2026-12-08T22:17:28.7236121Z [36;1mif ($archives.Count -ne 1) { throw 'Expected exactly one actual browser ZIP' }[0m
+2026-12-08T22:17:28.7236595Z [36;1mpython tools/inspect_archive.py $archives[0].FullName --output build/windows-package[0m
+2026-12-08T22:17:28.8106632Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-08T22:17:28.8106946Z env:
+2026-12-08T22:17:28.8107181Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-08T22:17:28.8107543Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-08T22:17:28.8107902Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-08T22:17:28.8108224Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-08T22:17:28.8108598Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-08T22:17:28.8109098Z ##[endgroup]
+2026-12-08T22:17:30.1858060Z Verified 21 package files; source 9a2068a58410f474e3df8bc3e4e457bd9d35254a
+2026-12-08T22:17:30.1858477Z {
+2026-12-08T22:17:30.1858807Z   "archive": "D:\\a\\CYD-WANDER\\CYD-WANDER\\build\\windows-input\\CYD-WANDER-Browser-9a2068a58410.zip",
+2026-12-08T22:17:30.1859302Z   "archive_sha256": "c47e3e2bd7ed63f771472a7f00d44c285a3e610b726385c70624d492be28a308",
+2026-12-08T22:17:30.1859640Z   "archive_bytes": 178778,
+2026-12-08T22:17:30.1859875Z   "source_commit": "9a2068a58410f474e3df8bc3e4e457bd9d35254a",
+2026-12-08T22:17:30.1860180Z   "source_tree": "af8e6a1ed3c5e7e3e15b11d503eef86cc69e20e6",
+2026-12-08T22:17:30.1860426Z   "source_dirty": false,
+2026-12-08T22:17:30.1860613Z   "package_type": "browser",
+2026-12-08T22:17:30.1860968Z   "package_root": "D:\\a\\CYD-WANDER\\CYD-WANDER\\build\\windows-package\\CYD-WANDER-Browser-9a2068a58410",
+2026-12-08T22:17:30.1861362Z   "verified_file_count": 21,
+2026-12-08T22:17:30.1861561Z   "exact_inventory": true,
+2026-12-08T22:17:30.1861778Z   "build_receipt_outputs_match": true,
+2026-12-08T22:17:30.1861997Z   "physical_board_tested": false,
+2026-12-08T22:17:30.1862193Z   "inventory": [
+2026-12-08T22:17:30.1862348Z     "000PLAY.bat",
+2026-12-08T22:17:30.1862513Z     "README-PLAY.md",
+2026-12-08T22:17:30.1862691Z     "START-HERE.md",
+2026-12-08T22:17:30.1862905Z     "THIRD_PARTY_NOTICES.md",
+2026-12-08T22:17:30.1863091Z     "app.js",
+2026-12-08T22:17:30.1863302Z     "build-receipt.json",
+2026-12-08T22:17:30.1863542Z     "docs/hidden-ways/PHYSICAL-TESTS.md",
+2026-12-08T22:17:30.1863836Z     "docs/hidden-ways/QUALIFICATION.md",
+2026-12-08T22:17:30.1864057Z     "docs/hidden-ways/SAVE-FORMAT.md",
+2026-12-08T22:17:30.1864265Z     "docs/renaissance/PHYSICAL-TESTS.md",
+2026-12-08T22:17:30.1864477Z     "index.html",
+2026-12-08T22:17:30.1864639Z     "manifest.json",
+2026-12-08T22:17:30.1864805Z     "style.css",
+2026-12-08T22:17:30.1864985Z     "third_party/notices/Apache-2.0.txt",
+2026-12-08T22:17:30.1865220Z     "third_party/notices/Diviner-MIT.txt",
+2026-12-08T22:17:30.1865458Z     "third_party/notices/Emscripten-3.1.74.txt",
+2026-12-08T22:17:30.1865704Z     "third_party/notices/LGPL-2.1.txt",
+2026-12-08T22:17:30.1865941Z     "third_party/notices/LovyanGFX-1.2.32.txt",
+2026-12-08T22:17:30.1866252Z     "third_party/notices/XPT2046-v1.4.txt",
+2026-12-08T22:17:30.1866542Z     "tools/transfer_journal.py",
+2026-12-08T22:17:30.1866734Z     "verify.py",
+2026-12-08T22:17:30.1867021Z     "wander.js"
+2026-12-08T22:17:30.1867170Z   ]
+2026-12-08T22:17:30.1867302Z }
+2026-12-08T22:17:30.2534821Z ##[group]Run $packages = @(Get-ChildItem build/windows-package -Directory -Filter 'CYD-WANDER-Browser-*')
+2026-12-08T22:17:30.2535499Z [36;1m$packages = @(Get-ChildItem build/windows-package -Directory -Filter 'CYD-WANDER-Browser-*')[0m
+2026-12-08T22:17:30.2536009Z [36;1mif ($packages.Count -ne 1) { throw 'Expected exactly one inspected browser folder' }[0m
+2026-12-08T22:17:30.2536621Z [36;1mpython tools/windows_launcher_smoke.py --directory $packages[0].FullName --output build/windows-checks/launcher.json[0m
+2026-12-08T22:17:30.2593923Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-08T22:17:30.2594213Z env:
+2026-12-08T22:17:30.2594454Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-08T22:17:30.2594822Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-08T22:17:30.2595176Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-08T22:17:30.2595534Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-08T22:17:30.2595843Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-08T22:17:30.2596089Z ##[endgroup]
+2026-12-08T22:17:40.9642807Z Traceback (most recent call last):
+2026-12-08T22:17:40.9649312Z   File "D:\a\CYD-WANDER\CYD-WANDER\tools\windows_launcher_smoke.py", line 78, in <module>
+2026-12-08T22:17:40.9649793Z     raise SystemExit(main())
+2026-12-08T22:17:40.9678258Z                      ^^^^^^
+2026-12-08T22:17:40.9678770Z   File "D:\a\CYD-WANDER\CYD-WANDER\tools\windows_launcher_smoke.py", line 54, in main
+2026-12-08T22:17:40.9680435Z     result = subprocess.run(["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", script],
+2026-12-08T22:17:40.9680957Z              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-08T22:17:40.9681403Z   File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\subprocess.py", line 550, in run
+2026-12-08T22:17:40.9748899Z     stdout, stderr = process.communicate(input, timeout=timeout)
+2026-12-08T22:17:40.9749632Z                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-08T22:17:40.9750257Z   File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\subprocess.py", line 1209, in communicate
+2026-12-08T22:17:40.9757620Z     stdout, stderr = self._communicate(input, endtime, timeout)
+2026-12-08T22:17:40.9758053Z                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-08T22:17:40.9758669Z   File "C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\subprocess.py", line 1630, in _communicate
+2026-12-08T22:17:40.9765231Z     raise TimeoutExpired(self.args, orig_timeout)
+2026-12-08T22:17:40.9766420Z subprocess.TimeoutExpired: Command '['powershell.exe', '-NoProfile', '-NonInteractive', '-Command', "Get-CimInstance Win32_Process | Where-Object { $_.Name -in @('msedge.exe','chrome.exe','firefox.exe','brave.exe','opera.exe') } | Select-Object ProcessId,Name,CommandLine | ConvertTo-Json -Compress"]' timed out after 10 seconds
+2026-12-08T22:17:41.0305325Z ##[error]Process completed with exit code 1.
+2026-12-08T22:17:41.0461877Z ##[group]Run python -m pip install playwright==1.62.0
+2026-12-08T22:17:41.0462483Z [36;1mpython -m pip install playwright==1.62.0[0m
+2026-12-08T22:17:41.0462949Z [36;1mpython -m playwright install chromium[0m
+2026-12-08T22:17:41.0530541Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-08T22:17:41.0530855Z env:
+2026-12-08T22:17:41.0531088Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-08T22:17:41.0531449Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-08T22:17:41.0531815Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-08T22:17:41.0532129Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-08T22:17:41.0532473Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-08T22:17:41.0532734Z ##[endgroup]
+2026-12-08T22:17:45.0947793Z Collecting playwright==1.62.0
+2026-12-08T22:17:45.2947257Z   Downloading playwright-1.62.0-py3-none-win_amd64.whl.metadata (3.3 kB)
+2026-12-08T22:17:45.3494857Z Collecting pyee<14,>=13 (from playwright==1.62.0)
+2026-12-08T22:17:45.3614252Z   Downloading pyee-13.0.1-py3-none-any.whl.metadata (3.0 kB)
+2026-12-08T22:17:45.5752429Z Collecting greenlet<4.0.0,>=3.1.1 (from playwright==1.62.0)
+2026-12-08T22:17:45.5884600Z   Downloading greenlet-3.5.6-cp312-cp312-win_amd64.whl.metadata (3.9 kB)
+2026-12-08T22:17:45.6354573Z Collecting typing-extensions (from pyee<14,>=13->playwright==1.62.0)
+2026-12-08T22:17:45.6480924Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-08T22:17:45.6760820Z Downloading playwright-1.62.0-py3-none-win_amd64.whl (38.2 MB)
+2026-12-08T22:17:46.3010203Z    ---------------------------------------- 38.2/38.2 MB 65.6 MB/s  0:00:00
+2026-12-08T22:17:46.3149369Z Downloading greenlet-3.5.6-cp312-cp312-win_amd64.whl (324 kB)
+2026-12-08T22:17:46.3403237Z Downloading pyee-13.0.1-py3-none-any.whl (15 kB)
+2026-12-08T22:17:46.3639473Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-08T22:17:47.2258558Z Installing collected packages: typing-extensions, greenlet, pyee, playwright
+2026-12-08T22:17:50.7861465Z 
+2026-12-08T22:17:50.7877535Z Successfully installed greenlet-3.5.6 playwright-1.62.0 pyee-13.0.1 typing-extensions-4.16.0
+2026-12-08T22:17:51.2273514Z Downloading Chrome for Testing 151.0.7922.34 (playwright chromium v1234)[2m from https://cdn.playwright.dev/builds/cft/151.0.7922.34/win64/chrome-win64.zip[22m
+2026-12-08T22:17:51.6742240Z |                                                                                |   0% of 191.8 MiB
+2026-12-08T22:17:52.0193146Z |■■■■■■■■                                                                        |  10% of 191.8 MiB
+2026-12-08T22:17:52.1386417Z |■■■■■■■■■■■■■■■■                                                                |  20% of 191.8 MiB
+2026-12-08T22:17:52.2876681Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 191.8 MiB
+2026-12-08T22:17:52.4177013Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 191.8 MiB
+2026-12-08T22:17:52.5756389Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 191.8 MiB
+2026-12-08T22:17:52.7169351Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 191.8 MiB
+2026-12-08T22:17:52.8424329Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 191.8 MiB
+2026-12-08T22:17:52.9644855Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 191.8 MiB
+2026-12-08T22:17:53.1131100Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 191.8 MiB
+2026-12-08T22:17:53.2609874Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 191.8 MiB
+2026-12-08T22:17:58.0175270Z Chrome for Testing 151.0.7922.34 (playwright chromium v1234) downloaded to C:\Users\runneradmin\AppData\Local\ms-playwright\chromium-1234
+2026-12-08T22:17:58.0179913Z Downloading FFmpeg (playwright ffmpeg v1011)[2m from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-win64.zip[22m
+2026-12-08T22:17:58.3482782Z |                                                                                |   0% of 1.3 MiB
+2026-12-08T22:17:58.3524267Z |■■■■■■■■                                                                        |  10% of 1.3 MiB
+2026-12-08T22:17:58.3539204Z |■■■■■■■■■■■■■■■■                                                                |  20% of 1.3 MiB
+2026-12-08T22:17:58.3556226Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 1.3 MiB
+2026-12-08T22:17:58.3568400Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  41% of 1.3 MiB
+2026-12-08T22:17:58.3579243Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  51% of 1.3 MiB
+2026-12-08T22:17:58.3594546Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  61% of 1.3 MiB
+2026-12-08T22:17:58.3610665Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 1.3 MiB
+2026-12-08T22:17:58.3622697Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 1.3 MiB
+2026-12-08T22:17:58.3638956Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 1.3 MiB
+2026-12-08T22:17:58.3649370Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 1.3 MiB
+2026-12-08T22:17:58.4189436Z FFmpeg (playwright ffmpeg v1011) downloaded to C:\Users\runneradmin\AppData\Local\ms-playwright\ffmpeg-1011
+2026-12-08T22:17:58.4195569Z Downloading Chrome Headless Shell 151.0.7922.34 (playwright chromium-headless-shell v1234)[2m from https://cdn.playwright.dev/builds/cft/151.0.7922.34/win64/chrome-headless-shell-win64.zip[22m
+2026-12-08T22:17:58.8602807Z |                                                                                |   0% of 114.5 MiB
+2026-12-08T22:17:59.1000689Z |■■■■■■■■                                                                        |  10% of 114.5 MiB
+2026-12-08T22:17:59.1979241Z |■■■■■■■■■■■■■■■■                                                                |  20% of 114.5 MiB
+2026-12-08T22:17:59.2633576Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 114.5 MiB
+2026-12-08T22:17:59.3476004Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 114.5 MiB
+2026-12-08T22:17:59.4155734Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 114.5 MiB
+2026-12-08T22:17:59.4819442Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 114.5 MiB
+2026-12-08T22:17:59.5668317Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 114.5 MiB
+2026-12-08T22:17:59.6516196Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 114.5 MiB
+2026-12-08T22:17:59.7124961Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 114.5 MiB
+2026-12-08T22:17:59.7732487Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 114.5 MiB
+2026-12-08T22:18:05.3927960Z Chrome Headless Shell 151.0.7922.34 (playwright chromium-headless-shell v1234) downloaded to C:\Users\runneradmin\AppData\Local\ms-playwright\chromium_headless_shell-1234
+2026-12-08T22:18:05.3934865Z Downloading Winldd (playwright winldd v1007)[2m from https://cdn.playwright.dev/dbazure/download/playwright/builds/winldd/1007/winldd-win64.zip[22m
+2026-12-08T22:18:05.8196779Z |■■■■■■■■                                                                        |  12% of 0.1 MiB
+2026-12-08T22:18:05.8205729Z |■■■■■■■■■■■■■■■■                                                                |  25% of 0.1 MiB
+2026-12-08T22:18:05.8208406Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  38% of 0.1 MiB
+2026-12-08T22:18:05.8210439Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 0.1 MiB
+2026-12-08T22:18:05.8212570Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  63% of 0.1 MiB
+2026-12-08T22:18:05.8215161Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  76% of 0.1 MiB
+2026-12-08T22:18:05.8217868Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  89% of 0.1 MiB
+2026-12-08T22:18:05.8219646Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 0.1 MiB
+2026-12-08T22:18:05.8454125Z Winldd (playwright winldd v1007) downloaded to C:\Users\runneradmin\AppData\Local\ms-playwright\winldd-1007
+2026-12-08T22:18:05.9722156Z ##[group]Run $packages = @(Get-ChildItem build/windows-package -Directory -Filter 'CYD-WANDER-Browser-*')
+2026-12-08T22:18:05.9723174Z [36;1m$packages = @(Get-ChildItem build/windows-package -Directory -Filter 'CYD-WANDER-Browser-*')[0m
+2026-12-08T22:18:05.9724176Z [36;1mif ($packages.Count -ne 1) { throw 'Expected exactly one inspected browser folder' }[0m
+2026-12-08T22:18:05.9725116Z [36;1mpython tools/test_browser.py --campaign --directory $packages[0].FullName --output build/windows-checks/chromium[0m
+2026-12-08T22:18:05.9795385Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-08T22:18:05.9795698Z env:
+2026-12-08T22:18:05.9795934Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-08T22:18:05.9796302Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-08T22:18:05.9796672Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-08T22:18:05.9797048Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-08T22:18:05.9797382Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-08T22:18:05.9797643Z ##[endgroup]
+2026-12-08T22:18:38.1495820Z {
+2026-12-08T22:18:38.1496130Z   "browser": "chromium",
+2026-12-08T22:18:38.1496772Z   "version": "151.0.7922.34",
+2026-12-08T22:18:38.1497091Z   "launch_arguments": [
+2026-12-08T22:18:38.1497355Z     "--no-sandbox",
+2026-12-08T22:18:38.1497668Z     "--disable-dev-shm-usage"
+2026-12-08T22:18:38.1497969Z   ],
+2026-12-08T22:18:38.1498201Z   "offline_file_url": true,
+2026-12-08T22:18:38.1498462Z   "checks_passed": 422,
+2026-12-08T22:18:38.1498712Z   "checks": [
+2026-12-08T22:18:38.1499053Z     "Offline file URL boots without HTTP requests or page errors",
+2026-12-08T22:18:38.1499552Z     "Pointer cancellation leaves the title unchanged",
+2026-12-08T22:18:38.1500058Z     "Toolbar help works from the title with native Enter and Space activation",
+2026-12-08T22:18:38.1500606Z     "Normal input traverses title, prologue, help and exploration",
+2026-12-08T22:18:38.1501089Z     "Keyboard motion changes the shared C++ terrain camera",
+2026-12-08T22:18:38.1501682Z     "Blur clears held movement and pauses simulation",
+2026-12-08T22:18:38.1502181Z     "Journal and atlas toolbar controls work while paused and return to pause",
+2026-12-08T22:18:38.1502784Z     "Two complete journal records are persisted",
+2026-12-08T22:18:38.1503535Z     "Journal export downloads a full validated-format record",
+2026-12-08T22:18:38.1504096Z     "Corrupt journal import leaves the live journey and screen unchanged",
+2026-12-08T22:18:38.1504589Z     "Exported journal restores its exact position",
+2026-12-08T22:18:38.1505040Z     "A fresh WASM instance resumes the persisted exact position",
+2026-12-08T22:18:38.1505519Z     "Fullscreen enters and exits with the live game intact",
+2026-12-08T22:18:38.1506064Z     "Narrow layout fits the viewport and scaled canvas hit-testing reaches pause",
+2026-12-08T22:18:38.1506772Z     "Actual touchscreen taps traverse title, story and help in a narrow offline viewport",
+2026-12-08T22:18:38.1507351Z     "Actual touchscreen tap starts normal shared-core walking",
+2026-12-08T22:18:38.1507851Z     "Actual touchscreen tap stops walking without held-input leakage",
+2026-12-08T22:18:38.1508445Z     "Actual scaled touchscreen coordinates reach pause with no narrow-layout overflow",
+2026-12-08T22:18:38.1509088Z     "A corrupt newest browser slot falls back to the previous complete journey",
+2026-12-08T22:18:38.1509553Z     "Unavailable local storage reports backup guidance without interrupting play",
+2026-12-08T22:18:38.1510086Z     "Storage refuse_once rejects a valid restore without changing live state or either journal slot",
+2026-12-08T22:18:38.1510716Z     "Storage refuse_always rejects a valid restore without changing live state or either journal slot",
+2026-12-08T22:18:38.1516024Z     "Storage silent_noop rejects a valid restore without changing live state or either journal slot",
+2026-12-08T22:18:38.1517497Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1518879Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1524167Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1528378Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1529593Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1534362Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1535393Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1535839Z     "Original journey never starts the continuation implicitly",
+2026-12-08T22:18:38.1536277Z     "Ordinary atlas controls select the requested journey",
+2026-12-08T22:18:38.1536662Z     "Atlas selected reach 2",
+2026-12-08T22:18:38.1537453Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1537977Z     "Atlas ordinary travel reached 2",
+2026-12-08T22:18:38.1539137Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1540073Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1546830Z     "Fresh WASM instance preserves position and both campaign states",
+2026-12-08T22:18:38.1547936Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1548468Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1549224Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1550040Z     "Original journey never starts the continuation implicitly",
+2026-12-08T22:18:38.1550536Z     "Ordinary atlas controls select the requested journey",
+2026-12-08T22:18:38.1550947Z     "Atlas selected reach 1",
+2026-12-08T22:18:38.1551294Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1551688Z     "Atlas ordinary travel reached 1",
+2026-12-08T22:18:38.1552029Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1552428Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1553038Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1553414Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1553804Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1554227Z     "Original journey never starts the continuation implicitly",
+2026-12-08T22:18:38.1554726Z     "Ordinary atlas controls select the requested journey",
+2026-12-08T22:18:38.1556165Z     "Atlas selected reach 3",
+2026-12-08T22:18:38.1556500Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1556892Z     "Atlas ordinary travel reached 3",
+2026-12-08T22:18:38.1557244Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1557618Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1558049Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1558464Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1558851Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1559290Z     "Original journey never starts the continuation implicitly",
+2026-12-08T22:18:38.1559763Z     "Ordinary atlas controls select the requested journey",
+2026-12-08T22:18:38.1560135Z     "Atlas selected reach 5",
+2026-12-08T22:18:38.1560454Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1560821Z     "Atlas ordinary travel reached 5",
+2026-12-08T22:18:38.1561475Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1565756Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1567059Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1568464Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1571282Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1572878Z     "Original journey never starts the continuation implicitly",
+2026-12-08T22:18:38.1573464Z     "Ordinary atlas controls select the requested journey",
+2026-12-08T22:18:38.1573853Z     "Atlas selected reach 4",
+2026-12-08T22:18:38.1574173Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1574543Z     "Atlas ordinary travel reached 4",
+2026-12-08T22:18:38.1574878Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1575286Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1575688Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1576502Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1577041Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1577539Z     "Original journey never starts the continuation implicitly",
+2026-12-08T22:18:38.1578031Z     "Ordinary atlas controls select the requested journey",
+2026-12-08T22:18:38.1578723Z     "Atlas selected reach 0",
+2026-12-08T22:18:38.1579047Z     "Atlas ordinary travel reached 0",
+2026-12-08T22:18:38.1579539Z     "Complete original browser expedition reaches homecoming with all keepsakes",
+2026-12-08T22:18:38.1580379Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1580872Z     "Far atlas preview preserves the completed original before opt-in",
+2026-12-08T22:18:38.1581363Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1581871Z     "Explicit ordinary atlas action starts the independent continuation",
+2026-12-08T22:18:38.1582370Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1582991Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1583420Z     "A wrong bearing is harmless and recoverable",
+2026-12-08T22:18:38.1583826Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1584724Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1585150Z     "Ordinary atlas controls select the requested journey",
+2026-12-08T22:18:38.1585578Z     "Atlas selected reach 8",
+2026-12-08T22:18:38.1585914Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1586496Z     "Atlas ordinary travel reached 8",
+2026-12-08T22:18:38.1587403Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1588077Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1589134Z     "Wrong resonance note preserves the remembered prefix",
+2026-12-08T22:18:38.1591285Z     "Fresh WASM instance preserves position and both campaign states",
+2026-12-08T22:18:38.1591821Z     "Interrupted resonance resumes its remembered ROOT after reload",
+2026-12-08T22:18:38.1592281Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1593036Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1593492Z     "Ordinary atlas controls select the requested journey",
+2026-12-08T22:18:38.1593849Z     "Atlas selected reach 7",
+2026-12-08T22:18:38.1594197Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1594530Z     "Atlas ordinary travel reached 7",
+2026-12-08T22:18:38.1594939Z     "Resetting local valves cannot light a beacon",
+2026-12-08T22:18:38.1595348Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1595763Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1596196Z     "Ordinary atlas controls select the requested journey",
+2026-12-08T22:18:38.1596593Z     "Atlas selected reach 9",
+2026-12-08T22:18:38.1596923Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1597288Z     "Atlas ordinary travel reached 9",
+2026-12-08T22:18:38.1597616Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1598031Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1598415Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1598797Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1599406Z     "Ordinary atlas controls select the requested journey",
+2026-12-08T22:18:38.1599748Z     "Atlas selected reach 6",
+2026-12-08T22:18:38.1600010Z     "Atlas ordinary travel reached 6",
+2026-12-08T22:18:38.1600491Z     "Complete expanded browser expedition reaches its separate ending with all keepsakes",
+2026-12-08T22:18:38.1601115Z     "Expanded ending preserves every original achievement and completion flag",
+2026-12-08T22:18:38.1601609Z     "Story/help/ending has an ordinary continue path",
+2026-12-08T22:18:38.1602051Z     "Fresh WASM instance preserves position and both campaign states",
+2026-12-08T22:18:38.1602532Z     "Ordinary atlas controls select the requested journey",
+2026-12-08T22:18:38.1603039Z     "Atlas selected reach 0",
+2026-12-08T22:18:38.1603307Z     "Atlas ordinary travel reached 0",
+2026-12-08T22:18:38.1603651Z     "Ordinary atlas controls select the requested journey",
+2026-12-08T22:18:38.1604025Z     "Atlas selected reach 9",
+2026-12-08T22:18:38.1604303Z     "Atlas ordinary travel reached 9",
+2026-12-08T22:18:38.1604636Z     "Both atlases remain open in persisted postgame",
+2026-12-08T22:18:38.1605117Z     "Full and explicitly original-only recovery exports keep their distinct formats",
+2026-12-08T22:18:38.1605752Z     "campaign-hidden: third journey starts from retained independent earlier endings",
+2026-12-08T22:18:38.1606341Z     "campaign-hidden: third atlas preview does not start the expedition",
+2026-12-08T22:18:38.1606992Z     "campaign-hidden: story has an ordinary continue path",
+2026-12-08T22:18:38.1607712Z     "campaign-hidden: explicit ordinary atlas action starts Hidden Ways",
+2026-12-08T22:18:38.1608321Z     "campaign-hidden: local route map pauses all movement/progression",
+2026-12-08T22:18:38.1609024Z     "campaign-hidden: Pause/Atlas/Map back navigation preserves the original pause context",
+2026-12-08T22:18:38.1609736Z     "campaign-hidden: requested route is connected through authoritative open edges",
+2026-12-08T22:18:38.1610396Z     "campaign-hidden: physically reached contextual site 10/1",
+2026-12-08T22:18:38.1610910Z     "campaign-hidden: inspected a physical field record",
+2026-12-08T22:18:38.1611324Z     "campaign-hidden: story has an ordinary continue path",
+2026-12-08T22:18:38.1611777Z     "campaign-hidden: discovery persisted in authoritative campaign",
+2026-12-08T22:18:38.1612373Z     "campaign-hidden: requested route is connected through authoritative open edges",
+2026-12-08T22:18:38.1613459Z     "campaign-hidden: physically reached contextual site 10/2",
+2026-12-08T22:18:38.1613990Z     "campaign-hidden: incorrect Meridian bearing awards no restoration",
+2026-12-08T22:18:38.1614693Z     "campaign-hidden: fresh WASM preserves exact branch pose, settings, mechanisms and all journeys",
+2026-12-08T22:18:38.1615449Z     "campaign-hidden: requested route is connected through authoritative open edges",
+2026-12-08T22:18:38.1616026Z     "campaign-hidden: physically reached contextual site 10/2",
+2026-12-08T22:18:38.1616605Z     "campaign-hidden: Meridian opens two independently approachable middle reaches",
+2026-12-08T22:18:38.1617256Z     "campaign-hidden: requested route is connected through authoritative open edges",
+2026-12-08T22:18:38.1617827Z     "campaign-hidden: physically reached contextual site 10/0",
+2026-12-08T22:18:38.1618285Z     "campaign-hidden: inspected a physical field record",
+2026-12-08T22:18:38.1618704Z     "campaign-hidden: story has an ordinary continue path",
+2026-12-08T22:18:38.1619154Z     "campaign-hidden: discovery persisted in authoritative campaign",
+2026-12-08T22:18:38.1619745Z     "campaign-hidden: requested route is connected through authoritative open edges",
+2026-12-08T22:18:38.1620330Z     "campaign-hidden: physically reached contextual site 10/3",
+2026-12-08T22:18:38.1620794Z     "campaign-hidden: inspected a physical field record",
+2026-12-08T22:18:38.1621229Z     "campaign-hidden: story has an ordinary continue path",
+2026-12-08T22:18:38.1621848Z     "campaign-hidden: discovery persisted in authoritative campaign",
+2026-12-08T22:18:38.1622422Z     "campaign-hidden: requested route is connected through authoritative open edges",
+2026-12-08T22:18:38.1623142Z     "campaign-hidden: physically reached contextual site 10/4",
+2026-12-08T22:18:38.1623627Z     "campaign-hidden: inspected a physical field record",
+2026-12-08T22:18:38.1624072Z     "campaign-hidden: story has an ordinary continue path",
+2026-12-08T22:18:38.1624571Z     "campaign-hidden: discovery persisted in authoritative campaign",
+2026-12-08T22:18:38.1625069Z     "campaign-hidden: keyboard atlas selects journey 2",
+2026-12-08T22:18:38.1625491Z     "campaign-hidden: atlas pointer selects reach 11",
+2026-12-08T22:18:38.1625891Z     "campaign-hidden: story has an ordinary continue path",
+2026-12-08T22:18:38.1626342Z     "campaign-hidden: ordinary travel reaches safe camp 11",
+2026-12-08T22:18:38.1626883Z     "campaign-hidden: requested route is connected through authoritative open edges",
+2026-12-08T22:18:38.1627476Z     "campaign-hidden: physically reached contextual site 11/0",
+2026-12-08T22:18:38.1628021Z     "campaign-hidden: wrong sluice setting keeps the causeway physically closed",
+2026-12-08T22:18:38.1628659Z     "campaign-hidden: requested route is connected through authoritative open edges",
+2026-12-08T22:18:38.1629268Z     "campaign-hidden: physically reached contextual site 11/1",
+2026-12-08T22:18:38.1629721Z     "campaign-hidden: inspected a physical field record",
+2026-12-08T22:18:38.1630169Z     "campaign-hidden: story has an ordinary continue path",
+2026-12-08T22:18:38.1630654Z     "campaign-hidden: discovery persisted in authoritative campaign",
+2026-12-08T22:18:38.1631259Z     "campaign-hidden: requested route is connected through authoritative open edges",
+2026-12-08T22:18:38.1631834Z     "campaign-hidden: physically reached contextual site 11/2",
+2026-12-08T22:18:38.1632323Z     "campaign-hidden: an unsafe road cannot be latched",
+2026-12-08T22:18:38.1633027Z     "campaign-hidden: fresh WASM preserves exact branch pose, settings, mechanisms and all journeys",
+2026-12-08T22:18:38.1633642Z     "campaign-hidden: keyboard atlas selects journey 2",
+2026-12-08T22:18:38.1634061Z     "campaign-hidden: atlas pointer selects reach 11",
+2026-12-08T22:18:38.1634509Z     "campaign-hidden: ordinary travel reaches safe camp 11",
+2026-12-08T22:18:38.1635057Z     "campaign-hidden: requested route is connected through authoritative open edges",
+2026-12-08T22:18:38.1635814Z     "campaign-hidden: physically reached contextual site 11/0",
+2026-12-08T22:18:38.1636320Z     "campaign-hidden: channel setting opens the actual causeway edge",
+2026-12-08T22:18:38.1636911Z     "campaign-hidden: requested route is connected through authoritative open edges",
+2026-12-08T22:18:38.1637618Z     "campaign-hidden: fresh WASM preserves exact branch pose, settings, mechanisms and all journeys",
+2026-12-08T22:18:38.1638317Z     "campaign-hidden: requested route is connected through authoritative open edges",
+2026-12-08T22:18:38.1638918Z     "campaign-hidden: physically reached contextual site 11/2",
+2026-12-08T22:18:38.1639489Z     "campaign-hidden: inspecting flow and latching the safe crossing restores Delta",
+2026-12-08T22:18:38.1640023Z     "campaign-hidden: keyboard atlas selects journey 2",
+2026-12-08T22:18:38.1640439Z     "campaign-hidden: atlas pointer selects reach 11",
+2026-12-08T22:18:38.1640889Z     "campaign-hidden: ordinary travel reaches safe camp 11",
+2026-12-08T22:18:38.1641445Z     "campaign-hidden: requested route is connected through authoritative open edges",
+2026-12-08T22:18:38.1642033Z     "campaign-hidden: physically reached contextual site 11/0",
+2026-12-08T22:18:38.1642615Z     "campaign-hidden: restored causeway remains recoverable after reversing its sluice",
+2026-12-08T22:18:38.1643486Z     "campaign-hidden: requested route is connected through authoritative open edges",
+2026-12-08T22:18:38.1644089Z     "campaign-hidden: physically reached contextual site 11/3",
+2026-12-08T22:18:38.1645507Z     "campaign-hidden: inspected a physical field record",
+2026-12-08T22:18:38.1645999Z     "campaign-hidden: story has an ordinary continue path",
+2026-12-08T22:18:38.1646567Z     "campaign-hidden: discovery persisted in authoritative campaign",
+2026-12-08T22:18:38.1647218Z     "campaign-hidden: requested route is connected through authoritative open edges",
+2026-12-08T22:18:38.1647815Z     "campaign-hidden: physically reached contextual site 11/4",
+2026-12-08T22:18:38.1648287Z     "campaign-hidden: inspected a physical field record",
+2026-12-08T22:18:38.1648678Z     "campaign-hidden: story has an ordinary continue path",
+2026-12-08T22:18:38.1649109Z     "campaign-hidden: discovery persisted in authoritative campaign",
+2026-12-08T22:18:38.1649752Z     "campaign-hidden: fresh WASM preserves exact branch pose, settings, mechanisms and all journeys",
+2026-12-08T22:18:38.1650403Z     "campaign-hidden: final crossing waits for both independent branches",
+2026-12-08T22:18:38.1650899Z     "campaign-hidden: keyboard atlas selects journey 2",
+2026-12-08T22:18:38.1651308Z     "campaign-hidden: atlas pointer selects reach 12",
+2026-12-08T22:18:38.1651683Z     "campaign-hidden: story has an ordinary continue path",
+2026-12-08T22:18:38.1652130Z     "campaign-hidden: ordinary travel reaches safe camp 12",
+2026-12-08T22:18:38.1652654Z     "campaign-hidden: requested route is connected through authoritative open edges",
+2026-12-08T22:18:38.1653360Z     "campaign-hidden: physically reached contextual site 12/0",
+2026-12-08T22:18:38.1653918Z     "campaign-hidden: requested route is connected through authoritative open edges",
+2026-12-08T22:18:38.1654494Z     "campaign-hidden: physically reached contextual site 12/1",
+2026-12-08T22:18:38.1655023Z     "campaign-hidden: requested route is connected through authoritative open edges",
+2026-12-08T22:18:38.1655541Z     "campaign-hidden: physically reached contextual site 12/2",
+2026-12-08T22:18:38.1656066Z     "campaign-hidden: misconfigured far relay refuses network completion",
+2026-12-08T22:18:38.1656718Z     "campaign-hidden: fresh WASM preserves exact branch pose, settings, mechanisms and all journeys",
+2026-12-08T22:18:38.1657454Z     "campaign-hidden: requested route is connected through authoritative open edges",
+2026-12-08T22:18:38.1658027Z     "campaign-hidden: physically reached contextual site 12/1",
+2026-12-08T22:18:38.1658596Z     "campaign-hidden: requested route is connected through authoritative open edges",
+2026-12-08T22:18:38.1659350Z     "campaign-hidden: physically reached contextual site 12/2",
+2026-12-08T22:18:38.1659911Z     "campaign-hidden: both inspected relay settings reconnect the whole signal line",
+2026-12-08T22:18:38.1660574Z     "campaign-hidden: requested route is connected through authoritative open edges",
+2026-12-08T22:18:38.1661183Z     "campaign-hidden: physically reached contextual site 12/3",
+2026-12-08T22:18:38.1661631Z     "campaign-hidden: inspected a physical field record",
+2026-12-08T22:18:38.1662065Z     "campaign-hidden: story has an ordinary continue path",
+2026-12-08T22:18:38.1662557Z     "campaign-hidden: discovery persisted in authoritative campaign",
+2026-12-08T22:18:38.1663291Z     "campaign-hidden: requested route is connected through authoritative open edges",
+2026-12-08T22:18:38.1663958Z     "campaign-hidden: physically reached contextual site 12/4",
+2026-12-08T22:18:38.1664404Z     "campaign-hidden: inspected a physical field record",
+2026-12-08T22:18:38.1664849Z     "campaign-hidden: story has an ordinary continue path",
+2026-12-08T22:18:38.1665658Z     "campaign-hidden: discovery persisted in authoritative campaign",
+2026-12-08T22:18:38.1669425Z     "campaign-hidden: requested route is connected through authoritative open edges",
+2026-12-08T22:18:38.1670416Z     "campaign-hidden: physically reached contextual site 12/5",
+2026-12-08T22:18:38.1671248Z     "campaign-hidden: inspected a physical field record",
+2026-12-08T22:18:38.1671927Z     "campaign-hidden: story has an ordinary continue path",
+2026-12-08T22:18:38.1672459Z     "campaign-hidden: discovery persisted in authoritative campaign",
+2026-12-08T22:18:38.1673436Z     "campaign-hidden: fresh WASM preserves exact branch pose, settings, mechanisms and all journeys",
+2026-12-08T22:18:38.1674201Z     "campaign-hidden: keyboard atlas selects journey 2",
+2026-12-08T22:18:38.1674816Z     "campaign-hidden: atlas pointer selects reach 13",
+2026-12-08T22:18:38.1675399Z     "campaign-hidden: story has an ordinary continue path",
+2026-12-08T22:18:38.1675959Z     "campaign-hidden: ordinary travel reaches safe camp 13",
+2026-12-08T22:18:38.1676609Z     "campaign-hidden: final road is visibly and physically closed before assurance",
+2026-12-08T22:18:38.1677389Z     "campaign-hidden: requested route is connected through authoritative open edges",
+2026-12-08T22:18:38.1678065Z     "campaign-hidden: physically reached contextual site 13/0",
+2026-12-08T22:18:38.1678602Z     "campaign-hidden: inspected a physical field record",
+2026-12-08T22:18:38.1679137Z     "campaign-hidden: story has an ordinary continue path",
+2026-12-08T22:18:38.1679760Z     "campaign-hidden: discovery persisted in authoritative campaign",
+2026-12-08T22:18:38.1680482Z     "campaign-hidden: requested route is connected through authoritative open edges",
+2026-12-08T22:18:38.1681184Z     "campaign-hidden: physically reached contextual site 13/1",
+2026-12-08T22:18:38.1681794Z     "campaign-hidden: water or signal alone cannot open the last crossing",
+2026-12-08T22:18:38.1698859Z     "campaign-hidden: both assurances open the final navigable road",
+2026-12-08T22:18:38.1699503Z     "campaign-hidden: requested route is connected through authoritative open edges",
+2026-12-08T22:18:38.1700264Z     "campaign-hidden: fresh WASM preserves exact branch pose, settings, mechanisms and all journeys",
+2026-12-08T22:18:38.1701302Z     "campaign-hidden: requested route is connected through authoritative open edges",
+2026-12-08T22:18:38.1701921Z     "campaign-hidden: physically reached contextual site 13/2",
+2026-12-08T22:18:38.1702531Z     "campaign-hidden: physically crossing the landscape reaches a distinct third ending",
+2026-12-08T22:18:38.1703415Z     "campaign-hidden: story has an ordinary continue path",
+2026-12-08T22:18:38.1704010Z     "campaign-hidden: requested route is connected through authoritative open edges",
+2026-12-08T22:18:38.1704731Z     "campaign-hidden: physically reached contextual site 13/3",
+2026-12-08T22:18:38.1705445Z     "campaign-hidden: inspected a physical field record",
+2026-12-08T22:18:38.1705899Z     "campaign-hidden: story has an ordinary continue path",
+2026-12-08T22:18:38.1706442Z     "campaign-hidden: discovery persisted in authoritative campaign",
+2026-12-08T22:18:38.1707084Z     "campaign-hidden: requested route is connected through authoritative open edges",
+2026-12-08T22:18:38.1707676Z     "campaign-hidden: physically reached contextual site 13/4",
+2026-12-08T22:18:38.1708289Z     "campaign-hidden: inspected a physical field record",
+2026-12-08T22:18:38.1708716Z     "campaign-hidden: story has an ordinary continue path",
+2026-12-08T22:18:38.1709229Z     "campaign-hidden: discovery persisted in authoritative campaign",
+2026-12-08T22:18:38.1709760Z     "campaign-hidden: third ending preserves both earlier campaigns exactly",
+2026-12-08T22:18:38.1710253Z     "campaign-hidden: all 21 field discoveries are obtainable",
+2026-12-08T22:18:38.1710822Z     "campaign-hidden: fresh WASM preserves exact branch pose, settings, mechanisms and all journeys",
+2026-12-08T22:18:38.1711424Z     "campaign-hidden: keyboard atlas selects journey 0",
+2026-12-08T22:18:38.1711800Z     "campaign-hidden: atlas pointer selects reach 0",
+2026-12-08T22:18:38.1712200Z     "campaign-hidden: ordinary travel reaches safe camp 0",
+2026-12-08T22:18:38.1712624Z     "campaign-hidden: keyboard atlas selects journey 1",
+2026-12-08T22:18:38.1713010Z     "campaign-hidden: atlas pointer selects reach 9",
+2026-12-08T22:18:38.1713705Z     "campaign-hidden: ordinary travel reaches safe camp 9",
+2026-12-08T22:18:38.1714113Z     "campaign-hidden: keyboard atlas selects journey 2",
+2026-12-08T22:18:38.1714517Z     "campaign-hidden: atlas pointer selects reach 10",
+2026-12-08T22:18:38.1714929Z     "campaign-hidden: ordinary travel reaches safe camp 10",
+2026-12-08T22:18:38.1717276Z     "campaign-hidden: one browser pointer hold takes the physical left fork",
+2026-12-08T22:18:38.1719093Z     "campaign-hidden: ordinary reverse reconnects the fork to camp",
+2026-12-08T22:18:38.1720279Z     "campaign-hidden: a drag across the centre cannot become a walk tap",
+2026-12-08T22:18:38.1720954Z     "campaign-hidden: fresh WASM preserves exact branch pose, settings, mechanisms and all journeys",
+2026-12-08T22:18:38.1721658Z     "campaign-hidden: completed three-journey backup has the full v3 record size",
+2026-12-08T22:18:38.1722375Z     "Legacy browser journal preserves exact progress and pose: completed-postgame.wander",
+2026-12-08T22:18:38.1723154Z     "Legacy migration leaves the continuation optional: completed-postgame.wander",
+2026-12-08T22:18:38.1724103Z     "Migrated export preserves every original state/settings field: completed-postgame.wander",
+2026-12-08T22:18:38.1724912Z     "Mixed-size slots reject semantically corrupt newest journal with repaired CRCs: completed-postgame.wander",
+2026-12-08T22:18:38.1725615Z     "Legacy browser journal preserves exact progress and pose: new-journey.wander",
+2026-12-08T22:18:38.1726187Z     "Legacy migration leaves the continuation optional: new-journey.wander",
+2026-12-08T22:18:38.1726769Z     "Migrated export preserves every original state/settings field: new-journey.wander",
+2026-12-08T22:18:38.1727463Z     "Mixed-size slots reject semantically corrupt newest journal with repaired CRCs: new-journey.wander",
+2026-12-08T22:18:38.1728203Z     "Legacy browser journal preserves exact progress and pose: partial-side-lane.wander",
+2026-12-08T22:18:38.1728968Z     "Legacy migration leaves the continuation optional: partial-side-lane.wander",
+2026-12-08T22:18:38.1729613Z     "Migrated export preserves every original state/settings field: partial-side-lane.wander",
+2026-12-08T22:18:38.1730349Z     "Mixed-size slots reject semantically corrupt newest journal with repaired CRCs: partial-side-lane.wander",
+2026-12-08T22:18:38.1731058Z     "Legacy browser journal preserves exact progress and pose: required-only.wander",
+2026-12-08T22:18:38.1731636Z     "Legacy migration leaves the continuation optional: required-only.wander",
+2026-12-08T22:18:38.1732438Z     "Migrated export preserves every original state/settings field: required-only.wander",
+2026-12-08T22:18:38.1733194Z     "Mixed-size slots reject semantically corrupt newest journal with repaired CRCs: required-only.wander",
+2026-12-08T22:18:38.1734043Z     "All four genuine baseline journal fixtures were exercised in the browser",
+2026-12-08T22:18:38.1734628Z     "hidden-v2-upgrade: third journey starts from retained independent earlier endings",
+2026-12-08T22:18:38.1735225Z     "hidden-v2-upgrade: third atlas preview does not start the expedition",
+2026-12-08T22:18:38.1735731Z     "hidden-v2-upgrade: story has an ordinary continue path",
+2026-12-08T22:18:38.1736215Z     "hidden-v2-upgrade: explicit ordinary atlas action starts Hidden Ways",
+2026-12-08T22:18:38.1736951Z     "hidden-v2-upgrade: local route map pauses all movement/progression",
+2026-12-08T22:18:38.1737575Z     "hidden-v2-upgrade: Pause/Atlas/Map back navigation preserves the original pause context",
+2026-12-08T22:18:38.1738316Z     "hidden-v2-upgrade: complete alternative order runs with calm mode and guidance disabled",
+2026-12-08T22:18:38.1739192Z     "hidden-v2-upgrade: requested route is connected through authoritative open edges",
+2026-12-08T22:18:38.1739770Z     "hidden-v2-upgrade: physically reached contextual site 10/0",
+2026-12-08T22:18:38.1740267Z     "hidden-v2-upgrade: inspected a physical field record",
+2026-12-08T22:18:38.1740746Z     "hidden-v2-upgrade: story has an ordinary continue path",
+2026-12-08T22:18:38.1741380Z     "hidden-v2-upgrade: discovery persisted in authoritative campaign",
+2026-12-08T22:18:38.1741949Z     "hidden-v2-upgrade: requested route is connected through authoritative open edges",
+2026-12-08T22:18:38.1742519Z     "hidden-v2-upgrade: physically reached contextual site 10/2",
+2026-12-08T22:18:38.1744045Z     "hidden-v2-upgrade: incorrect Meridian bearing awards no restoration",
+2026-12-08T22:18:38.1744725Z     "hidden-v2-upgrade: fresh WASM preserves exact branch pose, settings, mechanisms and all journeys",
+2026-12-08T22:18:38.1745454Z     "hidden-v2-upgrade: requested route is connected through authoritative open edges",
+2026-12-08T22:18:38.1746065Z     "hidden-v2-upgrade: physically reached contextual site 10/2",
+2026-12-08T22:18:38.1746635Z     "hidden-v2-upgrade: Meridian opens two independently approachable middle reaches",
+2026-12-08T22:18:38.1747202Z     "hidden-v2-upgrade: keyboard atlas selects journey 2",
+2026-12-08T22:18:38.1747662Z     "hidden-v2-upgrade: atlas pointer selects reach 12",
+2026-12-08T22:18:38.1748101Z     "hidden-v2-upgrade: story has an ordinary continue path",
+2026-12-08T22:18:38.1748546Z     "hidden-v2-upgrade: ordinary travel reaches safe camp 12",
+2026-12-08T22:18:38.1749253Z     "hidden-v2-upgrade: requested route is connected through authoritative open edges",
+2026-12-08T22:18:38.1749824Z     "hidden-v2-upgrade: physically reached contextual site 12/0",
+2026-12-08T22:18:38.1750396Z     "hidden-v2-upgrade: requested route is connected through authoritative open edges",
+2026-12-08T22:18:38.1751028Z     "hidden-v2-upgrade: physically reached contextual site 12/1",
+2026-12-08T22:18:38.1751597Z     "hidden-v2-upgrade: requested route is connected through authoritative open edges",
+2026-12-08T22:18:38.1752116Z     "hidden-v2-upgrade: physically reached contextual site 12/2",
+2026-12-08T22:18:38.1752629Z     "hidden-v2-upgrade: misconfigured far relay refuses network completion",
+2026-12-08T22:18:38.1753266Z     "hidden-v2-upgrade: fresh WASM preserves exact branch pose, settings, mechanisms and all journeys",
+2026-12-08T22:18:38.1753977Z     "hidden-v2-upgrade: requested route is connected through authoritative open edges",
+2026-12-08T22:18:38.1754695Z     "hidden-v2-upgrade: physically reached contextual site 12/1",
+2026-12-08T22:18:38.1755225Z     "hidden-v2-upgrade: requested route is connected through authoritative open edges",
+2026-12-08T22:18:38.1755772Z     "hidden-v2-upgrade: physically reached contextual site 12/2",
+2026-12-08T22:18:38.1756460Z     "hidden-v2-upgrade: both inspected relay settings reconnect the whole signal line",
+2026-12-08T22:18:38.1757131Z     "hidden-v2-upgrade: fresh WASM preserves exact branch pose, settings, mechanisms and all journeys",
+2026-12-08T22:18:38.1757808Z     "hidden-v2-upgrade: final crossing waits for both independent branches",
+2026-12-08T22:18:38.1758303Z     "hidden-v2-upgrade: keyboard atlas selects journey 2",
+2026-12-08T22:18:38.1758729Z     "hidden-v2-upgrade: atlas pointer selects reach 11",
+2026-12-08T22:18:38.1759334Z     "hidden-v2-upgrade: story has an ordinary continue path",
+2026-12-08T22:18:38.1759813Z     "hidden-v2-upgrade: ordinary travel reaches safe camp 11",
+2026-12-08T22:18:38.1760747Z     "hidden-v2-upgrade: requested route is connected through authoritative open edges",
+2026-12-08T22:18:38.1761401Z     "hidden-v2-upgrade: physically reached contextual site 11/0",
+2026-12-08T22:18:38.1762025Z     "hidden-v2-upgrade: wrong sluice setting keeps the causeway physically closed",
+2026-12-08T22:18:38.1762727Z     "hidden-v2-upgrade: requested route is connected through authoritative open edges",
+2026-12-08T22:18:38.1763303Z     "hidden-v2-upgrade: physically reached contextual site 11/1",
+2026-12-08T22:18:38.1763782Z     "hidden-v2-upgrade: inspected a physical field record",
+2026-12-08T22:18:38.1764237Z     "hidden-v2-upgrade: story has an ordinary continue path",
+2026-12-08T22:18:38.1765028Z     "hidden-v2-upgrade: discovery persisted in authoritative campaign",
+2026-12-08T22:18:38.1766480Z     "hidden-v2-upgrade: requested route is connected through authoritative open edges",
+2026-12-08T22:18:38.1767075Z     "hidden-v2-upgrade: physically reached contextual site 11/2",
+2026-12-08T22:18:38.1767538Z     "hidden-v2-upgrade: an unsafe road cannot be latched",
+2026-12-08T22:18:38.1768144Z     "hidden-v2-upgrade: fresh WASM preserves exact branch pose, settings, mechanisms and all journeys",
+2026-12-08T22:18:38.1768767Z     "hidden-v2-upgrade: keyboard atlas selects journey 2",
+2026-12-08T22:18:38.1769207Z     "hidden-v2-upgrade: atlas pointer selects reach 11",
+2026-12-08T22:18:38.1769663Z     "hidden-v2-upgrade: ordinary travel reaches safe camp 11",
+2026-12-08T22:18:38.1770274Z     "hidden-v2-upgrade: requested route is connected through authoritative open edges",
+2026-12-08T22:18:38.1770891Z     "hidden-v2-upgrade: physically reached contextual site 11/0",
+2026-12-08T22:18:38.1771404Z     "hidden-v2-upgrade: channel setting opens the actual causeway edge",
+2026-12-08T22:18:38.1771973Z     "hidden-v2-upgrade: requested route is connected through authoritative open edges",
+2026-12-08T22:18:38.1772435Z     "hidden-v2-upgrade: fresh WASM preserves exact branch pose, settings, mechanisms and all journeys",
+2026-12-08T22:18:38.1772889Z     "hidden-v2-upgrade: requested route is connected through authoritative open edges",
+2026-12-08T22:18:38.1773251Z     "hidden-v2-upgrade: physically reached contextual site 11/2",
+2026-12-08T22:18:38.1773613Z     "hidden-v2-upgrade: inspecting flow and latching the safe crossing restores Delta",
+2026-12-08T22:18:38.1773959Z     "hidden-v2-upgrade: keyboard atlas selects journey 2",
+2026-12-08T22:18:38.1774238Z     "hidden-v2-upgrade: atlas pointer selects reach 11",
+2026-12-08T22:18:38.1774741Z     "hidden-v2-upgrade: ordinary travel reaches safe camp 11",
+2026-12-08T22:18:38.1775113Z     "hidden-v2-upgrade: requested route is connected through authoritative open edges",
+2026-12-08T22:18:38.1775490Z     "hidden-v2-upgrade: physically reached contextual site 11/0",
+2026-12-08T22:18:38.1775878Z     "hidden-v2-upgrade: restored causeway remains recoverable after reversing its sluice",
+2026-12-08T22:18:38.1776358Z     "hidden-v2-upgrade: fresh WASM preserves exact branch pose, settings, mechanisms and all journeys",
+2026-12-08T22:18:38.1776762Z     "hidden-v2-upgrade: keyboard atlas selects journey 2",
+2026-12-08T22:18:38.1777057Z     "hidden-v2-upgrade: atlas pointer selects reach 13",
+2026-12-08T22:18:38.1778116Z     "hidden-v2-upgrade: story has an ordinary continue path",
+2026-12-08T22:18:38.1778482Z     "hidden-v2-upgrade: ordinary travel reaches safe camp 13",
+2026-12-08T22:18:38.1779043Z     "hidden-v2-upgrade: final road is visibly and physically closed before assurance",
+2026-12-08T22:18:38.1779700Z     "hidden-v2-upgrade: requested route is connected through authoritative open edges",
+2026-12-08T22:18:38.1780313Z     "hidden-v2-upgrade: physically reached contextual site 13/0",
+2026-12-08T22:18:38.1780796Z     "hidden-v2-upgrade: inspected a physical field record",
+2026-12-08T22:18:38.1781271Z     "hidden-v2-upgrade: story has an ordinary continue path",
+2026-12-08T22:18:38.1781799Z     "hidden-v2-upgrade: discovery persisted in authoritative campaign",
+2026-12-08T22:18:38.1782392Z     "hidden-v2-upgrade: requested route is connected through authoritative open edges",
+2026-12-08T22:18:38.1782945Z     "hidden-v2-upgrade: physically reached contextual site 13/1",
+2026-12-08T22:18:38.1783504Z     "hidden-v2-upgrade: water or signal alone cannot open the last crossing",
+2026-12-08T22:18:38.1784117Z     "hidden-v2-upgrade: both assurances open the final navigable road",
+2026-12-08T22:18:38.1784832Z     "hidden-v2-upgrade: requested route is connected through authoritative open edges",
+2026-12-08T22:18:38.1785646Z     "hidden-v2-upgrade: fresh WASM preserves exact branch pose, settings, mechanisms and all journeys",
+2026-12-08T22:18:38.1786531Z     "hidden-v2-upgrade: requested route is connected through authoritative open edges",
+2026-12-08T22:18:38.1787095Z     "hidden-v2-upgrade: physically reached contextual site 13/2",
+2026-12-08T22:18:38.1787684Z     "hidden-v2-upgrade: physically crossing the landscape reaches a distinct third ending",
+2026-12-08T22:18:38.1788237Z     "hidden-v2-upgrade: story has an ordinary continue path",
+2026-12-08T22:18:38.1788765Z     "hidden-v2-upgrade: third ending preserves both earlier campaigns exactly",
+2026-12-08T22:18:38.1789387Z     "hidden-v2-upgrade: ending succeeds without collecting optional finds",
+2026-12-08T22:18:38.1790086Z     "hidden-v2-upgrade: fresh WASM preserves exact branch pose, settings, mechanisms and all journeys",
+2026-12-08T22:18:38.1790717Z     "hidden-v2-upgrade: keyboard atlas selects journey 0",
+2026-12-08T22:18:38.1791183Z     "hidden-v2-upgrade: atlas pointer selects reach 0",
+2026-12-08T22:18:38.1791612Z     "hidden-v2-upgrade: ordinary travel reaches safe camp 0",
+2026-12-08T22:18:38.1792095Z     "hidden-v2-upgrade: keyboard atlas selects journey 1",
+2026-12-08T22:18:38.1792560Z     "hidden-v2-upgrade: atlas pointer selects reach 9",
+2026-12-08T22:18:38.1793040Z     "hidden-v2-upgrade: ordinary travel reaches safe camp 9",
+2026-12-08T22:18:38.1793523Z     "hidden-v2-upgrade: keyboard atlas selects journey 2",
+2026-12-08T22:18:38.1793981Z     "hidden-v2-upgrade: atlas pointer selects reach 10",
+2026-12-08T22:18:38.1794604Z     "hidden-v2-upgrade: ordinary travel reaches safe camp 10",
+2026-12-08T22:18:38.1795251Z     "hidden-v2-upgrade: one browser pointer hold takes the physical left fork",
+2026-12-08T22:18:38.1795872Z     "hidden-v2-upgrade: ordinary reverse reconnects the fork to camp",
+2026-12-08T22:18:38.1796463Z     "hidden-v2-upgrade: a drag across the centre cannot become a walk tap",
+2026-12-08T22:18:38.1797205Z     "hidden-v2-upgrade: fresh WASM preserves exact branch pose, settings, mechanisms and all journeys",
+2026-12-08T22:18:38.1797945Z     "hidden-v2-upgrade: completed three-journey backup has the full v3 record size",
+2026-12-08T22:18:38.1798628Z     "Hidden v2 upgrade: actual single touchscreen taps open pause and the authoritative local map",
+2026-12-08T22:18:38.1799285Z     "All browser flows finish without page errors or network dependencies"
+2026-12-08T22:18:38.1799734Z   ],
+2026-12-08T22:18:38.1799944Z   "page_errors": [],
+2026-12-08T22:18:38.1800201Z   "network_requests": [],
+2026-12-08T22:18:38.1800482Z   "physical_device_tested": false,
+2026-12-08T22:18:38.1801010Z   "actual_browser_touchscreen_context": true,
+2026-12-08T22:18:38.1801614Z   "build_input_fingerprint": "c9a1d5d7161c7d5a9f378d934f98257e2e2958be2beb9d18f29a047a9374712b",
+2026-12-08T22:18:38.1802332Z   "test_driver_sha256": "2f75e0caa35e9b1e2559b70c234cb9c098a218b90b65fb545d6a6a0405a342e7",
+2026-12-08T22:18:38.1802826Z   "tested_files": {
+2026-12-08T22:18:38.1803258Z     "index.html": "894d0e3d12286afe16141357089c57deccbc5b1ede56c252de757d0768613491",
+2026-12-08T22:18:38.1803877Z     "app.js": "9a0a0e8e534f77c2c662b8ae52e4ab3690931907b16af29887a4a9a4063d69f4",
+2026-12-08T22:18:38.1805347Z     "wander.js": "b2529eb94f0b2b8eed5d17322824c65fa66ec37396af26245836eae639202a26"
+2026-12-08T22:18:38.1805787Z   },
+2026-12-08T22:18:38.1805995Z   "complete_campaign_witness": true,
+2026-12-08T22:18:38.1806320Z   "complete_three_journey_witness": true,
+2026-12-08T22:18:38.1806711Z   "opposite_order_optional_free_v2_upgrade": true
+2026-12-08T22:18:38.2233542Z }
+2026-12-08T22:18:38.3044814Z ##[group]Run actions/upload-artifact@v4
+2026-12-08T22:18:38.3045160Z with:
+2026-12-08T22:18:38.3045429Z   name: windows-browser-checks-9a2068a58410f474e3df8bc3e4e457bd9d35254a
+2026-12-08T22:18:38.3045844Z   path: build/windows-checks/
+build/windows-package/inspection.json
+
+2026-12-08T22:18:38.3046139Z   if-no-files-found: error
+2026-12-08T22:18:38.3046326Z   compression-level: 6
+2026-12-08T22:18:38.3046501Z   overwrite: false
+2026-12-08T22:18:38.3046667Z   include-hidden-files: false
+2026-12-08T22:18:38.3046847Z env:
+2026-12-08T22:18:38.3047061Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-08T22:18:38.3047422Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-08T22:18:38.3047774Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-08T22:18:38.3048092Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-08T22:18:38.3048469Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-08T22:18:38.3048735Z ##[endgroup]
+2026-12-08T22:18:38.4705632Z (node:7248) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-08T22:18:38.4706212Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-08T22:18:38.4896311Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-08T22:18:38.4899114Z The least common ancestor is D:\a\CYD-WANDER\CYD-WANDER\build. This will be the root directory of the artifact
+2026-12-08T22:18:38.4899834Z With the provided path, there will be 55 files uploaded
+2026-12-08T22:18:38.4904711Z Artifact name is valid!
+2026-12-08T22:18:38.4906145Z Root directory input is valid!
+2026-12-08T22:18:38.8707113Z Beginning upload of artifact content to blob storage
+2026-12-08T22:18:39.1318619Z (node:7248) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-08T22:18:40.3987619Z Uploaded bytes 8335068
+2026-12-08T22:18:40.4818455Z Finished uploading artifact content to blob storage!
+2026-12-08T22:18:40.4819698Z SHA256 digest of uploaded artifact zip is 6d9102878338490e4324fa32eed053d77d098c429afd0c8b7988dc9e29d12521
+2026-12-08T22:18:40.4821695Z Finalizing artifact upload
+2026-12-08T22:18:40.8906878Z Artifact windows-browser-checks-9a2068a58410f474e3df8bc3e4e457bd9d35254a.zip successfully finalized. Artifact ID 16222974196
+2026-12-08T22:18:40.8908370Z Artifact windows-browser-checks-9a2068a58410f474e3df8bc3e4e457bd9d35254a has been successfully uploaded! Final size is 8335068 bytes. Artifact ID is 16222974196
+2026-12-08T22:18:40.8917845Z Artifact download URL: https://github.com/techrote/CYD-WANDER/actions/runs/48174081997/artifacts/16222974196
+2026-12-08T22:18:40.9244536Z Post job cleanup.
+2026-12-08T22:18:41.0636860Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-08T22:18:41.0939616Z git version 2.56.1.windows.1
+2026-12-08T22:18:41.1006085Z Temporarily overriding HOME='D:\a\_temp\a98a600d-2a2b-4e2a-b5be-f5680b085d6f' before making global git config changes
+2026-12-08T22:18:41.1006856Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T22:18:41.1015675Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\CYD-WANDER\CYD-WANDER
+2026-12-08T22:18:41.1377509Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T22:18:41.1737771Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-08T22:18:41.6380632Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T22:18:41.6668923Z http.https://github.com/.extraheader
+2026-12-08T22:18:41.6716929Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-08T22:18:41.7087440Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-08T22:18:42.2081063Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T22:18:42.2432917Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-08T22:18:42.7274391Z Cleaning up orphan processes
+2026-12-08T22:18:42.7373864Z Terminate orphan process: pid (5344) (msedge)
+2026-12-08T22:18:42.7482817Z Terminate orphan process: pid (1288) (msedge)
+2026-12-08T22:18:42.7564418Z Terminate orphan process: pid (3764) (msedge)
+2026-12-08T22:18:42.7701603Z Terminate orphan process: pid (6352) (msedge)
+2026-12-08T22:18:42.8294491Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/download-artifact@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+

@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "source_commit": "9a2068a58410f474e3df8bc3e4e457bd9d35254a",
+  "source_tree": "af8e6a1ed3c5e7e3e15b11d503eef86cc69e20e6",
+  "expected_commit_matched": true,
+  "build_kind": "firmware",
+  "git_source_files": 546,
+  "receipt_inputs_verified_against_git": 39,
+  "source_archive_files_verified_against_git": 546,
+  "source_archive_required": true,
+  "physical_board_tested": false
+}

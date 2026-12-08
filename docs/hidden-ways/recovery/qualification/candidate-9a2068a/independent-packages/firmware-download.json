@@ -1,0 +1,14 @@
+{
+  "artifact_id": 16224550437,
+  "artifact_url": "https://github.com/techrote/CYD-WANDER/actions/runs/48174081997/artifacts/16224550437",
+  "outer": {
+    "file": "cyd-firmware-9a2068a-outer.zip",
+    "bytes": 9650916,
+    "sha256": "e1a44241bbf5adddd69a0a52f5b5a765c7c67c93a8c373580e07ebc811b7f15f"
+  },
+  "inner": {
+    "file": "CYD-WANDER-9a2068a58410.zip",
+    "bytes": 9712751,
+    "sha256": "c5aa4956819561bafb974ffbf06c17cafe1a3375ddf0cfb31ec9fafddedfa07c"
+  }
+}

@@ -1,0 +1,272 @@
+{
+  "source_commit": "6c3a013c1957daa47b718a858ca4d8a9f75ece2d",
+  "run_id": 48175316137,
+  "job_id": 147865978672,
+  "artifact_id": 16224511912,
+  "archive_bytes": 8334458,
+  "archive_sha256": "ca3ca28ead1b0532dde13a00d3899e764250c7de662f1e340714d05052767094",
+  "files": {
+    "windows-checks/chromium/campaign-aether-alignment.png": {
+      "bytes": 186896,
+      "sha256": "7c4c110ab55592131e9bf313920068859ba46311eec134d3b4b59c26c91f8aa5"
+    },
+    "windows-checks/chromium/campaign-aether-arrival.png": {
+      "bytes": 211068,
+      "sha256": "08ee9949f05463a8c29cb29bf3c2077e5b9e8192d5474959931d6b80cb687b9c"
+    },
+    "windows-checks/chromium/campaign-far-ending.png": {
+      "bytes": 192906,
+      "sha256": "b1a83c1f287faec8d64b1e09d2a1c1bad89e37711755fd0b1d8a250498333966"
+    },
+    "windows-checks/chromium/campaign-foundry-arrival.png": {
+      "bytes": 203243,
+      "sha256": "7b9399ec63bfa6fe7ea37333c2a6b990eab751bb31192dec141f33e9ccf429d0"
+    },
+    "windows-checks/chromium/campaign-foundry-balanced.png": {
+      "bytes": 188557,
+      "sha256": "188aa11158b2027888373bf4e9379365108c810ff207c41eb6d5940f660fe0ae"
+    },
+    "windows-checks/chromium/campaign-hidden-completed-three-journeys.wander": {
+      "bytes": 176,
+      "sha256": "b3a7837c0b55d046934d6c239effe7f44c3e3cf9b9fc55f7bd6d7263ae785aa6"
+    },
+    "windows-checks/chromium/campaign-hidden-crossing-entry.png": {
+      "bytes": 210697,
+      "sha256": "f619410bb359144b8ec1a55969764274e61a92392a70bf48a7ef26e7f7387e28"
+    },
+    "windows-checks/chromium/campaign-hidden-crossing-open.png": {
+      "bytes": 212457,
+      "sha256": "2b18bdaf33a4f5f173fe4830d6b8f6eef35fc2d3a40729540604fd8da812b6e0"
+    },
+    "windows-checks/chromium/campaign-hidden-delta-entry.png": {
+      "bytes": 207749,
+      "sha256": "845564b2b559f8d9dd2add7793275474a2660ae369d628e29e68cb5f1ab773bb"
+    },
+    "windows-checks/chromium/campaign-hidden-delta-open-causeway.png": {
+      "bytes": 210655,
+      "sha256": "e0a8102ed8d8cf2648ccd1ba13502be98c16d82a8de11769eb211e18f6f4ed7a"
+    },
+    "windows-checks/chromium/campaign-hidden-legacy-journal-access.png": {
+      "bytes": 187684,
+      "sha256": "a6a1948e67cd45bef45b1e169229ab4f4bec374e999837e71046b68e72fb2ece"
+    },
+    "windows-checks/chromium/campaign-hidden-local-map.png": {
+      "bytes": 185210,
+      "sha256": "40d6aa7d46e0b485f4d3673ac9d1415b68b1eba3de2d53d38e7d9c7172b84e05"
+    },
+    "windows-checks/chromium/campaign-hidden-meridian-entry.png": {
+      "bytes": 212386,
+      "sha256": "8b0cf15b8c0d88ec91efd55b84dd81234be7657b109ea999624de54450a0d636"
+    },
+    "windows-checks/chromium/campaign-hidden-meridian-restored.png": {
+      "bytes": 208435,
+      "sha256": "834dc1363b02740891cabb1bbeed3ccccf98ba37c6d4d833bfd2573baa128266"
+    },
+    "windows-checks/chromium/campaign-hidden-single-pointer-fork.png": {
+      "bytes": 206589,
+      "sha256": "e4ffd7aa625cbdc6b77561799114dd3f16bf897138ccd9fbfcb983054cf5a94c"
+    },
+    "windows-checks/chromium/campaign-hidden-third-ending.png": {
+      "bytes": 191563,
+      "sha256": "8d0098c081af7b436bcad65be220fcc26389bc8184350ea068c162e66d2674d4"
+    },
+    "windows-checks/chromium/campaign-hidden-witness.json": {
+      "bytes": 42711,
+      "sha256": "48a027778f33e46c06f66da6e3827b65bd91aa7168afb9e2703203dd8ee80974"
+    },
+    "windows-checks/chromium/campaign-hidden-works-connecting-path.png": {
+      "bytes": 209452,
+      "sha256": "a09f501208940186c7b9b47dd599b8c3502a238e225bbdcd08cd73941be9e222"
+    },
+    "windows-checks/chromium/campaign-hidden-works-entry.png": {
+      "bytes": 205760,
+      "sha256": "8a218904dc7c1645438582d123157b6914cdb705495c6b38b9b86195f5955587"
+    },
+    "windows-checks/chromium/campaign-hidden-works-restored.png": {
+      "bytes": 204883,
+      "sha256": "bf6256ac4c5a89e16fdf0fa3c78001c7012174553c1142eba6aa4363e3a8e2b1"
+    },
+    "windows-checks/chromium/campaign-observatory-arrival.png": {
+      "bytes": 205022,
+      "sha256": "942e900035d502b17435c3fbe55a171ae2080abc74e8e435fc28e6d8b983245b"
+    },
+    "windows-checks/chromium/campaign-original-ending.png": {
+      "bytes": 190392,
+      "sha256": "8f3e8334d02d949d11d0248ca9ff7a646997782f59af7e71b4a1cbda6d107689"
+    },
+    "windows-checks/chromium/campaign-verdant-arrival.png": {
+      "bytes": 211135,
+      "sha256": "f4d9eb14aa8cf281849fa3ea64d7336d5a4b605b6fd3078ad691712329b4fd60"
+    },
+    "windows-checks/chromium/campaign-verdant-restoration.png": {
+      "bytes": 186901,
+      "sha256": "58a7ed3173b92b93d7eff1d411cc2dfd4688d397039acdc042b574365ba1a726"
+    },
+    "windows-checks/chromium/campaign-witness.json": {
+      "bytes": 79607,
+      "sha256": "0ca7f958f8a4f4a6753f57fdbde11cf9cb5865f1b6ced4468d72fa93d174f411"
+    },
+    "windows-checks/chromium/completed-both-journeys.wander": {
+      "bytes": 176,
+      "sha256": "5cb9c5d471797c42f27e795f91006be4eca8068a2cfe1e0e380a8c47d5ded25e"
+    },
+    "windows-checks/chromium/completed-original-recovery.wander": {
+      "bytes": 96,
+      "sha256": "ad3213e60c4bde8b06f2120c5aae8b57d831c408c4a1285524b4d1165f5baf3b"
+    },
+    "windows-checks/chromium/completed-postgame.wander-migrated.wander": {
+      "bytes": 176,
+      "sha256": "c87eac72928e246e347610bfdb0008240be4031f27310d7a5035d6e2ff5b9f87"
+    },
+    "windows-checks/chromium/exploration.png": {
+      "bytes": 1162044,
+      "sha256": "ec7dc55dfd9a02fc7be3e423ed96df104e8778cb3b44a7260c5f3303b58d9a8d"
+    },
+    "windows-checks/chromium/hidden-v2-upgrade-completed-three-journeys.wander": {
+      "bytes": 176,
+      "sha256": "2f84fa044844b9455e9501f9e401f0f9309a1e6775b5a859b7683fe610585650"
+    },
+    "windows-checks/chromium/hidden-v2-upgrade-crossing-entry.png": {
+      "bytes": 70461,
+      "sha256": "c029bb4749a29131b98b7e768dd654eac803c4eae00ac2a6b2acae48476fbad7"
+    },
+    "windows-checks/chromium/hidden-v2-upgrade-crossing-open.png": {
+      "bytes": 70477,
+      "sha256": "fae6f7cd79af42a11d861080298128b6050c6135860ed938cb3e6d5732e9f671"
+    },
+    "windows-checks/chromium/hidden-v2-upgrade-delta-entry.png": {
+      "bytes": 69770,
+      "sha256": "aca9809f068de3d8799ea4c9fc6df669315095eac2544a0b0af736b79b5589eb"
+    },
+    "windows-checks/chromium/hidden-v2-upgrade-delta-open-causeway.png": {
+      "bytes": 69443,
+      "sha256": "506bf788c05f85e21ab4cad881d74b01f4a62e07886c6a39520d4da2809f869a"
+    },
+    "windows-checks/chromium/hidden-v2-upgrade-legacy-journal-access.png": {
+      "bytes": 60968,
+      "sha256": "ad3a751c9a35462890c44105e8e5c0990f7be0989a47826feb113af690d05013"
+    },
+    "windows-checks/chromium/hidden-v2-upgrade-local-map.png": {
+      "bytes": 60201,
+      "sha256": "026b85683b69df0a7b149acb87e718c021299f354477847c3c3048b4f4c5d617"
+    },
+    "windows-checks/chromium/hidden-v2-upgrade-meridian-entry.png": {
+      "bytes": 72547,
+      "sha256": "3e6fa4167acfcbe942ee37d8218de81f6d9f80c5cfb5b8f579c2be19d542b9b7"
+    },
+    "windows-checks/chromium/hidden-v2-upgrade-meridian-restored.png": {
+      "bytes": 68296,
+      "sha256": "81af7d455bd7811bc47319bc5c95cfacc9449d3b1e7ebde5e68b945cc5fff116"
+    },
+    "windows-checks/chromium/hidden-v2-upgrade-single-pointer-fork.png": {
+      "bytes": 66873,
+      "sha256": "83cc2c2c0bc32c781593dc26fa89794bc08c01c97a14352d26db0092a84b68c6"
+    },
+    "windows-checks/chromium/hidden-v2-upgrade-third-ending.png": {
+      "bytes": 63242,
+      "sha256": "aca4e24f1a91ae409f91f8b697b3c1d60fc57cf861aae40cb2d75b50ff3807ee"
+    },
+    "windows-checks/chromium/hidden-v2-upgrade-witness.json": {
+      "bytes": 36655,
+      "sha256": "284955979aa65836cc89f3d42cfa42e66042fda53a12f133019f3ccf12910afc"
+    },
+    "windows-checks/chromium/hidden-v2-upgrade-works-connecting-path.png": {
+      "bytes": 70795,
+      "sha256": "59aa9af83273c776f073ebcfdb37011f2ac534eba3940a52c49a785f815caea9"
+    },
+    "windows-checks/chromium/hidden-v2-upgrade-works-entry.png": {
+      "bytes": 68705,
+      "sha256": "d8d98c908eb78ca87655a61ef736607b95a343f4e1bd08934feeb1068c36673e"
+    },
+    "windows-checks/chromium/hidden-v2-upgrade-works-restored.png": {
+      "bytes": 69631,
+      "sha256": "a55199645dd0bb6530683453e8e81c810525cc75fd86bb90b47bd968293c9e48"
+    },
+    "windows-checks/chromium/mobile-touch.png": {
+      "bytes": 359604,
+      "sha256": "0372f0c8ca70aaa2bee96b11c0dac9615e981738a48a8c20d5d70a39184cea27"
+    },
+    "windows-checks/chromium/mobile.png": {
+      "bytes": 363208,
+      "sha256": "b7cc607b4ac4ae43c391be50f0de8eebf19a6ebe3d9bd3e2b5fe47af7e91be7b"
+    },
+    "windows-checks/chromium/new-journey.wander-migrated.wander": {
+      "bytes": 176,
+      "sha256": "9f8a1f194e25ee9f02d76a1ef225806d2e7a461d2048a6e80001979c1f2e9863"
+    },
+    "windows-checks/chromium/opening.png": {
+      "bytes": 1120248,
+      "sha256": "33b479a52d001680e75f500a0acd02ce22864bea21584954450d1a1a15ea92c2"
+    },
+    "windows-checks/chromium/partial-side-lane.wander-migrated.wander": {
+      "bytes": 176,
+      "sha256": "90f7d3e94d04efe5893f2365521066f830916a35a7ffe53dc34d7a0ba7c3f34f"
+    },
+    "windows-checks/chromium/report.json": {
+      "bytes": 30240,
+      "sha256": "c6ac2f44f537e14e882e959b6d94e9d2e008d42dda0a31937aefeec3830ffe25"
+    },
+    "windows-checks/chromium/required-only.wander-migrated.wander": {
+      "bytes": 176,
+      "sha256": "ad38e4c5a4959ea88015757ce35b34adde2f54515dfcac83218506ab730d5283"
+    },
+    "windows-checks/chromium/roundtrip.wander": {
+      "bytes": 176,
+      "sha256": "a270c085b31b75561c96547fedc59417eed1c254abbaf5623441d9bd2a21a74b"
+    },
+    "windows-checks/launcher.json": {
+      "bytes": 1130,
+      "sha256": "a087ffb6031875388ff9203cf56bb9b48a1658a7f3ba765bac7564a5d38bc490"
+    },
+    "windows-checks/launcher.launcher.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "windows-package/inspection.json": {
+      "bytes": 1382,
+      "sha256": "ccd383e95b24551854ed63f9f5b5735f870add7fb332ac6630e3bf9f4dc5bb22"
+    }
+  },
+  "browser": {
+    "checks_passed": 422,
+    "browser": "chromium",
+    "version": "151.0.7922.34",
+    "page_errors": [],
+    "network_requests": [],
+    "complete_three_journey_witness": true,
+    "opposite_order_optional_free_v2_upgrade": true,
+    "tested_files": {
+      "index.html": "894d0e3d12286afe16141357089c57deccbc5b1ede56c252de757d0768613491",
+      "app.js": "9a0a0e8e534f77c2c662b8ae52e4ab3690931907b16af29887a4a9a4063d69f4",
+      "wander.js": "b2529eb94f0b2b8eed5d17322824c65fa66ec37396af26245836eae639202a26"
+    },
+    "build_input_fingerprint": "c9a1d5d7161c7d5a9f378d934f98257e2e2958be2beb9d18f29a047a9374712b"
+  },
+  "launcher": {
+    "kind": "actual-extracted-windows-launcher",
+    "package": "D:\\a\\CYD-WANDER\\CYD-WANDER\\build\\windows-package\\CYD-WANDER-Browser-6c3a013c1957",
+    "launcher_sha256": "0edbd8f5b22789c3f11971244871f1b36e23f9e710fdc8b25ca6429165ec81be",
+    "index_sha256": "894d0e3d12286afe16141357089c57deccbc5b1ede56c252de757d0768613491",
+    "source_commit": "6c3a013c1957daa47b718a858ca4d8a9f75ece2d",
+    "browser_route_tested_by_this_smoke": false,
+    "physical_device_tested": false,
+    "package_verifier": "Verified 21 package files; source 6c3a013c1957daa47b718a858ca4d8a9f75ece2d\n",
+    "launcher_exit_code": 0,
+    "launcher_output": "",
+    "process_query_attempts": [
+      {
+        "seconds": 14.406000000000006,
+        "timed_out": false,
+        "browser_process_count": 12
+      }
+    ],
+    "observed_browser_processes": [
+      {
+        "ProcessId": 4176,
+        "Name": "msedge.exe",
+        "CommandLine": "\"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe\" --single-argument D:\\a\\CYD-WANDER\\CYD-WANDER\\build\\windows-package\\CYD-WANDER-Browser-6c3a013c1957\\index.html"
+      }
+    ],
+    "passed": true
+  }
+}
