@@ -114,8 +114,19 @@ void importJournal(const uint8_t* payload) {
   Serial.println("OK IMPORT");
 }
 
+void expireTransfer() {
+  if(transferActive&&!transferDiscard&&millis()-transferStartedMs>5000){
+    // Discard through the physical newline, so a late fragment cannot become
+    // an old single-character game command after its import was cancelled.
+    transferParser.reset();transferDiscard=true;Serial.println("ERROR journal transfer timed out; send newline to recover");
+  }
+}
+
 void transferByte(char byte) {
   using wander::journal_transfer::Command;
+  // Check before parsing the final byte: an overdue newline must never commit
+  // an import merely because it arrived just before this loop serviced UART.
+  expireTransfer();
   if(transferDiscard){
     if(byte=='\n'){transferDiscard=false;transferActive=false;}
     return;
@@ -205,6 +216,7 @@ void loop(){
   const uint32_t now=millis();const bool boot=digitalRead(0)==LOW;
   if(boot!=bootRaw){bootRaw=boot;bootChanged=now;}
   if(bootStable!=bootRaw&&now-bootChanged>=30){bootStable=bootRaw;if(bootStable)game->menu();}
+  expireTransfer();
   for(unsigned serialBytes=0;serialBytes<64&&Serial.available();++serialBytes){
     const char c=char(Serial.read());
     if(transferActive||c=='E'||c=='I'){transferByte(c);continue;}
@@ -217,11 +229,6 @@ void loop(){
     if(c=='j')game->activate(wander::UiAction::Journal);
     if(c=='t')game->activate(wander::UiAction::Atlas);
     if(c=='s')game->activate(wander::UiAction::Save);
-  }
-  if(transferActive&&!transferDiscard&&millis()-transferStartedMs>5000){
-    // Discard through the physical newline, so a late fragment cannot become
-    // an old single-character game command after its import was cancelled.
-    transferParser.reset();transferDiscard=true;Serial.println("ERROR journal transfer timed out; send newline to recover");
   }
   const uint64_t tickStart=esp_timer_get_time();
   game->advance(now-lastStepMs);lastStepMs=now;tickUs=esp_timer_get_time()-tickStart;
