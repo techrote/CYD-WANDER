@@ -1,0 +1,58 @@
+[
+  {
+    "file": "010-instrument-result.ppm",
+    "region": "6",
+    "x_q8": "18800",
+    "lane_q8": "-26",
+    "screen": "1",
+    "beacon_mask": "63",
+    "alignment_mask": "1",
+    "intake": "0",
+    "bypass": "0",
+    "resonance_step": "0",
+    "rgb565_fnv64": "5103282964600569475",
+    "gallery_file": "aether-game-aligned.png"
+  },
+  {
+    "file": "034-instrument-result.ppm",
+    "region": "7",
+    "x_q8": "8592",
+    "lane_q8": "-228",
+    "screen": "1",
+    "beacon_mask": "127",
+    "alignment_mask": "1",
+    "intake": "2",
+    "bypass": "1",
+    "resonance_step": "0",
+    "rgb565_fnv64": "4690019378149401641",
+    "gallery_file": "foundry-game-flowing.png"
+  },
+  {
+    "file": "061-instrument-result.ppm",
+    "region": "8",
+    "x_q8": "19056",
+    "lane_q8": "-28",
+    "screen": "1",
+    "beacon_mask": "255",
+    "alignment_mask": "1",
+    "intake": "2",
+    "bypass": "1",
+    "resonance_step": "3",
+    "rgb565_fnv64": "18341694625442025584",
+    "gallery_file": "verdant-game-garden.png"
+  },
+  {
+    "file": "071-instrument-result.ppm",
+    "region": "9",
+    "x_q8": "19312",
+    "lane_q8": "-26",
+    "screen": "1",
+    "beacon_mask": "511",
+    "alignment_mask": "3",
+    "intake": "2",
+    "bypass": "1",
+    "resonance_step": "3",
+    "rgb565_fnv64": "1706661779446490961",
+    "gallery_file": "observatory-game-aligned.png"
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "file": "058-instrument-approach.ppm",
+    "region": "8",
+    "x_q8": "19056",
+    "lane_q8": "-28",
+    "screen": "1",
+    "beacon_mask": "255",
+    "alignment_mask": "1",
+    "intake": "2",
+    "bypass": "1",
+    "resonance_step": "1",
+    "rgb565_fnv64": "5648685265233354173",
+    "gallery_file": "verdant-rejected-root-one.png",
+    "comparison": "rejected"
+  },
+  {
+    "file": "061-instrument-result.ppm",
+    "region": "8",
+    "x_q8": "19056",
+    "lane_q8": "-28",
+    "screen": "1",
+    "beacon_mask": "255",
+    "alignment_mask": "1",
+    "intake": "2",
+    "bypass": "1",
+    "resonance_step": "3",
+    "rgb565_fnv64": "1380910060430985034",
+    "gallery_file": "verdant-rejected-root-three.png",
+    "comparison": "rejected"
+  },
+  {
+    "file": "058-instrument-approach.ppm",
+    "region": "8",
+    "x_q8": "19056",
+    "lane_q8": "-28",
+    "screen": "1",
+    "beacon_mask": "255",
+    "alignment_mask": "1",
+    "intake": "2",
+    "bypass": "1",
+    "resonance_step": "1",
+    "rgb565_fnv64": "17361759636988852313",
+    "gallery_file": "verdant-accepted-root-one.png",
+    "comparison": "accepted"
+  },
+  {
+    "file": "061-instrument-result.ppm",
+    "region": "8",
+    "x_q8": "19056",
+    "lane_q8": "-28",
+    "screen": "1",
+    "beacon_mask": "255",
+    "alignment_mask": "1",
+    "intake": "2",
+    "bypass": "1",
+    "resonance_step": "3",
+    "rgb565_fnv64": "18341694625442025584",
+    "gallery_file": "verdant-accepted-root-three.png",
+    "comparison": "accepted"
+  }
+]

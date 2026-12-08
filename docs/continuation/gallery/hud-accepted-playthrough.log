@@ -1,0 +1,23 @@
+  save/reload region=6 x=22896 lane=-28
+  restored new reach 6 via ordinary movement and contextual choices
+  save/reload region=7 x=18800 lane=28
+  save/reload region=7 x=23152 lane=15
+  restored new reach 7 via ordinary movement and contextual choices
+  save/reload region=8 x=19056 lane=-28
+  save/reload region=8 x=23408 lane=-28
+  restored new reach 8 via ordinary movement and contextual choices
+  save/reload region=9 x=23920 lane=26
+  restored new reach 9 via ordinary movement and contextual choices
+  save/reload region=6 x=6144 lane=0
+  save/reload region=6 x=22896 lane=-26
+  restored new reach 6 via ordinary movement and contextual choices
+  save/reload region=8 x=19056 lane=-28
+  save/reload region=8 x=23408 lane=-28
+  restored new reach 8 via ordinary movement and contextual choices
+  save/reload region=7 x=18800 lane=28
+  save/reload region=7 x=23152 lane=-28
+  restored new reach 7 via ordinary movement and contextual choices
+  save/reload region=9 x=23920 lane=-26
+  restored new reach 9 via ordinary movement and contextual choices
+  save/reload region=6 x=6144 lane=0
+PASS continuation: 109139 checks; both original and expanded branch orders, optional-free ending, all keepsakes, three physical mechanisms, interruption/reload, reversible flow and postgame

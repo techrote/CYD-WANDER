@@ -1,0 +1,29 @@
+{
+  "source_commit": "25ed17671d602185a53d17ac6c010a85922e70c4",
+  "source_tree": "f584d0dc2fb831729a94bc90ddad6e0c12ed7572",
+  "capture": "actual shared C++ World::renderSpan, RGB565-derived PNG, explicit pose fixtures",
+  "display": "320x240",
+  "arena_bytes": 101376,
+  "scene_object_bytes_native": 96,
+  "compiler": "c++ (Debian 14.2.0-19) 14.2.0",
+  "flags": [
+    "-std=c++17",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic"
+  ],
+  "quality": "reference/default projection, calm stationary view",
+  "command": "python tools/preview_worlds.py",
+  "source_sha256": {
+    "src/render/world.cpp": "ce4efc23146753e4b8162e518de3848aeb37bf493f1c1be89de8a8447da58f5b",
+    "src/game/content.cpp": "3471b0f8f8c2131b0bbe127713c690cc16a7d2b8594acfc4ac90f7231de594c8",
+    "include/wander/world.h": "ec0eee333656b8668dd9d2a7a82c03f4bc2a5bf702f0999e96332f857cdeb1b3",
+    "include/wander/campaign.h": "331deed6447b9dcaffa94a1278414820f3f791d31b85f7dbc55aa2b07eefe5e8",
+    "src/render/palette.cpp": "2e4c811610d8a64e41c92925d5136ce0e2ddf2ecfac8c403bf568ddb432db33e",
+    "src/render/sine.cpp": "829ade9849c7b5165c9ab5b1f96ff212ae75f068caf84ba21da09e9853caeb10",
+    "tools/world_preview.cpp": "0a57e73505bc7ea23aae060444feb62518bec643c2c8de923c0e3ed55755e6f3",
+    "tools/preview_worlds.py": "567895f76cc2c29ce9c3684bc2d92943f9cf881b2523bf7dcdb3c40c46ceef17",
+    "tools/gallery.py": "faeeb2a8e9b1edc8c28433b7a38e722509808a6ae5c5ac7f946ef94fbdceea35"
+  }
+}
