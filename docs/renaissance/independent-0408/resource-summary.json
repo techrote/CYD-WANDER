@@ -1,0 +1,48 @@
+{
+  "source_commit": "0408f814d9823e40ca849dd20b6211284867ee43",
+  "source_tree": "b5f2b0c898bf4eeff938feaf09d1159606eafa31",
+  "source_dirty": false,
+  "target": "classic ESP32 Xtensa LX6, 32-bit, no PSRAM",
+  "compiler": "xtensa-esp32-elf-g++ (crosstool-NG esp-2021r2-patch5) 8.4.0",
+  "layout_method": "data-only target-compiled object with firmware Arduino/ESP32 defines; no target execution",
+  "layout_bytes": {
+    "game_including_world_arena": 103216,
+    "world_including_arena": 101904,
+    "campaign": 140,
+    "progress": 48,
+    "ui_model": 116,
+    "terrain_scene_object": 80,
+    "terrain_arena": 101376,
+    "dma_strip_pair": 10240,
+    "worker_stack_requested": 4096,
+    "save_payload": 128,
+    "journal_record": 144,
+    "save_adapter_local_arrays": 416,
+    "load_adapter_local_arrays": 416,
+    "serial_parser": 152,
+    "serial_receive_buffer_requested": 512
+  },
+  "known_persistent_heap_requests": 118144,
+  "largest_explicit_heap_request": 103216,
+  "region_change_additional_scene_peak": 80,
+  "notes": [
+    "World arena is embedded in Game; do not add it a second time.",
+    "Two DMA strips are individually allocated 5120-byte internal DMA blocks.",
+    "A region transition allocates the new bounded scene object before deleting the previous one; arena is reused.",
+    "Worker stack request excludes task-control blocks and scheduler overhead.",
+    "Serial parser is static storage, already included in linked DRAM; UART receive buffer is a separate framework runtime request (256 baseline, 512 with import).",
+    "Framework, display-driver, NVS, scheduler, loop/other task stacks and allocator overhead are not inferred from this layout table.",
+    "Save/load array figures exclude nested codec frames and compiler stack spills; board stack high-water telemetry is required.",
+    "Runtime free/minimum/largest-block internal and DMA heap, fragmentation, DMA timing and physical FPS remain unmeasured without a board."
+  ],
+  "linked_elf": {
+    "sha256": "2861ea9e90c2076e6b5dee462c00068803fc0321cbafbecae852d357a8a1a37a",
+    "static_dram_bytes": 25480,
+    "image_bytes": 534496,
+    "app_partition_bytes": 1310720
+  },
+  "physical_board_tested": false,
+  "launcher_crlf_verified": true,
+  "windows_launcher_executed": false,
+  "firmware_flash_executed": false
+}

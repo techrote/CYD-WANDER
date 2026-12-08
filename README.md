@@ -46,7 +46,7 @@ After the original homecoming, open the atlas, choose **FAR LANTERNS**, then **B
 | Verdant Mechanism | Rooted crowns, stepped gardens and a rain instrument | Play a three-note call; correct notes survive mistakes and reloads |
 | Far Lantern Observatory | Open night panorama, crater rim and stepped bowl | Read homeward records, align the meridian, and return its light |
 
-Foundry and Verdant open together and can be completed in either order. Their replies open the Observatory. Return to **Aether camp** after lighting all four new beacons for the independent ending. Four new keepsakes are optional; the journal has 54 bounded pages across both expeditions. An optional-free journey may show 80% collection progress while its ending is complete.
+Lighting Aether's beacon opens Foundry and Verdant together; they can be completed in either order. Their replies open the Observatory. Return to **Aether camp** after lighting all four new beacons for the independent ending. Four new keepsakes are optional; the journal has 54 bounded pages across both expeditions. An optional-free journey may show 80% collection progress while its ending is complete.
 
 Instruments use three large choices, explicit feedback and no timing test. Foundry settings can be reversed until its beacon preserves the balanced result. The living mechanism remembers each correct note. Restoration changes the rendered channels, ground traces and garden beds on later visits, including with calm motion enabled. Bearing puzzles compare written environmental clues; they do not require free aiming or numerical triangulation.
 
@@ -54,7 +54,7 @@ Editable definitions, terrain recipes and the shared-core route inspector are do
 
 ![The four authored continuation reaches](docs/continuation/gallery/continuation.png)
 
-The [authored gallery](docs/continuation/gallery/README.md) includes genuine renderer frames, route maps, restoration comparisons and retained rejected compositions.
+The [authored gallery](docs/continuation/gallery/README.md) includes genuine renderer frames, route maps, restoration comparisons and retained rejected compositions. The [final gameplay gallery](docs/renaissance/gallery/README.md) records ordinary-input arrivals, instruments and the separate ending at the frozen runtime source.
 
 ![The title, discoveries, atlas, journal and ending](docs/screenshots/journey.png)
 
@@ -90,6 +90,8 @@ Movement stops in menus and discovery cards. A held touch cannot leak into a new
 | Escape | Pause/back |
 | P | Save now while exploring |
 
+Inside the atlas, Left/Right selects a reach, Up/Down switches atlas pages after homecoming, and Enter/Space begins or travels.
+
 The browser pauses when it loses focus. Touch, pointer and keyboard input all drive the same controller. Its surrounding buttons offer pause, atlas, journal, help and fullscreen. The lower page includes journal backup and restore; a backup is a small `.wander` file.
 
 ### Comfort and guidance
@@ -100,7 +102,7 @@ The settings menu exposes gentle/normal/brisk walking pace, steering sensitivity
 
 The campaign automatically saves after discoveries, beacon activation, travel, settings changes, entering pause and periodically during exploration. You can also save explicitly from pause. Continuing a journey restores the exact region, route position, side lane, progress and settings; it resumes standing still.
 
-The current payload is **128 bytes** inside a **144-byte version-2 journal**, with explicit little-endian fields, semantic validation and two CRCs. Original **80-byte payloads and 96-byte journals** remain importable with their discoveries, ending, position and settings intact. Both platforms retain two alternating slots. Invalid newest records fall back to the preceding valid slot, including across format versions; a new slot is read back before it becomes active. The codec does not rely on C++ struct packing.
+The current payload is **128 bytes** inside a **144-byte version-2 journal**, with explicit little-endian fields, semantic validation and two CRCs. The core migrates original **80-byte payloads** with their discoveries, ending, position and settings intact. Public Restore and serial import accept complete **96-byte legacy or 144-byte current journal files**, not bare payloads. Both platforms retain two alternating slots. Invalid newest records fall back to the preceding valid slot, including across format versions; a new slot is read back before it becomes active. The codec does not rely on C++ struct packing.
 
 **Back up journal** preserves the complete current game. **Export original only** exports the old 96-byte format for an older binary: it keeps the first journey and settings, omits the continuation, and moves a traveller in a new reach to the original shore camp. Older binaries reject full new-format saves. Keep the complete backup too.
 
@@ -115,6 +117,9 @@ python tools/build.py host
 ASAN_OPTIONS=detect_leaks=0 python tools/build.py host --sanitize
 python tools/verify_legacy_compatibility.py
 python -m unittest discover -s tools -p 'test_*.py'
+python tests/journal_transfer_cli_test.py
+python tests/serial_dispatch_test.py
+ASAN_OPTIONS=detect_leaks=0 python tests/serial_dispatch_test.py --sanitize
 ```
 
 Requires a C++17 compiler and Python 3. Native tests exercise the **actual gameplay and terrain implementation**, including complete original and expanded playthroughs using regular controls. The preview executable writes genuine 320×240 frames and a manifest into `build/previews`. `python tools/gallery.py` converts them to the checked-in screenshot gallery without third-party Python dependencies. The old-reader check needs full Git history. ASan/UBSan runs above disable LeakSanitizer in unsupported execution environments; no leak-sanitizer coverage is claimed.

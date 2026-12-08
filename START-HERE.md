@@ -18,7 +18,7 @@ before launching. `manifest.json` identifies the exact source commit and tree;
 `python verify.py` checks the packaged files. Choose the intended successful
 candidate run, rather than a historical baseline artifact with a similar name.
 
-The first **Enter** or **Begin journey** opens the introduction. Continue through
+For a new journey, **Enter** or **Begin journey** opens the introduction. Continue through
 the help card. You arrive standing at the Crystal Floodlands shore camp. The page
 also provides fullscreen, journal, atlas, help and save controls.
 
@@ -33,6 +33,7 @@ also provides fullscreen, journal, atlas, help and save controls.
 | Continue a story card | Continue button | Enter |
 | Choose an instrument setting | Tap one of three large choices | Left/Right selects; Enter applies |
 | Atlas / journal | Atlas button or pause menu | M / J |
+| Choose a reach in the atlas | Tap a reach, then its travel/start button | Left/Right selects; Up/Down changes atlas page after homecoming; Enter/Space begins or travels |
 | Pause or go back | Upper-right menu / Back | Escape |
 
 Travel follows a continuous, bounded trail with side lanes. Sites and optional
@@ -70,7 +71,7 @@ immediately; no old objectives need replaying.
 
 | Reach | What to investigate | What changes |
 | --- | --- | --- |
-| Aether Terraces | Compare two shelf inscriptions, then set the receiver | A signal trace connects the terraces; Foundry and Verdant open |
+| Aether Terraces | Compare two shelf inscriptions, then set the receiver | A signal trace connects the terraces; lighting Aether's beacon opens Foundry and Verdant |
 | Silent Foundry | Set an intake and bypass, then explicitly test the gauge | The reservoir and cooling runs reflect the routing; the beacon preserves balanced flow |
 | Verdant Mechanism | Learn the garden's call, then play it at the resonator | Correct notes remain remembered; root beds and gardens wake in stages |
 | Far Lantern Observatory | Read two homeward records and align the meridian | The observation bowl and meridian answer; its beacon completes the network |
@@ -117,8 +118,9 @@ storage identity can depend on the browser profile and location. Browser storage
 is separate from ESP32 NVS; a web page does not silently read a connected board.
 
 Current saves contain a 128-byte version-2 campaign inside a 144-byte journal.
-Original 80-byte campaigns and 96-byte journals remain accepted with the same
-progress, ending, settings and position. Two alternating slots recover a previous
+The core migrates original 80-byte campaign payloads without changing progress,
+ending, settings or position. Public Restore and serial import accept complete
+**96-byte legacy or 144-byte current journal files**, not bare payloads. Two alternating slots recover a previous
 valid record when the newest is truncated, corrupted or semantically impossible,
 including during an upgrade.
 
@@ -155,6 +157,8 @@ The protocol/parser and CLI have native/simulated tests. Physical USB/serial,
 reset-line behaviour and NVS power-loss acceptance still require the real board.
 No port was opened as part of these host tests. Choose a fresh backup filename;
 replacing an existing backup requires the tool's explicit `--overwrite` option.
+If a destination filesystem rejects the default hard-link publication, choose a
+fresh filename and use `--overwrite` to select atomic replacement instead.
 
 ## Comfort and the small display
 

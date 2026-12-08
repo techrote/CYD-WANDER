@@ -1,97 +1,174 @@
 # Lantern Atlas Renaissance 001 — qualification
 
-**Experimental / Draft / HOLD.** This is the continuation's evidence record.
-The original qualification is retained in `../QUALIFICATION.md`; historical
-packages are not new-candidate deliverables. Physical CYD acceptance is unrun.
-The complete matrix is in `PHYSICAL-TESTS.md`.
+**Experimental / Draft / HOLD.** The original six-reach expedition and the
+four-reach Far Lanterns continuation are implemented and have complete
+ordinary-input witnesses. This report records the frozen runtime candidate
+`0408f814d9823e40ca849dd20b6211284867ee43`, tree
+`b5f2b0c898bf4eeff938feaf09d1159606eafa31`. Physical CYD acceptance is **unrun**.
+The original qualification remains in [../QUALIFICATION.md](../QUALIFICATION.md);
+negative results remain in [NEGATIVE-RESULTS.md](NEGATIVE-RESULTS.md).
 
-## Source and checkpoints
+The subsequent delivery change restores the gallery command-line adapter and
+adds documentation/evidence. It does not change browser or firmware build inputs.
+Each delivered ZIP has its own exact source commit/tree, clean-source receipt and
+inventory. [Draft PR 1](https://github.com/techrote/CYD-WANDER/pull/1) records the
+final delivery commit, complete hosted gate and downloadable artifact identities;
+the final evidence bundle also records those identities. A historical passing
+package is not a substitute for the final-head package.
+
+## Source and independent work
 
 Intake main was `e376edd06ef5416a61dbdeb195a496d0c8812784`, tree
 `64c07900c501678b578cdc1d8e7889460d765ac7`. Its clean-source packaging correction
 passed [run 47967650934](https://github.com/techrote/CYD-WANDER/actions/runs/47967650934).
-The earlier packaging failure remains in `NEGATIVE-RESULTS.md`.
+The preceding cache failure in run 47966951016 remains a failed delivery.
+[INTAKE.md](INTAKE.md) records the read-only donor identities and baseline replay.
+Neither CYD-WANDERER nor CYD-VISI0NS was modified.
 
-The first integrated expansion checkpoint was
-`b7c3da1b3f568fe5ddb956901e8678b6cb208eb4`, tree
-`e911a5c07c58ee883fd12a28a3ed06971ec5bc4c`, in
-[Draft PR 1](https://github.com/techrote/CYD-WANDER/pull/1). It joins the actual
-mechanics, terrain and embedded/UI specialist checkpoints. Subsequent correction
-and delivery commits remain part of that draft; package manifests bind each
-archive to its exact source rather than to a moving branch name.
+Exactly three actual specialists implemented and tested the mechanics,
+terrain/content, and embedded/UI/delivery tracks. Their recoverable commits were
+joined at `b7c3da1b3f568fe5ddb956901e8678b6cb208eb4`; corrections and independent
+review were integrated at `0408f814d9823e40ca849dd20b6211284867ee43`.
+[The independent candidate review](INDEPENDENT-0408.md) includes separate archive
+downloads, every archived Git source blob and an extracted offline launch.
+The parent separately reviewed save migration, state/input invariants, actual
+frames, integration and delivery. The terrain specialist independently reviewed
+production serial-dispatch code and found two ordering defects;
+[SERIAL-REVIEW.md](SERIAL-REVIEW.md) preserves failing-before and passing-after
+production-function tests. This is independent work within the four-agent team,
+not external owner or physical-board qualification.
 
-## First integrated execution
+## Playable scope and witnesses
 
-| Layer | Executed result at b7c3da1 | Scope |
+The original IDs 0–5, both branch orders, 18 surveys, six optional keepsakes, six
+beacons, shore homecoming, ending and free postgame remain intact. Completed saves
+can opt into Far Lanterns without replaying the original objectives. The new IDs
+6–9 have four terrain recipes, authored bounded routes, 12 sites, four optional
+keepsakes, four beacons, 22 additional journal pages and a separate homecoming.
+All 54 journal pages and their live instrument/event layouts are bounded.
+
+The continuation has three stateful interaction patterns: comparing authored
+bearing records, independently routing and explicitly testing two reversible
+valves, and remembering a correct three-note prefix. Wrong answers do not impose
+time pressure or erase a correct prefix. Foundry and Verdant may be visited in
+either order; optional items never block either ending. Terrain restoration
+comes from validated persistent state, separately from ambient time. The first
+ending remains complete when the second expedition is unfinished.
+
+Native and browser witnesses reach sites through ordinary held movement, steering,
+menu selection and contextual input. They do not assign player positions or
+progress flags. Both include nontrivial save/reload and complete both journeys.
+The deterministic browser witness accelerates simulation ticks while applying
+ordinary controls; its duration is not a human play-time measurement. A separate
+real-time WASM travel recording uses ordinary held keys. Explicit renderer fixtures
+and authored route maps are labelled as such and are not gameplay witnesses.
+
+The final native witness produces 78 actual 320×240 RGB565-derived captures
+and passes 109,139 checks when capture/manifest checks are included.
+[The selected gallery](gallery/README.md) includes entries, mechanism states and
+the new ending, with exact poses, state and source identity. The full native
+gallery, browser captures, traces and input witnesses accompany the evidence.
+[The authored gallery](../continuation/gallery/README.md) additionally retains
+approach studies and a rejected Verdant composition.
+
+## Native, save and input results
+
+The following executed on the frozen runtime with normal native builds and
+ASan/UBSan unless a row states another scope. Logs are under
+[evidence/](evidence/). Counts are assertion executions, not counts of distinct
+player scenarios.
+
+| Layer | Executed result | Scope |
 | --- | --- | --- |
-| Campaign | PASS 19,731 | Original branch orders, original ending/postgame, bounds and semantic saves |
-| Continuation | PASS 108,904 | Both new branch orders, optional-free/all-keepsake endings, physical input, interrupted sequences and postgame |
-| Original Game witness | PASS 37,577 | All original sites and keepsakes, actual route travel, save/resume and input fences |
-| Migration | PASS 9,895 | Genuine old fixtures, mixed 96/144 slots, wrap, torn/corrupt/semantic cases, atomic recovery exports |
-| Unchanged old decoder | PASS 12 cases | Original fixtures and deliberate v1 exports accepted; current v2 records rejected |
-| Narrative | PASS 203 layouts | All 54 bounded journal pages, live events and instrument text |
-| Restoration model | PASS 6,449 | All 9 valve combinations in both orders, note prefixes, locked controls and round trips |
-| Journal | PASS 9,745 | All 1152 single-bit record corruptions, all truncations, CRC/semantics, wrap and previous-slot recovery |
-| UI | PASS 15,840 comparisons | Guarded split spans, both atlases, three-choice instruments, original ending golden and distinct new ending |
-| World | PASS 44,580 | 24 original RGB565 goldens, authored routes, joined-thread projection parity, calm invariants and restoration reversal |
-| Packaging tools | PASS 16 | Stale/tampered output/source and package checks |
-| Hosted firmware | PASS | Pinned build and complete clean-source package; separate from physical acceptance |
-| Hosted whole run | FAILED | ASan allocation-trap harness mismatch and browser fixture integer overflow; both retained and corrected separately |
+| Campaign | PASS 19,728 | Original unlocks/branch orders, optional-free/all-keepsake completion, semantic bounds, original ending/postgame |
+| Continuation | PASS 108,904 | Both new branch orders, all mechanisms, normal travel, wrong/reversible choices, interrupted/restored prefixes and revisits |
+| Original Game witness | PASS 37,965 | All original sites/keepsakes, save/resume, bounds, menu/release fences, new-journey comfort settings retained |
+| Migration | PASS 9,895 | Genuine v1 fixtures, mixed 96/144-byte slots, atomic current/legacy export and invalid imports |
+| Unchanged old decoder | PASS 12 cases | Exact intake decoder accepts original fixtures and deliberate v1 recovery exports; rejects full new records |
+| Independent storage | PASS 2,192 | Mixed-version slot orders, wrap/ties/half-range, upgrade overwrite cuts, output aliasing and atomic failure |
+| Journal | PASS 9,745 | All 1,152 single-bit record corruptions, all truncation lengths, repaired-CRC semantic invalidity and previous-slot recovery |
+| Serial parser | PASS 148,267 | Fixed-capacity framing, old/current records, malformed/overflow input, reset and bounded state |
+| Production serial dispatch | PASS 2,720 | Actual firmware functions with simulated clock/UART/NVS: late newline, 64-byte drain, pending-import backup, persistence/cleanup failures, active-slot isolation and wrap |
+| Serial CLI | PASS 15 tests | Command construction, safe sync handshake, CRC/framing, port/reset flags and overwrite rules; simulated transport |
+| Narrative | PASS 203 layouts | All 54 journal pages plus live event/instrument text |
+| Restoration model | PASS 6,220 checks / 211 layouts | All nine valve combinations in both orders, remembered prefixes, locked restoration and round trips |
+| UI | PASS 15,840 comparisons | Guarded full-row/split-span parity, clipping, both atlases/instruments, original ending golden and distinct new ending |
+| World | PASS 44,620 | 24 exact original RGB565 goldens, content/route bounds, real joined-thread projection parity, calm invariants and restoration reversal/revisit |
+| Allocation checks | PASS 480 full frames across ten reaches | No intercepted C++ new/new[] in tick/projection/overlay/render/parser paths; failed scene allocation leaves load/new journey atomic |
+| Packaging tools | PASS 16 tests | Dirty/stale-source refusal, tampered output/receipts, inventory and integrity |
 
-Native and real-browser campaign witnesses use ordinary movement, menu and
-context inputs. They do not assign progression flags or teleport the player.
-The browser witness accelerates fixed simulation ticks while applying the same
-held-key controller. Authoring previews use explicitly labelled world fixtures;
-those images are not represented as gameplay witnesses.
+The allocation interception does not observe every framework `malloc` or physical
+heap behavior. ASan and UBSan run with `ASAN_OPTIONS=detect_leaks=0`;
+alloc/dealloc mismatch checking remains enabled. **LeakSanitizer coverage is not
+claimed.**
 
-## Corrections and ongoing candidate gate
+The endurance scenario first completes both journeys through ordinary input and
+then executes 360,000 additional 17 ms updates: **102 simulated minutes**,
+367,200 simulation ticks, 3,000 full rendered frames, 240 save/reload cycles,
+360 menu/settings visits, 120 region visits and 360 boundary reversals. Normal
+and sanitized runs produced the same RGB565 digest `4166951387260755874`.
+This accelerated host test is not 102 minutes of wall-clock or device endurance.
 
-The first ASan run exposed missing nothrow forms in the test's allocation hooks.
-Those hooks were corrected and the 480-frame test passed with
-`alloc_dealloc_mismatch=1`. The first browser recovery harness failed when Python
-attempted to encode `0x100000000` after a legacy wrap fixture; the fixture now
-uses uint32 wrapping. The complete real Firefox 153.0 run subsequently passed
-135 checks, both expeditions and mid-sequence fresh-WASM reloads, with zero HTTP
-requests and zero page errors. These reruns do not relabel the first failed run.
+## Real browser and clean-package results
 
-Independent storage review added 2,192 passing ASan/UBSan checks covering both
-mixed-version slot orders, wrap/ties/half-range ambiguity, full-size residual
-overwrite cuts during upgrade, output aliasing and atomic failure. It found no
-runtime codec defect. ASan and UBSan are used with `detect_leaks=0`; there is no
-LeakSanitizer claim in this environment or in the corresponding configured job.
+At runtime candidate `0408f814`, [hosted run 48143755175](https://github.com/techrote/CYD-WANDER/actions/runs/48143755175)
+executed:
 
-Final combined-source browser, sanitizer, serial-transfer, archive extraction
-and firmware results will be recorded after the remaining focused corrections.
-No local result for a different source or old artifact substitutes for that gate.
+| Browser | Complete source-built campaign suite | Extracted offline ZIP launch | Network/page errors |
+| --- | --- | --- | --- |
+| Chromium 151.0.7922.34 | PASS 139/139 | PASS 21/21 | Zero HTTP requests / zero page errors |
+| Firefox 153.0 | PASS 139/139 | PASS 21/21 | Zero HTTP requests / zero page errors |
 
-## Resource evidence at the first integrated checkpoint
+The campaign suites include original and expanded completion, fresh-WASM reloads,
+legacy import/recovery, journal export, held-key release isolation, drag rejection,
+focus loss, atlas/context controls and narrow layout coordinates. A separate fresh
+390×844 context uses the actual browser touchscreen API to start, walk, stop and
+pause; this is not physical resistive-panel validation. Local Firefox also passed
+139/139.
 
-The pinned classic-target build reported 25,288 bytes static RAM and 528,753
-bytes application flash against 1,310,720 bytes, versus 25,248 and 513,329 at intake.
-The delivered application image is 529,120 bytes; image headers account for the
-difference from PlatformIO's reported application usage.
+The runtime browser input fingerprint is
+`3d7afe18d55f0cc063f1f07164da135b29441cef30f4df107319b5a431c3f007`.
+The firmware input fingerprint is
+`0b7118cf216b19bb4c61c46821d7c0410dfadbe740785b1262a70d7bb34c1240`.
+Receipts enumerate all input/output hashes. Inner game ZIPs are separately
+identified from GitHub's outer artifact ZIPs. Independent inspection downloads,
+extracts and checks exact inventories and receipt hashes; the browser is launched
+from the extracted `file://` package with no server or network assets.
 
-A data-only Xtensa GCC 8.4.0 layout probe establishes target ABI sizes without
-claiming target execution: Game 103,216 bytes including World/arena, World 101,904,
-Campaign 140, Progress 48, UiModel 116 and the terrain scene object 80. Game grew 64
-bytes from intake; the 101,376-byte arena and two 5,120-byte DMA strips are unchanged.
-The largest explicit heap request is the Game owner. The known persistent heap
-requests total 117,632 bytes including its scene, strips and 4,096-byte worker stack;
-region change temporarily requests another 80-byte scene object. Do not count the
-arena twice or interpret this floor as total runtime usage.
+The same run's firmware job passed pinned compilation, linked resource gates,
+complete clean-source packaging and extracted inventory inspection. **Its native
+job failed** after successful gameplay/legacy/serial tests because integration had
+replaced `tools/gallery.py` with an older interface lacking `--ordinary-input`.
+That failed run did not execute later sanitizer/profile steps. The complete
+adapter was restored and actually converted all 78 final-runtime frames; the
+subsequent full final-head CI gate is reported separately in PR 1 and the delivery
+evidence. Local full native/sanitizer/profile results above are independently
+executed evidence, not a relabelling of that failed hosted run.
 
-Framework/display/NVS allocations, task-control blocks, loop/other task stacks,
-allocator metadata, live heap fragmentation, largest free blocks and DMA timing
-remain physical measurements. Save/load adapter arrays use 416 bytes on their
-stack before nested codec frames and compiler spills. The serial transfer addition
-is accounted separately in the final resource report.
+## Resources, remaining obligations and disposition
 
-Host profiling separates projection, terrain rows, UI overlay, a bounded strip
-pipeline with a discard sink, terrain generation and moving fixed ticks. The
-reference mode is 320×240 stationary calm at fixed seed/pose. Twelve matched
-original scenes have equal RGB565 hashes; all four new reaches have entry and
-mid-route measurements. Shared-host scheduling noise precludes a firm speedup
-claim. Neither these microseconds nor browser timing are physical CYD FPS.
+[PERFORMANCE.md](PERFORMANCE.md) gives exact linked/ABI memory, matched-image timing
+methodology and all four new-reach measurements. At the frozen runtime, the pinned
+target reports 25,480 bytes static DRAM, 534,125 bytes application usage and a
+534,496-byte application image against a 1,310,720-byte partition. The
+101,376-byte arena, two 5,120-byte DMA strips, 240 MHz CPU and 40 MHz LCD SPI path
+are preserved. No PSRAM or full device RGB565 framebuffer was added.
+
+Completed obligations include integrated content, both campaign witnesses,
+legacy migration and explicit older-reader recovery, state corruption/transaction
+checks, input/render invariants, clean firmware/browser builds, measured host
+reference profiles, actual-frame galleries and owner instructions. Corrected
+failures and unsupported local execution attempts remain in
+[NEGATIVE-RESULTS.md](NEGATIVE-RESULTS.md).
+
+**Unrun:** LCD color/orientation, physical touch calibration/accuracy and latency,
+sustained CYD frame time, real worker/strip/DMA timing, runtime minimum heap/largest
+free blocks/fragmentation, physical stack watermarks, USB/reset-line behavior and
+NVS power-loss recovery. [PHYSICAL-TESTS.md](PHYSICAL-TESTS.md) is the owner matrix.
+Windows launcher execution and physical UART transfer also remain unrun.
+An inherited narrow-page headline spacing defect is nonblocking and retained in
+the independent review. No board or serial port was opened or flashed. No owner acceptance, merge, Ready
+promotion or public release is inferred.
 
 ## Reproduce
 
@@ -99,10 +176,14 @@ claim. Neither these microseconds nor browser timing are physical CYD FPS.
 python tools/build.py host
 ASAN_OPTIONS=detect_leaks=0 python tools/build.py host --sanitize
 python tools/verify_legacy_compatibility.py
+python tests/serial_dispatch_test.py
+ASAN_OPTIONS=detect_leaks=0 python tests/serial_dispatch_test.py --sanitize
+python tests/journal_transfer_cli_test.py
 python -m unittest discover -s tools -p 'test_*.py'
 build/native/continuation_test build/game-preview
 python tools/gallery.py --input build/game-preview --output build/game-gallery --ordinary-input
 python tools/preview_worlds.py
+python tools/profile_runtime.py --output build/profiles/candidate.json --samples 64
 python tools/build.py web
 python tools/test_browser.py --campaign
 python tools/test_browser.py --browser firefox --campaign
@@ -112,7 +193,9 @@ python tools/package_browser.py
 python tools/package_firmware.py
 ```
 
-Use pinned Emscripten 3.1.74, PlatformIO 6.1.18 and Playwright 1.62.0. Full history
-is needed for the unchanged old-reader check. The CI workflow also measures the
-intake source, inspects extracted archives and launches the extracted browser
-package. Clean-source packaging has no dirty-source qualification override.
+Use Emscripten 3.1.74, PlatformIO 6.1.18 and Playwright 1.62.0. Full Git history is
+needed for the unchanged old-reader check. CI also profiles intake source,
+inspects extracted archives and launches both browsers from the extracted package.
+Clean-source packaging has no dirty-source qualification override. The optional
+serial-transfer tool uses pyserial 3.5; the running browser game has no external
+runtime dependency.

@@ -86,7 +86,7 @@ decoded SHA-256 hashes are under `tests/fixtures/legacy/`.
 Older binaries reject full version 2 files. `serializeLegacy` deliberately omits
 continuation state while preserving the original campaign and settings. If the
 current region is new, the export uses original shore camp, region 0, X 6144,
-lane0. This is labelled **original-only recovery**, not a full backup. Keep the
+lane0. Its browser button is labelled **Export original only**. It is not a full backup. Keep the
 current 144-byte journal to retain the continuation. The unchanged original
 `e376edd` decoder is actually compiled and run against these exports by
 `tools/verify_legacy_compatibility.py`.

@@ -1,0 +1,69 @@
+{
+  "legacy_commit": "e376edd06ef5416a61dbdeb195a496d0c8812784",
+  "legacy_tree": "64c07900c501678b578cdc1d8e7889460d765ac7",
+  "checks": [
+    {
+      "file": "new-journey.payload.hex",
+      "old_binary": "accepted",
+      "byte_exact": true
+    },
+    {
+      "file": "new-journey.wander.hex",
+      "old_binary": "accepted",
+      "byte_exact": true
+    },
+    {
+      "file": "partial-side-lane.payload.hex",
+      "old_binary": "accepted",
+      "byte_exact": true
+    },
+    {
+      "file": "partial-side-lane.wander.hex",
+      "old_binary": "accepted",
+      "byte_exact": true
+    },
+    {
+      "file": "completed-postgame.payload.hex",
+      "old_binary": "accepted",
+      "byte_exact": true
+    },
+    {
+      "file": "completed-postgame.wander.hex",
+      "old_binary": "accepted",
+      "byte_exact": true
+    },
+    {
+      "file": "required-only.payload.hex",
+      "old_binary": "accepted",
+      "byte_exact": true
+    },
+    {
+      "file": "required-only.wander.hex",
+      "old_binary": "accepted",
+      "byte_exact": true
+    },
+    {
+      "file": "migration-original-recovery-payload.hex",
+      "old_binary": "accepted",
+      "byte_exact": true
+    },
+    {
+      "file": "migration-original-recovery-journal.hex",
+      "old_binary": "accepted",
+      "byte_exact": true
+    },
+    {
+      "file": "migration-current-payload.hex",
+      "old_binary": "rejected",
+      "byte_exact": false
+    },
+    {
+      "file": "migration-current-journal.hex",
+      "old_binary": "rejected",
+      "byte_exact": false
+    }
+  ],
+  "checks_passed": 12,
+  "new_records_readable_by_old_binary": false,
+  "original_recovery_export_readable_by_old_binary": true
+}
