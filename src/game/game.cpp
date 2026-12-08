@@ -114,7 +114,7 @@ void Game::activate(UiAction action) {
         if(event.changed)savePending_=true;
         // The instrument keeps the actual cause/result visible. Each mechanism
         // response is bounded to the panel's two-line status area.
-        mechanismFeedback_=event.kind==EventKind::None?campaign_.mechanism().status:event.text;
+        mechanismFeedback_=event.kind==EventKind::None?"":event.text;
       }
       break;
     case UiAction::ReturnCamp: travel(campaign_.currentRegion());break;

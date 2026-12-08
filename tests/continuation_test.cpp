@@ -192,7 +192,8 @@ void restoreReach(Game& game,unsigned region,bool optional) {
   }else{
     // A receiver cannot progress without both physical observation platforms.
     openInstrument(game,2);CHECK(game.ui().choiceEnabledMask==0);
-    const auto blocked=save(game);press(game,Key::Interact);CHECK(save(game)==blocked);closeInstrument(game);
+    const auto blocked=save(game);press(game,Key::Interact);CHECK(save(game)==blocked);
+    CHECK(std::strcmp(game.ui().mechanismStatus,game.campaign().mechanism().status)==0);closeInstrument(game);
     survey(game,1);survey(game,0);openInstrument(game,2);
     if(region==8){
       choose(game,1);CHECK(game.campaign().state().resonanceStep==0);
@@ -208,7 +209,9 @@ void restoreReach(Game& game,unsigned region,bool optional) {
       choose(game,region==6?0:2);CHECK(!game.campaign().restorationReady(region));
       choose(game,region==6?1:0);CHECK(game.campaign().restorationReady(region));
     }
-    CHECK(game.ui().choiceEnabledMask==0);closeInstrument(game);
+    CHECK(game.ui().choiceEnabledMask==0);
+    const auto solved=save(game);press(game,Key::Enter);CHECK(save(game)==solved);
+    CHECK(std::strcmp(game.ui().mechanismStatus,game.campaign().mechanism().status)==0);closeInstrument(game);
   }
   CHECK(game.campaign().surveyCount(region)==3);
   if(optional)collect(game);
@@ -253,7 +256,9 @@ void completeJourney(bool optional,bool oppositeOrder) {
   CHECK(game.campaign().state().completed&&game.campaign().completionPercent()==originalPercent);
   CHECK(game.campaign().continuationCompletionPercent()==(optional?100u:80u));
   travel(game,0);CHECK(game.campaign().state().continuationCompleted);travel(game,7);
-  openInstrument(game,0);CHECK(game.ui().choiceEnabledMask==0);closeInstrument(game);
+  openInstrument(game,0);CHECK(game.ui().choiceEnabledMask==0);
+  const auto latched=save(game);press(game,Key::Enter);CHECK(save(game)==latched);
+  CHECK(std::strcmp(game.ui().mechanismStatus,"The beacon has latched the balanced flow.")==0);closeInstrument(game);
   CHECK(game.campaign().state().flowIntake==2&&game.campaign().state().flowBypass==1);
   press(game,Key::Journal);CHECK(game.ui().journalPages==(optional?54u:44u));
   for(unsigned page=1;page<game.ui().journalPages;++page)click(game,UiAction::Next);
