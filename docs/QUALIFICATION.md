@@ -1,7 +1,7 @@
 # CYD-WANDER qualification record
 
-Validation date: **8 December 2026**. These are actual local source/build
-executions. Physical CYD evaluation is a separate step; none is claimed here.
+Validation date: **8 December 2026**. These are actual local and GitHub-hosted
+source/build executions. Physical CYD evaluation is a separate step; none is claimed here.
 The [CI workflow](../.github/workflows/ci.yml) repeats host, browser and firmware
 qualification and retains downloadable artifacts for each committed revision.
 
@@ -47,8 +47,22 @@ An intentionally corrupted newest record recovered the previous complete slot.
 An unavailable localStorage adapter displayed backup guidance while play
 continued.
 
-The browser smoke test is also configured for **Firefox in CI**. Firefox was
-not executed in this local environment; its CI result must be read separately.
+GitHub-hosted [run 47966951016](https://github.com/techrote/CYD-WANDER/actions/runs/47966951016)
+at commit `370795c9663ef2c17deb92683d5bc110b9e05b63` independently passed the
+same **17/17 offline browser checks in Chromium 151.0.7922.34 and Firefox 153.0**.
+Both reported zero HTTP requests and zero page errors. The run's native job,
+including the sanitizer checks, and its complete firmware build/package job
+also succeeded.
+
+That first hosted run was **not fully green**: after both browser tests passed,
+the browser packaging step correctly rejected a dirty checkout. The Emscripten
+setup action had created its untracked `emsdk-cache/` directory at the repository
+root. The corrective workflow change puts that generated cache under the already
+ignored `build/emsdk-cache/` directory. The packaging clean-source requirement is
+unchanged; no `--allow-dirty` override was introduced. The correction's subsequent
+workflow result remains a separate check from the successful browser executions
+recorded above.
+
 Host/browser performance is not presented as ESP32 or LCD performance.
 
 ## Compiled target resources
