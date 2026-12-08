@@ -1,0 +1,42 @@
+{
+  "browser": "firefox",
+  "version": "153.0",
+  "launch_arguments": [],
+  "offline_file_url": true,
+  "checks_passed": 21,
+  "checks": [
+    "Offline file URL boots without HTTP requests or page errors",
+    "Pointer cancellation leaves the title unchanged",
+    "Toolbar help works from the title with native Enter and Space activation",
+    "Normal input traverses title, prologue, help and exploration",
+    "Keyboard motion changes the shared C++ terrain camera",
+    "Blur clears held movement and pauses simulation",
+    "Journal and atlas toolbar controls work while paused and return to pause",
+    "Two complete journal records are persisted",
+    "Journal export downloads a full validated-format record",
+    "Corrupt journal import leaves the live journey and screen unchanged",
+    "Exported journal restores its exact position",
+    "A fresh WASM instance resumes the persisted exact position",
+    "Fullscreen enters and exits with the live game intact",
+    "Narrow layout fits the viewport and scaled canvas hit-testing reaches pause",
+    "Actual touchscreen taps traverse title, story and help in a narrow offline viewport",
+    "Actual touchscreen tap starts normal shared-core walking",
+    "Actual touchscreen tap stops walking without held-input leakage",
+    "Actual scaled touchscreen coordinates reach pause with no narrow-layout overflow",
+    "A corrupt newest browser slot falls back to the previous complete journey",
+    "Unavailable local storage reports backup guidance without interrupting play",
+    "All browser flows finish without page errors or network dependencies"
+  ],
+  "page_errors": [],
+  "network_requests": [],
+  "physical_device_tested": false,
+  "actual_browser_touchscreen_context": true,
+  "build_input_fingerprint": "3d7afe18d55f0cc063f1f07164da135b29441cef30f4df107319b5a431c3f007",
+  "test_driver_sha256": "9e372fb4d68df7b7b15d6b2ef32e7ffd829d9b3f876ef7ec0571454c844aac94",
+  "tested_files": {
+    "index.html": "e0b227a2cf86b1be8a5e3f2d7e98a79daa3dd6e0ccd0b0988d7ec502e75a79cf",
+    "app.js": "10d7a18afb22c981835f4b4e87d95a78bf26f1d2d8a6c4b8e6e2bf2017392ab1",
+    "wander.js": "bb832f184fada82efd6dd40c8fe02d89f50e39ae0f7adb53fea23f0822816007"
+  },
+  "complete_campaign_witness": false
+}

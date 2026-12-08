@@ -1,0 +1,12 @@
+{
+  "source_commit": "0408f814d9823e40ca849dd20b6211284867ee43",
+  "source_tree": "b5f2b0c898bf4eeff938feaf09d1159606eafa31",
+  "source_tar_sha256": "457d01676847a7c9dcc1202536b419ca18792e7adf2cbd22389f885676011c0b",
+  "tracked_blob_count": 168,
+  "archive_regular_file_count": 168,
+  "missing_paths": [],
+  "extra_paths": [],
+  "mismatched_blobs": [],
+  "method": "Compare every regular tar member using Git blob SHA-1 (header + raw content) with git ls-tree -rz of exact source commit; no source extraction or execution.",
+  "exact_source_tree_match": true
+}

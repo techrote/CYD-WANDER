@@ -1,0 +1,16 @@
+{
+  "baseline_source_commit": "e376edd06ef5416a61dbdeb195a496d0c8812784",
+  "candidate_source_commit": "0408f814d9823e40ca849dd20b6211284867ee43",
+  "candidate_source_tree": "b5f2b0c898bf4eeff938feaf09d1159606eafa31",
+  "candidate_source_dirty": false,
+  "baseline_profile_sha256": "81ae5dce496f18f3640a68f29efe0094f32b5a2ad3459c493d3cf8e93c5e4465",
+  "candidate_profile_sha256": "baf609921c6c9096ebdf839972ccc39e2eb9827244d2628a198b699aa9c81d9c",
+  "baseline_scene_count": 12,
+  "candidate_scene_count": 28,
+  "original_pose_seed_scene_and_pixel_hashes_equal": true,
+  "new_scene_combinations": "four regions times two poses times dormant/restored = 16",
+  "all_candidate_arena_bytes": 101376,
+  "all_moving_tick_pose_delta_q8": 1024,
+  "physical_device_tested": false,
+  "timing_claim": "Reviewed host harness and profile data only. CPU strip sink excludes LCD transfer; no physical FPS, DMA timing, heap fragmentation or speedup claim."
+}
