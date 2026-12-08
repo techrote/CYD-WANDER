@@ -112,11 +112,32 @@ void restoredViews(){
   CHECK(before!=after);
   World revisit;CHECK(revisit.enter(r,kRegions[r].seed,68*256,0));revisit.setProgress(7,true,false);revisit.setRestoration(uint8_t(r-5),state);
   CHECK(image(revisit)==after);
+  revisit.setRestoration(uint8_t(r-5),255);CHECK(image(revisit)==after);
+  revisit.setRestoration(0,0);CHECK(image(revisit)==after);
   world.setProgress(3,false,false);world.setRestoration(uint8_t(r-5),0);CHECK(image(world)==before);
  }
  CHECK(World::sceneObjectBytes()<=160);CHECK(sizeof(World)<=102400);
 }
+void isolatedMechanismViews(){
+ // Hold survey/beacon lighting fixed: a changed image must come from the
+ // mechanism itself. These are visual fixtures, not campaign-state witnesses.
+ constexpr uint8_t states[4][4]={{0,1,0,0},{0,2,6,0},{0,1,2,3},{0,1,0,0}};
+ constexpr unsigned counts[4]={2,3,4,2};
+ for(unsigned r=6;r<10;++r){
+  const int x=r==7?40*256:kRegions[r].landmarks[2].xQ8;
+  World world;CHECK(world.enter(r,kRegions[r].seed,x,0));world.setProgress(3,false,false);
+  world.setRestoration(uint8_t(r-5),0);auto previous=image(world);
+  for(unsigned i=1;i<counts[r-6];++i){
+   const auto state=states[r-6][i],oldState=states[r-6][i-1];
+   world.setRestoration(uint8_t(r-5),state);const auto next=image(world);CHECK(next!=previous);
+   World fresh;CHECK(fresh.enter(r,kRegions[r].seed,x,0));fresh.setProgress(3,false,false);
+   fresh.setRestoration(uint8_t(r-5),state);CHECK(image(fresh)==next);
+   world.setRestoration(uint8_t(r-5),oldState);CHECK(image(world)==previous);
+   world.setRestoration(uint8_t(r-5),state);previous=next;
+  }
+ }
 }
-int main(){originalGoldens();newRoutes();renderContracts();restoredViews();
- std::cout<<"PASS world: "<<checks<<" checks; 24 original RGB565 goldens, 4 authored routes, joined-worker pixel parity, guarded split spans, calm invariants and reversible persistent terrain\n";
+}
+int main(){originalGoldens();newRoutes();renderContracts();restoredViews();isolatedMechanismViews();
+ std::cout<<"PASS world: "<<checks<<" checks; 24 original RGB565 goldens, 4 authored routes, joined-worker pixel parity, guarded split spans, calm invariants and isolated reversible mechanisms\n";
 }

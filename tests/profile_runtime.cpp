@@ -42,6 +42,14 @@ struct CompositeScene final:visions::Scene {
   }
   uint64_t stateHash()const override{return world->stateHash();}
 };
+// Optional member detection keeps one identical harness buildable against the
+// six-reach baseline, whose World has no continuation restoration adapter.
+template<class World> auto restoreScene(World& world,unsigned region,int)
+  -> decltype(world.setRestoration(uint8_t{},uint8_t{}),bool{}) {
+  const uint8_t state=region==7?6:region==8?3:1;
+  world.setRestoration(uint8_t(region-5),state);return true;
+}
+template<class World> bool restoreScene(World&,unsigned,long){return false;}
 }
 int main(int argc,char** argv) {
   const unsigned samples=argc>1?unsigned(std::clamp(std::atoi(argv[1]),16,1000)):64;
@@ -54,10 +62,12 @@ int main(int argc,char** argv) {
   std::printf("{\"schema\":1,\"physical_device_tested\":false,\"timing_unit\":\"microseconds\",\"samples\":%u,\"quality\":\"reference terrain, stationary calm, 320x240\",\"game_bytes_including_arena\":%zu,\"world_bytes_including_arena\":%zu,\"campaign_bytes\":%zu,\"progress_bytes\":%zu,\"ui_model_bytes\":%zu,\"payload_bytes\":%zu,\"arena_bytes\":%u,\"strip_bytes\":%zu,\"scenes\":[",
     samples,sizeof(wander::Game),sizeof(wander::World),sizeof(wander::Campaign),sizeof(wander::Progress),sizeof(wander::UiModel),wander::kSaveSize,wander::kWorldBytes,(first.size()+second.size())*sizeof(uint16_t));
   bool comma=false;
-  for(unsigned region=0;region<wander::kRegionCount;++region)for(int cell:{24,62}){
+  for(unsigned region=0;region<wander::kRegionCount;++region)
+  for(unsigned restored=0;restored<(region>=6?2u:1u);++restored)for(int cell:{24,62}){
     const auto& definition=wander::regionDefinition(region);const uint64_t entry=now(nullptr);
     if(!world.enter(region,definition.seed,cell*256,0))return 3;
-    const double generation=elapsed(entry);world.setProgress(0,false,false);
+    const double generation=elapsed(entry);world.setProgress(restored?7:0,restored!=0,restored!=0);
+    if(restored&&!restoreScene(world,region,0))return 6;
     wander::UiModel ui;ui.screen=wander::Screen::Explore;ui.region=uint8_t(region);ui.reducedMotion=true;
     ui.objective="Follow the path to the next instrument";ui.action="WALK / STOP";ui.actionDetail="Ahead: 12 m";
     CompositeScene composite;composite.world=&world;composite.ui=&ui;
@@ -80,10 +90,17 @@ int main(int argc,char** argv) {
       for(uint16_t pixel:row){compositeHash^=pixel;compositeHash*=1099511628211ull;}
     }
     const uint64_t sceneHash=world.stateHash();
+    const auto tickStartPose=world.pose();
+    // World::tick takes steering, direction, speed and sensitivity. One call
+    // is the same fixed simulation step used by Game; the leading 0 is neutral
+    // steering, not an elapsed-time argument. Measure real forward movement.
     for(unsigned i=0;i<samples;++i){const uint64_t start=now(nullptr);world.tick(0,1,1,2);tick.push_back(elapsed(start));}
+    const auto tickEndPose=world.pose();
+    if(tickEndPose.xQ8<=tickStartPose.xQ8)return 5;
     std::printf("%s{\"region\":%u,\"name\":\"%s\",\"seed\":%u,\"x_q8\":%d,\"lane_q8\":0,\"scene_hash\":\"%016llx\",\"terrain_rgb565_hash\":\"%016llx\",\"terrain_ui_rgb565_hash\":\"%016llx\",\"generation_us\":%.3f,\"arena_used\":%zu,",
       comma?",":"",region,definition.name,unsigned(definition.seed),cell*256,(unsigned long long)sceneHash,(unsigned long long)terrainHash,(unsigned long long)compositeHash,generation,world.arenaUsed());comma=true;
-    metric("projection",projection);std::putchar(',');metric("terrain_rows",raster);std::putchar(',');metric("ui_overlay",overlay);std::putchar(',');metric("serial_strip_cpu_without_lcd",strips);std::putchar(',');metric("world_tick",tick);std::putchar('}');
+    std::printf("\"restored\":%s,\"moving_tick_pose_delta_q8\":%d,",restored?"true":"false",tickEndPose.xQ8-tickStartPose.xQ8);
+    metric("projection",projection);std::putchar(',');metric("terrain_rows",raster);std::putchar(',');metric("ui_overlay",overlay);std::putchar(',');metric("serial_strip_cpu_without_lcd",strips);std::putchar(',');metric("moving_world_tick",tick);std::putchar('}');
   }
   std::puts("]}");return 0;
 }

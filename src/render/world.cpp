@@ -457,11 +457,19 @@ class Worlds final : public Scene {
         terrace(33,-10,7,3,16,Sand);terrace(52,10,7,3,16,Sand);
         terrace(41,-24,3,3,85,Spire);terrace(60,26,3,3,110,Spire);
         terrace(76,-16,6,5,60,Stone);terrace(79,16,4,5,98,Spire);
+        terrace(108,-14,3,3,72,Spire);
         break;
       case 10:
         terrace(34,-18,10,7,64,Building);terrace(54,20,9,8,90,Stone);
-        terrace(77,-23,13,6,85,Building);terrace(88,18,8,8,144,Spire);
+        terrace(77,-23,13,6,85,Building);terrace(105,14,7,6,124,Spire);
         for(int x=34;x<=58;x+=6)terrace(x,31,1,4,70,Building);
+        for(int dy=-7;dy<=7;++dy)for(int dx=-8;dx<=8;++dx) {
+          const int q=std::max(std::abs(dx)*256/8,std::abs(dy)*256/7);
+          const int x=(64+dx)&127,y=(routeCenterCell(64)-18+dy)&127;
+          const unsigned index=unsigned(y*128+x);
+          height_[index]=uint8_t(expeditionFloorCell(unsigned(x))+(q>210?6:0));
+          storeMaterial(index,q>210?Stone:WetBank);
+        }
         break;
       case 11:
         terrace(37,-24,12,8,85,Verdant,true);terrace(51,24,10,10,76,Verdant,true);
@@ -512,8 +520,9 @@ class Worlds final : public Scene {
     if(preset_==9||preset_==12) {
       const bool aligned=restoration_state_!=0;
       const int start=region.landmarks[0].xQ8/256;
-      for(int x=start;x<=region.beaconXQ8/256;++x)
+      for(int x=start;x<=114;++x)
         for(int side:{-6,-5,-4,-3,3,4,5,6})routePatch(x,side,aligned?FlowChannel:Avenue);
+      if(preset_==9)terrace(108,-14,3,3,72,aligned?Crystal:Stone);
       if(preset_==12)for(int dy=-12;dy<=12;++dy)for(int dx=-14;dx<=14;++dx) {
         const int q=dx*dx*256/(14*14)+dy*dy*256/(12*12);
         if(q<=195||q>256)continue;
@@ -522,27 +531,39 @@ class Worlds final : public Scene {
       }
     } else if(preset_==10) {
       const unsigned intake=restoration_state_&3u,bypass=(restoration_state_>>2)&3u;
-      for(int x=33;x<=91;++x) {
-        const bool upstream=x<49;
-        const bool flowing=upstream?intake!=0:(intake==2&&bypass==1);
-        for(int side:{-6,-5,-4,-3,3,4,5,6})routePatch(x,side,flowing?FlowChannel:WetBank);
+      for(int x=33;x<=114;++x) {
+        for(int side:{-6,-5,-4,-3,3,4,5,6}) {
+          const bool supply=side<0?x<65:x<49;
+          const bool flowing=supply?intake!=0:(intake==2&&bypass==1);
+          routePatch(x,side,flowing?FlowChannel:WetBank);
+        }
+      }
+      for(int dy=-5;dy<=5;++dy)for(int dx=-6;dx<=6;++dx) {
+        const int x=(64+dx)&127,y=(routeCenterCell(64)-18+dy)&127;
+        storeMaterial(unsigned(y*128+x),intake?FlowChannel:WetBank);
       }
       // Only the tested, persisted gauge state lights the kiln. Moving water
       // itself is presentation and cannot award any campaign state.
-      terrace(88,18,3,3,145,(game_surveys_&4u)?Crystal:Spire);
+      terrace(105,14,3,3,125,(game_surveys_&4u)?Crystal:Spire);
     } else {
       constexpr int beds[3][2]={{85,-6},{88,6},{92,-6}};
       // Three separate root branches answer the three persistent notes. Their
       // beds stand ahead of the resonator, so each response is visible on exit.
-      for(int x=75;x<=92;++x)for(int side:{-6,-5,-4,-3,3,4,5,6})routePatch(x,side,WetBank);
+      for(int x=75;x<=112;++x)for(int side:{-6,-5,-4,-3,3,4,5,6})routePatch(x,side,WetBank);
       for(unsigned i=0;i<3;++i) {
         const bool alive=restoration_state_>i;
-        terrace(beds[i][0],beds[i][1],2,2,alive?31:7,alive?Verdant:WetBank,true);
+        terrace(beds[i][0],beds[i][1],2,2,alive?18:7,alive?Verdant:WetBank,true);
         patch(beds[i][0],beds[i][1],0,alive?Verdant:WetBank);
-        if(alive)for(int x=75;x<=beds[i][0];++x)for(int offset=0;offset<4;++offset) {
+        if(alive)for(int x=75;x<=beds[i][0]+20;++x)for(int offset=0;offset<4;++offset) {
           const int side=beds[i][1]<0?-3-offset:3+offset;
           routePatch(x,side,RootChannel);
         }
+        // Low, interlaced garden bands answer each recovered note. The far
+        // plots are visible above the exploration HUD from the resonator;
+        // their roots cross the existing walkable soil without raising it.
+        for(int x=101+int(i)*5;x<=105+int(i)*5;++x)
+          for(int side=-3;side<=3;++side)
+            routePatch(x,side,alive?((x+side)&3?RootChannel:Verdant):WetBank);
       }
     }
     max_height_=*std::max_element(height_,height_+16384);
@@ -989,7 +1010,11 @@ class Worlds final : public Scene {
     game_surveys_=surveys;game_beacon_=beacon;game_relic_=relic;
   }
   void gameRestoration(uint8_t kind,uint8_t state) {
-    if(preset_<9||(restoration_kind_==kind&&restoration_state_==state))return;
+    if(preset_<9||kind!=preset_-8)return;
+    if((kind==1||kind==4)&&state>1)return;
+    if(kind==3&&state>3)return;
+    if(kind==2&&((state&0xf0u)||(state&3u)>2||((state>>2)&3u)>2))return;
+    if(restoration_kind_==kind&&restoration_state_==state)return;
     restoration_kind_=kind;restoration_state_=state;continuationProgress();
   }
   const SceneInfo& info() const override {
@@ -1007,7 +1032,7 @@ class Worlds final : public Scene {
       route_phase_ = seed ? seed : info().default_seed;
       horizon_base_ = preset_ == 4 || preset_ == 6 ? 67 : preset_ == 7 ? 83 : 105;
       if(preset_>=9) {
-        constexpr int horizons[4]={96,82,100,92};
+        constexpr int horizons[4]={96,82,84,92};
         horizon_base_=horizons[preset_-9];buildContinuation(route_phase_);
       } else buildRenaissance(route_phase_);
       camera_x_ = 9 * 256;
@@ -1211,7 +1236,7 @@ void continuationPalette(unsigned region,visions::Palette& palette) {
   for(unsigned i=0;i<8;++i) {
     const unsigned intensity=112+i*20;
     palette.colors[248+i]=visions::rgb565(channel[0]*intensity/256,channel[1]*intensity/256,channel[2]*intensity/256);
-    palette.colors[240+i]=visions::rgb565((94+i*17),(142+i*14),(87+i*16));
+    palette.colors[240+i]=visions::rgb565((94+i*14),(171+i*11),(150+i*12));
   }
 }
 

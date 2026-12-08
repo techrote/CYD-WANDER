@@ -1,0 +1,1 @@
+PASS world: 44620 checks; 24 original RGB565 goldens, 4 authored routes, joined-worker pixel parity, guarded split spans, calm invariants and isolated reversible mechanisms

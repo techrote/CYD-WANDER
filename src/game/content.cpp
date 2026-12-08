@@ -8,7 +8,7 @@ constexpr uint16_t rgb(unsigned r, unsigned g, unsigned b) {
 }
 }
 
-const RegionDef kRegions[kRegionCount] = {
+constexpr RegionDef kRegions[kRegionCount] = {
   {
     "Crystal Floodlands", "Where the journey begins", "renaissance", 0, 2,
     0x52454e41u, rgb(101, 224, 193),
@@ -116,7 +116,7 @@ const RegionDef kRegions[kRegionCount] = {
     "The Apprentice's Stamp",
     "The first impression is crooked; the second is careful. A master saved both. On the reverse: making something useful is allowed to begin imperfectly.",
     {
-      {"Reservoir Intake", "The inlet fed the full workshop. Its scale reads CLOSED, TRICKLE, FULL. The cooling recipe begins with FULL intake, then sends excess water to the bypass.", q8(33), q8(-1)},
+      {"Reservoir Intake", "The left supply channel feeds the reservoir. Its scale reads CLOSED, TRICKLE, FULL. Use FULL intake, then DIVERT the bypass into the right cooling run.", q8(33), q8(-1)},
       {"Cooling Bypass", "The channel splits here. HOLD starves the kiln, OPEN loses the flow. DIVERT balances FULL intake. Adjust either valve, then read the downstream gauge.", q8(49), q8(1)},
       {"The Quiet Gauge", "Test after changing both valves: FULL intake and DIVERT bypass. A failed test harms nothing. Reset the valves here or walk back to adjust them.", q8(74), 0}
     }, q8(62), q8(2), q8(91)
@@ -151,6 +151,50 @@ const RegionDef kRegions[kRegionCount] = {
   }
 
 };
+
+namespace {
+constexpr bool boundedText(const char* text, unsigned limit) {
+  if (!text || !text[0]) return false;
+  for (unsigned n = 0; n <= limit; ++n) if (!text[n]) return true;
+  return false;
+}
+constexpr bool sameText(const char* a, const char* b) {
+  for (unsigned n = 0;; ++n) {
+    if (a[n] != b[n]) return false;
+    if (!a[n]) return true;
+  }
+}
+constexpr bool withinRoute(int x, int lane) {
+  return x >= kRouteStartQ8 && x <= kRouteEndQ8 &&
+         lane >= -kMaxLaneQ8 && lane <= kMaxLaneQ8;
+}
+constexpr bool validContent() {
+  for (unsigned r = 0; r < kRegionCount; ++r) {
+    const auto& region = kRegions[r];
+    if (!boundedText(region.name, 24) || !boundedText(region.subtitle, 36) ||
+        !boundedText(region.introduction, 180) || !boundedText(region.beaconName, 24) ||
+        !boundedText(region.beaconText, 180) || !boundedText(region.relicName, 24) ||
+        !boundedText(region.relicText, 180) || !region.seed || !region.accent ||
+        region.palette > 7 ||
+        region.preset != (r < kOriginalRegionCount ? r % 3 : r - kOriginalRegionCount) ||
+        !sameText(region.sceneId, r < 3 ? "renaissance" : r < 6 ? "expedition" : "continuation") ||
+        !withinRoute(region.relicXQ8, region.relicLaneQ8) ||
+        !withinRoute(region.beaconXQ8, 0)) return false;
+    int previous = kCampQ8;
+    for (const auto& site : region.landmarks) {
+      if (!boundedText(site.name, 24) || !boundedText(site.text, 180) ||
+          !withinRoute(site.xQ8, site.laneQ8) || site.xQ8 <= previous + q8(4)) return false;
+      previous = site.xQ8;
+    }
+    if (region.beaconXQ8 <= previous + q8(4)) return false;
+    for (unsigned earlier = 0; earlier < r; ++earlier)
+      if (sameText(region.name, kRegions[earlier].name)) return false;
+  }
+  return true;
+}
+static_assert(kRegionCount <= 16, "Region IDs must fit the persisted mask");
+static_assert(validContent(), "Invalid content: text, region preset, route anchor or ordering");
+}
 
 const RegionDef& regionDefinition(unsigned region) {
   return kRegions[region < kRegionCount ? region : 0];

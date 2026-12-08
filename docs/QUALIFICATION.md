@@ -1,4 +1,6 @@
-# CYD-WANDER qualification record
+# CYD-WANDER original qualification record
+
+This historical record is retained. The clean-source correction subsequently passed at `e376edd06ef5416a61dbdeb195a496d0c8812784`, run [47967650934](https://github.com/techrote/CYD-WANDER/actions/runs/47967650934). See [Renaissance qualification](renaissance/QUALIFICATION.md) for the current expansion; its artifacts are separate.
 
 Validation date: **8 December 2026**. These are actual local and GitHub-hosted
 source/build executions. Physical CYD evaluation is a separate step; none is claimed here.

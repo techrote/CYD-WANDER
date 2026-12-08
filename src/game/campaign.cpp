@@ -190,6 +190,8 @@ Event Campaign::interact() {
           "The far lanterns answer the first six. Water, roots and sky now share a way home. Leave one empty page for the next traveller. Both journeys are yours to revisit.", 0, true};
       } else {
         event = {EventKind::Rested, target.name,
+          r >= kOriginalRegionCount && progress_.continuationStarted && !progress_.continuationCompleted ?
+          "The far chart is still taking shape. Your discoveries and instrument choices remain remembered. Open the atlas for an available route, or follow the next field clue." :
           progress_.completed ?
           "The lanterns are awake and every path is open. Seek the relics you missed, reread the keepers' stories, or simply watch the world. Your journey continues." :
           "A quiet place to pause. Your discoveries remain in the journal. Open the atlas to travel to any unlocked region, or follow the compass toward the next trace.", 0, false};
@@ -246,19 +248,19 @@ MechanismView Campaign::mechanism() const {
     view.enabledMask = clues && !restorationReady(r) ? 7 : 0;
   } else if (r == 7) {
     static constexpr const char* status[3][3] = {
-      {"No water enters. The wheel is still.", "No water enters. The bypass is dry.", "No water enters. Both channels are dry."},
-      {"A trickle reaches the wheel alone.", "The garden drinks; the wheel is still.", "The open bypass takes the whole trickle."},
-      {"The wheel turns; the garden stays dry.", "Balanced: wheel and garden both receive.", "The open bypass leaves the wheel dry."}
+      {"No supply. The reservoir is dry.", "No supply. The cooling run is dry.", "No supply. Both channels are dry."},
+      {"A trickle reaches the reservoir alone.", "Low flow. The cooling run stays dry.", "The open bypass drains the whole trickle."},
+      {"Reservoir filled; the cooling run stays dry.", "Balanced: reservoir and cooling both flow.", "The open bypass drains the full supply."}
     };
     view.status = lit(r) ? "The beacon has latched the balanced flow." : status[progress_.flowIntake][progress_.flowBypass];
     if (index == 0) {
-      view.body = "Set the inlet. FULL supplies two measures of water. The wheel and the garden each need one; use the bypass to share them.";
+      view.body = "FULL sends two measures into the left supply. The reservoir and cooling run each need one; use the bypass to share them.";
       view.choices[0] = "CLOSED"; view.choices[1] = "TRICKLE"; view.choices[2] = "FULL";
     } else if (index == 1) {
-      view.body = "Set the bypass. HOLD sends water only to the wheel; DIVERT shares one measure with the garden; OPEN sends it all away.";
+      view.body = "HOLD keeps water in the reservoir. DIVERT shares one measure with the cooling run. OPEN drains the supply away.";
       view.choices[0] = "HOLD"; view.choices[1] = "DIVERT"; view.choices[2] = "OPEN";
     } else {
-      view.body = "Test both channels. Balance the flow to turn the wheel and water the garden. You can reset the valves and try again.";
+      view.body = "Test the reservoir and cooling run. Balance both before waking the kiln light. Reset safely here or adjust either valve.";
       view.choices[0] = "TEST FLOW"; view.choices[1] = "RESET VALVES"; view.choices[2] = "READ GAUGE";
     }
     view.enabledMask = lit(r) ? 0 : 7;
@@ -295,8 +297,8 @@ Event Campaign::chooseMechanism(unsigned choice) {
       if (progress_.flowIntake == 2 && progress_.flowBypass == 1) {
         event.changed = !discovered(r, 2); progress_.surveys[r] |= 4;
         event.kind = EventKind::MechanismSolved;
-        event.text = "Balanced: one measure turns the wheel and one waters the garden. The beacon is ready.";
-      } else event.text = "The wheel and garden each need one measure. Check the inlet and bypass.";
+        event.text = "Balanced: reservoir and cooling run both receive water. The kiln light is ready.";
+      } else event.text = "The reservoir and cooling run each need one measure. Check the inlet and bypass.";
     } else if (choice == 1) {
       event.changed = progress_.flowIntake != 0 || progress_.flowBypass != 0;
       progress_.flowIntake = progress_.flowBypass = 0;

@@ -28,6 +28,7 @@ jobs:
           set -o pipefail
           python tools/build.py host 2>&1 | tee build/qualification/native.log
           python tools/verify_legacy_compatibility.py 2>&1 | tee build/qualification/legacy-reader.log
+          python tests/serial_dispatch_test.py 2>&1 | tee build/qualification/serial-dispatch.log
           mkdir -p build/game-preview
           build/native/continuation_test build/game-preview > build/game-preview/witness.log
           python tools/gallery.py --input build/game-preview --output build/game-gallery --ordinary-input
@@ -37,10 +38,12 @@ jobs:
         run: |
           set -o pipefail
           python tools/build.py host --sanitize 2>&1 | tee build/qualification/sanitizer.log
+          python tests/serial_dispatch_test.py --sanitize 2>&1 | tee build/qualification/serial-dispatch-sanitized.log
       - name: Packaging tool checks
         run: |
           set -o pipefail
           python -m unittest discover -s tools -p 'test_*.py' 2>&1 | tee build/qualification/packaging-tests.log
+          python tests/journal_transfer_cli_test.py 2>&1 | tee build/qualification/journal-cli-tests.log
       - name: Measure matched reference scenes and all continuation reaches
         run: |
           git worktree add --detach build/baseline e376edd06ef5416a61dbdeb195a496d0c8812784
@@ -57,6 +60,7 @@ jobs:
             build/profiles/
             build/game-preview/
             build/game-gallery/
+            build/serial-review/**/serial_dispatch.cpp
           if-no-files-found: error
 
   browser:
@@ -87,6 +91,15 @@ jobs:
           python3 tools/test_browser.py --browser firefox --campaign --output build/browser-checks/firefox 2>&1 | tee build/browser-checks/firefox.log
       - name: Package offline browser game
         run: python3 tools/package_browser.py
+      - name: Inspect extracted browser archive and launch it offline
+        run: |
+          for archive in build/delivery/*Browser*.zip; do
+            python3 tools/inspect_archive.py "$archive" --output build/archive-inspection/browser
+          done
+          for package in build/archive-inspection/browser/CYD-WANDER-Browser-*; do
+            python3 tools/test_browser.py --directory "$package" --output build/browser-checks/chromium-extracted
+            python3 tools/test_browser.py --browser firefox --directory "$package" --output build/browser-checks/firefox-extracted
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: browser-game-${{ github.sha }}
@@ -101,7 +114,9 @@ jobs:
         if: always()
         with:
           name: browser-checks-${{ github.sha }}
-          path: build/browser-checks/
+          path: |
+            build/browser-checks/
+            build/archive-inspection/browser/inspection.json
 
   firmware:
     runs-on: ubuntu-latest
@@ -124,8 +139,18 @@ jobs:
           set -o pipefail
           python -m platformio settings set enable_telemetry No
           python -m platformio run -e cyd -j 2 2>&1 | tee build/qualification/firmware.log
+      - name: Measure linked firmware and target ABI resource budgets
+        run: |
+          python tools/firmware_resources.py
+          git worktree add --detach build/baseline e376edd06ef5416a61dbdeb195a496d0c8812784
+          python tools/firmware_resources.py --source-root build/baseline --output build/qualification/baseline-target-layout.json
       - name: Package complete flash images and source identity
         run: python tools/package_firmware.py
+      - name: Independently inspect extracted firmware inventory and receipts
+        run: |
+          for archive in build/delivery/*.zip; do
+            python tools/inspect_archive.py "$archive" --output build/archive-inspection/firmware
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: cyd-firmware-${{ github.sha }}
@@ -139,3 +164,4 @@ jobs:
             build/qualification/
             .pio/build/cyd/build-receipt.json
             .pio/build/cyd/firmware.map
+            build/archive-inspection/firmware/inspection.json
