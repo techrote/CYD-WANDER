@@ -28,11 +28,13 @@ uint32_t crc32(const uint8_t* data, size_t size) {
   return ~crc;
 }
 bool inspect(const uint8_t* record, size_t size, uint32_t& sequence) {
-  if (!record || size != kRecordSize || std::memcmp(record, "WDRJ", 4) != 0 ||
-      read16(record + 4) != 1 || read16(record + 6) != kRecordSize ||
-      read32(record + kRecordSize - 4) != crc32(record, kRecordSize - 4)) return false;
+  if (!record || (size != kRecordSize && size != kLegacyRecordSize)) return false;
+  const bool legacy = size == kLegacyRecordSize;
+  if (std::memcmp(record, "WDRJ", 4) != 0 ||
+      read16(record + 4) != (legacy ? 1u : 2u) || read16(record + 6) != size ||
+      read32(record + size - 4) != crc32(record, size - 4)) return false;
   Campaign candidate;
-  if (!candidate.deserialize(record + 12, kSaveSize)) return false;
+  if (!candidate.deserialize(record + 12, legacy ? kLegacySaveSize : kSaveSize)) return false;
   sequence = read32(record + 8);
   return true;
 }
@@ -53,11 +55,26 @@ size_t encodeRecord(uint8_t* output, size_t capacity, const uint8_t* payload,
   uint8_t copy[kSaveSize];
   std::memcpy(copy, payload, kSaveSize);
   std::memcpy(output, "WDRJ", 4);
-  write16(output + 4, 1); write16(output + 6, uint16_t(kRecordSize));
+  write16(output + 4, 2); write16(output + 6, uint16_t(kRecordSize));
   write32(output + 8, sequence);
   std::memcpy(output + 12, copy, kSaveSize);
   write32(output + kRecordSize - 4, crc32(output, kRecordSize - 4));
   return kRecordSize;
+}
+
+size_t encodeLegacyRecord(uint8_t* output, size_t capacity,
+                          const uint8_t* legacyPayload, uint32_t sequence) {
+  if (!output || !legacyPayload || capacity < kLegacyRecordSize) return 0;
+  Campaign candidate;
+  if (!candidate.deserialize(legacyPayload, kLegacySaveSize)) return 0;
+  uint8_t copy[kLegacySaveSize];
+  std::memcpy(copy, legacyPayload, sizeof copy);
+  std::memcpy(output, "WDRJ", 4);
+  write16(output + 4, 1); write16(output + 6, uint16_t(kLegacyRecordSize));
+  write32(output + 8, sequence);
+  std::memcpy(output + 12, copy, sizeof copy);
+  write32(output + kLegacyRecordSize - 4, crc32(output, kLegacyRecordSize - 4));
+  return kLegacyRecordSize;
 }
 
 bool decodeRecord(const uint8_t* record, size_t size, uint8_t* payloadOutput,
@@ -65,7 +82,13 @@ bool decodeRecord(const uint8_t* record, size_t size, uint8_t* payloadOutput,
   if (!payloadOutput) return false;
   uint32_t sequence;
   if (!inspect(record, size, sequence)) return false;
-  std::memmove(payloadOutput, record + 12, kSaveSize);
+  Campaign candidate;
+  if (!candidate.deserialize(record + 12, size - 16)) return false;
+  // The complete candidate is validated before writing, including for an
+  // overlapping input/output buffer and an expanding legacy decode.
+  uint8_t canonical[kSaveSize];
+  if (candidate.serialize(canonical, sizeof canonical) != kSaveSize) return false;
+  std::memmove(payloadOutput, canonical, sizeof canonical);
   sequenceOutput = sequence;
   return true;
 }
@@ -80,7 +103,9 @@ bool newestRecord(const uint8_t* a, size_t aSize, const uint8_t* b, size_t bSize
   const unsigned slot = validB && (!validA || moreRecent(sequenceB, sequenceA)) ? 1u : 0u;
   const uint8_t* selected = slot == 0 ? a : b;
   const uint32_t sequence = slot == 0 ? sequenceA : sequenceB;
-  std::memmove(payloadOutput, selected + 12, kSaveSize);
+  uint32_t decodedSequence = 0;
+  if (!decodeRecord(selected, slot == 0 ? aSize : bSize,
+                    payloadOutput, decodedSequence)) return false;
   sequenceOutput = sequence;
   slotOutput = slot;
   return true;

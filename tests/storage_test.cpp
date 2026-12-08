@@ -69,7 +69,7 @@ int main() {
   const Record a = record(first, 8), b = record(second, 9);
   Payload output{};
   uint32_t sequence = 0;
-  CHECK(kRecordSize == 96);
+  CHECK(kRecordSize == 144 && kLegacyRecordSize == 96);
   CHECK(decodeRecord(a.data(), a.size(), output.data(), sequence));
   CHECK(sequence == 8 && output == first);
   chosen(a, b, 1, 9, second);
@@ -90,11 +90,11 @@ int main() {
   rejectsUnchanged(nullptr, 0);
 
   Record malformed = a;
-  malformed[4] = 2; repairOuter(malformed); rejectsUnchanged(malformed.data(), malformed.size());
+  malformed[4] = 3; repairOuter(malformed); rejectsUnchanged(malformed.data(), malformed.size());
   malformed = a; malformed[6] = 95; repairOuter(malformed); rejectsUnchanged(malformed.data(), malformed.size());
   malformed = a; malformed[0] = 'X'; repairOuter(malformed); rejectsUnchanged(malformed.data(), malformed.size());
   malformed = a; malformed[12 + 28] = 255;
-  write32(malformed.data() + 12 + 76, crc32(malformed.data() + 12, 76));
+  write32(malformed.data() + 12 + kSaveSize - 4, crc32(malformed.data() + 12, kSaveSize - 4));
   repairOuter(malformed); rejectsUnchanged(malformed.data(), malformed.size());
 
   // Truncated output or invalid payload never damages a previous record.
@@ -150,5 +150,5 @@ int main() {
     CHECK(sequence == (cut == kRecordSize ? 2u : 1u));
   }
 
-  std::printf("PASS: %u storage checks; all 768 single-bit corruptions, every torn-write boundary, CRC/semantic rejection and sequence wrap\n", checks);
+  std::printf("PASS: %u storage checks; all %zu single-bit corruptions, every torn-write boundary, CRC/semantic rejection and sequence wrap\n", checks, kRecordSize * 8);
 }

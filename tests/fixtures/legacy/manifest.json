@@ -1,0 +1,44 @@
+{
+  "source_commit": "9ad39684728e86162a2821ac54e8595646017432",
+  "source_tree": "32348222cb96fce42ba70e8810ff1f623dc55dea",
+  "original_equivalent_commit": "e376edd06ef5416a61dbdeb195a496d0c8812784",
+  "generation": "Actual baseline Game pointer and key movement; no direct progress mutation",
+  "payload_version": 1,
+  "payload_bytes": 80,
+  "journal_version": 1,
+  "journal_bytes": 96,
+  "files": {
+    "completed-postgame.payload.hex": {
+      "decoded_bytes": 80,
+      "decoded_sha256": "cc9cff154602973c3e93dd1a282948877172e997e3fceb44d69921a0d91695f8"
+    },
+    "completed-postgame.wander.hex": {
+      "decoded_bytes": 96,
+      "decoded_sha256": "8f34185a6f4afcdce5fccbd37bfeb102965303863132548009cf961591703f71"
+    },
+    "new-journey.payload.hex": {
+      "decoded_bytes": 80,
+      "decoded_sha256": "022449dc7273e204acbdc4ba864cb0df01a8ee2b73164cb108169cb3e9562e4d"
+    },
+    "new-journey.wander.hex": {
+      "decoded_bytes": 96,
+      "decoded_sha256": "47a7ebd75da65f6872cd63525bb527662cdd2d8a8f2352847e74338e06d7e6ac"
+    },
+    "partial-side-lane.payload.hex": {
+      "decoded_bytes": 80,
+      "decoded_sha256": "c06b9f059b671466324fb1759735d303f121b2779cafbf5e2cbe6b6c67d6d7ab"
+    },
+    "partial-side-lane.wander.hex": {
+      "decoded_bytes": 96,
+      "decoded_sha256": "792451dcd89434d46dc02e745d044a3cf6ac596ce89270bbaf7b8f8e57bae1f4"
+    },
+    "required-only.payload.hex": {
+      "decoded_bytes": 80,
+      "decoded_sha256": "9114a4f23a60ded0954c43b1f41ca1691863f6bfd0ac4943b98ee1d3a2276453"
+    },
+    "required-only.wander.hex": {
+      "decoded_bytes": 96,
+      "decoded_sha256": "cc94fc17040c42a847750a4cca476ce850e2a32df326927dc26fbf8587bfcdb4"
+    }
+  }
+}

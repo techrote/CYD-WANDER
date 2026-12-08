@@ -9,6 +9,7 @@ wander::Game game;
 uint8_t rgba[320*240*4];
 uint16_t row[320];
 uint8_t saveRecord[wander::storage::kRecordSize];
+uint8_t legacyRecord[wander::storage::kLegacyRecordSize];
 uint32_t sequence=0;
 unsigned slot=1;
 bool pointerDown=false;
@@ -66,6 +67,13 @@ EMSCRIPTEN_KEEPALIVE const uint8_t* wander_record() {
   return saveRecord;
 }
 EMSCRIPTEN_KEEPALIVE int wander_record_size(){return int(wander::storage::kRecordSize);}
+EMSCRIPTEN_KEEPALIVE int wander_legacy_record_size(){return int(wander::storage::kLegacyRecordSize);}
+EMSCRIPTEN_KEEPALIVE const uint8_t* wander_legacy_record() {
+  uint8_t payload[wander::kLegacySaveSize];
+  if(game.campaign().serializeLegacy(payload,sizeof(payload))!=sizeof(payload))return nullptr;
+  if(wander::storage::encodeLegacyRecord(legacyRecord,sizeof(legacyRecord),payload,sequence+1)!=sizeof(legacyRecord))return nullptr;
+  return legacyRecord;
+}
 EMSCRIPTEN_KEEPALIVE int wander_save_slot(){return int(slot^1u);}
 EMSCRIPTEN_KEEPALIVE void wander_saved(int success) {
   if(success){++sequence;slot^=1u;}
@@ -79,10 +87,30 @@ EMSCRIPTEN_KEEPALIVE int wander_import(const uint8_t* record,int size) {
   if(!game.initialize(payload,sizeof(payload)))return 0;
   game.activate(wander::UiAction::Save);pointerDown=false;return 1;
 }
+// Read-only authoring/qualification metadata. Movement and discoveries still
+// require the same public keys/pointers and authoritative controller as play.
+EMSCRIPTEN_KEEPALIVE int wander_site_x(unsigned region,unsigned site){return region<wander::kRegionCount&&site<3?wander::regionDefinition(region).landmarks[site].xQ8:-1;}
+EMSCRIPTEN_KEEPALIVE int wander_site_lane(unsigned region,unsigned site){return region<wander::kRegionCount&&site<3?wander::regionDefinition(region).landmarks[site].laneQ8:0;}
+EMSCRIPTEN_KEEPALIVE int wander_relic_x(unsigned region){return region<wander::kRegionCount?wander::regionDefinition(region).relicXQ8:-1;}
+EMSCRIPTEN_KEEPALIVE int wander_relic_lane(unsigned region){return region<wander::kRegionCount?wander::regionDefinition(region).relicLaneQ8:0;}
+EMSCRIPTEN_KEEPALIVE int wander_beacon_x(unsigned region){return region<wander::kRegionCount?wander::regionDefinition(region).beaconXQ8:-1;}
 EMSCRIPTEN_KEEPALIVE unsigned wander_region(){return game.campaign().currentRegion();}
-EMSCRIPTEN_KEEPALIVE unsigned wander_beacons(){return game.campaign().beaconCount();}
-EMSCRIPTEN_KEEPALIVE unsigned wander_surveys(){return game.campaign().totalSurveys();}
-EMSCRIPTEN_KEEPALIVE unsigned wander_relics(){return game.campaign().relicCount();}
+EMSCRIPTEN_KEEPALIVE unsigned wander_beacons(){unsigned n=0;for(unsigned r=0;r<wander::kOriginalRegionCount;++r)n+=game.campaign().lit(r);return n;}
+EMSCRIPTEN_KEEPALIVE unsigned wander_surveys(){unsigned n=0;for(unsigned r=0;r<wander::kOriginalRegionCount;++r)n+=game.campaign().surveyCount(r);return n;}
+EMSCRIPTEN_KEEPALIVE unsigned wander_relics(){unsigned n=0;for(unsigned r=0;r<wander::kOriginalRegionCount;++r)n+=game.campaign().hasRelic(r);return n;}
+EMSCRIPTEN_KEEPALIVE unsigned wander_far_beacons(){unsigned n=0;for(unsigned r=wander::kOriginalRegionCount;r<wander::kRegionCount;++r)n+=game.campaign().lit(r);return n;}
+EMSCRIPTEN_KEEPALIVE unsigned wander_far_surveys(){unsigned n=0;for(unsigned r=wander::kOriginalRegionCount;r<wander::kRegionCount;++r)n+=game.campaign().surveyCount(r);return n;}
+EMSCRIPTEN_KEEPALIVE unsigned wander_far_relics(){unsigned n=0;for(unsigned r=wander::kOriginalRegionCount;r<wander::kRegionCount;++r)n+=game.campaign().hasRelic(r);return n;}
+EMSCRIPTEN_KEEPALIVE unsigned wander_far_started(){return game.campaign().state().continuationStarted?1u:0u;}
+EMSCRIPTEN_KEEPALIVE unsigned wander_far_complete(){return game.campaign().state().continuationCompleted?1u:0u;}
+EMSCRIPTEN_KEEPALIVE unsigned wander_unlocked(){return game.campaign().unlockedMask();}
+EMSCRIPTEN_KEEPALIVE unsigned wander_nearby_kind(){return unsigned(game.campaign().nearby().kind);}
+EMSCRIPTEN_KEEPALIVE unsigned wander_nearby_index(){return game.campaign().nearby().index;}
+EMSCRIPTEN_KEEPALIVE unsigned wander_atlas_page(){return game.ui().atlasPage;}
+EMSCRIPTEN_KEEPALIVE unsigned wander_selected_region(){return game.ui().selectedRegion;}
+EMSCRIPTEN_KEEPALIVE unsigned wander_choice_mask(){return game.ui().choiceEnabledMask;}
+EMSCRIPTEN_KEEPALIVE const char* wander_action(){return game.ui().action;}
+EMSCRIPTEN_KEEPALIVE const char* wander_mechanism_status(){return game.ui().mechanismStatus;}
 EMSCRIPTEN_KEEPALIVE unsigned wander_complete(){return game.campaign().state().completed?1u:0u;}
 EMSCRIPTEN_KEEPALIVE unsigned wander_screen(){return unsigned(game.ui().screen);}
 EMSCRIPTEN_KEEPALIVE int wander_x(){return game.campaign().state().xQ8;}

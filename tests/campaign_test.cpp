@@ -20,13 +20,13 @@ Bytes save(const wander::Campaign& game) {
 }
 void checksum(Bytes& bytes) {
   uint32_t crc = ~uint32_t(0);
-  for (unsigned n = 0; n < 76; ++n) {
+  for (unsigned n = 0; n < wander::kSaveSize - 4; ++n) {
     crc ^= bytes[n];
     for (unsigned k = 0; k < 8; ++k)
       crc = (crc & 1u) ? (crc >> 1) ^ 0xedb88320u : crc >> 1;
   }
   crc = ~crc;
-  for (unsigned n = 0; n < 4; ++n) bytes[76 + n] = uint8_t(crc >> (8 * n));
+  for (unsigned n = 0; n < 4; ++n) bytes[wander::kSaveSize - 4 + n] = uint8_t(crc >> (8 * n));
 }
 void at(wander::Campaign& game, int x, int lane = 0) { game.updateLocation(x, lane, 17); }
 void survey(wander::Campaign& game, unsigned point) {
@@ -124,7 +124,7 @@ void campaignRoute(bool collectRelics) {
     CHECK(std::strstr(game.objective(), "left lane"));
     CHECK(game.objectiveXQ8() == game.region().relicXQ8);
     CHECK(game.objectiveLaneQ8() == game.region().relicLaneQ8);
-    for (unsigned r = 0; r < wander::kRegionCount; ++r) {
+    for (unsigned r = 0; r < wander::kOriginalRegionCount; ++r) {
       CHECK(game.enterRegion(r));
       at(game, game.region().relicXQ8, game.region().relicLaneQ8);
       CHECK(game.interact().kind == wander::EventKind::RelicFound);
@@ -132,7 +132,7 @@ void campaignRoute(bool collectRelics) {
     CHECK(game.completionPercent() == 100 && game.relicCount() == 6);
     CHECK(std::strstr(game.objective(), "Wander freely"));
   }
-  for (unsigned r = 0; r < wander::kRegionCount; ++r) CHECK(game.enterRegion(r));
+  for (unsigned r = 0; r < wander::kOriginalRegionCount; ++r) CHECK(game.enterRegion(r));
   validateCopy(game);
 }
 void codec() {
@@ -168,7 +168,7 @@ void codec() {
   }
   // Deliberately re-checksummed but semantically impossible records.
   const unsigned invalidFields[][2] = {
-    {4, 2}, {6, 79}, {25, 0}, {27, 0x7f},
+    {4, 3}, {6, 79}, {25, 0}, {27, 0x7f},
     {28, 6}, {29, 0}, {29, 63}, {30, 63}, {31, 63}, {32, 8},
     {33, 7}, {38, 1}, {38, 4}, {39, 19}, {39, 101}, {40, 0},
     {40, 6}, {41, 3}, {42, 64}, {43, 1}, {75, 1}
@@ -231,7 +231,7 @@ void content() {
     CHECK(std::strlen(def.name) <= 24);
     CHECK(std::strlen(def.beaconName) <= 24);
     CHECK(std::strlen(def.relicName) <= 24);
-    CHECK(def.preset < 3 && def.palette < 8);
+    CHECK(def.preset < (r < wander::kOriginalRegionCount ? 3 : 4) && def.palette < 8);
     prose(def.introduction); prose(def.beaconText); prose(def.relicText);
     for (const auto& point : def.landmarks) {
       CHECK(std::strlen(point.name) <= 24); prose(point.text);

@@ -1,0 +1,89 @@
+// Host-only matched-scene measurements. This does not model an LCD or ESP32 CPU.
+#include "wander/campaign.h"
+#include "wander/game.h"
+#include "wander/ui.h"
+#include "wander/world.h"
+#include "visions/display/pipeline.h"
+#include <algorithm>
+#include <array>
+#include <chrono>
+#include <cstdio>
+#include <cstdlib>
+#include <vector>
+
+namespace {
+using Clock=std::chrono::steady_clock;
+uint64_t now(void*) {
+  return uint64_t(std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now().time_since_epoch()).count());
+}
+double elapsed(uint64_t start){return double(now(nullptr)-start)/1000.0;}
+double percentile(std::vector<double> values,unsigned percent){
+  std::sort(values.begin(),values.end());return values[(values.size()-1)*percent/100];
+}
+void metric(const char* name,const std::vector<double>& values) {
+  std::printf("\"%s\":{\"p50_us\":%.3f,\"p95_us\":%.3f,\"max_us\":%.3f}",name,
+    percentile(values,50),percentile(values,95),*std::max_element(values.begin(),values.end()));
+}
+class DiscardSink final:public visions::display::Sink {
+ public:
+  bool beginFrame()override{return !pending_;}
+  bool submit(visions::display::Rect,uint16_t*)override{if(pending_)return false;pending_=true;return true;}
+  bool wait()override{pending_=false;return true;}
+  void endFrame()override{pending_=false;}
+ private:bool pending_=false;
+};
+struct CompositeScene final:visions::Scene {
+  const wander::World* world=nullptr;const wander::UiModel* ui=nullptr;
+  const visions::SceneInfo& info()const override {static const visions::SceneInfo i={"profile","Profile","Host","","","",{"","",""},0,0};return i;}
+  bool init(visions::Arena&,uint32_t,unsigned)override{return true;}
+  void update(const visions::FrameContext&)override{}
+  void renderSpan(int x,int y,int count,uint16_t* pixels,const visions::RenderContext&)const override{
+    world->renderSpan(x,y,count,pixels);wander::drawSpan(*ui,x,y,count,pixels);
+  }
+  uint64_t stateHash()const override{return world->stateHash();}
+};
+}
+int main(int argc,char** argv) {
+  const unsigned samples=argc>1?unsigned(std::clamp(std::atoi(argv[1]),16,1000)):64;
+  wander::World world;
+  std::array<uint16_t,320> row{};
+  alignas(16) std::array<uint16_t,320*8> first{},second{};
+  visions::display::Pipeline pipeline;visions::display::Config config;
+  if(!pipeline.configure(config,first.data(),second.data(),first.size()))return 2;
+  visions::display::SerialRows rows;DiscardSink sink;visions::Palette palette{};
+  std::printf("{\"schema\":1,\"physical_device_tested\":false,\"timing_unit\":\"microseconds\",\"samples\":%u,\"quality\":\"reference terrain, stationary calm, 320x240\",\"game_bytes_including_arena\":%zu,\"world_bytes_including_arena\":%zu,\"campaign_bytes\":%zu,\"progress_bytes\":%zu,\"ui_model_bytes\":%zu,\"payload_bytes\":%zu,\"arena_bytes\":%u,\"strip_bytes\":%zu,\"scenes\":[",
+    samples,sizeof(wander::Game),sizeof(wander::World),sizeof(wander::Campaign),sizeof(wander::Progress),sizeof(wander::UiModel),wander::kSaveSize,wander::kWorldBytes,(first.size()+second.size())*sizeof(uint16_t));
+  bool comma=false;
+  for(unsigned region=0;region<wander::kRegionCount;++region)for(int cell:{24,62}){
+    const auto& definition=wander::regionDefinition(region);const uint64_t entry=now(nullptr);
+    if(!world.enter(region,definition.seed,cell*256,0))return 3;
+    const double generation=elapsed(entry);world.setProgress(0,false,false);
+    wander::UiModel ui;ui.screen=wander::Screen::Explore;ui.region=uint8_t(region);ui.reducedMotion=true;
+    ui.objective="Follow the path to the next instrument";ui.action="WALK / STOP";ui.actionDetail="Ahead: 12 m";
+    CompositeScene composite;composite.world=&world;composite.ui=&ui;
+    for(unsigned i=0;i<8;++i)world.prepare(nullptr,true);
+    std::vector<double> projection,raster,overlay,strips,tick;
+    for(auto* values:{&projection,&raster,&overlay,&strips,&tick})values->reserve(samples);
+    for(unsigned i=0;i<samples;++i){
+      uint64_t start=now(nullptr);world.prepare(nullptr,true);projection.push_back(elapsed(start));
+      start=now(nullptr);for(int y=0;y<240;++y)world.renderSpan(0,y,320,row.data());raster.push_back(elapsed(start));
+      start=now(nullptr);for(int y=0;y<240;++y)wander::drawRow(ui,y,row.data());overlay.push_back(elapsed(start));
+      visions::display::FrameStats stats;start=now(nullptr);
+      if(!pipeline.present(composite,{palette,{},-1},sink,rows,stats))return 4;
+      strips.push_back(elapsed(start));
+    }
+    uint64_t terrainHash=1469598103934665603ull,compositeHash=terrainHash;
+    for(int y=0;y<240;++y){
+      world.renderSpan(0,y,320,row.data());
+      for(uint16_t pixel:row){terrainHash^=pixel;terrainHash*=1099511628211ull;}
+      wander::drawRow(ui,y,row.data());
+      for(uint16_t pixel:row){compositeHash^=pixel;compositeHash*=1099511628211ull;}
+    }
+    const uint64_t sceneHash=world.stateHash();
+    for(unsigned i=0;i<samples;++i){const uint64_t start=now(nullptr);world.tick(0,1,1,2);tick.push_back(elapsed(start));}
+    std::printf("%s{\"region\":%u,\"name\":\"%s\",\"seed\":%u,\"x_q8\":%d,\"lane_q8\":0,\"scene_hash\":\"%016llx\",\"terrain_rgb565_hash\":\"%016llx\",\"terrain_ui_rgb565_hash\":\"%016llx\",\"generation_us\":%.3f,\"arena_used\":%zu,",
+      comma?",":"",region,definition.name,unsigned(definition.seed),cell*256,(unsigned long long)sceneHash,(unsigned long long)terrainHash,(unsigned long long)compositeHash,generation,world.arenaUsed());comma=true;
+    metric("projection",projection);std::putchar(',');metric("terrain_rows",raster);std::putchar(',');metric("ui_overlay",overlay);std::putchar(',');metric("serial_strip_cpu_without_lcd",strips);std::putchar(',');metric("world_tick",tick);std::putchar('}');
+  }
+  std::puts("]}");return 0;
+}

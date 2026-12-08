@@ -92,7 +92,64 @@ const RegionDef kRegions[kRegionCount] = {
       {"The Buried Dial", "Only the upper arc remains above the sand. It measures the length of a shadow, not the hour. Travel, its maker thought, should leave time for looking.", q8(54), 0},
       {"Unwritten Horizon", "At the last marker, the keeper left no directions. Instead: you now know enough to choose. Carry your light home, then follow a path of your own.", q8(76), q8(1)}
     }, q8(64), q8(2), q8(94)
+  },
+  {
+    "Aether Terraces", "Bearings beyond the old map", "continuation", 0, 4,
+    0x41455448u, rgb(230, 207, 142),
+    "The blank star chart has led here. Compare the two sighting shelves, then align the receiver. A second network waits beyond the familiar lights.",
+    "The Listening Relay",
+    "The receiver turns east. Two replies emerge: a foundry asking for water and a garden waiting for its song. Both routes belong on the new chart.",
+    "A Folded Horizon",
+    "A paper panorama unfolds into a tiny room. Its owner carried a view of these terraces through every narrow place. You leave its last panel blank.",
+    {
+      {"Western Sighting Shelf", "The left shelf frames the sunrise pillar. Its keeper wrote: the first bearing faces EAST. Compare it with the far shelf before setting the receiver.", q8(33), q8(-2)},
+      {"Eastern Sighting Shelf", "The right shelf confirms EAST. Two views separate a distant signal from a nearby reflection. At the receiver, choose the direction both agree on.", q8(52), q8(2)},
+      {"The Patient Receiver", "Choose the shared bearing of the two shelves. The wheel can be reset without losing a discovery. East is a direction; agreement is the instrument.", q8(74), 0}
+    }, q8(61), q8(-2), q8(90)
+  },
+  {
+    "Silent Foundry", "Water remembers its work", "continuation", 1, 1,
+    0x464f554eu, rgb(236, 169, 103),
+    "The furnaces made lantern housings. Route water through the two valves and test the gauge. Nothing here needs haste; every valve can be changed again.",
+    "The Tempering Light",
+    "Water follows the cooling channel. The kiln answers with a steady amber line. The foundry makes one final gift: a lamp that can wait through a long night.",
+    "The Apprentice's Stamp",
+    "The first impression is crooked; the second is careful. A master saved both. On the reverse: making something useful is allowed to begin imperfectly.",
+    {
+      {"Reservoir Intake", "The inlet fed the full workshop. Its scale reads CLOSED, TRICKLE, FULL. The cooling recipe begins with FULL intake, then sends excess water to the bypass.", q8(33), q8(-1)},
+      {"Cooling Bypass", "The channel splits here. HOLD starves the kiln, OPEN loses the flow. DIVERT balances FULL intake. Adjust either valve, then read the downstream gauge.", q8(49), q8(1)},
+      {"The Quiet Gauge", "Test after changing both valves: FULL intake and DIVERT bypass. A failed test harms nothing. Reset the valves here or walk back to adjust them.", q8(74), 0}
+    }, q8(62), q8(2), q8(91)
+  },
+  {
+    "Verdant Mechanism", "A garden built to listen", "continuation", 2, 7,
+    0x56455244u, rgb(167, 221, 142),
+    "Root terraces surround a rain instrument. Learn the garden's three-part call, then play it at the resonator. The patient mechanism remembers every correct note.",
+    "The Returning Rain",
+    "Three terraces answer together. Water reaches the smallest beds first. The garden was keeping a place for someone willing to listen.",
+    "A Copper Seed",
+    "The seed is a weight from the rain instrument. A child polished it until the metal shone, then labelled it: a promise with somewhere to grow.",
+    {
+      {"Rootward Bed", "The deepest bed carries the first word: ROOT. Beneath it: shelter what holds you before asking for the sky. You copy the opening note into the journal.", q8(32), q8(-1)},
+      {"Rainward Crown", "The upper terrace completes the call: after ROOT, send SKY, then RAIN. The resonator keeps correct notes; a wrong note simply asks you to listen again.", q8(51), q8(1)},
+      {"The Rain Resonator", "Offer ROOT, SKY, RAIN in that order. Correct notes remain between visits. No timing matters. Watch the three root beds wake in reply.", q8(75), 0}
+    }, q8(63), q8(-2), q8(92)
+  },
+  {
+    "Far Lantern Observatory", "A light that points home", "continuation", 3, 3,
+    0x4641524cu, rgb(204, 181, 243),
+    "Foundry and garden have opened the high observatory. Compare its two bearings and choose what the far lantern should guide. Carry its reply to Aether camp.",
+    "The Far Lantern",
+    "The meridian shines toward HOME. The lantern promises that distance will not erase the way back. Return to Aether camp to finish this new page.",
+    "An Unnamed Star",
+    "A brass plate has room for a name, but none was engraved. You leave it that way. The sky is larger when every traveller may discover it again.",
+    {
+      {"The Outward Lens", "The lens points through a gap in the crater rim. Its inscription asks what a lantern is for: not to own the stars, but to show a traveller HOME.", q8(34), q8(-2)},
+      {"The Homeward Meridian", "The bearings cross above the old six lights. Both agree on HOME. Set the meridian there, light the far lantern, then return to the terrace camp.", q8(54), q8(2)},
+      {"The Last Alignment", "The wheel offers HOME, STARS, HORIZON. Choose the destination shared by both bearings. Your earlier ending remains complete; this is a new, freely chosen page.", q8(76), 0}
+    }, q8(65), q8(2), q8(94)
   }
+
 };
 
 const RegionDef& regionDefinition(unsigned region) {

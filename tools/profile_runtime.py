@@ -1,0 +1,35 @@
+#!/usr/bin/env python3
+"""Measure fixed shared-core scenes on a host; never infer physical CYD FPS."""
+from __future__ import annotations
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import platform
+import shlex
+import subprocess
+
+ROOT=Path(__file__).resolve().parents[1]
+
+def main() -> int:
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source-root",type=Path,default=ROOT)
+    parser.add_argument("--output",type=Path,default=ROOT/"build"/"runtime-profile.json")
+    parser.add_argument("--samples",type=int,default=64)
+    parser.add_argument("--cxx",default=os.environ.get("CXX","c++"))
+    args=parser.parse_args();source=args.source_root.resolve();output=args.output.resolve()
+    output.parent.mkdir(parents=True,exist_ok=True)
+    build=output.parent/"profile-build";build.mkdir(exist_ok=True)
+    executable=build/"profile-runtime"
+    compiler=shlex.split(args.cxx)
+    sources=[path for folder in ("game","render","display","ui") for path in sorted((source/"src"/folder).rglob("*.cpp"))]
+    command=compiler+["-std=c++17","-O2","-DNDEBUG","-I"+str(source/"include"),str(ROOT/"tests"/"profile_runtime.cpp"),*[str(path) for path in sources],"-o",str(executable)]
+    subprocess.run(command,check=True)
+    data=json.loads(subprocess.check_output([str(executable),str(args.samples)],text=True))
+    def git(*args):return subprocess.check_output(["git",*args],cwd=source,text=True).strip()
+    data.update({"source_commit":git("rev-parse","HEAD"),"source_tree":git("rev-parse","HEAD^{tree}"),"source_dirty":bool(git("status","--porcelain","--untracked-files=all")),"host":platform.platform(),"compiler":subprocess.check_output(compiler+["--version"],text=True).splitlines()[0],"build_command":command,"harness_sha256":hashlib.sha256((ROOT/"tests"/"profile_runtime.cpp").read_bytes()).hexdigest(),"notes":["Host timing is not physical CYD or LCD timing.","Terrain rows and UI overlay are measured separately; strip CPU measures the shared bounded pipeline with a discard sink, no display transfer.","The fixed scene uses an identical pose, source-defined seed and reference quality with calm motion; RGB565 hashes bind the compared images.","Game markers and platform input acquisition are not included in these host scene timings; device telemetry reports their combined frame phase and input/service spans."]})
+    output.write_text(json.dumps(data,indent=2)+"\n")
+    print(json.dumps({"profile":str(output),"source":data["source_commit"],"scenes":len(data["scenes"]),"physical_device_tested":False}))
+    return 0
+if __name__=="__main__":raise SystemExit(main())
