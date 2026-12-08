@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "purpose": "Restore the actual qualified predecessor archives lost from temporary storage during the executor outage; no rebuild or relabelling",
+  "source_commit": "3254d833604b06a920aeffe15b0194da48108d91",
+  "source_tree": "9b2dd7202f1c742aa6ca06b892bbbeddea493ba1",
+  "workflow_run": 48148594875,
+  "predecessor_branch": "renaissance/lantern-atlas-001",
+  "reviewer": "Specialist B; independent read-only GitHub artifact downloads",
+  "packages": [
+    {
+      "edition": "browser",
+      "artifact_id": 16209716238,
+      "artifact_url": "https://github.com/techrote/CYD-WANDER/actions/runs/48148594875/artifacts/16209716238",
+      "outer": {
+        "file": "qualified3254-browser-original-outer.zip",
+        "bytes": 127745,
+        "sha256": "f3ab5f307269102f2951c93f92b5daa95c893013ff09ac8c2c5f3d31260098f5"
+      },
+      "inner": {
+        "file": "CYD-WANDER-Browser-3254d833604b.zip",
+        "bytes": 129299,
+        "sha256": "9e4ffafa883c606a4ad04b6714ee341cb962ece74f63d4438e3875b814af1027"
+      },
+      "qualified_expected_inner_identity_matched": true,
+      "embedded_manifest_source_commit": "3254d833604b06a920aeffe15b0194da48108d91",
+      "embedded_manifest_source_tree": "9b2dd7202f1c742aa6ca06b892bbbeddea493ba1",
+      "source_dirty": false,
+      "read_only_files": true
+    },
+    {
+      "edition": "firmware",
+      "artifact_id": 16209661278,
+      "artifact_url": "https://github.com/techrote/CYD-WANDER/actions/runs/48148594875/artifacts/16209661278",
+      "outer": {
+        "file": "qualified3254-firmware-original-outer.zip",
+        "bytes": 6272086,
+        "sha256": "7e8aab51225af14339c1fd045c3c9835e3338d248f8d2640da37028a833de2d6"
+      },
+      "inner": {
+        "file": "CYD-WANDER-3254d833604b.zip",
+        "bytes": 6331781,
+        "sha256": "e1bb51ab68d380bd5a05419f9c218a3d40366684586e96072598a1f256a6edc1"
+      },
+      "qualified_expected_inner_identity_matched": true,
+      "embedded_manifest_source_commit": "3254d833604b06a920aeffe15b0194da48108d91",
+      "embedded_manifest_source_tree": "9b2dd7202f1c742aa6ca06b892bbbeddea493ba1",
+      "source_dirty": false,
+      "read_only_files": true
+    }
+  ],
+  "candidate_source_changed": false,
+  "rebuild_or_gameplay_rerun": false,
+  "physical_hardware_accessed": false
+}

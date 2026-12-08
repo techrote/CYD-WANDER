@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "kind": "byte-exact-actual-actions-inner-archive-preservation",
+  "no_rebuild_or_relabelling": true,
+  "physical_device_tested": false,
+  "source_commits": {
+    "qualified_predecessor": "3254d833604b06a920aeffe15b0194da48108d91",
+    "final_candidate": "6c3a013c1957daa47b718a858ca4d8a9f75ece2d"
+  },
+  "files": [
+    {
+      "path": "docs/hidden-ways/recovery/packages/qualified-3254/CYD-WANDER-Browser-3254d833604b.zip",
+      "bytes": 129299,
+      "sha256": "9e4ffafa883c606a4ad04b6714ee341cb962ece74f63d4438e3875b814af1027",
+      "git_blob_sha": "56d3d10d8825678cdf363c05d4414c4b2ac0283a",
+      "original_run": 48148594875,
+      "original_artifact": 16209716238,
+      "original_artifact_url": "https://github.com/techrote/CYD-WANDER/actions/runs/48148594875/artifacts/16209716238"
+    },
+    {
+      "path": "docs/hidden-ways/recovery/packages/qualified-3254/CYD-WANDER-3254d833604b.zip",
+      "bytes": 6331781,
+      "sha256": "e1bb51ab68d380bd5a05419f9c218a3d40366684586e96072598a1f256a6edc1",
+      "git_blob_sha": "98846b47833fbe491deac401ecceb49bf2c83efc",
+      "original_run": 48148594875,
+      "original_artifact": 16209661278,
+      "original_artifact_url": "https://github.com/techrote/CYD-WANDER/actions/runs/48148594875/artifacts/16209661278"
+    },
+    {
+      "path": "docs/hidden-ways/recovery/packages/candidate-6c3a013/CYD-WANDER-Browser-6c3a013c1957.zip",
+      "bytes": 178777,
+      "sha256": "32288c3176b050d08ef4b26d6f7f3665c4fbe902aa858062528e74f6e7d61e4b",
+      "git_blob_sha": "5b545c6a79ea7b02f1fb0e8d558c75527917df00",
+      "original_run": 48175316137,
+      "original_artifact": 16223729492,
+      "original_artifact_url": "https://github.com/techrote/CYD-WANDER/actions/runs/48175316137/artifacts/16223729492"
+    },
+    {
+      "path": "docs/hidden-ways/recovery/packages/candidate-6c3a013/CYD-WANDER-6c3a013c1957.zip",
+      "bytes": 9725757,
+      "sha256": "961ff6a451b313bd20f29d8a696f93a80f9e54cf47efbc2c17d777021106c0f9",
+      "git_blob_sha": "76fb283014004c414583ae7200dbeb53bc2fb9b6",
+      "original_run": 48175316137,
+      "original_artifact": 16223339954,
+      "original_artifact_url": "https://github.com/techrote/CYD-WANDER/actions/runs/48175316137/artifacts/16223339954"
+    }
+  ]
+}
