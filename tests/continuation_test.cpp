@@ -20,6 +20,19 @@ using wander::UiAction;
 using Save = std::array<uint8_t, wander::kSaveSize>;
 const char* captureRoot=nullptr;
 unsigned captures=0;
+uint64_t renderedStoryHash(Game& game) {
+  // Include the title, lantern arrangement and story body, but exclude progress
+  // counters and the exit button: the continuation must visibly tell its own
+  // ending rather than merely reaching a different controller state.
+  game.prepareFrame();
+  std::array<uint16_t,wander::kWidth> row{};
+  uint64_t hash=14695981039346656037ull;
+  for(int y=0;y<181;++y){
+    game.renderSpan(0,y,wander::kWidth,row.data());
+    for(uint16_t pixel:row){hash^=pixel;hash*=1099511628211ull;}
+  }
+  return hash;
+}
 void capture(Game& game,const char* label){
   if(!captureRoot)return;
   game.prepareFrame();char name[160];std::snprintf(name,sizeof(name),"%03u-%s.ppm",captures++,label);
@@ -131,11 +144,13 @@ void openInstrument(Game& game,unsigned site) {
   const auto& point=game.campaign().region().landmarks[site];
   drive(game,point.xQ8,point.laneQ8);
   CHECK(game.campaign().nearby().kind==wander::InteractionKind::Instrument);
+  capture(game,"instrument-approach");
   press(game,Key::Interact);CHECK(game.ui().screen==Screen::Mechanism);capture(game,"instrument-open");
   const auto before=save(game);game.advance(100);CHECK(save(game)==before);
 }
 void closeInstrument(Game& game) {
   click(game,UiAction::Back);CHECK(game.ui().screen==Screen::Explore);
+  capture(game,"instrument-result");
 }
 void choose(Game& game,unsigned option) {
   CHECK(game.ui().screen==Screen::Mechanism);
@@ -214,6 +229,7 @@ void completeJourney(bool optional,bool oppositeOrder) {
   }
   travel(game,0);press(game,Key::Interact);
   CHECK(game.ui().screen==Screen::Ending&&game.campaign().state().completed);capture(game,"original-ending");
+  const uint64_t originalEndingPixels=renderedStoryHash(game);
   CHECK(!game.campaign().state().continuationStarted&&!game.campaign().unlocked(6));closeStory(game);
   const unsigned originalPercent=game.campaign().completionPercent();
   CHECK(originalPercent==(optional?100u:80u));
@@ -232,6 +248,7 @@ void completeJourney(bool optional,bool oppositeOrder) {
   CHECK(game.campaign().objectiveRegion()==6);
   travel(game,6);CHECK(std::strcmp(game.ui().action,"COMPLETE FAR LANTERNS")==0);press(game,Key::Interact);
   CHECK(game.ui().screen==Screen::Ending&&game.campaign().state().continuationCompleted);capture(game,"far-lanterns-ending");
+  CHECK(renderedStoryHash(game)!=originalEndingPixels);
   CHECK(std::strcmp(game.ui().title,"ROOM FOR THE NEXT LIGHT")==0);closeStory(game);reload(game);
   CHECK(game.campaign().state().completed&&game.campaign().completionPercent()==originalPercent);
   CHECK(game.campaign().continuationCompletionPercent()==(optional?100u:80u));
