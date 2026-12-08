@@ -8,8 +8,11 @@ ordinary-input witnesses. This report records the frozen runtime candidate
 The original qualification remains in [../QUALIFICATION.md](../QUALIFICATION.md);
 negative results remain in [NEGATIVE-RESULTS.md](NEGATIVE-RESULTS.md).
 
-The subsequent delivery change restores the gallery command-line adapter and
-adds documentation/evidence. It does not change browser or firmware build inputs.
+The subsequent delivery changes restore the gallery command-line adapter, add
+documentation/evidence and correct whitespace in the surrounding browser heading.
+Game, terrain and firmware inputs remain unchanged. The HTML-only correction
+gets its own browser receipt and offline checks; earlier browser input fingerprints
+below identify their specific builds rather than the corrected page.
 Each delivered ZIP has its own exact source commit/tree, clean-source receipt and
 inventory. [Draft PR 1](https://github.com/techrote/CYD-WANDER/pull/1) records the
 final delivery commit, complete hosted gate and downloadable artifact identities;
@@ -145,6 +148,17 @@ subsequent full final-head CI gate is reported separately in PR 1 and the delive
 evidence. Local full native/sanitizer/profile results above are independently
 executed evidence, not a relabelling of that failed hosted run.
 
+The corrected checkpoint `8860cdf49c13e643ee78ae36a4929e80e5851412`, tree
+`0da5fdd7c81d1c1c0388988a7af5a0c650142c75`, passed the complete hosted gate in
+[run 48147206503](https://github.com/techrote/CYD-WANDER/actions/runs/48147206503):
+native gameplay, gallery, ASan/UBSan, serial dispatch, packaging tests, all
+matched profiles, both complete browser suites and extracted launches, and
+firmware compile/resource/package inspection. Its 78 native PNGs are byte-exact
+with the frozen-runtime captures. Independent archive review matched all 213
+source files to that commit and passed another extracted Firefox 21-check run.
+The final narrow-heading correction does not reuse these ZIPs as its deliverables;
+the final source receives newly identified builds, receipts and archive checks.
+
 ## Resources, remaining obligations and disposition
 
 [PERFORMANCE.md](PERFORMANCE.md) gives exact linked/ABI memory, matched-image timing
@@ -166,8 +180,9 @@ sustained CYD frame time, real worker/strip/DMA timing, runtime minimum heap/lar
 free blocks/fragmentation, physical stack watermarks, USB/reset-line behavior and
 NVS power-loss recovery. [PHYSICAL-TESTS.md](PHYSICAL-TESTS.md) is the owner matrix.
 Windows launcher execution and physical UART transfer also remain unrun.
-An inherited narrow-page headline spacing defect is nonblocking and retained in
-the independent review. No board or serial port was opened or flashed. No owner acceptance, merge, Ready
+The inherited narrow-page headline spacing defect is retained in the independent
+review and corrected in final delivery. No board or serial port was opened or
+flashed. No owner acceptance, merge, Ready
 promotion or public release is inferred.
 
 ## Reproduce
