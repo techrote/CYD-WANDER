@@ -26,6 +26,11 @@ class World {
   // Visual response to authoritative campaign state; never changes progression.
   void setRestoration(uint8_t kind,uint8_t state);
   static size_t sceneObjectBytes();
+#if !defined(ARDUINO)
+  // Read-only authoring diagnostics. Never changes camera or campaign state.
+  bool terrainCell(unsigned x,unsigned y,uint8_t& height,uint8_t& material) const;
+  int routeCenterYQ8(int xQ8) const;
+#endif
   bool ready() const { return scene_!=nullptr; }
   bool blocked() const { return blocked_; }
   unsigned region() const { return region_; }

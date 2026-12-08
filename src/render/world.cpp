@@ -9,7 +9,7 @@
 
 namespace visions { namespace population {
 namespace {
-enum Material : uint8_t { Air, Sand, Stone, Verdant, Crystal, River, WetBank, Building, Avenue, Spire, BuildingLit };
+enum Material : uint8_t { Air, Sand, Stone, Verdant, Crystal, River, WetBank, Building, Avenue, Spire, BuildingLit, FlowChannel, RootChannel };
 
 constexpr std::array<uint16_t, 169> makeDepthReciprocals() {
   std::array<uint16_t, 169> values{};
@@ -439,7 +439,7 @@ class Worlds final : public Scene {
           const int dx=wrappedDistance(x,82),dy=wrappedDistance(y,64);
           const int radius=std::max(dx,dy)+std::min(dx,dy)/2;
           const int rim=std::max(0,10-std::abs(radius-27));
-          h=floor+rim*8+noise/96;
+          h=floor+rim*4+noise/96;
           material=rim>4?Stone:Sand;
           if(radius<20){h=floor+2;material=Avenue;}
           if(d>36)h+=detail/20;
@@ -469,9 +469,18 @@ class Worlds final : public Scene {
         terrace(100,-18,8,11,72,Verdant,true);
         break;
       default:
-        terrace(90,-20,3,3,110,Spire);terrace(90,20,3,3,126,Spire);
-        terrace(108,-11,5,6,151,Stone);terrace(108,11,5,6,151,Stone);
-        terrace(74,-11,1,7,62,Spire);terrace(74,11,1,7,62,Spire);
+        terrace(92,-27,3,3,64,Spire);terrace(111,21,4,4,91,Spire);
+        terrace(111,-26,7,5,39,Stone);terrace(74,-11,1,5,21,Spire);
+        // A concave stepped observing bowl sits on solid terrain. Its sloped
+        // floor and rim are real height cells, with no suspended dish surface.
+        for(int dy=-12;dy<=12;++dy)for(int dx=-14;dx<=14;++dx) {
+          const int q=dx*dx*256/(14*14)+dy*dy*256/(12*12);
+          if(q>256)continue;
+          const int x=(80+dx)&127,y=(routeCenterCell(80)+26+dy)&127;
+          const unsigned index=unsigned(y*128+x);
+          height_[index]=uint8_t(expeditionFloorCell(unsigned(x))+9+(q/32)*4);
+          storeMaterial(index,q>195?Stone:Avenue);
+        }
         break;
     }
   }
@@ -486,6 +495,12 @@ class Worlds final : public Scene {
         storeMaterial(index,material);
       }
     };
+    const auto routePatch=[&](int x,int side,unsigned material) {
+      const unsigned index=unsigned(((routeCenterCell(unsigned(x))+side)&127)*128+x);
+      // Water and low root conduits follow the ground; they must never paint
+      // an adjacent console as a vertical waterfall or a luminous wall.
+      if(height_[index]<=expeditionFloorCell(unsigned(x))+4)storeMaterial(index,material);
+    };
     for(unsigned i=0;i<3;++i) {
       const int x=region.landmarks[i].xQ8/256;
       const unsigned material=(game_surveys_&(1u<<i))?Crystal:Stone;
@@ -496,27 +511,38 @@ class Worlds final : public Scene {
     patch(region.relicXQ8/256,region.relicLaneQ8<0?-7:7,1,game_relic_?Stone:Crystal);
     if(preset_==9||preset_==12) {
       const bool aligned=restoration_state_!=0;
-      const int start=region.landmarks[2].xQ8/256;
+      const int start=region.landmarks[0].xQ8/256;
       for(int x=start;x<=region.beaconXQ8/256;++x)
-        for(int side:{-5,5})
-          storeMaterial(unsigned(((routeCenterCell(unsigned(x))+side)&127)*128+x),aligned?Crystal:Avenue);
+        for(int side:{-6,-5,-4,-3,3,4,5,6})routePatch(x,side,aligned?FlowChannel:Avenue);
+      if(preset_==12)for(int dy=-12;dy<=12;++dy)for(int dx=-14;dx<=14;++dx) {
+        const int q=dx*dx*256/(14*14)+dy*dy*256/(12*12);
+        if(q<=195||q>256)continue;
+        const int x=(80+dx)&127,y=(routeCenterCell(80)+26+dy)&127;
+        storeMaterial(unsigned(y*128+x),aligned?FlowChannel:Stone);
+      }
     } else if(preset_==10) {
       const unsigned intake=restoration_state_&3u,bypass=(restoration_state_>>2)&3u;
       for(int x=33;x<=91;++x) {
         const bool upstream=x<49;
         const bool flowing=upstream?intake!=0:(intake==2&&bypass==1);
-        for(int side:{-5,-6,5,6})
-          storeMaterial(unsigned(((routeCenterCell(unsigned(x))+side)&127)*128+x),flowing?River:WetBank);
+        for(int side:{-6,-5,-4,-3,3,4,5,6})routePatch(x,side,flowing?FlowChannel:WetBank);
       }
       // Only the tested, persisted gauge state lights the kiln. Moving water
       // itself is presentation and cannot award any campaign state.
       terrace(88,18,3,3,145,(game_surveys_&4u)?Crystal:Spire);
     } else {
-      constexpr int beds[3][2]={{69,-8},{77,9},{84,-9}};
+      constexpr int beds[3][2]={{85,-6},{88,6},{92,-6}};
+      // Three separate root branches answer the three persistent notes. Their
+      // beds stand ahead of the resonator, so each response is visible on exit.
+      for(int x=75;x<=92;++x)for(int side:{-6,-5,-4,-3,3,4,5,6})routePatch(x,side,WetBank);
       for(unsigned i=0;i<3;++i) {
         const bool alive=restoration_state_>i;
         terrace(beds[i][0],beds[i][1],2,2,alive?31:7,alive?Verdant:WetBank,true);
-        patch(beds[i][0],beds[i][1],0,alive?Crystal:WetBank);
+        patch(beds[i][0],beds[i][1],0,alive?Verdant:WetBank);
+        if(alive)for(int x=75;x<=beds[i][0];++x)for(int offset=0;offset<4;++offset) {
+          const int side=beds[i][1]<0?-3-offset:3+offset;
+          routePatch(x,side,RootChannel);
+        }
       }
     }
     max_height_=*std::max_element(height_,height_+16384);
@@ -592,6 +618,14 @@ class Worlds final : public Scene {
         const int top = std::max(0, horizon + divideByDepth(numerator, unsigned(z)));
         if (top >= ceiling) continue;
         const int fog_mix = std::min(224, std::max(0, z - 52) * 3);
+        if(preset_>=9&&(material==FlowChannel||material==RootChannel)) {
+          const unsigned color=(material==RootChannel?240u:248u)+unsigned(std::clamp(7-z/16,1,6));
+          const bool raisedRim=preset_==12&&h>expeditionFloorCell(unsigned(wx))+4;
+          for(int y=ceiling-1;y>top;--y)image_[y*kWidth+x]=uint8_t(raisedRim?129:color);
+          image_[top*kWidth+x]=uint8_t(std::min(color+1u,255u));
+          ceiling=top;last_depth=voxelLastDepth(last_depth,ceiling-horizon,height_budget);continue;
+        }
+        const int colorLimit=preset_>=9?239:255;
         int base = materialBase(material);
         if constexpr (Enhanced) {
           if (preset_ == 3 && material == River) base = 104;
@@ -620,8 +654,8 @@ class Worlds final : public Scene {
           if (material == Avenue && main_avenue_offset == 3) edge += 12;
           else if (material == Avenue && main_avenue_offset == 0 && (wx & 7) < 4) edge += 7;
           if (fog_mix) { body = voxelFog(body, fog_target, fog_mix); edge = voxelFog(edge, fog_target, fog_mix); }
-          body = std::max(1, std::min(255, body));
-          edge = std::max(1, std::min(255, edge + 14));
+          body = std::max(1, std::min(colorLimit, body));
+          edge = std::max(1, std::min(colorLimit, edge + 14));
           for (int y = ceiling - 1; y > top; --y)
             image_[y * kWidth + x] = uint8_t(body);
           image_[top * kWidth + x] = uint8_t(edge);
@@ -642,7 +676,7 @@ class Worlds final : public Scene {
             if (((elevation + wx * 3 + wy) & 15) < 2) color -= 20;
             if ((elevation & 31) < 2) color += 10;
             color = voxelFog(color, fog_target, fog_mix) + (y == top ? 14 : 0);
-            image_[y * kWidth + x] = uint8_t(std::max(1, std::min(255, color)));
+            image_[y * kWidth + x] = uint8_t(std::max(1, std::min(colorLimit, color)));
           }
           ceiling = top;
           last_depth = voxelLastDepth(last_depth, ceiling - horizon, height_budget);
@@ -659,7 +693,7 @@ class Worlds final : public Scene {
             const bool a = ((elevation + wx * 3 + wy) & 15) < 2;
             const bool b = (elevation & 31) < 2;
             const int color = a ? (b ? both : dark) : (b ? bright : plain);
-            image_[y * kWidth + x] = uint8_t(std::max(1, std::min(255, color + (y == top ? 14 : 0))));
+            image_[y * kWidth + x] = uint8_t(std::max(1, std::min(colorLimit, color + (y == top ? 14 : 0))));
           }
         } else {
           const int accent = voxelFog(building ? 219 + int((wx + wy) & 7) : flat + 22,
@@ -672,7 +706,7 @@ class Worlds final : public Scene {
               ? has_windows && ((elevation + int((wx * 7 + wy * 3) & 3)) & 7) < 2 && elevation < h - 9
               : ((elevation + wx + wy) & 7) < 2;
             const int color = mark ? accent : plain;
-            image_[y * kWidth + x] = uint8_t(std::max(1, std::min(255, color + (y == top ? 14 : 0))));
+            image_[y * kWidth + x] = uint8_t(std::max(1, std::min(colorLimit, color + (y == top ? 14 : 0))));
           }
         }
         ceiling = top;
@@ -819,6 +853,11 @@ class Worlds final : public Scene {
 #endif
   { (void)grouped_columns; }
 #if !defined(ARDUINO)
+  bool terrainCell(unsigned x,unsigned y,uint8_t& height,uint8_t& material) const {
+    if(x>=128||y>=128)return false;
+    height=height_[y*128+x];material=uint8_t(loadMaterial(y*128+x));return true;
+  }
+  int routeCenterYQ8(int xQ8) const {return routeCenterQ8(xQ8);}
   void routeAudit(VoxelRouteAudit& out) const {
     out = {camera_x_, camera_y_, camera_eye_, angle_, frame_};
   }
@@ -843,15 +882,30 @@ class Worlds final : public Scene {
       }
     };
     const auto& region=wander::kRegions[preset_-3];
-    for(int i=0;i<3;++i) {
-      const int xcell=region.landmarks[i].xQ8/256;
-      pillar(xcell,-7,46+i*5,i==1?Spire:Crystal);
-      pillar(xcell,7,38+i*5,i==1?Spire:Crystal);
+    if(preset_<9) {
+      for(int i=0;i<3;++i) {
+        const int xcell=region.landmarks[i].xQ8/256;
+        pillar(xcell,-7,46+i*5,i==1?Spire:Crystal);
+        pillar(xcell,7,38+i*5,i==1?Spire:Crystal);
+      }
+      pillar(24,-8,24,Building);pillar(24,8,20,Building);
+      const int beacon=region.beaconXQ8/256;
+      pillar(beacon,-7,70,Spire);pillar(beacon,7,70,Spire);
+      pillar(region.relicXQ8/256,region.relicLaneQ8<0?-7:7,24,Crystal);
+    } else {
+      // Low, asymmetric consoles preserve sightlines across the new landforms.
+      // They are solid terrain beside the usable corridor, not billboard props.
+      for(unsigned i=0;i<3;++i) {
+        const auto& site=region.landmarks[i];const int xcell=site.xQ8/256;
+        const int side=site.laneQ8<0?-7:7;
+        pillar(xcell,side,i==2?26:18,Stone);
+        pillar(xcell,-side,8,Stone);
+      }
+      pillar(24,-8,12,Building);pillar(24,8,9,Building);
+      const int beacon=region.beaconXQ8/256;
+      pillar(beacon,-7,42,Spire);pillar(beacon,7,30,Spire);
+      pillar(region.relicXQ8/256,region.relicLaneQ8<0?-7:7,12,Crystal);
     }
-    pillar(24,-8,24,Building);pillar(24,8,20,Building);
-    const int beacon=region.beaconXQ8/256;
-    pillar(beacon,-7,70,Spire);pillar(beacon,7,70,Spire);
-    pillar(region.relicXQ8/256,region.relicLaneQ8<0?-7:7,24,Crystal);
     max_height_=*std::max_element(height_,height_+16384);
     project(0.5f);
   }
@@ -1020,7 +1074,41 @@ class Worlds final : public Scene {
     ++frame_; project(altitude, f.compute);
   }
 
+  void renderContinuationSpan(int x,int y,int count,uint16_t* dst,const RenderContext& r) const {
+    static constexpr uint8_t top[4][3]={{7,23,37},{18,25,33},{7,29,33},{9,12,31}};
+    static constexpr uint8_t low[4][3]={{89,130,141},{132,106,86},{113,149,116},{102,91,135}};
+    const unsigned variant=preset_-9;
+    const int horizon=horizon_base_+24;
+    const unsigned f=unsigned(std::min(y,horizon))*256u/unsigned(horizon);
+    const uint16_t sky=rgb565((top[variant][0]*(256-f)+low[variant][0]*f)/256,
+      (top[variant][1]*(256-f)+low[variant][1]*f)/256,
+      (top[variant][2]*(256-f)+low[variant][2]*f)/256);
+    const int heading=int(int16_t(angle_));
+    const int celestialX=(preset_==12?73:249)-heading*190/16384;
+    const int celestialY=preset_==10?54:preset_==11?35:27;
+    const int radius=preset_==10?21:preset_==12?12:15;
+    const uint16_t glow=rgb565(229,216,178),core=rgb565(253,245,213);
+    for(int k=0;k<count;++k) {
+      const int px=x+k;const unsigned ground=image_[y*kWidth+px];
+      if(ground){dst[k]=r.palette[ground];continue;}
+      uint16_t color=sky;
+      // Static broad haze is cheap and stable. Ambient motion never carries
+      // a gameplay clue, and new skies do not drift while the camera is still.
+      const int band=std::abs(y-(horizon_base_-18)-sine(unsigned(px*128))/8192);
+      if(band<5)color=mix565(color,low[variant][0]>100?rgb565(175,153,128):rgb565(143,174,177),unsigned(5-band)*7);
+      const int dx=px-celestialX,dy=y-celestialY,d2=dx*dx+dy*dy;
+      if(d2<radius*radius*4)color=mix565(color,glow,unsigned(radius*radius*4-d2)*72u/unsigned(radius*radius*4));
+      if(d2<radius*radius)color=mix565(color,core,preset_==10?130:230);
+      if(preset_==12&&y<80) {
+        const unsigned skyX=unsigned(px+heading*190/16384)&511u;
+        if((mix(skyX*271u+unsigned(y)*353u)&2047u)==7u)color=rgb565(212,220,239);
+      }
+      dst[k]=color;
+    }
+  }
+
   void renderSpan(int x, int y, int count, uint16_t* dst, const RenderContext& r) const override {
+    if(preset_>=9){renderContinuationSpan(x,y,count,dst,r);return;}
     const uint32_t visualFrame=game_calm_?0:frame_;
     const int sun_x = preset_ == 2 ? 73 + sine(angle_ / 3u) / 2200 : 225 + sine(angle_ / 2u) / 1650;
     const int sun_y = preset_ == 2 ? 25 + sine(angle_) / 5200 : 34 + sine(angle_) / 4200;
@@ -1104,6 +1192,29 @@ namespace {
 visions::population::Worlds* native(visions::Scene* scene) {
   return static_cast<visions::population::Worlds*>(scene);
 }
+void continuationPalette(unsigned region,visions::Palette& palette) {
+  static constexpr uint8_t anchors[4][6][3]={
+    {{5,18,30},{24,52,66},{68,104,111},{129,157,147},{214,207,158},{250,242,208}},
+    {{7,13,22},{30,43,53},{66,84,88},{126,113,93},{199,145,92},{246,220,168}},
+    {{3,19,24},{13,52,49},{37,101,70},{106,157,88},{183,208,126},{240,244,193}},
+    {{8,11,29},{31,43,66},{77,84,119},{139,139,168},{206,193,177},{250,239,207}}
+  };
+  const auto& colors=anchors[region-6];
+  for(unsigned i=0;i<256;++i) {
+    const unsigned segment=std::min(i/51u,4u),f=i-segment*51u;
+    palette.colors[i]=visions::rgb565((colors[segment][0]*(51-f)+colors[segment+1][0]*f+25)/51,
+      (colors[segment][1]*(51-f)+colors[segment+1][1]*f+25)/51,
+      (colors[segment][2]*(51-f)+colors[segment+1][2]*f+25)/51);
+  }
+  static constexpr uint8_t channels[4][3]={{125,227,213},{87,191,220},{159,228,145},{246,213,137}};
+  const auto& channel=channels[region-6];
+  for(unsigned i=0;i<8;++i) {
+    const unsigned intensity=112+i*20;
+    palette.colors[248+i]=visions::rgb565(channel[0]*intensity/256,channel[1]*intensity/256,channel[2]*intensity/256);
+    palette.colors[240+i]=visions::rgb565((94+i*17),(142+i*14),(87+i*16));
+  }
+}
+
 }
 World::~World(){ delete scene_; }
 bool World::enter(unsigned region,uint32_t seed,int xQ8,int laneQ8) {
@@ -1113,7 +1224,8 @@ bool World::enter(unsigned region,uint32_t seed,int xQ8,int laneQ8) {
   visions::Arena arena(arena_,sizeof(arena_));
   if(!next->init(arena,seed,region<6?region%3:region-6)){delete next;return false;}
   next->gameStart(xQ8,laneQ8);delete scene_;scene_=next;region_=region;arenaUsed_=arena.used();blocked_=false;
-  visions::population::makePalette(kRegions[region].palette,palette_);
+  if(region<6)visions::population::makePalette(kRegions[region].palette,palette_);
+  else continuationPalette(region,palette_);
   return true;
 }
 void World::tick(int steer,int direction,unsigned speed,unsigned sensitivity) {
@@ -1139,5 +1251,11 @@ void World::setRestoration(uint8_t kind,uint8_t state) {
   if(scene_)native(scene_)->gameRestoration(kind,state);
 }
 size_t World::sceneObjectBytes() {return sizeof(visions::population::Worlds);}
+#if !defined(ARDUINO)
+bool World::terrainCell(unsigned x,unsigned y,uint8_t& height,uint8_t& material) const {
+  return scene_&&native(scene_)->terrainCell(x,y,height,material);
+}
+int World::routeCenterYQ8(int xQ8) const {return scene_?native(scene_)->routeCenterYQ8(xQ8):0;}
+#endif
 uint64_t World::stateHash() const {return scene_?scene_->stateHash():0;}
 } // namespace wander
