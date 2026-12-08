@@ -110,6 +110,7 @@ void Esp32Rows::loop() {
     const Job* job = job_.load(std::memory_order_acquire);
     if (job) {
       const uint64_t start = job->clock.now();
+      worker_dispatch_us_ = job->dispatch_started_us ? start-job->dispatch_started_us : 0;
       if (job->function) job->function(job->compute_context, job->row_begin, job->row_end);
       else for (int row = 0; row < job->rect.height; ++row)
         job->scene->renderSpan(job->rect.x, job->rect.y + row, job->rect.width,
@@ -147,16 +148,27 @@ RenderTimes Esp32Rows::render(const Scene& scene, const RenderContext& context,
   return {finish - start, worker_us_, join};
 }
 void Esp32Rows::forRows(unsigned rows, Function function, void* context) {
+  compute_times_={};compute_dispatch_us_=0;
   if (!rows || !function) return;
-  if (!task_ || rows < 2) { function(context,0,rows); return; }
+  const Clock clock{esp32Micros,nullptr};
+  if (!task_ || rows < 2) {
+    const uint64_t start=clock.now();function(context,0,rows);
+    compute_times_.main_us=clock.now()-start;return;
+  }
   const unsigned split = rows / 2 + rows % 2;
-  const Job job{nullptr,nullptr,{},nullptr,{},function,context,split,rows};
+  const Job job{nullptr,nullptr,{},nullptr,clock,function,context,split,rows,clock.now()};
   completed_.store(false,std::memory_order_relaxed);
   job_.store(&job,std::memory_order_release);
   xTaskNotifyGive(task_);
+  const uint64_t start=clock.now();
   function(context,0,split);
+  const uint64_t finish=clock.now();
   xSemaphoreTake(done_,portMAX_DELAY);
   (void)completed_.load(std::memory_order_acquire);
+  // The acquire follows the worker's final writes. Times overlap: dispatch,
+  // main and worker must not be added to infer total frame time.
+  compute_times_={finish-start,worker_us_,clock.now()-finish};
+  compute_dispatch_us_=worker_dispatch_us_;
   job_.store(nullptr,std::memory_order_release);
 }
 } // namespace visions::display

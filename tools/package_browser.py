@@ -44,6 +44,8 @@ def main() -> int:
         shutil.rmtree(destination)
     shutil.copytree(source, destination)
     shutil.copy2(ROOT / "START-HERE.md", destination / "START-HERE.md")
+    (destination / "tools").mkdir(exist_ok=True)
+    shutil.copy2(ROOT / "tools" / "transfer_journal.py", destination / "tools" / "transfer_journal.py")
     shutil.copy2(ROOT / "THIRD_PARTY_NOTICES.md", destination / "THIRD_PARTY_NOTICES.md")
     shutil.copytree(ROOT / "third_party", destination / "third_party")
     (destination / "000PLAY.bat").write_text(
@@ -59,6 +61,9 @@ def main() -> int:
         "The page includes keyboard and pointer instructions and save import/export. "
         "A browser's local save belongs to that browser and location; export a "
         "backup before moving the folder or clearing browser data.\n\n"
+        "Optional device transfer uses `tools/transfer_journal.py` with Python, "
+        "pyserial and an explicitly identified serial port. The offline browser "
+        "game itself remains dependency-free and never accesses a board.\n\n"
         "Complete the original six-reach homecoming, then open the atlas and select "
         "FAR LANTERNS to opt into four further reaches. Existing completed journals "
         "can start immediately; both endings and both atlases remain available. "

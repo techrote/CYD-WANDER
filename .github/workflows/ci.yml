@@ -41,6 +41,7 @@ jobs:
         run: |
           set -o pipefail
           python -m unittest discover -s tools -p 'test_*.py' 2>&1 | tee build/qualification/packaging-tests.log
+          python tests/journal_transfer_cli_test.py 2>&1 | tee build/qualification/journal-cli-tests.log
       - name: Measure matched reference scenes and all continuation reaches
         run: |
           git worktree add --detach build/baseline e376edd06ef5416a61dbdeb195a496d0c8812784

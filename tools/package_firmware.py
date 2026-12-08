@@ -88,6 +88,9 @@ def main() -> int:
     shutil.copy2(ROOT / "platformio.ini", destination / "platformio.ini")
     shutil.copy2(ROOT / "THIRD_PARTY_NOTICES.md", destination / "THIRD_PARTY_NOTICES.md")
     shutil.copy2(ROOT / "START-HERE.md", destination / "START-HERE.md")
+    shutil.copy2(ROOT / "docs" / "renaissance" / "PHYSICAL-TESTS.md", destination / "PHYSICAL-TESTS.md")
+    (destination / "tools").mkdir(exist_ok=True)
+    shutil.copy2(ROOT / "tools" / "transfer_journal.py", destination / "tools" / "transfer_journal.py")
     shutil.copytree(ROOT / "third_party", destination / "third_party")
     shutil.copy2(receipt, destination / "build-receipt.json")
     resource_report = ROOT / "build" / "qualification" / "firmware-resources.json"
@@ -133,6 +136,10 @@ def main() -> int:
         "4. If connection fails, hold BOOT, tap RESET, then retry. Release BOOT once connected.\n\n"
         "The scripts write all four required images. They do not erase the entire chip; the NVS save "
         "partition remains intact. To remove a saved expedition, use the game's new-game confirmation.\n\n"
+        "`PHYSICAL-TESTS.md` is the unrun owner evaluation matrix. Optional journal "
+        "transfer uses `python tools/transfer_journal.py backup --port YOUR_PORT backup.wander` "
+        "or `restore --port YOUR_PORT backup.wander`; install pyserial first and close "
+        "other serial monitors. Only an explicitly supplied port is opened.\n\n"
         "`manifest.json` records SHA-256 and size for every package file. The flash scripts verify these "
         "before opening a serial port; `python verify.py` also checks them independently. "
         "The manifest detects corruption, not publisher identity. `firmware.elf` supports debugging. "
