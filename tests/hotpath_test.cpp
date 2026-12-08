@@ -10,8 +10,15 @@ unsigned allocations=0;
 }
 void* operator new(std::size_t n){if(counting)++allocations;if(void* p=std::malloc(n?n:1))return p;throw std::bad_alloc();}
 void* operator new[](std::size_t n){return ::operator new(n);}
+// Keep nothrow construction on the same malloc/free path. Otherwise sanitizer
+// runtimes may provide their own nothrow new while our ordinary delete uses
+// free, reporting a genuine allocator-family mismatch in this test harness.
+void* operator new(std::size_t n,const std::nothrow_t&) noexcept{if(counting)++allocations;return std::malloc(n?n:1);}
+void* operator new[](std::size_t n,const std::nothrow_t& tag) noexcept{return ::operator new(n,tag);}
 void operator delete(void* p) noexcept{std::free(p);}
 void operator delete[](void* p) noexcept{std::free(p);}
+void operator delete(void* p,const std::nothrow_t&) noexcept{std::free(p);}
+void operator delete[](void* p,const std::nothrow_t&) noexcept{std::free(p);}
 void operator delete(void* p,std::size_t) noexcept{std::free(p);}
 void operator delete[](void* p,std::size_t) noexcept{std::free(p);}
 namespace {
