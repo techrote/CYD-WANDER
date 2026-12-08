@@ -16,10 +16,10 @@ sys.path.insert(0, str(ROOT / "tools"))
 import transfer_journal as transfer
 
 
-def journal(version=2):
+def journal(version=2, seed=12345):
     size = 80 if version == 1 else 128
     payload = bytearray(size)
-    struct.pack_into("<4sHHI", payload, 0, b"CYDW", version, size, 12345)
+    struct.pack_into("<4sHHI", payload, 0, b"CYDW", version, size, seed)
     struct.pack_into("<h", payload, 24, 24*256)
     payload[29] = 1
     payload[39:43] = bytes((80, 2, 1, 3))
@@ -43,7 +43,53 @@ class Stream:
         pass
 
 
+class PendingImportDevice(Stream):
+    """Line-oriented transport simulation with an import awaiting only its LF.
+
+    Native parser and production-dispatch tests independently exercise the C++
+    authority; this model makes the CLI's exact outgoing handshake observable.
+    """
+    def __init__(self, current, pending):
+        super().__init__()
+        self.current = current
+        self.pending = bytearray(b"IMPORT " + pending.hex().encode())
+        self.imports = 0
+    def write(self, data):
+        self.writes.append(data)
+        for byte in data:
+            if byte != 10:
+                self.pending.append(byte)
+                continue
+            command = bytes(self.pending)
+            self.pending.clear()
+            if command.startswith(b"IMPORT "):
+                try:
+                    incoming = bytes.fromhex(command[7:].decode("ascii"))
+                    transfer.validate_journal(incoming)
+                except (ValueError, transfer.TransferError):
+                    self.chunks.append(b"ERROR journal failed validation\n")
+                else:
+                    self.current = incoming
+                    self.imports += 1
+                    self.chunks.append(b"OK IMPORT\n")
+            elif command == b"EXPORT":
+                self.chunks.append(b"JOURNAL " + self.current.hex().encode() + b"\n")
+            else:
+                self.chunks.append(b"ERROR invalid command\n")
+        return len(data)
+
+
 class TransferTests(unittest.TestCase):
+    def test_backup_aborts_completed_import_without_applying_it(self):
+        current = journal(2, 12345)
+        for version in (1, 2):
+            with self.subTest(pending_version=version):
+                pending = journal(version, 67890)
+                device = PendingImportDevice(current, pending)
+                self.assertEqual(transfer.export_bytes(device, 1), current)
+                self.assertEqual(device.imports, 0)
+                self.assertEqual(device.current, current)
+
     def test_both_formats_and_every_crc_bit(self):
         for version in (1, 2):
             data = journal(version)
@@ -73,7 +119,7 @@ class TransferTests(unittest.TestCase):
         data = journal(); encoded = b"JOURNAL "+data.hex().encode()+b"\r\n"
         stream = Stream([b"ERROR interrupted old line\n", b'{"type":"status"}\n', encoded[:30], encoded[30:200], encoded[200:]])
         self.assertEqual(transfer.export_bytes(stream, 1), data)
-        self.assertEqual(stream.writes, [b"\nEXPORT\n"])
+        self.assertEqual(stream.writes, [b"!\nEXPORT\n"])
 
     def test_oversized_telemetry_cannot_supply_protocol_suffix(self):
         data = journal()
@@ -84,7 +130,7 @@ class TransferTests(unittest.TestCase):
         data = journal(1)
         stream = Stream([b"JOURNAL "+journal().hex().encode()+b"\n", b"status\n", b"OK IMPORT\n"])
         transfer.import_bytes(stream, data, 1)
-        self.assertEqual(stream.writes, [b"\nEXPORT\n", b"IMPORT "+data.hex().encode()+b"\n"])
+        self.assertEqual(stream.writes, [b"!\nEXPORT\n", b"IMPORT "+data.hex().encode()+b"\n"])
 
     def test_rejected_import_and_ambiguous_ack(self):
         for response in (b"ERROR storage write failed\n", b"OK IMPORTED\n"):

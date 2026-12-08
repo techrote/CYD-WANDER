@@ -49,6 +49,15 @@ int main(){
     for(size_t i=0;i<kSaveSize;++i)CHECK(held[i]==0);
   }
   const std::string valid=std::string("IMPORT ")+hex(record.data(),record.size());
+  // Recovery must invalidate before LF. A pending complete IMPORT is valid
+  // progression authority: a bare newline would apply it, even during backup.
+  // The CLI's !\n prefix yields only Error, then permits a clean EXPORT.
+  for(bool old:{false,true})for(bool carriage:{false,true}){
+    const std::string pending=std::string("IMPORT ")+hex(old?legacy.data():record.data(),old?legacy.size():record.size())+(carriage?"\r":"");
+    for(char c:pending)CHECK(parser.feed(c)==Command::None);
+    CHECK(parser.feed('!')==Command::None);CHECK(parser.feed('\n')==Command::Error);
+    CHECK(parser.payload()==nullptr);CHECK(line(parser,"EXPORT\n")==Command::Export);
+  }
   for(size_t cut=1;cut<valid.size();++cut){
     const auto result=line(parser,valid.substr(0,cut)+"\n");CHECK(result==Command::Error);
     CHECK(parser.payload()==nullptr);CHECK(line(parser,"EXPORT\n")==Command::Export);

@@ -92,10 +92,12 @@ def read_response(stream, prefix: bytes, timeout: float, *, recovering: bool = F
 
 
 def export_bytes(stream, timeout: float) -> bytes:
-    # The leading newline terminates an interrupted command. A read-only EXPORT
-    # handshake also proves synchronization before a following IMPORT. Errors
-    # from the discarded old line cannot be mistaken for the new command.
-    command = b"\nEXPORT\n"
+    # Invalidate a pending command before its newline: a bare LF could commit
+    # an interrupted IMPORT whose complete hex payload had already arrived.
+    # '!' is not a game command when idle, and makes any active line invalid.
+    # The read-only EXPORT reply then confirms synchronization for an IMPORT;
+    # errors from the cancelled old line are ignored while waiting for it.
+    command = b"!\nEXPORT\n"
     if stream.write(command) != len(command):
         raise TransferError("Incomplete serial command write")
     stream.flush()
