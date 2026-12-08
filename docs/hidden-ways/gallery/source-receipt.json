@@ -1,0 +1,436 @@
+{
+  "schema": 1,
+  "kind": "explicit-terrain-fixtures",
+  "commit": "c517d207f828ad955c6c24ca8ebc076eb59ab921",
+  "tree": "56baa5efd31cd3b753e50c03de9142d4f034b1f3",
+  "dirty": false,
+  "input_fingerprint": "7a6c64a2e6c9f2426e59aa5ce40d91351717639e0f4127a5a428306fec27f8bf",
+  "inputs": {
+    "include/visions/build.h": "b0f6156271988ce8e7cfd9a38225f7aa9b91757de5fd47496e6a95c0038a1ae7",
+    "include/visions/compute.h": "a485ffc5ae6f03558c7a9adefa435094925e86705638c63399cde1ee77e0b711",
+    "include/visions/display/byte_order.h": "816afb81d34c721f9d725d2865821c62b27a3aadae211396cba588d36b4ef9f5",
+    "include/visions/display/esp32.h": "4ac622680245b1f012222f17f9250300c3ac5daa503339c11def814fbb86a458",
+    "include/visions/display/pipeline.h": "b32f31f4ae0960bd40486dd010b039de82737afab52616d49175e808bcea6f27",
+    "include/visions/population/common.h": "0ee8be2fc9472116f3a1095bb3ee0bbcfc61951539a55dc19f9d6f066b6616f5",
+    "include/visions/population/voxel_projection.h": "5c9023592152bda3fcfaf3c27aee73da6e649552ba13b4034d8ee1af3b0ecc3d",
+    "include/visions/population/voxel_route_audit.h": "00f65733b0662c32485918a63103239e8bb7cbd24f6094d404cd005a461992e9",
+    "include/visions/scene.h": "3089f9b47f442132580e6fc3dbc5cbe6bb7a4169c964a957236c09b4df0bf099",
+    "include/wander/campaign.h": "1515c7cc89e58c9aafdda70fe067212051fda1ca8084482672d3ebd1c6d8b433",
+    "include/wander/game.h": "04984f82fd71ad5662a21e556ea68d4f484699de67788d18be74af35d614573a",
+    "include/wander/hidden.h": "79f6b165a6d18d264bf369a32d16d261471d9a5add8ea99c86a827b5e681977e",
+    "include/wander/journal_transfer.h": "b3cf25df0af546cae94e6a7881e583ad6114496927c3aaab5babe348b997f626",
+    "include/wander/routes.h": "5b2e8a7b21d62942f2e9de11c684c471e7482d1d0337d1f94877cd531bcf0024",
+    "include/wander/storage.h": "e8b80350ef1403809b6b4503ea59a661d4859c72279e16175c12871f8bb23f75",
+    "include/wander/ui.h": "1171599618c1a0920f89e07c6f96d765dfbaea2d71e288eeaecff659a9a9ded7",
+    "include/wander/world.h": "8361b5d1e6e2a1962c1fb8bd6cbb2dbfadff421e6d5fcd7064311886a4edf9eb",
+    "src/game/content.cpp": "bd23bfde5c85e13c9d430a0590e3ea76c0853272803f0d32c0f961afc0abf533",
+    "src/game/hidden.cpp": "e1b386bb7950da2d6a85e0bc79dd4bd729923b2b0a5596a5ac1c1b09b210cf60",
+    "src/game/hidden_content.cpp": "4ddcd80a64c8505bf88910a04cd9409b27d87d26c7d18121cfa0619e3f3a5844",
+    "src/game/routes.cpp": "105d1b358859cc7d240cb9cf08bfdd01961c2cefe9dae484a5065b3a7c2b109d",
+    "src/render/hidden_landscapes.h": "ab6bae1970ec458201941ba029c6dbcfc2093b2bcb031216f1d66d51055e63c8",
+    "src/render/palette.cpp": "2e4c811610d8a64e41c92925d5136ce0e2ddf2ecfac8c403bf568ddb432db33e",
+    "src/render/sine.cpp": "829ade9849c7b5165c9ab5b1f96ff212ae75f068caf84ba21da09e9853caeb10",
+    "src/render/world.cpp": "c9b52dc6275825c30c6592fefa9d00d99a923b67d2fbbb54d216ca5a2a541f29",
+    "tools/gallery.py": "efce97bcc8b58b93c4a7de0df81b0da0af586659431617ef9bcc33a2d3185aec",
+    "tools/preview_worlds.py": "0d9d566d2420798e75de85cea253cc03e7dbf54fc37cde4b3e12ba0e708f5476",
+    "tools/world_preview.cpp": "309ab2a07b86aa70ce308667ecfb8883ef0b12560eeeb90473e84bfebbd3c487"
+  },
+  "outputs": {
+    "crossing-entry-configured.png": {
+      "bytes": 9653,
+      "sha256": "dbe4b3ed7cd6137ba2868f9f7304e78537317c74e449e0dbe59dc6ea6428e4db"
+    },
+    "crossing-entry-restored.png": {
+      "bytes": 9740,
+      "sha256": "e29a36784e88c9126a22303b1289239658a192cce808837d35aa52b7cd7ca81d"
+    },
+    "crossing-entry-waiting.png": {
+      "bytes": 9653,
+      "sha256": "f20d03edffead5247ebb9444f627b0f18edd532694b9d69b0f906345e2d992bb"
+    },
+    "crossing-fork-configured.png": {
+      "bytes": 9684,
+      "sha256": "6e771b92b1e362066499243c2dc4294e91fce13c1a49a684eb075ffdbc47fa10"
+    },
+    "crossing-fork-restored.png": {
+      "bytes": 9821,
+      "sha256": "e496f4a5be56b82b10bc1549fd69bee105b79d48cabd52aae281227b31bb4055"
+    },
+    "crossing-fork-waiting.png": {
+      "bytes": 9678,
+      "sha256": "0a4905895d824fd818dcab29af38e8017889fe6aa9b25ebe6cfb17da1666f9c8"
+    },
+    "crossing-goal-configured.png": {
+      "bytes": 8620,
+      "sha256": "4da9c57e589114cfc1d118b40adbb8797a9ce091dfbd4756456739a58460d4b3"
+    },
+    "crossing-goal-restored.png": {
+      "bytes": 8616,
+      "sha256": "cd08934d31e91b6e23fb35d2d370115ecdc53d38f701e7078d6c503cc1bf0cb5"
+    },
+    "crossing-graph.tsv": {
+      "bytes": 1627,
+      "sha256": "255ad1214b31d7f6d210f81b9506e22b8e5f0c230e43faca42e9d529e68171cd"
+    },
+    "crossing-join-configured.png": {
+      "bytes": 12238,
+      "sha256": "fa4337aee3bd52d6d5d7628067c25294c635a0d7df586d810ac19f70c4d76c30"
+    },
+    "crossing-join-restored.png": {
+      "bytes": 12380,
+      "sha256": "aa1d92a0bb95632c5c7d576be984196d8b14617744cb8847e7e25086b7db6ab6"
+    },
+    "crossing-join-waiting.png": {
+      "bytes": 12238,
+      "sha256": "80c37642842a018e088e2d1026c9fec6007441f5e666315ed43ccf8ebd603ab9"
+    },
+    "crossing-lower-configured.png": {
+      "bytes": 10989,
+      "sha256": "4dfef5ef5fa0fd36122ee84d1e325329dadb8169ddeaacab1acf065a8ddff061"
+    },
+    "crossing-lower-restored.png": {
+      "bytes": 11467,
+      "sha256": "aaa958c042c831bd5a9cc0372e0003429311c712a8252218c488c69bffad6218"
+    },
+    "crossing-lower-waiting.png": {
+      "bytes": 10974,
+      "sha256": "7f3774cc2a64727065862749456db590eaa2aee2ba6fa070e6897f5b2ede9c89"
+    },
+    "crossing-map-open.png": {
+      "bytes": 1687,
+      "sha256": "d7fcf4b1d85bae0a290878fb0fd1f18b81d4287b62fe4263c7b4bc6b20de166b"
+    },
+    "crossing-map-waiting.png": {
+      "bytes": 1671,
+      "sha256": "9da102ea3cb975433b8c820669dc05cb0c51c19fb11403f249544573d45151e9"
+    },
+    "crossing-spur-configured.png": {
+      "bytes": 12258,
+      "sha256": "72794f5453e5c3abfb4be4007acc0ae669a6035770c44f6b697261bc8a93639c"
+    },
+    "crossing-spur-restored.png": {
+      "bytes": 12270,
+      "sha256": "432003e117c490a4e73f5598358532824d3874b7ba87dbed89d1c9b1bfa086cc"
+    },
+    "crossing-spur-waiting.png": {
+      "bytes": 12257,
+      "sha256": "aeedf56021eebb740386d994be9a37322efdb14afe4887d201bc51622f4ca578"
+    },
+    "crossing-upper-configured.png": {
+      "bytes": 11360,
+      "sha256": "10e2766572f1b5de93380def3298e49fa8395254f4e6da3d8fc08b8f0a11514d"
+    },
+    "crossing-upper-restored.png": {
+      "bytes": 11405,
+      "sha256": "df97a4a41a87e5082e5e402caa140f18f028fed369ffdd4173ab3e1d4e6dbd48"
+    },
+    "crossing-upper-waiting.png": {
+      "bytes": 11350,
+      "sha256": "d01e5824dc3a50070b53edf87ba250628fcd0549ce81a1a5a31b00159e0145f0"
+    },
+    "delta-entry-configured.png": {
+      "bytes": 9056,
+      "sha256": "ea73e9de89d09629aae7b90a519c1805b6b24f5b9c2daeecde8e2ad582b1f097"
+    },
+    "delta-entry-restored.png": {
+      "bytes": 9055,
+      "sha256": "904b44f4d0a8c38beefcecfed25c2f7370bc85ff0e905841293c1c8698b66393"
+    },
+    "delta-entry-waiting.png": {
+      "bytes": 8694,
+      "sha256": "47f156754aa0e4b1c3124e2369ddb1f7a52cdcc466d43847c296cd06fe37bb0c"
+    },
+    "delta-fork-configured.png": {
+      "bytes": 8801,
+      "sha256": "c0704c379fa60ce6716bc6fb0c1bf7742d389a79fda90af954d58d8dd6881018"
+    },
+    "delta-fork-restored.png": {
+      "bytes": 8803,
+      "sha256": "e4fd626ec0670a781a6b56f75c25b0fa0aaebdae865a7e62b137304cf8923d4c"
+    },
+    "delta-fork-waiting.png": {
+      "bytes": 8318,
+      "sha256": "4b6eb6250abf4806447832766bf4eae13055af995555f932add1226157b69561"
+    },
+    "delta-goal-configured.png": {
+      "bytes": 7504,
+      "sha256": "8d7d6dd1d2c02e414145d0d01f26ef74e6b68c7586f8e56effd2be1eb4d6dcfe"
+    },
+    "delta-goal-restored.png": {
+      "bytes": 7505,
+      "sha256": "13d103a3e24439df60c0fef93222aab813b0c36bc8055a167aa50b8f80fcaa18"
+    },
+    "delta-goal-waiting.png": {
+      "bytes": 7440,
+      "sha256": "93c9d553ff15ac2efdc509a2c27d9f708256f4e3f72038112a4fee347816a350"
+    },
+    "delta-graph.tsv": {
+      "bytes": 1526,
+      "sha256": "293be6429499cf8e069e1930989feb2d7c1d6b4adbc0e57ad493b5c58632c7ce"
+    },
+    "delta-join-configured.png": {
+      "bytes": 8732,
+      "sha256": "00887a3b7e56c380f53616d6312b62d01fac512f2cbb7115c2a23eb3cb774183"
+    },
+    "delta-join-restored.png": {
+      "bytes": 8741,
+      "sha256": "dfa60c95bcfe838fec7f7f6ee452cfd844128051b2518cdb635db963956d4695"
+    },
+    "delta-join-waiting.png": {
+      "bytes": 8645,
+      "sha256": "e71b27cb1cd11eab15ab7809ae44b723ed9c37b87db95fae610965844c8af966"
+    },
+    "delta-lower-configured.png": {
+      "bytes": 7628,
+      "sha256": "643243d962e592c321b3b18d0654d27092d82e78265752b7e09ee7c779594ade"
+    },
+    "delta-lower-restored.png": {
+      "bytes": 7628,
+      "sha256": "643243d962e592c321b3b18d0654d27092d82e78265752b7e09ee7c779594ade"
+    },
+    "delta-lower-waiting.png": {
+      "bytes": 7569,
+      "sha256": "f851ae8a89839c1d7dbcbe8e59ead0ee43fccccbec7fc93a90a41d426ed882a3"
+    },
+    "delta-map-open.png": {
+      "bytes": 1312,
+      "sha256": "acab9133b7e61b9a58d75a0ebc486b190d3a0e68d3c719dedb25cabf26da6dbf"
+    },
+    "delta-map-waiting.png": {
+      "bytes": 1335,
+      "sha256": "7061a28f97f9b421c4ef01a6ad782ef0de927cd9b47a94ea864763890a4bfa6f"
+    },
+    "delta-spur-configured.png": {
+      "bytes": 6581,
+      "sha256": "78476d4e3e4a9b2aeed20f20fc54195115f9bf264f47ef11576c75cd7419e93b"
+    },
+    "delta-spur-restored.png": {
+      "bytes": 6584,
+      "sha256": "0b10361c066fba9c52cf63f17de86e92592584beac829ffe24b1dc489fa46ef1"
+    },
+    "delta-spur-waiting.png": {
+      "bytes": 6581,
+      "sha256": "78476d4e3e4a9b2aeed20f20fc54195115f9bf264f47ef11576c75cd7419e93b"
+    },
+    "delta-upper-configured.png": {
+      "bytes": 8888,
+      "sha256": "31da3a4298380c5395c0db10c8332bb409ba27d722ee156a684fdf678d4f2c86"
+    },
+    "delta-upper-restored.png": {
+      "bytes": 8895,
+      "sha256": "5bf2f2ade0ee2e451ea8f923b8f3668db202d1c61cf96eea6504af4919302f8a"
+    },
+    "delta-upper-waiting.png": {
+      "bytes": 8875,
+      "sha256": "f0ecbe57d478e34a2e6b9d1df47bf4be9812b49c34d00626a0ed60d626b4a155"
+    },
+    "hidden-gates.png": {
+      "bytes": 51431,
+      "sha256": "717c0d2683966d90779142555f13ae215db2282ae67fd9fb1b5e1eff984071ea"
+    },
+    "hidden-index.html": {
+      "bytes": 18387,
+      "sha256": "048b948c566585989132a7904de887ccb4dda054626349ccc92aafde49b41f77"
+    },
+    "hidden-manifest.csv": {
+      "bytes": 7432,
+      "sha256": "90306ee1f304beee0e08a04d2de8fb54200070444f0205f49c85cdae3cba7697"
+    },
+    "hidden-ways.png": {
+      "bytes": 37046,
+      "sha256": "8ed62c0aad08b25476171231d4c7aeb1fab2d00123374a1bb674bb9671809ad7"
+    },
+    "meridian-entry-configured.png": {
+      "bytes": 11468,
+      "sha256": "eb0264c3e072668777d90cb19b5b60129a10098d415473a0f02849258065dfb9"
+    },
+    "meridian-entry-restored.png": {
+      "bytes": 11855,
+      "sha256": "2f5c51b4a215c105caf1e5a2bdb65eae8118a6931c2264b060b92c3ad44efd90"
+    },
+    "meridian-entry-waiting.png": {
+      "bytes": 11270,
+      "sha256": "52b5bd5697d66d43a2524ae41af747ac56c8ea6833a843c9e9d1f82e99ec9bfd"
+    },
+    "meridian-fork-configured.png": {
+      "bytes": 12153,
+      "sha256": "cbfd2f6aeed61e5d04b9e4dc8ecce6eb2101fd8fba1c9766d4d46cb0bb6cf725"
+    },
+    "meridian-fork-restored.png": {
+      "bytes": 12665,
+      "sha256": "cba28726ae91105a0f4bcaa435c2259edb8dec1d5281c675ee8373605c09528c"
+    },
+    "meridian-fork-waiting.png": {
+      "bytes": 11963,
+      "sha256": "487c74ed016f648b856d0e8e5ba7f5ebbc4df1bfd0fea7225464ab24debbfc37"
+    },
+    "meridian-goal-configured.png": {
+      "bytes": 8900,
+      "sha256": "86690e87a00bb6eb8b78a760a54bf8a5fab792f608bdb6a7ae09d7ffb50a31af"
+    },
+    "meridian-goal-restored.png": {
+      "bytes": 8900,
+      "sha256": "86690e87a00bb6eb8b78a760a54bf8a5fab792f608bdb6a7ae09d7ffb50a31af"
+    },
+    "meridian-goal-waiting.png": {
+      "bytes": 8900,
+      "sha256": "de14efe184b23070ad50ee152709cf6bb0fe7560a26279964776638d5c21946f"
+    },
+    "meridian-graph.tsv": {
+      "bytes": 1565,
+      "sha256": "f99b18750e7c1952a974862f1cac243ab79b45fce95137737d72902323a604aa"
+    },
+    "meridian-join-configured.png": {
+      "bytes": 9476,
+      "sha256": "1587112e01038da9e05302ab0f702de1550a03fb1b7291eabc5f2e50f281a8d4"
+    },
+    "meridian-join-restored.png": {
+      "bytes": 9476,
+      "sha256": "1587112e01038da9e05302ab0f702de1550a03fb1b7291eabc5f2e50f281a8d4"
+    },
+    "meridian-join-waiting.png": {
+      "bytes": 9456,
+      "sha256": "c4e18ade2f0a062103fec87dbfe28dc54f106f5387feaeb0a37cc986df590710"
+    },
+    "meridian-lower-configured.png": {
+      "bytes": 8335,
+      "sha256": "cce32b5af66c299671cb9bab5e153047ae0f18d7c3873d2d86bfd3c6ac7e9fe3"
+    },
+    "meridian-lower-restored.png": {
+      "bytes": 8335,
+      "sha256": "cce32b5af66c299671cb9bab5e153047ae0f18d7c3873d2d86bfd3c6ac7e9fe3"
+    },
+    "meridian-lower-waiting.png": {
+      "bytes": 8335,
+      "sha256": "cce32b5af66c299671cb9bab5e153047ae0f18d7c3873d2d86bfd3c6ac7e9fe3"
+    },
+    "meridian-map-open.png": {
+      "bytes": 3078,
+      "sha256": "3dabc5be43e3af6b24da801ca6e1ad7fc0a34632de7e8885c4fee9be9f045d41"
+    },
+    "meridian-map-waiting.png": {
+      "bytes": 2977,
+      "sha256": "20f599c5105e4233c14c9cf18465e17a8335a18eb0e7a4206419c233c40eef8c"
+    },
+    "meridian-spur-configured.png": {
+      "bytes": 5117,
+      "sha256": "1c3d9a95455da67b22bd2cfe6013f2141c5b7d1a239d8d4de6e71ace541d1e11"
+    },
+    "meridian-spur-restored.png": {
+      "bytes": 5117,
+      "sha256": "1c3d9a95455da67b22bd2cfe6013f2141c5b7d1a239d8d4de6e71ace541d1e11"
+    },
+    "meridian-spur-waiting.png": {
+      "bytes": 5117,
+      "sha256": "1c3d9a95455da67b22bd2cfe6013f2141c5b7d1a239d8d4de6e71ace541d1e11"
+    },
+    "meridian-upper-configured.png": {
+      "bytes": 9547,
+      "sha256": "070cb606916352f41a95ad465000ffe2a0a3efad472e50e008962267ae92983e"
+    },
+    "meridian-upper-restored.png": {
+      "bytes": 9551,
+      "sha256": "04f8fd667a33f0e1c40153ee05f082f3d96954f19f9dc4b2789fd582b0b8d5c2"
+    },
+    "meridian-upper-waiting.png": {
+      "bytes": 9547,
+      "sha256": "070cb606916352f41a95ad465000ffe2a0a3efad472e50e008962267ae92983e"
+    },
+    "works-entry-configured.png": {
+      "bytes": 8802,
+      "sha256": "921fcf928eb701f200c1b89252583fec42755e81c11fb675d4fa27cbd0234dea"
+    },
+    "works-entry-restored.png": {
+      "bytes": 9147,
+      "sha256": "f30bd3449f044175be16aa8622d1e131feb56e6a2fb126c40914875ac430e724"
+    },
+    "works-entry-waiting.png": {
+      "bytes": 8618,
+      "sha256": "0e6b71e7ab1f4022ce57e895e9a90e7b77eabc26421ebdc915ec40bd318f03d5"
+    },
+    "works-fork-configured.png": {
+      "bytes": 8676,
+      "sha256": "e62bf4056239368fe83066f59fcf02f5441099db554852823f79fd39f22ac6ad"
+    },
+    "works-fork-restored.png": {
+      "bytes": 8973,
+      "sha256": "353172d69ff779b7a87ff5109eda2678da659714107abb7fff9d9098b170e0da"
+    },
+    "works-fork-waiting.png": {
+      "bytes": 8519,
+      "sha256": "4df5fcd08516a38aab0ce0c63bf44019f4deb80b0c255302bcc3f229f0c41d60"
+    },
+    "works-goal-configured.png": {
+      "bytes": 9033,
+      "sha256": "8dca6a78190c214f9fde13ad92b513d2c97c1ca52378b942e1873c416f8c0f64"
+    },
+    "works-goal-restored.png": {
+      "bytes": 9183,
+      "sha256": "5ea9ce3b4cc8a4401deec1db473f9d38283917f7fd80ea6ca318ae44840c5be3"
+    },
+    "works-goal-waiting.png": {
+      "bytes": 8987,
+      "sha256": "ed504817941de65a202cffbfff5e8eb0000da966b7b4e229bc916e4903577f9f"
+    },
+    "works-graph.tsv": {
+      "bytes": 1734,
+      "sha256": "f91de159ad78dd1487c598be94dbc0f0d7c763e8a70767c5618e6dc487f2e5d3"
+    },
+    "works-join-configured.png": {
+      "bytes": 7630,
+      "sha256": "7b40544ba51550dff767c83b71f362228dbfdd42fb3c158b06fbc40ccc0a195b"
+    },
+    "works-join-restored.png": {
+      "bytes": 7630,
+      "sha256": "6de341ea9acca80394d6d21835d1e0e60c07803307cd368d604b01bea5241d6d"
+    },
+    "works-join-waiting.png": {
+      "bytes": 7617,
+      "sha256": "71cc1ee3ff53ad238ce35074bde4c9f7370bd658d7d158fc36ae1c21e7c9f4c7"
+    },
+    "works-lower-configured.png": {
+      "bytes": 7550,
+      "sha256": "7c882c04046d64d050edf5e6f4f97f20ad177246261217e6678ea72b071c78cc"
+    },
+    "works-lower-restored.png": {
+      "bytes": 7801,
+      "sha256": "3c0cc90179de02e28d1175a69e25ee67e41b6cbd9a1363dba8a4d281c45a9271"
+    },
+    "works-lower-waiting.png": {
+      "bytes": 7412,
+      "sha256": "6b84fe82166796131ab55022bd065efdcf79322f9a3599904c11156c4a60e6b0"
+    },
+    "works-map-open.png": {
+      "bytes": 2007,
+      "sha256": "1da285d19951f1c8c0c90b5eb313e54220efba5bca3903e22686f92c121dbe75"
+    },
+    "works-map-waiting.png": {
+      "bytes": 1965,
+      "sha256": "cd99aba3c269fb40f4bb77eb685f25a789d2053229bd065c019178f7e167fa9b"
+    },
+    "works-spur-configured.png": {
+      "bytes": 2546,
+      "sha256": "c823b78f682e537550f58a2ab9e17bb5abcf9539e7c6887fb6c72f1952ff5f1d"
+    },
+    "works-spur-restored.png": {
+      "bytes": 2546,
+      "sha256": "c823b78f682e537550f58a2ab9e17bb5abcf9539e7c6887fb6c72f1952ff5f1d"
+    },
+    "works-spur-waiting.png": {
+      "bytes": 2546,
+      "sha256": "c823b78f682e537550f58a2ab9e17bb5abcf9539e7c6887fb6c72f1952ff5f1d"
+    },
+    "works-upper-configured.png": {
+      "bytes": 6088,
+      "sha256": "2d96ee80301bb6d50f72b33d7763fc6ab47ad38c464ec33ed46f97067fd00faf"
+    },
+    "works-upper-restored.png": {
+      "bytes": 6088,
+      "sha256": "2d96ee80301bb6d50f72b33d7763fc6ab47ad38c464ec33ed46f97067fd00faf"
+    },
+    "works-upper-waiting.png": {
+      "bytes": 6088,
+      "sha256": "2d96ee80301bb6d50f72b33d7763fc6ab47ad38c464ec33ed46f97067fd00faf"
+    }
+  }
+}

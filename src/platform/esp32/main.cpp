@@ -52,7 +52,7 @@ size_t readSlot(unsigned slot,uint8_t* bytes) {
   if(!storageReady)return 0;
   const char* name=slot?"save1":"save0";
   const size_t bytesStored=preferences.getBytesLength(name);
-  if(bytesStored!=wander::storage::kRecordSize&&bytesStored!=wander::storage::kLegacyRecordSize)return 0;
+  if(bytesStored!=wander::storage::kRecordSize&&bytesStored!=wander::storage::kFarRecordSize&&bytesStored!=wander::storage::kLegacyRecordSize)return 0;
   return preferences.getBytes(name,bytes,bytesStored);
 }
 void persist() {
@@ -203,7 +203,7 @@ void setup(){
   touchReady=touch.begin();ready=true;lastStepMs=millis();
   Serial.println("CYD-WANDER / THE LANTERN ATLAS / classic ESP32");
   Serial.println("? status | w walk/stop | r reverse | e interact | m menu | c continue | j journal | t atlas | s save");
-  Serial.println("Journal backup: EXPORT + newline | restore: IMPORT <96/144-byte hex> + newline");
+  Serial.println("Journal backup: EXPORT + newline | restore: IMPORT <96/144/176-byte hex> + newline");
   if(!serialTransferReady)Serial.println("ERROR journal transfer unavailable: UART buffer not ready");
   if((aSize||bSize)&&!found)Serial.println("No valid save record: starting a fresh journey.");
   status();

@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "producer_commit": "3254d833604b06a920aeffe15b0194da48108d91",
+  "producer_tree": "9b2dd7202f1c742aa6ca06b892bbbeddea493ba1",
+  "browser": "Firefox153.0",
+  "package": "CYD-WANDER-Browser-3254d833604b.zip",
+  "package_sha256": "9e4ffafa883c606a4ad04b6714ee341cb962ece74f63d4438e3875b814af1027",
+  "ordinary_input": true,
+  "accelerated_fixed_ticks": true,
+  "progress_assignment": false,
+  "teleportation": false,
+  "capture_method": "Read-only wander_record export during completed original/Far Lanterns held-key and pointer playthrough; complete driver retained.",
+  "fixture_files": [
+    {
+      "file": "far-beginning-v2.wander.hex",
+      "record_bytes": 144,
+      "record_sha256": "4b50df962c7257c0db0c276e3cb28dd85d5b4dcea15cbda359bfc94a5ef80830",
+      "state": {
+        "region": 6,
+        "x": 6144,
+        "lane": 0,
+        "screen": 1,
+        "beacons": 6,
+        "surveys": 18,
+        "relics": 6,
+        "complete": 1,
+        "far_beacons": 0,
+        "far_surveys": 0,
+        "far_relics": 0,
+        "far_started": 1,
+        "far_complete": 0
+      }
+    },
+    {
+      "file": "far-complete-v2.wander.hex",
+      "record_bytes": 144,
+      "record_sha256": "ed76e1ff5288d4df82fb3b8c774de981ec490c291617b6b00c4c04f754de3ad7",
+      "state": {
+        "region": 6,
+        "x": 6144,
+        "lane": 0,
+        "screen": 7,
+        "beacons": 6,
+        "surveys": 18,
+        "relics": 6,
+        "complete": 1,
+        "far_beacons": 4,
+        "far_surveys": 12,
+        "far_relics": 4,
+        "far_started": 1,
+        "far_complete": 1
+      }
+    },
+    {
+      "file": "foundry-incorrect-full-open-v2.wander.hex",
+      "record_bytes": 144,
+      "record_sha256": "80b2609420a7667038e1d0220f0c4c0c0ca03ad132ae97df90bed80d6fc17636",
+      "state": {
+        "region": 7,
+        "x": 12416,
+        "lane": 228,
+        "screen": 10,
+        "beacons": 6,
+        "surveys": 18,
+        "relics": 6,
+        "complete": 1,
+        "far_beacons": 2,
+        "far_surveys": 8,
+        "far_relics": 2,
+        "far_started": 1,
+        "far_complete": 0
+      }
+    },
+    {
+      "file": "garden-prefix-one-v2.wander.hex",
+      "record_bytes": 144,
+      "record_sha256": "ed104579d7a5a56c9832fe467693584f6caba6280d77125e5e124d36ef593b66",
+      "state": {
+        "region": 8,
+        "x": 19056,
+        "lane": 28,
+        "screen": 10,
+        "beacons": 6,
+        "surveys": 18,
+        "relics": 6,
+        "complete": 1,
+        "far_beacons": 1,
+        "far_surveys": 5,
+        "far_relics": 1,
+        "far_started": 1,
+        "far_complete": 0
+      }
+    },
+    {
+      "file": "original-complete-v2.wander.hex",
+      "record_bytes": 144,
+      "record_sha256": "12f49c73e9d931a6cd3d45d3e1a8931479e0a4535c3c87a553ba9d862233155e",
+      "state": {
+        "region": 0,
+        "x": 6144,
+        "lane": 0,
+        "screen": 7,
+        "beacons": 6,
+        "surveys": 18,
+        "relics": 6,
+        "complete": 1,
+        "far_beacons": 0,
+        "far_surveys": 0,
+        "far_relics": 0,
+        "far_started": 0,
+        "far_complete": 0
+      }
+    }
+  ]
+}

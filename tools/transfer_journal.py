@@ -35,10 +35,10 @@ class Journal:
 
 def validate_journal(data: bytes) -> Journal:
     """Check exact framing and both CRCs; C++ remains semantic authority."""
-    if len(data) not in (96, 144):
-        raise TransferError("Journal must contain exactly 96 or 144 bytes")
-    version = 1 if len(data) == 96 else 2
-    payload_size = 80 if version == 1 else 128
+    if len(data) not in (96, 144, 176):
+        raise TransferError("Journal must contain exactly 96, 144 or 176 bytes")
+    version = {96: 1, 144: 2, 176: 3}[len(data)]
+    payload_size = len(data) - 16
     if data[:4] != b"WDRJ" or struct.unpack_from("<HH", data, 4) != (version, len(data)):
         raise TransferError("Journal envelope version or length is invalid")
     if struct.unpack_from("<I", data, len(data)-4)[0] != zlib.crc32(data[:-4]):
@@ -52,8 +52,8 @@ def validate_journal(data: bytes) -> Journal:
 
 
 def read_journal(path: Path) -> tuple[bytes, Journal]:
-    if path.stat().st_size not in (96, 144):
-        raise TransferError("Journal must contain exactly 96 or 144 bytes")
+    if path.stat().st_size not in (96, 144, 176):
+        raise TransferError("Journal must contain exactly 96, 144 or 176 bytes")
     data = path.read_bytes()
     return data, validate_journal(data)
 
@@ -102,7 +102,7 @@ def export_bytes(stream, timeout: float) -> bytes:
         raise TransferError("Incomplete serial command write")
     stream.flush()
     encoded = read_response(stream, b"JOURNAL ", timeout, recovering=True)
-    if len(encoded) not in (192, 288) or not re.fullmatch(rb"[0-9A-Fa-f]+", encoded):
+    if len(encoded) not in (192, 288, 352) or not re.fullmatch(rb"[0-9A-Fa-f]+", encoded):
         raise TransferError("Device returned malformed journal hex")
     result = bytes.fromhex(encoded.decode("ascii"))
     validate_journal(result)

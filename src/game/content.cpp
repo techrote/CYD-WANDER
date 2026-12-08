@@ -149,6 +149,63 @@ constexpr RegionDef kRegions[kRegionCount] = {
       {"The Last Alignment", "The wheel offers HOME, STARS, HORIZON. Choose the destination shared by both bearings. Your earlier ending remains complete; this is a new, freely chosen page.", q8(76), 0}
     }, q8(65), q8(2), q8(94)
   }
+  ,{
+    "Broken Meridian", "The paths between the lines", "hidden", 0, 4,
+    0x4d455249u, rgb(223, 195, 139),
+    "A service map lies beneath the old chart. At each fork, follow the marks in the ground. Restore the junction receiver to find the workers' unrecorded ways.",
+    "The Open Junction",
+    "The receiver answers along two service roads. Water and signal kept these paths alive together. Follow either first; the other will wait.",
+    "The Surveyor's Lunch",
+    "A dented tin holds a stone shaped like a pear. Beside it: back after the crossing is safe. The grand map forgot the hand that drew its smallest lines.",
+    {
+      {"The Fallen Scale", "Three grooves continue beyond a fallen measuring stone. The broad groove follows the work road; the thin line returns to camp. Look where they meet.", q8(36), 0},
+      {"The Service Ledger", "No kingdoms are marked here: only water, shelter and the way home after work. The pencilled detour saved a long climb. Maps can remember kindness.", q8(56), 0},
+      {"Junction Receiver", "The line from the first fork reaches this receiver. Connect the outward road to the answering mark; the return line leads only to the camp.", q8(78), 0}
+    }, q8(66), 0, q8(94)
+  },
+  {
+    "Copperglass Delta", "A road beneath the water", "hidden", 1, 2,
+    0x44454c54u, rgb(130, 220, 206),
+    "Water crosses the old work road. Read the basin and overflow, then change its route. A solid causeway waits below; the long bank path is always safe.",
+    "The Dry Crossing",
+    "Water rests in its holding basin. The causeway emerges, shortening a walk once made every evening. Its keeper's last repair belongs to the road again.",
+    "A Small Ferry Bell",
+    "The bell was rung for one passenger as carefully as for twenty. Its worn handle still carries a thumbprint. Somebody always waited on the far bank.",
+    {
+      {"Head Sluice", "The gate's grooves show three destinations: the road, the basin, the outfall. A road can be crossed only when its water has somewhere safe to go.", q8(36), 0},
+      {"Overflow Gauge", "A line cut into the basin wall marks its spare capacity. Follow the channel to see whether water is held or still crossing the work road.", q8(56), 0},
+      {"Crossing Lever", "This lever latches a safe route after the road has drained. It cannot close on a traveller. The embankment remains an alternative in every setting.", q8(78), 0}
+    }, q8(66), 0, q8(94)
+  },
+  {
+    "Ashen Signal Works", "An answer passed by hand", "hidden", 2, 1,
+    0x4153484eu, rgb(235, 169, 115),
+    "The work yards are quiet, but the relay lines remain. Walk the upper and lower routes, watch each connection, and carry the signal through the works.",
+    "The Answering Line",
+    "A steady signal passes from one keeper's station to the next. It carries no command, only a promise: the road is open, and somebody knows you are coming.",
+    "A Relief Shift Token",
+    "Two names share one brass token. Its edge is polished where it passed from hand to hand. A place to rest began with someone willing to take a turn.",
+    {
+      {"Yard Relay", "The low station sees the central relay across the yard. A return notch points back to camp; a broken groove ends against the old furnace wall.", q8(36), 0},
+      {"Exit Relay", "From this shelf, the exit marker stands beyond the last roofless shed. The outgoing groove is doubled; the single groove folds the signal back.", q8(56), 0},
+      {"Return Board", "Two small windows show the path of the signal. A bright first window means the lower link works. Both must answer before the far road can be trusted.", q8(78), 0}
+    }, q8(66), 0, q8(94)
+  },
+  {
+    "The Last Crossing", "A map with room for everyone", "hidden", 3, 3,
+    0x43524f53u, rgb(211, 207, 241),
+    "Water and signal have answered. The final road crosses a quiet high basin. Connect their assurances at the wayhouse, then walk the route they kept safe.",
+    "The Common Road",
+    "The way opens. Beyond it, the old lights and the service paths belong to one landscape. The map is finished only enough for the next traveller to begin.",
+    "An Unclaimed Key",
+    "The wayhouse keeper removed the lock, then left its key in the window. On the tag: if the road brings you here, you are already welcome.",
+    {
+      {"Freight Register", "The ledger lists flour, lamp glass, letters, seedlings. These hidden roads carried the ordinary things that made the great lantern routes possible.", q8(36), 0},
+      {"The Wayhouse Dial", "The crossing asks two questions: is the road safe, and can someone answer from its far end? Water and signal give different halves of one reply.", q8(56), 0},
+      {"Crossing Assembly", "Set the assurances together. No new lantern is needed here. Walk across when the marks agree; the path itself is the gift that will remain.", q8(78), 0}
+    }, q8(66), 0, q8(94)
+  }
+
 
 };
 
@@ -176,8 +233,8 @@ constexpr bool validContent() {
         !boundedText(region.beaconText, 180) || !boundedText(region.relicName, 24) ||
         !boundedText(region.relicText, 180) || !region.seed || !region.accent ||
         region.palette > 7 ||
-        region.preset != (r < kOriginalRegionCount ? r % 3 : r - kOriginalRegionCount) ||
-        !sameText(region.sceneId, r < 3 ? "renaissance" : r < 6 ? "expedition" : "continuation") ||
+        region.preset != (r < kOriginalRegionCount ? r % 3 : r < 10 ? r - kOriginalRegionCount : r - 10) ||
+        !sameText(region.sceneId, r < 3 ? "renaissance" : r < 6 ? "expedition" : r < 10 ? "continuation" : "hidden") ||
         !withinRoute(region.relicXQ8, region.relicLaneQ8) ||
         !withinRoute(region.beaconXQ8, 0)) return false;
     int previous = kCampQ8;

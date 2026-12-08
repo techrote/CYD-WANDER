@@ -2,6 +2,8 @@
 // See docs/PROVENANCE.md for owner-directed source lineage and modifications.
 #include "wander/world.h"
 #include "wander/campaign.h"
+#include "hidden_landscapes.h"
+#include "wander/hidden.h"
 #include "visions/population/common.h"
 #include <array>
 #include "visions/population/voxel_projection.h"
@@ -98,6 +100,8 @@ int materialBase(unsigned material) {
     case BuildingLit: return 110;
     case Avenue: return 61;
     case Spire: return 168;
+    case 13: return 194; // Hidden Ways paired route marks.
+    case 14: return 132; // Hidden Ways closed solid gate.
     default: return 0;
   }
 }
@@ -113,9 +117,12 @@ class Worlds final : public Scene {
   uint8_t max_height_ = 0;
   const unsigned family_;
   int travel_yaw_=0, travel_lane_=0;
+  uint8_t route_edge_=0;
   uint8_t game_surveys_=255;
   bool game_beacon_=false, game_relic_=false, game_calm_=false;
   uint8_t restoration_kind_=0, restoration_state_=0;
+  uint16_t hidden_open_edges_=0, hidden_found_mask_=0;
+  uint8_t hidden_visual_state_=255;
 #if !defined(ARDUINO)
   const bool grouped_columns_;
 #endif
@@ -123,6 +130,7 @@ class Worlds final : public Scene {
 
   // Four authored trail curves; the original six retain their exact donor path.
   int routeCenterCell(unsigned x) const {
+    if (preset_ >= 13) return 64;
     if (preset_ < 9) return riftCenterCell(route_phase_, x);
     static constexpr int8_t offsets[4][9] = {
       {0,0,-3,-5,1,5,2,0,0}, {0,0,3,3,-3,-3,1,0,0},
@@ -277,6 +285,7 @@ class Worlds final : public Scene {
   // terrain, not canyon walls. Terrain and eye datum close at the map seam.
   int expeditionFloorCell(unsigned x) const {
     x &= 127u;
+    if (preset_ >= 13) return wander::hidden_landscape::floor(preset_-3,x);
     if (preset_ == 4 || preset_ == 6)
       return x <= 96 ? 78 - int(x * 44u / 96u) : 34 + int((x - 96u) * 44u / 32u);
     if (preset_ == 9) return 34 + int(std::min(x,128u-x))/4;
@@ -291,7 +300,7 @@ class Worlds final : public Scene {
     const unsigned f = x & 255u;
     const int floor = (expeditionFloorCell(x >> 8) * int(256u - f) +
                        expeditionFloorCell((x >> 8) + 1u) * int(f)) / 256;
-    const int margin = preset_ >= 9 ? (preset_ == 10 ? 26 : 34) :
+    const int margin = preset_ >= 13 ? 30 : preset_ >= 9 ? (preset_ == 10 ? 26 : 34) :
                        preset_ == 8 ? 48 : preset_ == 5 ? 34 :
                        preset_ == 7 ? 32 : preset_ == 3 ? 26 : 18;
     return floor + margin + int(unit(altitude) * 24.0f + 0.5f);
@@ -930,7 +939,41 @@ class Worlds final : public Scene {
     max_height_=*std::max_element(height_,height_+16384);
     project(0.5f);
   }
+  void gameHiddenStart(int x,unsigned edge,int lateral) {
+    const unsigned region=preset_-3;
+    route_edge_=uint8_t(edge);travel_lane_=lateral;travel_yaw_=0;
+    const auto point=wander::routeSample(region,edge,x,lateral);
+    camera_x_=point.xQ8;camera_y_=point.yQ8;angle_=point.heading;
+    camera_eye_=expeditionEye(camera_x_,0.5f);
+    project(0.5f);
+  }
+  wander::RoutePosition gameRoutePosition() const {
+    return {int16_t(camera_x_),int16_t(travel_lane_),route_edge_};
+  }
+  bool gameHiddenTick(int steer,int direction,unsigned speed,unsigned sensitivity) {
+    const unsigned region=preset_-3;
+    sensitivity=std::clamp(sensitivity,1u,5u);
+    const int turn=48+int(sensitivity)*24;
+    if(steer)travel_yaw_=std::clamp(travel_yaw_+std::clamp(steer,-1,1)*turn,-4800,4800);
+    else travel_yaw_+=std::clamp(-travel_yaw_,-110,110);
+    const int stride=speed==0?10:speed==2?23:16;
+    const int delta=std::clamp(direction,-1,1)*stride;
+    auto position=gameRoutePosition();
+    position.lateralQ8=int16_t(std::clamp(int(position.lateralQ8)+delta*sine(uint32_t(travel_yaw_))/32768,
+      -wander::kRouteLateralLimitQ8,wander::kRouteLateralLimitQ8));
+    const auto step=wander::stepRoute(region,position,delta,steer,hidden_open_edges_);
+    const auto point=wander::routeSample(region,step.position.edge,step.position.xQ8,step.position.lateralQ8);
+    const int eye=std::clamp(expeditionEye(point.xQ8,0.5f),camera_eye_-2,camera_eye_+2);
+    bool blocked=step.blocked;
+    if(!blocksCamera(point.xQ8,point.yQ8,eye)) {
+      camera_x_=point.xQ8;camera_y_=point.yQ8;camera_eye_=eye;
+      travel_lane_=step.position.lateralQ8;route_edge_=step.position.edge;
+    } else blocked=direction!=0;
+    turnToward(uint32_t(point.heading)+uint32_t(travel_yaw_));
+    ++frame_;return blocked;
+  }
   bool gameTick(int steer,int direction,unsigned speed,unsigned sensitivity) {
+    if(preset_>=13)return gameHiddenTick(steer,direction,speed,sensitivity);
     sensitivity=std::clamp(sensitivity,1u,5u);
     const int turn=48+int(sensitivity)*24;
     if(steer)travel_yaw_=std::clamp(travel_yaw_+std::clamp(steer,-1,1)*turn,-6400,6400);
@@ -962,10 +1005,10 @@ class Worlds final : public Scene {
     frame_=saved;
   }
   wander::WorldPose gamePose() const {
-    return {camera_x_,travel_lane_,camera_eye_,uint16_t(angle_)};
+    return {camera_x_,preset_>=13?camera_y_-64*256:travel_lane_,camera_eye_,uint16_t(angle_)};
   }
   wander::ProjectedPoint gamePoint(int x,int lane,int elevation) const {
-    const int y=routeCenterQ8(x)+lane;
+    const int y=(preset_>=13?64*256:routeCenterQ8(x))+lane;
     const int dx=x-camera_x_,dy=y-camera_y_;
     const int co=sine(angle_+16384u),si=sine(angle_);
     const int forward=int((int64_t(dx)*co+int64_t(dy)*si)/32768);
@@ -989,6 +1032,7 @@ class Worlds final : public Scene {
   }
   void gameProgress(uint8_t surveys,bool beacon,bool relic) {
     if(surveys==game_surveys_&&beacon==game_beacon_&&relic==game_relic_)return;
+    if(preset_>=13) {game_surveys_=surveys;game_beacon_=beacon;game_relic_=relic;return;}
     if(preset_>=9) {
       game_surveys_=surveys;game_beacon_=beacon;game_relic_=relic;
       continuationProgress();return;
@@ -1010,12 +1054,21 @@ class Worlds final : public Scene {
     game_surveys_=surveys;game_beacon_=beacon;game_relic_=relic;
   }
   void gameRestoration(uint8_t kind,uint8_t state) {
-    if(preset_<9||kind!=preset_-8)return;
+    if(preset_<9||preset_>=13||kind!=preset_-8)return;
     if((kind==1||kind==4)&&state>1)return;
     if(kind==3&&state>3)return;
     if(kind==2&&((state&0xf0u)||(state&3u)>2||((state>>2)&3u)>2))return;
     if(restoration_kind_==kind&&restoration_state_==state)return;
     restoration_kind_=kind;restoration_state_=state;continuationProgress();
+  }
+  void gameHiddenState(uint16_t openEdges,uint8_t visualState,uint16_t foundMask) {
+    if(preset_<13)return;
+    const unsigned region=preset_-3;
+    openEdges &= wander::allRouteEdges(region);
+    if(hidden_open_edges_==openEdges&&hidden_visual_state_==visualState&&hidden_found_mask_==foundMask)return;
+    hidden_open_edges_=openEdges;hidden_visual_state_=visualState;hidden_found_mask_=foundMask;
+    wander::hidden_landscape::update(region,height_,material_,openEdges,visualState,foundMask);
+    max_height_=*std::max_element(height_,height_+16384);
   }
   const SceneInfo& info() const override {
     return kInfo[family_ == 1 ? RenaissanceIndex : family_ == 2 ? ExpeditionIndex : WorldsIndex];
@@ -1027,11 +1080,19 @@ class Worlds final : public Scene {
     material_ = arena.array<uint8_t>(8192);
     image_ = arena.array<uint8_t>(kWidth * kHeight);
     if (!height_ || !material_ || !image_) return false;
-    preset_ = family_ == 3 ? 9u + std::min(preset,3u) : preset % 3 + family_ * 3; angle_ = 0; frame_ = 0; horizon_override_ = -1;
+    preset_ = family_ == 4 ? 13u + std::min(preset,3u) : family_ == 3 ? 9u + std::min(preset,3u) : preset % 3 + family_ * 3; angle_ = 0; frame_ = 0; horizon_override_ = -1;
     if (preset_ >= 3) {
       route_phase_ = seed ? seed : info().default_seed;
       horizon_base_ = preset_ == 4 || preset_ == 6 ? 67 : preset_ == 7 ? 83 : 105;
-      if(preset_>=9) {
+      if(preset_>=13) {
+        constexpr int horizons[4]={85,83,84,84};
+        horizon_base_=horizons[preset_-13];
+        wander::hidden_landscape::build(preset_-3,route_phase_,height_,material_);
+        const auto* graph=wander::routeGraph(preset_-3);
+        uint16_t open=0;for(unsigned e=0;e<graph->edgeCount;++e)
+          if(graph->edges[e].gate==wander::RouteGate::Open)open|=uint16_t(1u<<e);
+        gameHiddenState(open,0,0);
+      } else if(preset_>=9) {
         constexpr int horizons[4]={96,82,84,92};
         horizon_base_=horizons[preset_-9];buildContinuation(route_phase_);
       } else buildRenaissance(route_phase_);
@@ -1133,6 +1194,13 @@ class Worlds final : public Scene {
   }
 
   void renderSpan(int x, int y, int count, uint16_t* dst, const RenderContext& r) const override {
+    if(preset_>=13){
+      for(int i=0;i<count;++i) {
+        const unsigned ground=image_[y*kWidth+x+i];
+        dst[i]=ground?r.palette[ground]:wander::hidden_landscape::sky(preset_-3,x+i,y,horizon_base_,uint16_t(angle_));
+      }
+      return;
+    }
     if(preset_>=9){renderContinuationSpan(x,y,count,dst,r);return;}
     const uint32_t visualFrame=game_calm_?0:frame_;
     const int sun_x = preset_ == 2 ? 73 + sine(angle_ / 3u) / 2200 : 225 + sine(angle_ / 2u) / 1650;
@@ -1192,6 +1260,10 @@ class Worlds final : public Scene {
     h = hashWord(h, uint32_t(camera_y_));
     if (preset_ == 0 || preset_ >= 3) h = hashWord(h, uint32_t(camera_eye_));
     h = hashWord(h, uint32_t(horizon_override_));
+    if(preset_>=13) {
+      h=hashWord(h,route_edge_);h=hashWord(h,uint32_t(travel_lane_));h=hashWord(h,uint32_t(travel_yaw_));
+      h=hashWord(h,hidden_open_edges_);h=hashWord(h,hidden_visual_state_);h=hashWord(h,hidden_found_mask_);
+    }
     return hashWord(h, frame_);
   }
 };
@@ -1242,15 +1314,22 @@ void continuationPalette(unsigned region,visions::Palette& palette) {
 
 }
 World::~World(){ delete scene_; }
-bool World::enter(unsigned region,uint32_t seed,int xQ8,int laneQ8) {
+bool World::enter(unsigned region,uint32_t seed,int xQ8,int laneQ8,const Progress* progress) {
   if(region>=kRegionCount)return false;
-  auto* next=new(std::nothrow) visions::population::Worlds(region<3?1:region<6?2:3);
+  auto* next=new(std::nothrow) visions::population::Worlds(region<3?1:region<6?2:region<10?3:4);
   if(!next)return false;
   visions::Arena arena(arena_,sizeof(arena_));
-  if(!next->init(arena,seed,region<6?region%3:region-6)){delete next;return false;}
-  next->gameStart(xQ8,laneQ8);delete scene_;scene_=next;region_=region;arenaUsed_=arena.used();blocked_=false;
+  if(!next->init(arena,seed,region<6?region%3:region<10?region-6:region-10)){delete next;return false;}
+  if(isHiddenRegion(region)) {
+    Progress initial;initial.region=uint8_t(region);
+    const auto& state=progress?*progress:initial;
+    next->gameHiddenState(wander::hiddenOpenEdges(state,region),hiddenVisualState(state,region),state.hiddenFound[region-10]);
+    next->gameHiddenStart(xQ8,state.routeEdge,state.routeLateralQ8);
+  } else next->gameStart(xQ8,laneQ8);
+  delete scene_;scene_=next;region_=region;arenaUsed_=arena.used();blocked_=false;
   if(region<6)visions::population::makePalette(kRegions[region].palette,palette_);
-  else continuationPalette(region,palette_);
+  else if(region<10)continuationPalette(region,palette_);
+  else hidden_landscape::palette(region,palette_);
   return true;
 }
 void World::tick(int steer,int direction,unsigned speed,unsigned sensitivity) {
@@ -1266,7 +1345,9 @@ void World::renderSpan(int x,int y,int count,uint16_t* pixels) const {
 }
 WorldPose World::pose() const { return scene_?native(scene_)->gamePose():WorldPose{}; }
 ProjectedPoint World::projectPoint(int x,int lane,int elevation) const {
-  if(x<kRouteStartQ8||x>kRouteEndQ8||lane<-kMaxLaneQ8||lane>kMaxLaneQ8||elevation<0||elevation>200)return {};
+  if(elevation<0||elevation>200)return {};
+  if(isHiddenRegion(region_)) {if(x<16*256||x>112*256||lane<-48*256||lane>48*256)return {};}
+  else if(x<kRouteStartQ8||x>kRouteEndQ8||lane<-kMaxLaneQ8||lane>kMaxLaneQ8)return {};
   return scene_?native(scene_)->gamePoint(x,lane,elevation):ProjectedPoint{};
 }
 void World::setProgress(uint8_t surveys,bool beacon,bool relic) {
@@ -1275,6 +1356,10 @@ void World::setProgress(uint8_t surveys,bool beacon,bool relic) {
 void World::setRestoration(uint8_t kind,uint8_t state) {
   if(scene_)native(scene_)->gameRestoration(kind,state);
 }
+void World::setHiddenProgress(uint16_t openEdges,uint8_t visualState,uint16_t foundMask) {
+  if(scene_&&isHiddenRegion(region_))native(scene_)->gameHiddenState(openEdges,visualState,foundMask);
+}
+RoutePosition World::routePosition() const {return scene_&&isHiddenRegion(region_)?native(scene_)->gameRoutePosition():RoutePosition{};}
 size_t World::sceneObjectBytes() {return sizeof(visions::population::Worlds);}
 #if !defined(ARDUINO)
 bool World::terrainCell(unsigned x,unsigned y,uint8_t& height,uint8_t& material) const {

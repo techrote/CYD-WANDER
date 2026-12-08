@@ -1,0 +1,21 @@
+kind	id	x_q8	y_q8	name	detail
+node	0	6144	16384	Delta Camp	
+node	1	9216	16384	Headwater Fork	
+node	2	14848	13312	Upper Embankment	
+node	3	14848	19968	Basin Walk	
+node	4	20480	16384	Winch Join	
+node	5	26624	16384	Dry Crossing	
+node	6	18944	9216	Keeper's Shelf	
+edge	0			Sluice approach	0 -> 1; gate=0
+edge	1			High embankment	1 -> 2; gate=0
+edge	2			Basin inspection	1 -> 3; gate=0
+edge	3			Dry service rim	2 -> 4; gate=0
+edge	4			Overflow return	3 -> 4; gate=0
+edge	5			Winch approach	4 -> 5; gate=0
+edge	6			Keeper's shelf	2 -> 6; gate=0
+edge	7			Drained causeway	1 -> 4; gate=2
+site	0	7680	16384	Head Sluice	edge=0; optional=0; CHANNEL leads away from the work road. BASIN holds the flood above it; RELEASE spills over it. Watch the blue channel.
+site	1	16384	19475	Overflow Gauge	edge=4; optional=0; The twin bank marks show the safe water line. When the channel carries the flow away, the old road dries. The long embankment remains open.
+site	2	23040	16384	Crossing Winch	edge=5; optional=0; CHECK the road, then LATCH its safe route. CHANNEL drains the causeway. The longer bank path stays open in every setting.
+site	3	16896	11008	The Waiting Shelter	edge=6; optional=1; The ferry shelter has seats facing both banks. In its wall, two sets of initials share a rain mark. Nobody was asked to wait out a storm alone.
+site	4	18688	9248	A Small Ferry Bell	edge=6; optional=1; The bell was rung for one passenger as carefully as for twenty. Its worn handle still carries a thumbprint. Someone always waited on the far bank.

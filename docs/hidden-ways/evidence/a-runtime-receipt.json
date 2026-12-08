@@ -1,0 +1,309 @@
+{
+  "schema": 1,
+  "kind": "specialist-a-cumulative-native-qualification",
+  "source_commit": "d52e9ef1428bc7f2776b2d6b3b34ba58d42803ae",
+  "source_tree": "3a2626782703774a80803a61b38ddf924d0b3fc6",
+  "compiler": "c++ (Debian 14.2.0-19) 14.2.0",
+  "inputs": {
+    "include/visions/build.h": "b0f6156271988ce8e7cfd9a38225f7aa9b91757de5fd47496e6a95c0038a1ae7",
+    "include/visions/compute.h": "a485ffc5ae6f03558c7a9adefa435094925e86705638c63399cde1ee77e0b711",
+    "include/visions/display/byte_order.h": "816afb81d34c721f9d725d2865821c62b27a3aadae211396cba588d36b4ef9f5",
+    "include/visions/display/esp32.h": "4ac622680245b1f012222f17f9250300c3ac5daa503339c11def814fbb86a458",
+    "include/visions/display/pipeline.h": "b32f31f4ae0960bd40486dd010b039de82737afab52616d49175e808bcea6f27",
+    "include/visions/population/common.h": "0ee8be2fc9472116f3a1095bb3ee0bbcfc61951539a55dc19f9d6f066b6616f5",
+    "include/visions/population/voxel_projection.h": "5c9023592152bda3fcfaf3c27aee73da6e649552ba13b4034d8ee1af3b0ecc3d",
+    "include/visions/population/voxel_route_audit.h": "00f65733b0662c32485918a63103239e8bb7cbd24f6094d404cd005a461992e9",
+    "include/visions/scene.h": "3089f9b47f442132580e6fc3dbc5cbe6bb7a4169c964a957236c09b4df0bf099",
+    "include/wander/campaign.h": "1515c7cc89e58c9aafdda70fe067212051fda1ca8084482672d3ebd1c6d8b433",
+    "include/wander/game.h": "5ef747904c78988b977a2eb1fdf29606b043b41f20734192c86fab0dd13ac99e",
+    "include/wander/hidden.h": "79f6b165a6d18d264bf369a32d16d261471d9a5add8ea99c86a827b5e681977e",
+    "include/wander/journal_transfer.h": "b3cf25df0af546cae94e6a7881e583ad6114496927c3aaab5babe348b997f626",
+    "include/wander/routes.h": "5b2e8a7b21d62942f2e9de11c684c471e7482d1d0337d1f94877cd531bcf0024",
+    "include/wander/storage.h": "e8b80350ef1403809b6b4503ea59a661d4859c72279e16175c12871f8bb23f75",
+    "include/wander/ui.h": "1171599618c1a0920f89e07c6f96d765dfbaea2d71e288eeaecff659a9a9ded7",
+    "include/wander/world.h": "8361b5d1e6e2a1962c1fb8bd6cbb2dbfadff421e6d5fcd7064311886a4edf9eb",
+    "src/display/byte_order.cpp": "bdd712c5c579dbccbec42b26b6bfcd8d7a85684ff60baf2c53ca2d0b20d8e5a9",
+    "src/display/esp32.cpp": "63173641973b67091ffb2d7e8e751dccd0eeb13d5729b5fa4c61195a8ff33888",
+    "src/display/pipeline.cpp": "50ea9bba70a4653b2b54ff2aa7553b878a1a5364decc6f3a898f338e6a6a99bb",
+    "src/game/campaign.cpp": "078bc991644de943b5c5e7d250cfeb41fdb0b4b3441085f9d117b384f093aa1d",
+    "src/game/content.cpp": "bd23bfde5c85e13c9d430a0590e3ea76c0853272803f0d32c0f961afc0abf533",
+    "src/game/game.cpp": "80cd44fc121c35e4a2573ca855588901a6d9050b5d0121cfa634f64560a0ff6b",
+    "src/game/hidden.cpp": "e1b386bb7950da2d6a85e0bc79dd4bd729923b2b0a5596a5ac1c1b09b210cf60",
+    "src/game/hidden_content.cpp": "4ddcd80a64c8505bf88910a04cd9409b27d87d26c7d18121cfa0619e3f3a5844",
+    "src/game/journal_transfer.cpp": "29f7f8ee7cd06908fafcd53d5fc5fa659c9e8a7f3d02d260d1bade4fa84c5db8",
+    "src/game/routes.cpp": "105d1b358859cc7d240cb9cf08bfdd01961c2cefe9dae484a5065b3a7c2b109d",
+    "src/game/save_codec.cpp": "84fefc3dd71923b9bead3aa9cd96b9b22012ef3acb53398e7e2a2e6cce90971a",
+    "src/game/storage.cpp": "443ca0f28ca2637acadcb77eda04bdc51a58acce3b0b1a2114f0ec16e7994683",
+    "src/platform/esp32/board.h": "2772695117e2b181f422688a04cee97e454a49cb22a7426d9df03ecd28bce070",
+    "src/platform/esp32/main.cpp": "a5a9b3e11ed21c9bc9a110070c82e384ff52d1f4d7f3f93ef4507880d6d81b9c",
+    "src/platform/web/bridge.cpp": "b9c15c44278edb8831014bec2bc74ae65c602b980bc78192c8a268b4da7c5ad2",
+    "src/render/hidden_landscapes.h": "ab6bae1970ec458201941ba029c6dbcfc2093b2bcb031216f1d66d51055e63c8",
+    "src/render/palette.cpp": "2e4c811610d8a64e41c92925d5136ce0e2ddf2ecfac8c403bf568ddb432db33e",
+    "src/render/sine.cpp": "829ade9849c7b5165c9ab5b1f96ff212ae75f068caf84ba21da09e9853caeb10",
+    "src/render/world.cpp": "c9b52dc6275825c30c6592fefa9d00d99a923b67d2fbbb54d216ca5a2a541f29",
+    "src/ui/ui.cpp": "66c59c0add0d9c3d81e54acf14234b1d99fc2283bc10b64911b9106e0e6dfe6e",
+    "tests/campaign_test.cpp": "942fadeff3d451ebc2dce056506d09cac1bc801fc7946bbf4f4a42f4c0b3cf24",
+    "tests/continuation_test.cpp": "aeecbad62e95a4324295e4d9b3e484eb78cd2aba94964d536ab23a4f3dfbfd2a",
+    "tests/fixtures/far/capture_driver.py": "a1d4395419cb9300bcc263f0eddd370169e153ce33072b578e7962fdfba74c6d",
+    "tests/fixtures/far/far-beginning-v2.wander.hex": "63c748b4a6283cf4d5c3b1243016d29237de8009a437b3a3c39795773572b47a",
+    "tests/fixtures/far/far-complete-v2.wander.hex": "650b4abe7ef2cf80be211399f36d4fe0cfcfbcd818cc1e04a43ece4c0ad3ac65",
+    "tests/fixtures/far/foundry-incorrect-full-open-v2.wander.hex": "3666ff90741fc719450be0b353b143c017f408a55c93a3697820b9128fb48c61",
+    "tests/fixtures/far/garden-prefix-one-v2.wander.hex": "ca8efcdf509fe5395c37cc66dbf379f71dc904db744ebbbe00bfd10c7855bc26",
+    "tests/fixtures/far/manifest.json": "bf1cf60cd7459beeebc069b9910d9064653fea13d073a5ab4ca0a7389b4c3e53",
+    "tests/fixtures/far/ordinary-input-witness.json": "4d5c2abefcf4f652a8ce8da22c7a6c55e34fef8bee3ebd69e810c3dfc054498e",
+    "tests/fixtures/far/original-complete-v2.wander.hex": "a1c937b886afaabd2cd2ddc47e65dc7ca7c59a413c44d8e2f4273dc112839e2d",
+    "tests/fixtures/legacy/completed-postgame.payload.hex": "5ec6ccf4431b1926ebcf6787daa9214bd82e2841c485726276dd891f6d71bee1",
+    "tests/fixtures/legacy/completed-postgame.wander.hex": "3713384fead86e11c91299a831875e06802469f9105d9b96a5b3971ee25e9bdb",
+    "tests/fixtures/legacy/manifest.json": "f835ad51be7b1ade5903f2862694cbbe2ae2dae377a5629d25e62a7ba64117f9",
+    "tests/fixtures/legacy/new-journey.payload.hex": "371dcdadb983cdfa2cfca42dcef330517160d50f4ff3da00ae3c531cd8d956ea",
+    "tests/fixtures/legacy/new-journey.wander.hex": "06c380d3ba3fe7eb6d696ecab42943d88dcc94a303e26b259fd6f829b445ec8e",
+    "tests/fixtures/legacy/partial-side-lane.payload.hex": "d70f3f776fe556ffbd419b55a277d5e20010d6d8c3fd476704d61f279b57575c",
+    "tests/fixtures/legacy/partial-side-lane.wander.hex": "99b5a635c7b1e4c8d81ca3eca00cabf546ce8c4c434f2e21501b7ff67d62ad3a",
+    "tests/fixtures/legacy/required-only.payload.hex": "9294144b49f56ffeb8440cb934e3219a73d4a0c4d2218db2fc62949d4a6e6582",
+    "tests/fixtures/legacy/required-only.wander.hex": "4c2b566b2bce81251c67d1840df50624e7c387e1abf6ebc5c111a98a4203c601",
+    "tests/game_test.cpp": "0336e4193416efdc5c1f260c73359cb292c1cf7db32d799315bc4efc65a3efe3",
+    "tests/hidden_game_test.cpp": "c59c7f3599d3ea415fd74be1c167275dbed3fbbecf9befcc8f32545654ee0b2f",
+    "tests/hidden_state_test.cpp": "363940c0fafa63e0de485283c90590405c43cd1496c1886281f53230ab305b6c",
+    "tests/hidden_world_test.cpp": "c62556f1e4850c3e9cafe0c047a0058da0bf184e076384eed59705b6d849ef64",
+    "tests/hotpath_test.cpp": "1dd458567bba36bdf40ba4796ae2a51b48d45bb14fa7756dbd69166ce97ca767",
+    "tests/journal_transfer_cli_test.py": "5c856e6abb897144722d8ca63ba3b55eb757fc1a3857ce9b1fccab65094fa88f",
+    "tests/journal_transfer_test.cpp": "9524aa0545eb0fb91612a9abbe237c203adb0784d322967729886536701cf1a6",
+    "tests/migration_test.cpp": "526ed6533ff8ae9c92b1a3cacad464795a414993feb4b56cb06e0b395ba380d1",
+    "tests/narrative_test.cpp": "72811f3b454e1fa4cd0ad97d3b9c47210b84f69f0b755bf834f99eefc3ef351c",
+    "tests/preview.cpp": "0e0afd1b1ccefe177cf00cd46a3a0b3eb8089e95dd8c759a5bc2567dbda5426d",
+    "tests/profile_runtime.cpp": "d230a0fbaa5c2602b59b47be889adc2b2d5e2f238141da1e4d0b08a56a564668",
+    "tests/restoration_state_test.cpp": "6f67a4b562d2125fe7968c3b832c83e74828849ac932aeb33b4001d018183cc3",
+    "tests/routes_test.cpp": "6df0453e11afb8f2108c3152bef2a8779e102a1c0943f3215492b47d4a650bc6",
+    "tests/serial_dispatch_test.py": "fb9f303989bb8c8d50bdd602ff1ca2b68c787041d330af9337476a8f52495a34",
+    "tests/stability_test.cpp": "f265554b54b86c2813460b48e77cec26756d0e5e0fa505b1f8799df3117b7127",
+    "tests/storage_mixed_test.cpp": "68a79ee4166ce37e46804ddd624f848e4a9c0e4c4064ed64002024bd2140eeae",
+    "tests/storage_test.cpp": "b66169db0b5fd4d299e6c8693596466da71f76fad9bdb487de28bb496c6fd7f7",
+    "tests/ui_tests.cpp": "0016aae7aa12765c7eb5743c8ad6255d916d8f45edf384eaa3e3e80f5b3c458b",
+    "tests/v3_storage_test.cpp": "0301be3d08621f703feb21ff69f9de8eab0af23c8d125dee84f531184e1193cd",
+    "tests/world_test.cpp": "3f08b747dd58b935ff3c2086ced298c598e501cef29f8e79b02b6018a02886cd",
+    "tools/browser_campaign.py": "a41504eeb57162c5b519f1d7d8afb8404b52f73dc7772ccce93884684f0a29d2",
+    "tools/build.py": "eb879de7639436756409f03a495a048b43c724fc0f358ddf691aeda67d8e39e2",
+    "tools/build_identity.py": "531edf3af782a2afb0e96ff9b643da6e70ad3eca655239d3f3562bf69d55ab6d",
+    "tools/capture_hidden_game.py": "2f1b15256b7c035900c57a877cbb33ac56f66c3fce4a9c4a2925116ade29e96b",
+    "tools/firmware_resources.py": "49812579158aa7e97e27a0e7079f7a3faad4cef0d939573142b4ea689a816a43",
+    "tools/gallery.py": "efce97bcc8b58b93c4a7de0df81b0da0af586659431617ef9bcc33a2d3185aec",
+    "tools/inspect_archive.py": "5067bad524bf36ffd929c2abff6a43904f389f69d2d1d030e757f31f736a2003",
+    "tools/package_browser.py": "ddc2558b3683bf03d0cd76497befd51259213d7a8992703f8c53cdb5a385a35a",
+    "tools/package_firmware.py": "430b9e8b681e6e01a7ad815c7bf3409b1fd8d8110f5c88ddfb439a6512602379",
+    "tools/package_verify.py": "40e725bb0420a18c88a48191d35ff446404d394ab78930ecf0c9ef41d643371e",
+    "tools/pio_receipt.py": "6d3b799018d077a4891c639a26ed4016736be9de70bbad2de5c6fbab5218f765",
+    "tools/preview_worlds.py": "0d9d566d2420798e75de85cea253cc03e7dbf54fc37cde4b3e12ba0e708f5476",
+    "tools/profile_runtime.py": "9990bee8e380fcf086035df4c69a13646317e07d8317f355a8d966c393e5c0dc",
+    "tools/test_browser.py": "630bee2f2874b39ad7d49d1c7a66c2cfdd7e03970861584d7c2badaa1274d966",
+    "tools/test_build_identity.py": "0b7364fc4448105bec91dc096e8537609d9983df8788badb65b2fbf847479160",
+    "tools/test_package_source.py": "4e327e81d254fa3520e7acc344b5269908434ca456bd9264534711bdfb2a9069",
+    "tools/test_packaging.py": "ef8698e5d9063fda0c0000504c7d4db4c886997c427180bd37538f802e7fcef9",
+    "tools/transfer_journal.py": "d3a9452ffed8d6bc5f92184a900cf2332cec4dc4a6fa70da96e9b9c5254eb5c4",
+    "tools/verify_far_compatibility.py": "4bda5aea6815f600a23064c5ac5997a45b6750bed1caab033d23ea7a219131d0",
+    "tools/verify_legacy_compatibility.py": "7592587ee0ebc40c619e8ebd399cb63c4d4ef3db27b1c404729d1d045bc9c57a",
+    "tools/verify_package_source.py": "c01963735493af3ba572e14bf6e61f50627858525f4b93f1015e6364b2f69535",
+    "tools/world_preview.cpp": "309ab2a07b86aa70ce308667ecfb8883ef0b12560eeeb90473e84bfebbd3c487"
+  },
+  "input_fingerprint": "81cad72a49e857527c68aa85f4ab25c943871996e58e3f4fe41c52b8b2c54ed8",
+  "logs": {
+    "a-final-host.log": {
+      "command": "python tools/build.py host",
+      "exit_code": 0,
+      "source_commit": "d52e9ef1428bc7f2776b2d6b3b34ba58d42803ae",
+      "result": "18 native test executables and 24 preview frames passed",
+      "bytes": 45642,
+      "sha256": "b1623789d0c52f7f9007077ec5f2e5244572957d9515ee70bd18091f5ae330f1"
+    },
+    "a-final-asan-ubsan-no-lsan.log": {
+      "command": "ASAN_OPTIONS=detect_leaks=0 python tools/build.py host --sanitize",
+      "exit_code": 0,
+      "source_commit": "d52e9ef1428bc7f2776b2d6b3b34ba58d42803ae",
+      "result": "all 18 address/undefined sanitizer test executables passed; leak checking explicitly unavailable",
+      "bytes": 46335,
+      "sha256": "86221114e5565e6d6af73c896b322eb7c549389cd6e2976b600c6d3171672e0a"
+    },
+    "a-final-tools.log": {
+      "command": "python -m unittest discover -s tools -p 'test_*.py'",
+      "exit_code": 0,
+      "source_commit": "d52e9ef1428bc7f2776b2d6b3b34ba58d42803ae",
+      "result": "21 tests passed",
+      "bytes": 175,
+      "sha256": "950f90345b26fca4e2cc2a5ef520bb9d44772cae3d8a013fc9fa0ac00d7f2fe2"
+    },
+    "a-cumulative-host.log": {
+      "command": "python tools/build.py host",
+      "exit_code": 1,
+      "source_commit": null,
+      "result": "retained earlier integration failure: old ten-reach stability driver attempted newly appended region with old action arithmetic; fixed by 07ec92a",
+      "bytes": 33603,
+      "sha256": "72c8fbf42649ba44b0faa79ef46f2636c2a31b6f615dfb52f16f679f6f78dd76"
+    },
+    "a-cumulative-sanitize.log": {
+      "command": "python tools/build.py host --sanitize",
+      "exit_code": 1,
+      "source_commit": null,
+      "result": "retained default sanitizer failure: LeakSanitizer reports it cannot work under ptrace",
+      "bytes": 7461,
+      "sha256": "1cf4d459d74ffa6ee212e2748cba3a6b99840583fae771be20b14b6f2f1f3653"
+    },
+    "routes-host-recovered.log": {
+      "command": "python tools/build.py host",
+      "exit_code": 1,
+      "source_commit": null,
+      "result": "retained earlier recovered integration failure: old hotpath fixture completed ten reaches while iterating fourteen; parent correction retained in 08ee059",
+      "bytes": 19299,
+      "sha256": "5f2c30b378d8df79500a366c975e9f394d4a67e47e0edb0be31685f707204bcd"
+    }
+  },
+  "executables": {
+    "native/campaign_test": {
+      "bytes": 306312,
+      "sha256": "351ca1ccbcff215161dd96b519789e71ac39a13dc21674fd6b6982f065196f3d"
+    },
+    "native/continuation_test": {
+      "bytes": 312496,
+      "sha256": "32bf4a3a22d810703455b7f7f5b3d97858a3bb80099a6abd6c345a3897f54da0"
+    },
+    "native/game_test": {
+      "bytes": 311288,
+      "sha256": "8d97bc9e81d39a6fead39bebfedfcdef0e82d51cfecabf4357bc8b1d9438b098"
+    },
+    "native/hidden_game_test": {
+      "bytes": 353616,
+      "sha256": "323b24fa57544580758d902f492d00b14b1efedcf6daffeef89322a44c3cfd80"
+    },
+    "native/hidden_state_test": {
+      "bytes": 300472,
+      "sha256": "afe96f73d027cf7ee68343394ab8def83745d53f1d6f583b79c6e9c35957ddfb"
+    },
+    "native/hidden_world_test": {
+      "bytes": 296296,
+      "sha256": "ae472bae0538c1da0258b0ca94ca76af64c9eae0670b8357a041c9c81c2ec02c"
+    },
+    "native/hotpath_test": {
+      "bytes": 298576,
+      "sha256": "896bf66b2c15be5bd12b475e805e402889282cfb3f05baa68d74ddc06e593c38"
+    },
+    "native/journal_transfer_test": {
+      "bytes": 291624,
+      "sha256": "53adb33a74eec77a1fcd8fbb96a64197d3c601cebb9c22f1d18ef41b6a392391"
+    },
+    "native/migration_test": {
+      "bytes": 303896,
+      "sha256": "3dda8dca0740d91054f003f5d6b283bf2024e200786f7caf8e24627f1def25a1"
+    },
+    "native/narrative_test": {
+      "bytes": 290032,
+      "sha256": "8af87d93ad5ac60ce8dacd18b92d8b4e326a3523bd7c877c3f8c0102696e6262"
+    },
+    "native/restoration_state_test": {
+      "bytes": 290384,
+      "sha256": "2cfcb3341a2c5d49d5122652a2ce45a5d9f5e01a19e5be54f13922034e0749eb"
+    },
+    "native/routes_test": {
+      "bytes": 289160,
+      "sha256": "590ef263e944699162b6f90a9741d03541a4923dc256b51c0f7af66f5d06c010"
+    },
+    "native/stability_test": {
+      "bytes": 347408,
+      "sha256": "649813be8e817b94078569384c728130eeafa5858c52d24c1ee16040cfbcbfdc"
+    },
+    "native/storage_mixed_test": {
+      "bytes": 290608,
+      "sha256": "1b0d7c35e7315b83b12b7718edad8ce1f9e6ffc986d4cc3b39c67e04d31a2662"
+    },
+    "native/storage_test": {
+      "bytes": 288984,
+      "sha256": "05e2c6ea06341051d57e9cd2fb84554fa003077d7c5a680c871393fa65f69f1b"
+    },
+    "native/ui_tests": {
+      "bytes": 293432,
+      "sha256": "69cb96b3f10b88df628d8f4b13b06a378a4616ed235ba9008f8bcf89e9464469"
+    },
+    "native/v3_storage_test": {
+      "bytes": 309632,
+      "sha256": "21ce9967539ed5f90c197fba14b30288364fc47e9549569be4065569f3a76c6a"
+    },
+    "native/world_test": {
+      "bytes": 296312,
+      "sha256": "c7dd54852673a4cf73fc09b1b4938b573624a5a4433993dd9bacfad0f4d11ee0"
+    },
+    "sanitize/campaign_test": {
+      "bytes": 5706144,
+      "sha256": "9f2a7cd6dd523be4d41d5455c254d2d78f0569f0ecc30a1ded5f7717156be870"
+    },
+    "sanitize/continuation_test": {
+      "bytes": 6176176,
+      "sha256": "d53a95cd781e100e3b0b27465458f3d81ce3be4aadd06ff1c4649d738570afbc"
+    },
+    "sanitize/game_test": {
+      "bytes": 5857960,
+      "sha256": "5abbe8e89675f635ba86c6634ed84df2ccdd858538e1c3a1a99325d5af299add"
+    },
+    "sanitize/hidden_game_test": {
+      "bytes": 7309952,
+      "sha256": "7b721008ebcedd85ce83f475d3870e36619e518f29529d3777bc4ad442120f25"
+    },
+    "sanitize/hidden_state_test": {
+      "bytes": 5680728,
+      "sha256": "b0bbb392751adfb6f8c1a22d50b3301029738e5e0929ad6dd8f9a977b398401a"
+    },
+    "sanitize/hidden_world_test": {
+      "bytes": 5643520,
+      "sha256": "a33c014d78b383fa903b4cf334f4dbde941c00515060add0aa0e52a83efea7a1"
+    },
+    "sanitize/hotpath_test": {
+      "bytes": 5625128,
+      "sha256": "89c5f045c7278e5aa78647e453cae5595e87a2e7bd9216d6e92f6a41e7f8e1f2"
+    },
+    "sanitize/journal_transfer_test": {
+      "bytes": 5800656,
+      "sha256": "b68c5ff618ac4d520b3413ba76a9cdc213dffb16626459279f07f1db5596c3f1"
+    },
+    "sanitize/migration_test": {
+      "bytes": 5949896,
+      "sha256": "1a685ffe9ce16a640e4a8b251e1a19b5ba9c2574675512dc205462d4cbd06a20"
+    },
+    "sanitize/narrative_test": {
+      "bytes": 5593072,
+      "sha256": "698ff316c91f3de96f77ec3f6d75f3440b28f5c6bf19978976e6f72a124a907e"
+    },
+    "sanitize/restoration_state_test": {
+      "bytes": 5579144,
+      "sha256": "b374069949c7c85c3271bff6c4c594e747f8573556054a85d4cfbab7cc426829"
+    },
+    "sanitize/routes_test": {
+      "bytes": 5446752,
+      "sha256": "0645f364850ed692c92b932ea9b263d270111ca054bb2a10f10d3110a481e2e5"
+    },
+    "sanitize/stability_test": {
+      "bytes": 7141248,
+      "sha256": "f21d9b87b8d1f377699455ac5f7823da8f18d31ff7acc9e4e6a132dd0458b019"
+    },
+    "sanitize/storage_mixed_test": {
+      "bytes": 5535224,
+      "sha256": "ca987aab11ed41dd299cc8e16858591a54ae9d931c862f51699db8e411e817d6"
+    },
+    "sanitize/storage_test": {
+      "bytes": 5414856,
+      "sha256": "36b3e130710f75c05225b4f49dffec28c70cf67ca54c28eeb5d582fcff3c08a2"
+    },
+    "sanitize/ui_tests": {
+      "bytes": 5513432,
+      "sha256": "6de033c181dec9b2a6a4251a3ed222dca4f12b8ecbb79e2d143fd05533ca077e"
+    },
+    "sanitize/v3_storage_test": {
+      "bytes": 5955968,
+      "sha256": "cc0c8c33f79bd8454357187ff1712db9b82786f2c4adb3b9b409cfe63e9fb109"
+    },
+    "sanitize/world_test": {
+      "bytes": 5650064,
+      "sha256": "d1415d367bfc1303ebbcc4169de811a7d896405ad3e49932dfee23b62322b771"
+    }
+  },
+  "limitations": [
+    "Default LeakSanitizer gate failed under the host tracing environment. detect_leaks=0 results do not qualify leak detection.",
+    "Host timing and simulated elapsed time are not CYD displayed performance or physical endurance.",
+    "Hosted CI, browser extraction, target firmware identity and physical acceptance require their own exact-source evidence."
+  ]
+}

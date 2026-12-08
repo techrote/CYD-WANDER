@@ -13,6 +13,7 @@ unsigned checks=0;
 using Payload=std::array<uint8_t,kSaveSize>;
 using Record=std::array<uint8_t,storage::kRecordSize>;
 using Legacy=std::array<uint8_t,storage::kLegacyRecordSize>;
+using Far=std::array<uint8_t,storage::kFarRecordSize>;
 std::string hex(const uint8_t* bytes,size_t count,bool upper=false){
   const char* digits=upper?"0123456789ABCDEF":"0123456789abcdef";std::string text;
   for(size_t i=0;i<count;++i){text+=digits[bytes[i]>>4];text+=digits[bytes[i]&15];}return text;
@@ -36,13 +37,18 @@ int main(){
   std::array<uint8_t,kLegacySaveSize> oldPayload{};Legacy legacy{};
   CHECK(campaign.serializeLegacy(oldPayload.data(),oldPayload.size())==oldPayload.size());
   CHECK(storage::encodeLegacyRecord(legacy.data(),legacy.size(),oldPayload.data(),0)==legacy.size());
+  std::array<uint8_t,kFarSaveSize> farPayload{};Far far{};
+  CHECK(campaign.serializeFarLanterns(farPayload.data(),farPayload.size())==farPayload.size());
+  CHECK(storage::encodeFarRecord(far.data(),far.size(),farPayload.data(),42)==far.size());
   struct Guarded{uint64_t before=0x123456789abcdef0ull;Parser parser;uint64_t after=0xfedcba9876543210ull;} guarded;
   auto& parser=guarded.parser;
   CHECK(line(parser,"\n")==Command::None);CHECK(line(parser,"\r\n")==Command::None);
   CHECK(line(parser,"EXPORT\n")==Command::Export);CHECK(parser.payload()==nullptr);
   CHECK(line(parser,"EXPORT\r\n")==Command::Export);
-  for(bool upper:{false,true})for(bool old:{false,true}){
-    const auto text=std::string("IMPORT ")+hex(old?legacy.data():record.data(),old?legacy.size():record.size(),upper)+"\r\n";
+  for(bool upper:{false,true})for(unsigned version:{1u,2u,3u}){
+    const uint8_t* data=version==1?legacy.data():version==2?far.data():record.data();
+    const size_t length=version==1?legacy.size():version==2?far.size():record.size();
+    const auto text=std::string("IMPORT ")+hex(data,length,upper)+"\r\n";
     CHECK(line(parser,text)==Command::Import);CHECK(parser.error()==Error::None);CHECK(parser.payload()!=nullptr);
     CHECK(std::memcmp(parser.payload(),payload.data(),payload.size())==0);
     const uint8_t* held=parser.payload();parser.reset();CHECK(parser.payload()==nullptr);
@@ -52,8 +58,10 @@ int main(){
   // Recovery must invalidate before LF. A pending complete IMPORT is valid
   // progression authority: a bare newline would apply it, even during backup.
   // The CLI's !\n prefix yields only Error, then permits a clean EXPORT.
-  for(bool old:{false,true})for(bool carriage:{false,true}){
-    const std::string pending=std::string("IMPORT ")+hex(old?legacy.data():record.data(),old?legacy.size():record.size())+(carriage?"\r":"");
+  for(unsigned version:{1u,2u,3u})for(bool carriage:{false,true}){
+    const uint8_t* data=version==1?legacy.data():version==2?far.data():record.data();
+    const size_t length=version==1?legacy.size():version==2?far.size():record.size();
+    const std::string pending=std::string("IMPORT ")+hex(data,length)+(carriage?"\r":"");
     for(char c:pending)CHECK(parser.feed(c)==Command::None);
     CHECK(parser.feed('!')==Command::None);CHECK(parser.feed('\n')==Command::Error);
     CHECK(parser.payload()==nullptr);CHECK(line(parser,"EXPORT\n")==Command::Export);
@@ -85,5 +93,5 @@ int main(){
   parser.reset();CHECK(line(parser,"EXPORT\n")==Command::Export);
   CHECK(line(parser,valid+"\n")==Command::Import);CHECK(std::memcmp(parser.payload(),payload.data(),payload.size())==0);
   CHECK(guarded.before==0x123456789abcdef0ull&&guarded.after==0xfedcba9876543210ull);
-  std::printf("PASS serial journal parser: %u checks; canonical v1/v2 import, LF/CRLF, partial and overlong lines, malformed hex, semantic rejection, reset/recovery; parser bytes=%zu\n",checks,sizeof(Parser));
+  std::printf("PASS serial journal parser: %u checks; canonical v1/v2/v3 import, LF/CRLF, partial and overlong lines, malformed hex, semantic rejection, reset/recovery; parser bytes=%zu\n",checks,sizeof(Parser));
 }

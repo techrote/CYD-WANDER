@@ -1,5 +1,6 @@
 #include "wander/game.h"
 #include "wander/storage.h"
+#include "wander/hidden.h"
 #include <emscripten/emscripten.h>
 #include <algorithm>
 #include <cstdint>
@@ -10,6 +11,11 @@ uint8_t rgba[320*240*4];
 uint16_t row[320];
 uint8_t saveRecord[wander::storage::kRecordSize];
 uint8_t legacyRecord[wander::storage::kLegacyRecordSize];
+uint8_t farRecord[wander::storage::kFarRecordSize];
+uint8_t pendingImport[wander::storage::kRecordSize];
+uint32_t pendingSequence=0;
+unsigned pendingSlot=0;
+bool importPrepared=false;
 uint32_t sequence=0;
 unsigned slot=1;
 bool pointerDown=false;
@@ -68,6 +74,13 @@ EMSCRIPTEN_KEEPALIVE const uint8_t* wander_record() {
 }
 EMSCRIPTEN_KEEPALIVE int wander_record_size(){return int(wander::storage::kRecordSize);}
 EMSCRIPTEN_KEEPALIVE int wander_legacy_record_size(){return int(wander::storage::kLegacyRecordSize);}
+EMSCRIPTEN_KEEPALIVE int wander_far_record_size(){return int(wander::storage::kFarRecordSize);}
+EMSCRIPTEN_KEEPALIVE const uint8_t* wander_far_record() {
+  uint8_t payload[wander::kFarSaveSize];
+  if(game.campaign().serializeFarLanterns(payload,sizeof payload)!=sizeof payload)return nullptr;
+  if(wander::storage::encodeFarRecord(farRecord,sizeof farRecord,payload,sequence+1)!=sizeof farRecord)return nullptr;
+  return farRecord;
+}
 EMSCRIPTEN_KEEPALIVE const uint8_t* wander_legacy_record() {
   uint8_t payload[wander::kLegacySaveSize];
   if(game.campaign().serializeLegacy(payload,sizeof(payload))!=sizeof(payload))return nullptr;
@@ -79,14 +92,26 @@ EMSCRIPTEN_KEEPALIVE void wander_saved(int success) {
   if(success){++sequence;slot^=1u;}
   game.saved(success!=0);
 }
-EMSCRIPTEN_KEEPALIVE int wander_import(const uint8_t* record,int size) {
+// A restore has three separate phases: semantic validation, verified platform
+// persistence, then live replacement. Preparing bytes never mutates the Game.
+EMSCRIPTEN_KEEPALIVE const uint8_t* wander_prepare_import(const uint8_t* record,int size) {
+  importPrepared=false;
   uint8_t payload[wander::kSaveSize];uint32_t readSequence=0;
-  if(!wander::storage::decodeRecord(record,std::max(size,0),payload,readSequence))return 0;
-  // Keep this installation's journal sequence. The imported payload is saved
-  // into its next slot so recovery order cannot be confused by another device.
-  if(!game.initialize(payload,sizeof(payload)))return 0;
-  game.activate(wander::UiAction::Save);pointerDown=false;return 1;
+  if(!wander::storage::decodeRecord(record,std::max(size,0),payload,readSequence))return nullptr;
+  if(wander::storage::encodeRecord(pendingImport,sizeof pendingImport,payload,sequence+1)!=sizeof pendingImport)return nullptr;
+  pendingSequence=sequence;pendingSlot=slot;importPrepared=true;
+  return pendingImport;
 }
+EMSCRIPTEN_KEEPALIVE int wander_commit_import() {
+  if(!importPrepared||pendingSequence!=sequence||pendingSlot!=slot)return 0;
+  importPrepared=false;
+  // initialize stages the decoded Campaign and replacement terrain before it
+  // commits. A failed scene allocation therefore preserves the live journey.
+  if(!game.initialize(pendingImport+12,wander::kSaveSize))return 0;
+  ++sequence;slot^=1u;pointerDown=false;game.cancelInput();game.saved(true);
+  return 1;
+}
+EMSCRIPTEN_KEEPALIVE void wander_cancel_import(){importPrepared=false;}
 // Read-only authoring/qualification metadata. Movement and discoveries still
 // require the same public keys/pointers and authoritative controller as play.
 EMSCRIPTEN_KEEPALIVE int wander_site_x(unsigned region,unsigned site){return region<wander::kRegionCount&&site<3?wander::regionDefinition(region).landmarks[site].xQ8:-1;}
@@ -98,11 +123,36 @@ EMSCRIPTEN_KEEPALIVE unsigned wander_region(){return game.campaign().currentRegi
 EMSCRIPTEN_KEEPALIVE unsigned wander_beacons(){unsigned n=0;for(unsigned r=0;r<wander::kOriginalRegionCount;++r)n+=game.campaign().lit(r);return n;}
 EMSCRIPTEN_KEEPALIVE unsigned wander_surveys(){unsigned n=0;for(unsigned r=0;r<wander::kOriginalRegionCount;++r)n+=game.campaign().surveyCount(r);return n;}
 EMSCRIPTEN_KEEPALIVE unsigned wander_relics(){unsigned n=0;for(unsigned r=0;r<wander::kOriginalRegionCount;++r)n+=game.campaign().hasRelic(r);return n;}
-EMSCRIPTEN_KEEPALIVE unsigned wander_far_beacons(){unsigned n=0;for(unsigned r=wander::kOriginalRegionCount;r<wander::kRegionCount;++r)n+=game.campaign().lit(r);return n;}
-EMSCRIPTEN_KEEPALIVE unsigned wander_far_surveys(){unsigned n=0;for(unsigned r=wander::kOriginalRegionCount;r<wander::kRegionCount;++r)n+=game.campaign().surveyCount(r);return n;}
-EMSCRIPTEN_KEEPALIVE unsigned wander_far_relics(){unsigned n=0;for(unsigned r=wander::kOriginalRegionCount;r<wander::kRegionCount;++r)n+=game.campaign().hasRelic(r);return n;}
+EMSCRIPTEN_KEEPALIVE unsigned wander_far_beacons(){unsigned n=0;for(unsigned r=wander::kOriginalRegionCount;r<wander::kHiddenFirstRegion;++r)n+=game.campaign().lit(r);return n;}
+EMSCRIPTEN_KEEPALIVE unsigned wander_far_surveys(){unsigned n=0;for(unsigned r=wander::kOriginalRegionCount;r<wander::kHiddenFirstRegion;++r)n+=game.campaign().surveyCount(r);return n;}
+EMSCRIPTEN_KEEPALIVE unsigned wander_far_relics(){unsigned n=0;for(unsigned r=wander::kOriginalRegionCount;r<wander::kHiddenFirstRegion;++r)n+=game.campaign().hasRelic(r);return n;}
 EMSCRIPTEN_KEEPALIVE unsigned wander_far_started(){return game.campaign().state().continuationStarted?1u:0u;}
 EMSCRIPTEN_KEEPALIVE unsigned wander_far_complete(){return game.campaign().state().continuationCompleted?1u:0u;}
+EMSCRIPTEN_KEEPALIVE unsigned wander_hidden_started(){return game.campaign().state().hiddenStarted?1u:0u;}
+EMSCRIPTEN_KEEPALIVE unsigned wander_hidden_complete(){return game.campaign().state().hiddenCompleted?1u:0u;}
+EMSCRIPTEN_KEEPALIVE unsigned wander_hidden_restored(){unsigned n=0;for(unsigned m=game.campaign().state().hiddenSolvedMask;m;m>>=1)n+=m&1u;return n;}
+EMSCRIPTEN_KEEPALIVE unsigned wander_hidden_discoveries(){unsigned n=0;for(unsigned mask:game.campaign().state().hiddenFound)for(;mask;mask>>=1)n+=mask&1u;return n;}
+EMSCRIPTEN_KEEPALIVE unsigned wander_hidden_solved(){return game.campaign().state().hiddenSolvedMask;}
+EMSCRIPTEN_KEEPALIVE unsigned wander_hidden_found(unsigned region){return wander::isHiddenRegion(region)?game.campaign().state().hiddenFound[region-wander::kHiddenFirstRegion]:0;}
+EMSCRIPTEN_KEEPALIVE unsigned wander_hidden_routes(unsigned region){return wander::isHiddenRegion(region)?game.campaign().state().hiddenRoutes[region-wander::kHiddenFirstRegion]:0;}
+EMSCRIPTEN_KEEPALIVE unsigned wander_route_edge(){return game.campaign().state().routeEdge;}
+EMSCRIPTEN_KEEPALIVE int wander_route_lateral(){return game.campaign().state().routeLateralQ8;}
+EMSCRIPTEN_KEEPALIVE unsigned wander_route_open(unsigned region){return wander::hiddenOpenEdges(game.campaign().state(),region);}
+EMSCRIPTEN_KEEPALIVE unsigned wander_hidden_site_count(unsigned region){return wander::isHiddenRegion(region)?wander::hiddenReach(region).siteCount:0;}
+EMSCRIPTEN_KEEPALIVE int wander_hidden_site_x(unsigned region,unsigned site){const auto* p=wander::hiddenSite(region,site);return p?p->xQ8:-1;}
+EMSCRIPTEN_KEEPALIVE int wander_hidden_site_lateral(unsigned region,unsigned site){const auto* p=wander::hiddenSite(region,site);return p?p->lateralQ8:0;}
+EMSCRIPTEN_KEEPALIVE int wander_hidden_site_edge(unsigned region,unsigned site){const auto* p=wander::hiddenSite(region,site);return p?p->edge:-1;}
+EMSCRIPTEN_KEEPALIVE int wander_hidden_site_action(unsigned region,unsigned site){const auto* p=wander::hiddenSite(region,site);return p?int(p->action):-1;}
+EMSCRIPTEN_KEEPALIVE int wander_hidden_site_optional(unsigned region,unsigned site){const auto* p=wander::hiddenSite(region,site);return p&&p->optional?1:0;}
+EMSCRIPTEN_KEEPALIVE unsigned wander_route_edge_count(unsigned region){const auto* g=wander::routeGraph(region);return g?g->edgeCount:0;}
+EMSCRIPTEN_KEEPALIVE int wander_route_edge_from(unsigned region,unsigned edge){const auto* g=wander::routeGraph(region);return g&&edge<g->edgeCount?g->edges[edge].from:-1;}
+EMSCRIPTEN_KEEPALIVE int wander_route_edge_to(unsigned region,unsigned edge){const auto* g=wander::routeGraph(region);return g&&edge<g->edgeCount?g->edges[edge].to:-1;}
+EMSCRIPTEN_KEEPALIVE int wander_route_node_x(unsigned region,unsigned node){const auto* g=wander::routeGraph(region);return g&&node<g->nodeCount?g->nodes[node].xQ8:-1;}
+EMSCRIPTEN_KEEPALIVE int wander_route_node_y(unsigned region,unsigned node){const auto* g=wander::routeGraph(region);return g&&node<g->nodeCount?g->nodes[node].yQ8:-1;}
+EMSCRIPTEN_KEEPALIVE int wander_route_sample_y(unsigned region,unsigned edge,int x){return wander::routeSample(region,edge,x).yQ8;}
+EMSCRIPTEN_KEEPALIVE unsigned wander_heading(){return game.world().pose().heading;}
+EMSCRIPTEN_KEEPALIVE unsigned wander_blocked(){return game.world().blocked()?1u:0u;}
+EMSCRIPTEN_KEEPALIVE unsigned wander_hidden_setting(unsigned index){const auto& p=game.campaign().state();switch(index){case 0:return p.meridianBearing;case 1:return p.deltaGate;case 2:return p.worksRelayA;case 3:return p.worksRelayB;case 4:return p.crossingSetting;default:return 0;}}
 EMSCRIPTEN_KEEPALIVE unsigned wander_unlocked(){return game.campaign().unlockedMask();}
 EMSCRIPTEN_KEEPALIVE unsigned wander_nearby_kind(){return unsigned(game.campaign().nearby().kind);}
 EMSCRIPTEN_KEEPALIVE unsigned wander_nearby_index(){return game.campaign().nearby().index;}

@@ -1,5 +1,6 @@
 #include "wander/game.h"
 #include "wander/journal_transfer.h"
+#include "wander/hidden.h"
 #include <array>
 #include <cstdlib>
 #include <cstring>
@@ -34,7 +35,21 @@ Campaign completed(){
   Campaign c;for(unsigned r=0;r<6;++r){CHECK(c.enterRegion(r));for(unsigned i=0;i<3;++i){at(c,i);c.interact();}light(c);}
   CHECK(c.enterRegion(0));c.interact();c.beginContinuation();
   for(unsigned r=6;r<10;++r){CHECK(c.enterRegion(r));for(unsigned i=0;i<3;++i){at(c,i);if(r==7)c.chooseMechanism(i==0?2:i==1?1:0);else if(i<2)c.interact();else if(r==8){c.chooseMechanism(0);c.chooseMechanism(2);c.chooseMechanism(1);}else c.chooseMechanism(r==6?1:0);}light(c);}
-  CHECK(c.enterRegion(6));c.interact();return c;
+  CHECK(c.enterRegion(6));c.interact();
+  // Allocation fixture only: authoritative Campaign transitions prepare all
+  // regions. The separate hidden input witness walks every required route.
+  CHECK(c.beginHidden().changed);
+  const auto hiddenAt=[&](unsigned site){
+    const auto* def=hiddenSite(c.currentRegion(),site);CHECK(def);
+    const auto point=hiddenSitePoint(c.currentRegion(),site);
+    c.updateRouteLocation(def->xQ8,point.yQ8-64*256,def->lateralQ8,def->edge,0);
+    CHECK(c.nearby().index==site&&c.nearby().kind!=InteractionKind::None);
+  };
+  CHECK(c.enterRegion(10));hiddenAt(0);c.interact();hiddenAt(2);c.chooseMechanism(1);
+  CHECK(c.enterRegion(11));hiddenAt(0);c.chooseMechanism(1);hiddenAt(1);c.interact();hiddenAt(2);c.chooseMechanism(1);
+  CHECK(c.enterRegion(12));hiddenAt(0);c.chooseMechanism(0);hiddenAt(1);c.chooseMechanism(1);hiddenAt(2);c.chooseMechanism(0);
+  CHECK(c.enterRegion(13));hiddenAt(0);c.interact();hiddenAt(1);c.chooseMechanism(2);hiddenAt(2);c.interact();
+  CHECK(c.state().hiddenCompleted&&c.state().hiddenSolvedMask==15);return c;
 }
 void initializationIsAtomic(){
   Game game;CHECK(game.initialize());game.activate(UiAction::NewJourney);
@@ -89,7 +104,7 @@ int main(){
   for(unsigned region=0;region<kRegionCount;++region){
     CHECK(c.enterRegion(region));CHECK(c.serialize(bytes.data(),bytes.size())==bytes.size());Game game;CHECK(game.initialize(bytes.data(),bytes.size()));game.activate(UiAction::Continue);
     counting=true;
-    for(unsigned frame=0;frame<48;++frame){
+    for(unsigned frame=0;frame<(isHiddenRegion(region)?720u:48u);++frame){
       game.key(Key::Forward,true);game.key(Key::Left,frame%16<4);game.key(Key::Right,frame%16>=12);game.advance(17);game.prepareFrame();
       row.front()=0x1234;row.back()=0x5678;
       for(int y=0;y<kHeight;++y){game.renderSpan(0,y,kWidth,row.data()+1);CHECK(row.front()==0x1234&&row.back()==0x5678);}
@@ -97,5 +112,5 @@ int main(){
     }
     counting=false;CHECK(allocations==0);
   }
-  std::cout<<"PASS hot paths: "<<frames<<" full frames across all ten reaches, zero C++ heap allocations during input/tick/projection/overlay/row/save and journal parsing; failed-load atomicity; sizeof(Game)="<<sizeof(Game)<<", sizeof(Campaign)="<<sizeof(Campaign)<<", sizeof(Progress)="<<sizeof(Progress)<<'\n';
+  std::cout<<"PASS hot paths: "<<frames<<" full frames across all fourteen reaches, including physical graph transitions; zero C++ heap allocations during input/tick/projection/overlay/row/save and journal parsing; failed-load atomicity; sizeof(Game)="<<sizeof(Game)<<", sizeof(Campaign)="<<sizeof(Campaign)<<", sizeof(Progress)="<<sizeof(Progress)<<'\n';
 }

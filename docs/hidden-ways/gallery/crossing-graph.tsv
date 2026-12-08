@@ -1,0 +1,22 @@
+kind	id	x_q8	y_q8	name	detail
+node	0	6144	16384	Wayhouse Camp	
+node	1	9216	16384	Old Road Fork	
+node	2	13824	13568	Register Terrace	
+node	3	18432	18944	Workers' Walk	
+node	4	22528	16384	Crossing Gate	
+node	5	26624	16384	The Other Shore	
+node	6	18944	10240	Names on Stone	
+edge	0			Wayhouse approach	0 -> 1; gate=0
+edge	1			Freight register way	1 -> 2; gate=0
+edge	2			Workers' approach	1 -> 3; gate=0
+edge	3			Terrace return	2 -> 4; gate=0
+edge	4			Wayhouse dial walk	3 -> 4; gate=0
+edge	5			The last crossing	4 -> 5; gate=4
+edge	6			Name-stone spur	2 -> 6; gate=0
+edge	7			Old public road	1 -> 4; gate=0
+edge	8			Wayhouse connecting walk	2 -> 3; gate=0
+site	0	12288	14096	Freight Register	edge=1; optional=0; Flour, lamp glass, letters, seedlings. These hidden roads carried the ordinary things that made the lantern routes possible. Their keepers left no grand names.
+site	1	20992	17419	The Wayhouse Dial	edge=4; optional=0; WATER says the road is safe. SIGNAL says someone can answer from its far end. The crossing needs BOTH assurances.
+site	2	26112	16384	The Common Road	edge=5; optional=0; The open crossing holds the old lights and the small service paths in one view. Step onward. A map is a welcome left for somebody you may never meet.
+site	3	16896	11176	A Place at the Window	edge=6; optional=1; There is no keeper's name over the wayhouse door. A cup stands beside a spare chair. On the sill: stay until the road looks kind again.
+site	4	18688	10256	An Unclaimed Key	edge=6; optional=1; The keeper removed the lock, then left its key in the window. On the tag: if the road brings you here, you are already welcome.

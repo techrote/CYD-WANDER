@@ -47,7 +47,7 @@ int main() {
     CHECK((campaign.state().visitedMask&~kAllOriginalRegions)==0);
     LegacyPayload reexport{};CHECK(campaign.serializeLegacy(reexport.data(),reexport.size())==reexport.size());CHECK(reexport==old);
     Payload canonical{};CHECK(campaign.serialize(canonical.data(),canonical.size())==canonical.size());
-    CHECK(canonical[4]==2&&canonical[6]==128);
+    CHECK(canonical[4]==kSaveVersion&&canonical[6]==kSaveSize);
     Campaign current;CHECK(current.deserialize(canonical.data(),canonical.size()));
     CHECK(current.serializeLegacy(reexport.data(),reexport.size())==reexport.size()&&reexport==old);
     Payload decoded{};uint32_t seq=0;CHECK(decodeRecord(journal.data(),journal.size(),decoded.data(),seq));CHECK(decoded==canonical&&seq==read32(journal.data()+8));
@@ -69,7 +69,7 @@ int main() {
     write32(badLegacy.data()+12+76,crc(badLegacy.data()+12,76));
     write32(badLegacy.data()+92,crc(badLegacy.data(),92));rejects(badLegacy.data(),badLegacy.size());
     CHECK(newestRecord(badLegacy.data(),badLegacy.size(),next.data(),next.size(),decoded.data(),seq,slot));CHECK(slot==1&&seq==newestSequence);
-    // Overlap and expanding in-place legacy decode have an explicit128-byte capacity.
+    // Overlap and expanding in-place legacy decode have an explicit current-payload capacity.
     std::array<uint8_t,kRecordSize+2> overlap{};overlap.front()=0x42;overlap.back()=0x24;
     std::memcpy(overlap.data()+1,journal.data(),journal.size());
     CHECK(decodeRecord(overlap.data()+1,journal.size(),overlap.data()+1,seq));
@@ -94,5 +94,5 @@ int main() {
       }
     }
   }
-  std::printf("PASS migration: %u checks, four genuine v1 input-playthrough fixtures, mixed96/144 journal recovery, wrap, all legacy bit/torn failures, repaired semantics and legacy recovery export\n",checks);
+  std::printf("PASS migration: %u checks, four genuine v1 input-playthrough fixtures, mixed96/176 journal recovery, wrap, all legacy bit/torn failures, repaired semantics and legacy recovery export\n",checks);
 }

@@ -1,8 +1,10 @@
 #pragma once
 #include "visions/scene.h"
+#include "wander/routes.h"
 #include <cstdint>
 
 namespace wander {
+struct Progress;
 constexpr int kWidth=320, kHeight=240;
 constexpr unsigned kWorldBytes=101376;
 struct WorldPose { int xQ8=24*256, laneQ8=0, eye=0; uint16_t heading=0; };
@@ -16,7 +18,7 @@ class World {
   ~World();
   World(const World&)=delete;
   World& operator=(const World&)=delete;
-  bool enter(unsigned region,uint32_t seed,int xQ8=24*256,int laneQ8=0);
+  bool enter(unsigned region,uint32_t seed,int xQ8=24*256,int laneQ8=0,const Progress* progress=nullptr);
   void tick(int steer,int direction,unsigned speed,unsigned sensitivity);
   void prepare(visions::ComputeExecutor* compute=nullptr,bool calm=false);
   void renderSpan(int x,int y,int count,uint16_t* pixels) const;
@@ -25,6 +27,8 @@ class World {
   void setProgress(uint8_t surveys,bool beacon,bool relic);
   // Visual response to authoritative campaign state; never changes progression.
   void setRestoration(uint8_t kind,uint8_t state);
+  void setHiddenProgress(uint16_t openEdges,uint8_t visualState,uint16_t foundMask);
+  RoutePosition routePosition() const;
   static size_t sceneObjectBytes();
 #if !defined(ARDUINO)
   // Read-only authoring diagnostics. Never changes camera or campaign state.

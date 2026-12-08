@@ -2,23 +2,27 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "wander/routes.h"
 
 namespace wander {
 
 constexpr unsigned kOriginalRegionCount = 6;
-constexpr unsigned kRegionCount = 10;
-constexpr unsigned kContinuationRegionCount = kRegionCount - kOriginalRegionCount;
+constexpr unsigned kContinuationRegionCount = 4;
+constexpr unsigned kRegionCount = kHiddenFirstRegion + kHiddenRegionCount;
 constexpr unsigned kLandmarksPerRegion = 3;
 constexpr unsigned kAllRegions = (1u << kRegionCount) - 1u;
 constexpr unsigned kAllOriginalRegions = (1u << kOriginalRegionCount) - 1u;
-constexpr unsigned kAllContinuationRegions = kAllRegions & ~kAllOriginalRegions;
+constexpr unsigned kAllContinuationRegions = ((1u << kContinuationRegionCount) - 1u) << kOriginalRegionCount;
+constexpr unsigned kAllHiddenRegions = ((1u << kHiddenRegionCount) - 1u) << kHiddenFirstRegion;
 constexpr int kRouteStartQ8 = 20 * 256;
 constexpr int kCampQ8 = 24 * 256;
 constexpr int kRouteEndQ8 = 98 * 256;
 constexpr int kMaxLaneQ8 = 3 * 256;
 constexpr uint32_t kDefaultJourneySeed = 0x4c414e54u;
 constexpr size_t kLegacySaveSize = 80;
-constexpr size_t kSaveSize = 128;
+constexpr size_t kFarSaveSize = 128;
+constexpr size_t kSaveSize = 160;
+constexpr unsigned kSaveVersion = 3;
 
 struct LandmarkDef {
   const char* name;
@@ -81,6 +85,18 @@ struct Progress {
   uint8_t flowIntake = 0;    // 0 closed, 1 trickle, 2 full.
   uint8_t flowBypass = 0;    // 0 hold, 1 divert, 2 open.
   uint8_t resonanceStep = 0; // Correct prefix of ROOT, SKY, RAIN; 0..3.
+  bool hiddenStarted = false;
+  bool hiddenCompleted = false;
+  uint8_t hiddenSolvedMask = 0;
+  uint8_t routeEdge = 0;
+  int16_t routeLateralQ8 = 0;
+  uint16_t hiddenFound[kHiddenRegionCount] = {};
+  uint16_t hiddenRoutes[kHiddenRegionCount] = {};
+  uint8_t meridianBearing = 0;
+  uint8_t deltaGate = 0;
+  uint8_t worksRelayA = 0;
+  uint8_t worksRelayB = 0;
+  uint8_t crossingSetting = 0;
 };
 
 enum class InteractionKind : uint8_t { None, Landmark, Relic, Beacon, Camp, Instrument };
@@ -95,7 +111,7 @@ struct Interaction {
 enum class EventKind : uint8_t {
   None, Surveyed, Revisited, RelicFound, BeaconLocked, BeaconLit, Rested,
   JourneyComplete, MechanismChanged, MechanismSolved, ContinuationStarted,
-  ContinuationComplete
+  ContinuationComplete, HiddenStarted, HiddenComplete, HiddenRestored
 };
 struct Event {
   EventKind kind = EventKind::None;
@@ -137,6 +153,12 @@ class Campaign {
   Interaction nearby() const;
   Event interact();
   Event beginContinuation();
+  Event beginHidden();
+  unsigned hiddenCompletionPercent() const;
+  bool hiddenFoundSite(unsigned region, unsigned site) const;
+  void updateRouteLocation(int xQ8, int worldLaneQ8, int lateralQ8,
+                           unsigned edge, uint32_t elapsedMs);
+  uint16_t hiddenOpenEdges(unsigned region) const;
   MechanismView mechanism() const;
   Event chooseMechanism(unsigned choice);
   unsigned mechanismKind(unsigned region) const;
@@ -170,6 +192,9 @@ class Campaign {
   // Exports the original journey without extension state. When standing in a
   // continuation reach, the legacy recovery copy lands at the original camp.
   size_t serializeLegacy(uint8_t* output, size_t capacity) const;
+  // Deliberate Far Lanterns recovery copy. Omits Hidden Ways, maps any hidden
+  // position to Aether camp, and preserves every v2 state meaning.
+  size_t serializeFarLanterns(uint8_t* output, size_t capacity) const;
   bool deserialize(const uint8_t* input, size_t size);
 
  private:

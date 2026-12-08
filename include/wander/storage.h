@@ -4,11 +4,12 @@
 
 namespace wander::storage {
 
-// Version 2: 12-byte header, 128-byte campaign, 4-byte envelope CRC.
-// Version 1 journals remain readable. Decoding always returns a canonical
+// Version 3: 12-byte header, 160-byte campaign, 4-byte envelope CRC.
+// Version 1 and 2 journals remain readable. Decoding always returns a canonical
 // current payload, so callers never reinterpret legacy offsets or padding.
 constexpr size_t kRecordSize = 12 + kSaveSize + 4;
 constexpr size_t kLegacyRecordSize = 96;
+constexpr size_t kFarRecordSize = 144;
 
 // Each payload buffer must hold kSaveSize bytes. Returns kRecordSize or zero.
 // The campaign payload is validated before any output is changed.
@@ -20,7 +21,11 @@ size_t encodeRecord(uint8_t* output, size_t capacity, const uint8_t* payload,
 size_t encodeLegacyRecord(uint8_t* output, size_t capacity,
                           const uint8_t* legacyPayload, uint32_t sequence);
 
-// Accepts exact 96-byte/v1 or 144-byte/v2 records and migrates v1 atomically.
+// Deliberate Far Lanterns recovery export, paired with serializeFarLanterns.
+size_t encodeFarRecord(uint8_t* output, size_t capacity,
+                      const uint8_t* farPayload, uint32_t sequence);
+
+// Accepts exact 96-byte/v1, 144-byte/v2 or 176-byte/v3 records and migrates atomically.
 // Checks the outer header/CRC and inner campaign CRC/semantics. Failure leaves
 // payloadOutput and sequenceOutput completely unchanged.
 bool decodeRecord(const uint8_t* record, size_t size, uint8_t* payloadOutput,

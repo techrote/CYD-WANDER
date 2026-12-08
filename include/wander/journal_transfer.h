@@ -10,7 +10,7 @@ enum class Error : uint8_t {
   None, UnknownCommand, InvalidHex, InvalidLength, InvalidJournal, LineTooLong
 };
 
-// Owner-invoked line protocol: EXPORT\n or IMPORT <192/288 hex digits>\n.
+// Owner-invoked line protocol: EXPORT\n or IMPORT <192/288/352 hex digits>\n.
 // CRLF is accepted. A malformed line is discarded through its final LF;
 // embedded command-looking suffixes are never executed independently.
 // The parser owns no I/O, storage writes or Game state and never allocates.
@@ -34,6 +34,6 @@ class Parser {
 };
 
 const char* errorText(Error error);
-static_assert(sizeof(Parser)<=160,"Serial transfer parser must remain bounded");
+static_assert(sizeof(Parser)<=192,"Serial transfer parser must remain bounded");
 
 } // namespace wander::journal_transfer

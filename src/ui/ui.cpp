@@ -19,13 +19,15 @@ constexpr uint16_t kFaint = rgb(27, 46, 59);
 constexpr const char* kNames[] = {
   "CRYSTAL FLOODLANDS", "BASALT CATHEDRAL", "MYCELIAL EXPANSE",
   "CLOUDFALL GORGE", "OBSIDIAN METROPOLIS", "SPECTRAL DUNES",
-  "AETHER TERRACES", "SILENT FOUNDRY", "VERDANT MECHANISM", "FAR LANTERN OBSERVATORY"
+  "AETHER TERRACES", "SILENT FOUNDRY", "VERDANT MECHANISM", "FAR LANTERN OBSERVATORY",
+  "BROKEN MERIDIAN", "COPPERGLASS DELTA", "ASHEN SIGNAL WORKS", "THE LAST CROSSING"
 };
-constexpr const char* kShortNames[] = {"CRYSTAL", "BASALT", "MYCELIA", "CLOUDFALL", "OBSIDIAN", "SPECTRAL", "AETHER", "FOUNDRY", "VERDANT", "FAR LANTERN"};
+constexpr const char* kShortNames[] = {"CRYSTAL", "BASALT", "MYCELIA", "CLOUDFALL", "OBSIDIAN", "SPECTRAL", "AETHER", "FOUNDRY", "VERDANT", "FAR LANTERN", "MERIDIAN", "DELTA", "SIGNAL WORKS", "CROSSING"};
 constexpr uint16_t kColors[] = {
   rgb(122, 229, 208), rgb(242, 190, 105), rgb(174, 215, 135),
   rgb(132, 203, 242), rgb(238, 158, 140), rgb(204, 168, 237),
-  rgb(241, 209, 144), rgb(238, 165, 111), rgb(143, 216, 164), rgb(184, 198, 255)
+  rgb(241, 209, 144), rgb(238, 165, 111), rgb(143, 216, 164), rgb(184, 198, 255),
+  rgb(223, 195, 139), rgb(130, 220, 206), rgb(235, 169, 115), rgb(211, 207, 241)
 };
 constexpr int kNodeX[] = {36, 115, 115, 201, 281, 281};
 constexpr int kNodeY[] = {88, 60, 123, 88, 60, 123};
@@ -282,7 +284,12 @@ void exploreScreen(const Canvas& c,const UiModel& m) {
     c.diamond(290,52,3,accent,true);
   }
   const bool hasNotice=m.notice && *m.notice;
-  if(hasNotice){
+  if(m.navigationSign&&*m.navigationSign&&!m.saveFailed){
+    // Physical junction information remains available with objective hints
+    // disabled. The full line cannot be truncated by the compact footer.
+    c.box(8,168,304,30,surface,accent);
+    c.wrapped(16,176,287,2,m.navigationSign,textColor,1,4);
+  }else if(hasNotice){
     c.box(8,157,304,39,surface,m.saveFailed?kAmber:accent);
     c.wrapped(16,166,287,2,m.notice,m.saveFailed?kAmber:textColor,1,5);
   }else{
@@ -307,35 +314,40 @@ void pauseScreen(const Canvas& c,const UiModel& m) {
   header(c,"TAKE A BREATH","EXPEDITION PAUSED");
   c.button(12,44,296,36,"RESUME JOURNEY",kMint,true);
   c.button(12,86,142,36,"ATLAS",kMint);c.button(166,86,142,36,"FIELD JOURNAL",kMint);
-  c.button(12,128,142,36,"SETTINGS",kMuted);c.button(166,128,142,36,"HOW TO PLAY",kMuted);
+  c.button(12,128,142,36,"SETTINGS",kMuted);c.button(166,128,142,36,m.localRoutes?"LOCAL ROUTES":"HOW TO PLAY",kMuted);
   c.button(12,170,142,36,"SAVE JOURNEY",kMuted);c.button(166,170,142,36,"RETURN TO CAMP",kAmber);
   progress(c,m,219);
   if(m.notice&&*m.notice)c.centered(160,232,m.notice,m.saveFailed?kAmber:kMint,1,308);
-  else if(m.continuationStarted){
+  else if(m.hiddenStarted){
+    char detail[64];std::snprintf(detail,sizeof(detail),"HIDDEN: %u/4 WAYS  %u FIELD RECORDS",unsigned(m.hiddenRestored),unsigned(m.hiddenDiscoveries));
+    c.centered(160,232,detail,kMint,1,308);
+  }else if(m.continuationStarted){
     char detail[64];std::snprintf(detail,sizeof(detail),"FAR: %u/4 LIGHTS  %u/12 SITES  %u/4 KEEPSAKES",unsigned(m.continuationBeacons),unsigned(m.continuationSurveys),unsigned(m.continuationRelics));
     c.centered(160,232,detail,kMint,1,308);
   }
 }
 void atlasScreen(const Canvas& c,const UiModel& m) {
   backdrop(c);
-  const bool far=m.atlasPage!=0;
-  header(c,far?"THE FAR LANTERNS":"THE ORIGINAL SIX",far?"OPTIONAL EXPEDITION / II":"LANTERN ATLAS / I");
+  const bool hidden=m.atlasPage==2,far=m.atlasPage==1,extended=far||hidden;
+  header(c,hidden?"THE HIDDEN WAYS":far?"THE FAR LANTERNS":"THE ORIGINAL SIX",
+    hidden?"FORGOTTEN CROSSINGS / III":far?"OPTIONAL EXPEDITION / II":"LANTERN ATLAS / I");
   const bool canOpenFar=m.continuationAvailable||m.continuationStarted;
-  c.button(170,5,105,24,far?"FIRST ATLAS":canOpenFar?"FAR LANTERNS":"HOME FIRST",kMint,false,far||canOpenFar);
-  const unsigned count=far?4:6,offset=far?6:0;
-  const int* nodeX=far?kFarNodeX:kNodeX;const int* nodeY=far?kFarNodeY:kNodeY;
+  c.button(170,5,105,24,hidden?"FAR LANTERNS":far?"FIRST ATLAS":canOpenFar?"FAR LANTERNS":"HOME FIRST",kMint,false,extended||canOpenFar);
+  const unsigned count=extended?4:6,offset=hidden?10:far?6:0;
+  const unsigned selectedRegion=std::clamp(unsigned(m.selectedRegion),offset,offset+count-1);
+  const int* nodeX=extended?kFarNodeX:kNodeX;const int* nodeY=extended?kFarNodeY:kNodeY;
   constexpr unsigned originalEdges[6][2]={{0,1},{0,2},{1,3},{2,3},{3,4},{3,5}};
   constexpr unsigned farEdges[4][2]={{0,1},{0,2},{1,3},{2,3}};
-  for(unsigned n=0;n<(far?4u:6u);++n){
-    const unsigned* edge=far?farEdges[n]:originalEdges[n];
+  for(unsigned n=0;n<(extended?4u:6u);++n){
+    const unsigned* edge=extended?farEdges[n]:originalEdges[n];
     const bool open=(m.unlockedMask&(1u<<(offset+edge[1])))!=0;
     c.line(nodeX[edge[0]],nodeY[edge[0]],nodeX[edge[1]],nodeY[edge[1]],open?kBorder:kFaint,!open);
   }
   for(unsigned local=0;local<count;++local){
     const unsigned i=offset+local;
     const bool unlocked=(m.unlockedMask&(1u<<i))!=0;
-    const bool lit=(m.beaconMask&(1u<<i))!=0;
-    const bool selected=m.selectedRegion==i;
+    const bool lit=hidden?(m.hiddenSolvedMask&(1u<<local))!=0:(m.beaconMask&(1u<<i))!=0;
+    const bool selected=selectedRegion==i;
     const uint16_t accent=unlocked?kColors[i]:kMuted;
     const int nx=nodeX[local],ny=nodeY[local];
     if(selected)c.circle(nx,ny,20,kText,false);
@@ -344,22 +356,72 @@ void atlasScreen(const Canvas& c,const UiModel& m) {
     else if(unlocked){char n[3];std::snprintf(n,sizeof(n),"%u",i+1);c.centered(nx,ny-3,n,accent);}
     else {c.rect(nx-4,ny-2,9,7,kBorder);c.box(nx-3,ny-7,7,7,kBackground,kMuted);}
     if(m.region==i)c.rect(nx-3,ny+17,7,2,kMint);
-    const bool above=far?local==1:(local==1||local==4);
+    const bool above=extended?local==1:(local==1||local==4);
     c.centered(nx,ny+(above?-24:23),kShortNames[i],selected?kText:kMuted,1,77);
   }
   c.box(8,158,304,40,kPanel,kBorder);
-  c.text(16,166,uiRegionName(m.selectedRegion),uiRegionColor(m.selectedRegion),1,286);
-  const unsigned selected=std::min(kUiRegionCount-1,unsigned(m.selectedRegion));
+  const bool thirdTab=far&&(m.hiddenAvailable||m.hiddenStarted);
+  c.text(16,166,uiRegionName(selectedRegion),uiRegionColor(selectedRegion),1,(thirdTab||hidden)?190:286);
+  const unsigned selected=selectedRegion;
   const bool unlocked=(m.unlockedMask&(1u<<selected))!=0;
-  const char* state = far&&!m.continuationStarted ? "A NEW CHART. YOUR FIRST JOURNEY STAYS WHOLE." :
-    !unlocked ? (far?"RESTORE LINKED INSTRUMENTS TO OPEN THE WAY":"LIGHT EARLIER BEACONS TO OPEN THIS ROUTE") :
-    m.selectedRegion==m.region?"YOU ARE HERE / A SAFE WAY BACK TO CAMP":
+  const char* state = hidden&&!m.hiddenStarted ? "OLD PATHS. ANOTHER WAY HOME." :
+    far&&!m.continuationStarted ? "A NEW CHART. YOUR FIRST JOURNEY STAYS WHOLE." :
+    !unlocked ? (hidden?"CONNECT THE EARLIER WAYS":far?"RESTORE LINKED INSTRUMENTS TO OPEN THE WAY":"LIGHT EARLIER BEACONS TO OPEN THIS ROUTE") :
+    selected==m.region? (hidden?"HERE / CAMP IS ALWAYS SAFE":"YOU ARE HERE / A SAFE WAY BACK TO CAMP"):
+    hidden?((m.hiddenSolvedMask&(1u<<(selected-10)))?"RESTORED / PATHS REMAIN OPEN":"OPEN / EXPLORE LOCAL ROUTES"):
     (m.beaconMask&(1u<<selected))?"BEACON RESTORED / READY TO REVISIT":"ROUTE OPEN / A NEW SIGNAL AWAITS";
-  c.text(16,182,state,kMuted,1,288);
+  c.text(16,182,state,kMuted,1,(thirdTab||hidden)?190:288);
+  if(thirdTab)c.button(212,161,92,32,"HIDDEN WAYS",kMint);
+  if(hidden)c.button(212,161,92,32,"FIRST ATLAS",kMuted);
   c.rect(0,203,320,37,kBackground);c.rect(0,203,320,1,kBorder);
   c.button(8,208,70,27,"BACK",kMuted);
-  const bool begin=far&&!m.continuationStarted;
-  c.button(86,208,226,27,begin?"BEGIN FAR LANTERNS":m.selectedRegion==m.region?"RETURN TO CAMP":"TRAVEL TO REACH",kMint,true,begin?m.continuationAvailable:m.canTravel);
+  const bool begin=hidden?!m.hiddenStarted:far&&!m.continuationStarted;
+  if(hidden&&!begin){
+    c.button(86,208,88,27,"LOCAL MAP",kMint,false,m.localRoutes!=nullptr);
+    c.button(182,208,130,27,selected==m.region?"CAMP":"TRAVEL",kMint,true,m.canTravel);
+  }else c.button(86,208,226,27,begin?(hidden?"BEGIN HIDDEN WAYS":"BEGIN FAR LANTERNS"):selected==m.region?"RETURN TO CAMP":"TRAVEL TO REACH",kMint,true,begin?(hidden?m.hiddenAvailable:m.continuationAvailable):m.canTravel);
+}
+
+void routeMapScreen(const Canvas& c,const UiModel& m) {
+  backdrop(c);header(c,"THE PATHS THROUGH THIS REACH",m.routeEdge==kNoRoute?"LOCAL ROUTES / CHART OF ANOTHER REACH":"LOCAL ROUTES / YOUR POSITION IS A DIAMOND");
+  const RouteGraph* graph=m.localRoutes;
+  if(!graph||!graph->nodeCount||!graph->edgeCount){
+    c.wrapped(18,70,284,4,"Local route maps are available while exploring the Hidden Ways. Earlier trails remain on their familiar atlas.",kText,1,5);
+    footer(c,"BACK");return;
+  }
+  int minX=32767,maxX=-32768,minY=32767,maxY=-32768;
+  for(unsigned edge=0;edge<graph->edgeCount;++edge){
+    const auto& e=graph->edges[edge];const int first=graph->nodes[e.from].xQ8,last=graph->nodes[e.to].xQ8;
+    for(int sample=0;sample<=16;++sample){
+      const auto p=routeSample(m.mapRegion,edge,first+(last-first)*sample/16);
+      minX=std::min(minX,p.xQ8);maxX=std::max(maxX,p.xQ8);
+      minY=std::min(minY,p.yQ8);maxY=std::max(maxY,p.yQ8);
+    }
+  }
+  const auto sx=[&](int value){return 23+(value-minX)*274/std::max(256,maxX-minX);};
+  const auto sy=[&](int value){return 56+(value-minY)*101/std::max(256,maxY-minY);};
+  for(unsigned edge=0;edge<graph->edgeCount;++edge){
+    const auto& e=graph->edges[edge];const int first=graph->nodes[e.from].xQ8,last=graph->nodes[e.to].xQ8;
+    const bool open=m.routeOpenMask&(1u<<edge),walked=m.routeVisitedMask&(1u<<edge),here=edge==m.routeEdge;
+    const uint16_t color=!open?kMuted:here?kAmber:walked?kText:kBorder;
+    auto previous=routeSample(m.mapRegion,edge,first);
+    for(int sample=1;sample<=16;++sample){
+      const auto p=routeSample(m.mapRegion,edge,first+(last-first)*sample/16);
+      c.line(sx(previous.xQ8),sy(previous.yQ8),sx(p.xQ8),sy(p.yQ8),color,!open);
+      if(walked&&open)c.line(sx(previous.xQ8),sy(previous.yQ8)+1,sx(p.xQ8),sy(p.yQ8)+1,color);
+      previous=p;
+    }
+    if(!open){const auto p=routeSample(m.mapRegion,edge,(first+last)/2);c.text(sx(p.xQ8)-2,sy(p.yQ8)-3,"X",kText);}
+  }
+  for(unsigned node=0;node<graph->nodeCount;++node){
+    const int x=sx(graph->nodes[node].xQ8),y=sy(graph->nodes[node].yQ8);
+    c.circle(x,y,6,kBackground,true);c.circle(x,y,6,kMuted,false);
+    char n[2]={char('1'+node),0};c.centered(x,y-3,n,kText);
+  }
+  if(m.routeEdge!=kNoRoute)c.diamond(sx(m.mapXQ8),sy(m.mapYQ8),5,kAmber,true);
+  c.centered(160,172,m.routeEdge<graph->edgeCount?graph->edges[m.routeEdge].name:"LOCAL ROUTES",kText,1,300);
+  c.centered(160,186,"DOUBLE: VISITED  /  DASHED X: CLOSED",kMuted,1,306);
+  footer(c,"BACK");
 }
 
 void journalScreen(const Canvas& c,const UiModel& m) {
@@ -411,6 +473,15 @@ void dialogueScreen(const Canvas& c,const UiModel& m) {
   c.button(40,205,240,28,"CONTINUE EXPLORING",kMint,true);
 }
 void endingScreen(const Canvas& c,const UiModel& m) {
+  if(m.hiddenCompleted){
+    backdrop(c,true);c.centered(160,12,"A WAY FOR SOMEONE ELSE",kMint);
+    c.centered(160,38,"THE HIDDEN",kText,3);c.centered(160,66,"WAYS",kText,3);
+    c.line(45,103,275,103,kBorder);c.line(90,103,135,90,kBorder);c.line(135,90,190,103,kBorder);
+    for(unsigned i=0;i<4;++i){const int px=70+int(i)*60;c.diamond(px,103,6,kColors[10+i],true);}
+    c.wrapped(18,120,284,5,m.body,kText,1,5);
+    c.centered(160,191,"ALL THREE JOURNEYS REMAIN OPEN",kMint,1,300);
+    c.button(16,204,288,29,"KEEP WANDERING",kMint,true);return;
+  }
   if(m.continuationCompleted){
     backdrop(c,true);c.centered(160,12,"ROOM FOR THE NEXT LIGHT",kMint);
     c.centered(160,33,"FAR LIGHTS",kText,3);c.centered(160,61,"ANSWER",kText,3);
@@ -442,6 +513,20 @@ void confirmScreen(const Canvas& c) {
 }
 void helpScreen(const Canvas& c,const UiModel& m) {
   backdrop(c);header(c,"HOW TO WANDER");
+  if(m.localRoutes){
+    c.text(14,43,"CHOOSE THE PHYSICAL PATH",kMint);
+    c.text(14,58,"AT JUNCTIONS: HOLD LEFT OR RIGHT",kText);
+    c.text(14,71,"MIDDLE: TAP TO WALK OR STOP",kText);
+    c.text(14,84,"REVERSE: WALK BACK TOWARD CAMP",kText);
+    c.text(14,106,"LOOK, CONNECT, THEN TRY",kAmber);
+    c.text(14,121,"READ RECORDS ALONG DIFFERENT ROUTES",kText);
+    c.text(14,134,"WRONG SETTINGS ARE SAFE TO CHANGE",kText);
+    c.text(14,147,"RESTORED SHORTCUTS STAY OPEN",kText);
+    c.text(14,159,"PAUSE > LOCAL ROUTES SHOWS THE GRAPH",kAmber);
+    c.text(14,173,"CAMP IS ALWAYS A SAFE RETURN",kMuted);
+    c.text(14,186,"OPTIONAL FINDS NEVER BLOCK THE END",kMuted);
+    footer(c,"BACK");return;
+  }
   c.text(14,43,"TOUCH THE WORLD",kMint);
   c.text(14,58,"LEFT / RIGHT: HOLD TO STEER",kText);
   c.text(14,71,"MIDDLE: TAP TO WALK OR STOP",kText);
@@ -498,26 +583,38 @@ UiAction hitTest(const UiModel& m,int x,int y) {
       if(inside(12,86,142,36))return UiAction::Atlas;
       if(inside(166,86,142,36))return UiAction::Journal;
       if(inside(12,128,142,36))return UiAction::Settings;
-      if(inside(166,128,142,36))return UiAction::Help;
+      if(inside(166,128,142,36))return m.localRoutes?UiAction::LocalMap:UiAction::Help;
       if(inside(12,170,142,36))return UiAction::Save;
       if(inside(166,170,142,36))return UiAction::ReturnCamp;
       break;
     case Screen::Atlas: {
-      const bool far=m.atlasPage!=0;
+      const bool hidden=m.atlasPage==2,far=m.atlasPage==1,extended=far||hidden;
       if(inside(281,4,33,25)||inside(8,208,70,27))return UiAction::Back;
       if(inside(170,5,105,24)){
+        if(hidden)return UiAction::AtlasContinuation;
         if(far)return UiAction::AtlasOriginal;
         if(m.continuationAvailable||m.continuationStarted)return UiAction::AtlasContinuation;
       }
-      if(inside(86,208,226,27)){
+      if(inside(212,161,92,32)){
+        if(hidden)return UiAction::AtlasOriginal;
+        if(far&&(m.hiddenAvailable||m.hiddenStarted))return UiAction::AtlasHidden;
+      }
+      if(hidden&&!m.hiddenStarted&&inside(86,208,226,27))return m.hiddenAvailable?UiAction::BeginHidden:UiAction::None;
+      if(hidden&&m.hiddenStarted){
+        if(inside(86,208,88,27)&&m.localRoutes)return UiAction::LocalMap;
+        if(inside(182,208,130,27)&&m.canTravel)return UiAction::Travel;
+      }else if(!hidden&&inside(86,208,226,27)){
         if(far&&!m.continuationStarted)return m.continuationAvailable?UiAction::BeginContinuation:UiAction::None;
         if(m.canTravel)return UiAction::Travel;
       }
-      const int* nodeX=far?kFarNodeX:kNodeX;const int* nodeY=far?kFarNodeY:kNodeY;
-      for(unsigned i=0;i<(far?4u:6u);++i)if(inside(nodeX[i]-22,nodeY[i]-22,44,44))
-        return UiAction(unsigned(UiAction::SelectRegion0)+i+(far?6u:0u));
+      const int* nodeX=extended?kFarNodeX:kNodeX;const int* nodeY=extended?kFarNodeY:kNodeY;
+      for(unsigned i=0;i<(extended?4u:6u);++i)if(inside(nodeX[i]-22,nodeY[i]-22,44,44))
+        return hidden?UiAction(unsigned(UiAction::SelectRegion10)+i):UiAction(unsigned(UiAction::SelectRegion0)+i+(far?6u:0u));
       break;
     }
+    case Screen::RouteMap:
+      if(inside(281,4,33,25)||inside(8,208,304,27))return UiAction::Back;
+      break;
     case Screen::Journal:
       if(inside(281,4,33,25)||inside(64,208,192,27))return UiAction::Back;
       if(inside(6,208,51,27))return UiAction::Previous;
@@ -572,6 +669,7 @@ void drawSpan(const UiModel& m,int x,int y,int count,uint16_t* output) {
     case Screen::ConfirmNew:confirmScreen(c);break;
     case Screen::Help:helpScreen(c,m);break;
     case Screen::Mechanism:mechanismScreen(c,m);break;
+    case Screen::RouteMap:routeMapScreen(c,m);break;
   }
 }
 const char* uiActionName(UiAction action) {
@@ -593,6 +691,9 @@ const char* uiActionName(UiAction action) {
     case UiAction::BeginContinuation:return "begin-far-lanterns";
     case UiAction::AtlasOriginal:return "first-atlas";
     case UiAction::AtlasContinuation:return "far-atlas";
+    case UiAction::BeginHidden:return "begin-hidden-ways";
+    case UiAction::AtlasHidden:return "hidden-atlas";
+    case UiAction::LocalMap:return "local-map";
     case UiAction::Choice0:return "choice-0";case UiAction::Choice1:return "choice-1";case UiAction::Choice2:return "choice-2";
     default:return "select-region";
   }

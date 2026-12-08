@@ -44,6 +44,11 @@ def main() -> int:
         shutil.rmtree(destination)
     shutil.copytree(source, destination)
     shutil.copy2(ROOT / "START-HERE.md", destination / "START-HERE.md")
+    for relative in ("docs/hidden-ways/QUALIFICATION.md", "docs/hidden-ways/SAVE-FORMAT.md",
+                     "docs/hidden-ways/PHYSICAL-TESTS.md", "docs/renaissance/PHYSICAL-TESTS.md"):
+        target = destination / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT / relative, target)
     (destination / "tools").mkdir(exist_ok=True)
     shutil.copy2(ROOT / "tools" / "transfer_journal.py", destination / "tools" / "transfer_journal.py")
     shutil.copy2(ROOT / "THIRD_PARTY_NOTICES.md", destination / "THIRD_PARTY_NOTICES.md")
@@ -51,7 +56,7 @@ def main() -> int:
     (destination / "000PLAY.bat").write_text(
         '@echo off\r\nstart "" "%~dp0index.html"\r\n', encoding="ascii", newline="")
     (destination / "README-PLAY.md").write_text(
-        "# CYD-WANDER / The Lantern Atlas\n\n"
+        "# CYD-WANDER / Three Quiet Journeys\n\n"
         "**Experimental / Draft / HOLD for independent qualification and owner evaluation.** "
         "Read `START-HERE.md` for play, journal transfer and device evaluation.\n\n"
         "Extract this ZIP into a folder, then double-click `000PLAY.bat` on Windows "
@@ -64,11 +69,21 @@ def main() -> int:
         "Optional device transfer uses `tools/transfer_journal.py` with Python, "
         "pyserial and an explicitly identified serial port. The offline browser "
         "game itself remains dependency-free and never accesses a board.\n\n"
-        "Complete the original six-reach homecoming, then open the atlas and select "
-        "FAR LANTERNS to opt into four further reaches. Existing completed journals "
-        "can start immediately; both endings and both atlases remain available. "
-        "The continuation adds bearing alignment, reversible water routing and a "
-        "forgiving remembered-note instrument. Keepsakes remain optional.\n\n"
+        "Complete the original six-reach homecoming, then select FAR LANTERNS in "
+        "the atlas for a separate four-reach expedition. After its homecoming, "
+        "choose HIDDEN WAYS for four reaches with physical forks, optional spurs, "
+        "connected mechanisms and opened crossings. A completed Far Lanterns "
+        "journal can begin the third journey immediately. All three endings and "
+        "atlas pages remain available; optional finds never block completion.\n\n"
+        "Hold left/right to choose a physical path. In Hidden Ways, L opens or "
+        "closes the local map; touch players can choose Local routes in pause. "
+        "A double line marks a visited path; a dashed line with X is closed.\n\n"
+        "Back up journal saves all three journeys in a 176-byte v3 record. "
+        "Restore accepts complete 96-byte v1, 144-byte v2 and 176-byte v3 journals. "
+        "Export original only and Export Far Lanterns only deliberately omit "
+        "later-journey progress for older binaries. Keep a full backup too. "
+        "The concise qualification, save-format and owner guides are included "
+        "under docs/hidden-ways; full source and evidence are at the link below.\n\n"
         f"Source commit: `{commit}`.\n\n"
         f"Source: https://github.com/techrote/CYD-WANDER/tree/{commit}\n\n"
         f"Source tree dirty at packaging: **{dirty}**.\n\n"

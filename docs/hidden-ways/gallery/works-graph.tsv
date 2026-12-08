@@ -1,0 +1,23 @@
+kind	id	x_q8	y_q8	name	detail
+node	0	6144	16384	Signal Camp	
+node	1	9216	16384	Cable Fork	
+node	2	13824	11776	Relay Shoulder	
+node	3	18432	20480	Service Yard	
+node	4	22528	16384	Return Join	
+node	5	26624	16384	Return Board	
+node	6	18944	7168	Listening Shelf	
+edge	0			Works approach	0 -> 1; gate=0
+edge	1			Near relay way	1 -> 2; gate=0
+edge	2			Cable inspection	1 -> 3; gate=0
+edge	3			Upper relay return	2 -> 4; gate=0
+edge	4			Far relay way	3 -> 4; gate=0
+edge	5			Return board walk	4 -> 5; gate=0
+edge	6			Listening spur	2 -> 6; gate=0
+edge	7			Reopened service road	1 -> 4; gate=3
+edge	8			Cross-yard service path	2 -> 3; gate=0
+site	0	12288	12769	Yard Relay	edge=1; optional=0; MID receives the first line across the yard. HOME returns to camp; LOOP reaches the furnace wall. Inspect both relays.
+site	1	20992	17905	Exit Relay	edge=4; optional=0; The double groove goes HOME beyond the roofless shed. SKY ends in an empty socket; LOOP sends the line back.
+site	2	25088	16384	Return Board	edge=5; optional=0; TEST the whole line. The first window shows the yard relay; the second shows the exit relay. RESET is always safe.
+site	3	12032	17481	The Shift Diagram	edge=2; optional=0; The old work diagram reads: source to MID, then HOME. Two stations pass an answer through the yard. Each relay can be inspected and changed again.
+site	4	16896	8555	The Unhurried Shift	edge=6; optional=1; A clock face has been replaced with a painted chair. Its note says: wait until your relief arrives, then sit together a moment before setting out.
+site	5	18688	7193	A Relief Shift Token	edge=6; optional=1; Two names share one brass token. Its edge is polished where it passed from hand to hand. Rest began with someone willing to take a turn.
