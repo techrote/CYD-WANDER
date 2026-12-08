@@ -50,8 +50,8 @@ writes campaign state and cannot award a discovery. The bounded encodings are:
 | --- | --- | --- |
 | 0 | Original expedition | Existing survey and beacon response |
 | 1 | Aether alignment, 0 or 1 | A continuous low signal trace links the shelves and receiver |
-| 2 | Intake in bits 0–1; bypass in bits 2–3 | Upstream and downstream cooling channels visibly respond; only the separately tested survey state lights the kiln |
-| 3 | Correct resonance prefix, 0–3 | Each correct note wakes a separate forward seedbed and its root branch |
+| 2 | Intake in bits 0–1; bypass in bits 2–3 | The left supply and holding reservoir fill before the right cooling run; only the separately tested survey state lights the distant kiln |
+| 3 | Correct resonance prefix, 0–3 | Each correct note wakes a low seedbed, its root branch and a separate interlaced ground-garden band |
 | 4 | Final alignment, 0 or 1 | The meridian trace and observation-bowl rim answer in gold |
 
 Low channel accents only paint actual ground cells. Adjacent instrument walls
@@ -60,6 +60,11 @@ outside the protected movement corridor. The height maximum is recomputed after
 these bounded changes, preserving projection culling correctness. Revisit and
 reversal tests compare exact pixel output, including interrupted configurations.
 Calm motion preserves these physical clues while keeping stationary views fixed.
+The ground traces extend beyond the final beacon into the visible landscape.
+These scenic extensions do not enlarge the bounded travel lane. The forward
+garden bands and distant receiver are deliberately framed above the exploration
+HUD from their ordinary instrument positions; bare-world captures alone do not
+establish visibility in the actual game.
 
 ## Preview and inspect
 

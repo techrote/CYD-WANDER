@@ -116,7 +116,7 @@ const RegionDef kRegions[kRegionCount] = {
     "The Apprentice's Stamp",
     "The first impression is crooked; the second is careful. A master saved both. On the reverse: making something useful is allowed to begin imperfectly.",
     {
-      {"Reservoir Intake", "The inlet fed the full workshop. Its scale reads CLOSED, TRICKLE, FULL. The cooling recipe begins with FULL intake, then sends excess water to the bypass.", q8(33), q8(-1)},
+      {"Reservoir Intake", "The left supply channel feeds the reservoir. Its scale reads CLOSED, TRICKLE, FULL. Use FULL intake, then DIVERT the bypass into the right cooling run.", q8(33), q8(-1)},
       {"Cooling Bypass", "The channel splits here. HOLD starves the kiln, OPEN loses the flow. DIVERT balances FULL intake. Adjust either valve, then read the downstream gauge.", q8(49), q8(1)},
       {"The Quiet Gauge", "Test after changing both valves: FULL intake and DIVERT bypass. A failed test harms nothing. Reset the valves here or walk back to adjust them.", q8(74), 0}
     }, q8(62), q8(2), q8(91)
