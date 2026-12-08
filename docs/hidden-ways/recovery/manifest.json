@@ -1,0 +1,42 @@
+{
+  "kind": "actual-local-git-recovery",
+  "qualified_predecessor_commit": "3254d833604b06a920aeffe15b0194da48108d91",
+  "qualified_predecessor_tree": "9b2dd7202f1c742aa6ca06b892bbbeddea493ba1",
+  "bundle": {
+    "file": "CYD-WANDER-hidden-ways-002.bundle",
+    "bytes": 465891,
+    "sha256": "220991bb70434e08c8ba733e49740a390f730851a81dd1095fcb2bc9843a4085",
+    "git_blob": "c55d0daac8eb0b9ccd07a0abe2b372494a64c55a",
+    "heads": [
+      {
+        "ref": "refs/heads/renaissance/hidden-ways-002",
+        "commit": "e6febee8941ce8ca4891ed4524a11f14fb22b698"
+      },
+      {
+        "ref": "refs/heads/specialist/hidden-platform-002",
+        "commit": "3b31096541bba927b1df7027d22e7d9144eb1977"
+      },
+      {
+        "ref": "refs/heads/specialist/hidden-routes-002",
+        "commit": "40749472b2801d105e73ea3add5ef113884b6274"
+      },
+      {
+        "ref": "refs/heads/specialist/hidden-worlds-002",
+        "commit": "c517d207f828ad955c6c24ca8ebc076eb59ab921"
+      }
+    ]
+  },
+  "parent_worktree": {
+    "base": "e6febee8941ce8ca4891ed4524a11f14fb22b698",
+    "patch_file": "parent-worktree.patch",
+    "patch_sha256": "bd2105e705921829c5bd77ef9da0f47690f1f17b59db862eea0205fe002164af",
+    "untracked_files": [
+      {
+        "file": "parent-untracked/tools/browser_hidden.py",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ]
+  },
+  "qualification": "Unqualified recovery checkpoint. Original local commits and bytes preserved; no new browser or firmware package is asserted."
+}

@@ -1,0 +1,227 @@
+diff --git a/src/platform/web/bridge.cpp b/src/platform/web/bridge.cpp
+index 2f0dbe0..2a2bfee 100644
+--- a/src/platform/web/bridge.cpp
++++ b/src/platform/web/bridge.cpp
+@@ -149,6 +149,10 @@ EMSCRIPTEN_KEEPALIVE int wander_route_edge_from(unsigned region,unsigned edge){c
+ EMSCRIPTEN_KEEPALIVE int wander_route_edge_to(unsigned region,unsigned edge){const auto* g=wander::routeGraph(region);return g&&edge<g->edgeCount?g->edges[edge].to:-1;}
+ EMSCRIPTEN_KEEPALIVE int wander_route_node_x(unsigned region,unsigned node){const auto* g=wander::routeGraph(region);return g&&node<g->nodeCount?g->nodes[node].xQ8:-1;}
+ EMSCRIPTEN_KEEPALIVE int wander_route_node_y(unsigned region,unsigned node){const auto* g=wander::routeGraph(region);return g&&node<g->nodeCount?g->nodes[node].yQ8:-1;}
++EMSCRIPTEN_KEEPALIVE int wander_route_sample_y(unsigned region,unsigned edge,int x){return wander::routeSample(region,edge,x).yQ8;}
++EMSCRIPTEN_KEEPALIVE unsigned wander_heading(){return game.world().pose().heading;}
++EMSCRIPTEN_KEEPALIVE unsigned wander_blocked(){return game.world().blocked()?1u:0u;}
++EMSCRIPTEN_KEEPALIVE unsigned wander_hidden_setting(unsigned index){const auto& p=game.campaign().state();switch(index){case 0:return p.meridianBearing;case 1:return p.deltaGate;case 2:return p.worksRelayA;case 3:return p.worksRelayB;case 4:return p.crossingSetting;default:return 0;}}
+ EMSCRIPTEN_KEEPALIVE unsigned wander_unlocked(){return game.campaign().unlockedMask();}
+ EMSCRIPTEN_KEEPALIVE unsigned wander_nearby_kind(){return unsigned(game.campaign().nearby().kind);}
+ EMSCRIPTEN_KEEPALIVE unsigned wander_nearby_index(){return game.campaign().nearby().index;}
+diff --git a/tests/hotpath_test.cpp b/tests/hotpath_test.cpp
+index 1de6dae..d8e9616 100644
+--- a/tests/hotpath_test.cpp
++++ b/tests/hotpath_test.cpp
+@@ -1,5 +1,6 @@
+ #include "wander/game.h"
+ #include "wander/journal_transfer.h"
++#include "wander/hidden.h"
+ #include <array>
+ #include <cstdlib>
+ #include <cstring>
+@@ -34,7 +35,21 @@ Campaign completed(){
+   Campaign c;for(unsigned r=0;r<6;++r){CHECK(c.enterRegion(r));for(unsigned i=0;i<3;++i){at(c,i);c.interact();}light(c);}
+   CHECK(c.enterRegion(0));c.interact();c.beginContinuation();
+   for(unsigned r=6;r<10;++r){CHECK(c.enterRegion(r));for(unsigned i=0;i<3;++i){at(c,i);if(r==7)c.chooseMechanism(i==0?2:i==1?1:0);else if(i<2)c.interact();else if(r==8){c.chooseMechanism(0);c.chooseMechanism(2);c.chooseMechanism(1);}else c.chooseMechanism(r==6?1:0);}light(c);}
+-  CHECK(c.enterRegion(6));c.interact();return c;
++  CHECK(c.enterRegion(6));c.interact();
++  // Allocation fixture only: authoritative Campaign transitions prepare all
++  // regions. The separate hidden input witness walks every required route.
++  CHECK(c.beginHidden().changed);
++  const auto hiddenAt=[&](unsigned site){
++    const auto* def=hiddenSite(c.currentRegion(),site);CHECK(def);
++    const auto point=hiddenSitePoint(c.currentRegion(),site);
++    c.updateRouteLocation(def->xQ8,point.yQ8-64*256,def->lateralQ8,def->edge,0);
++    CHECK(c.nearby().index==site&&c.nearby().kind!=InteractionKind::None);
++  };
++  CHECK(c.enterRegion(10));hiddenAt(0);c.interact();hiddenAt(2);c.chooseMechanism(1);
++  CHECK(c.enterRegion(11));hiddenAt(0);c.chooseMechanism(1);hiddenAt(1);c.interact();hiddenAt(2);c.chooseMechanism(1);
++  CHECK(c.enterRegion(12));hiddenAt(0);c.chooseMechanism(0);hiddenAt(1);c.chooseMechanism(1);hiddenAt(2);c.chooseMechanism(0);
++  CHECK(c.enterRegion(13));hiddenAt(0);c.interact();hiddenAt(1);c.chooseMechanism(2);hiddenAt(2);c.interact();
++  CHECK(c.state().hiddenCompleted&&c.state().hiddenSolvedMask==15);return c;
+ }
+ void initializationIsAtomic(){
+   Game game;CHECK(game.initialize());game.activate(UiAction::NewJourney);
+@@ -89,7 +104,7 @@ int main(){
+   for(unsigned region=0;region<kRegionCount;++region){
+     CHECK(c.enterRegion(region));CHECK(c.serialize(bytes.data(),bytes.size())==bytes.size());Game game;CHECK(game.initialize(bytes.data(),bytes.size()));game.activate(UiAction::Continue);
+     counting=true;
+-    for(unsigned frame=0;frame<48;++frame){
++    for(unsigned frame=0;frame<(isHiddenRegion(region)?720u:48u);++frame){
+       game.key(Key::Forward,true);game.key(Key::Left,frame%16<4);game.key(Key::Right,frame%16>=12);game.advance(17);game.prepareFrame();
+       row.front()=0x1234;row.back()=0x5678;
+       for(int y=0;y<kHeight;++y){game.renderSpan(0,y,kWidth,row.data()+1);CHECK(row.front()==0x1234&&row.back()==0x5678);}
+@@ -97,5 +112,5 @@ int main(){
+     }
+     counting=false;CHECK(allocations==0);
+   }
+-  std::cout<<"PASS hot paths: "<<frames<<" full frames across all ten reaches, zero C++ heap allocations during input/tick/projection/overlay/row/save and journal parsing; failed-load atomicity; sizeof(Game)="<<sizeof(Game)<<", sizeof(Campaign)="<<sizeof(Campaign)<<", sizeof(Progress)="<<sizeof(Progress)<<'\n';
++  std::cout<<"PASS hot paths: "<<frames<<" full frames across all fourteen reaches, including physical graph transitions; zero C++ heap allocations during input/tick/projection/overlay/row/save and journal parsing; failed-load atomicity; sizeof(Game)="<<sizeof(Game)<<", sizeof(Campaign)="<<sizeof(Campaign)<<", sizeof(Progress)="<<sizeof(Progress)<<'\n';
+ }
+diff --git a/tests/narrative_test.cpp b/tests/narrative_test.cpp
+index 411209d..a21ec54 100644
+--- a/tests/narrative_test.cpp
++++ b/tests/narrative_test.cpp
+@@ -1,4 +1,5 @@
+ #include "wander/game.h"
++#include "wander/hidden.h"
+ #include <array>
+ #include <cassert>
+ #include <cstring>
+@@ -68,7 +69,7 @@ int main(){
+     assert(campaign.enterRegion(region));assert(wrappedLines(campaign.objective(),37)<=2);
+   }
+   fit(campaign.beginContinuation());
+-  for(unsigned region=6;region<kRegionCount;++region){
++  for(unsigned region=6;region<kHiddenFirstRegion;++region){
+     assert(campaign.enterRegion(region));const auto& def=campaign.region();
+     fit(def.name,def.introduction);fit(def.beaconName,def.beaconText);fit(def.relicName,def.relicText);
+     for(unsigned landmark=0;landmark<3;++landmark){
+@@ -93,5 +94,39 @@ int main(){
+   assert(game.initialize(save.data(),save.size()));game.activate(UiAction::Continue);game.activate(UiAction::Journal);
+   assert(game.ui().journalPages==54);
+   for(unsigned page=0;page<game.ui().journalPages;++page){fit(game.ui().journalTitle,game.ui().journalBody,true);game.activate(UiAction::Next);}
+-  std::cout<<"PASS narrative: "<<records<<" live story/event/journal layouts, all 54 journal pages and instrument text, objectives fit without clipping\n";
++  fit(campaign.beginHidden());
++  const auto hiddenAt=[&](unsigned site){
++    const auto* def=hiddenSite(campaign.currentRegion(),site);assert(def);
++    const auto point=hiddenSitePoint(campaign.currentRegion(),site);
++    campaign.updateRouteLocation(def->xQ8,point.yQ8-64*256,def->lateralQ8,def->edge,0);
++    assert(campaign.nearby().index==site&&campaign.nearby().kind!=InteractionKind::None);
++  };
++  const auto choice=[&](unsigned selection){
++    const auto view=campaign.mechanism();assert(view.active);
++    if(wrappedLines(view.body,47)>3){std::cerr<<"Mechanism body clips: "<<view.title<<" / "<<view.body<<'\n';assert(false);}
++    assert(wrappedLines(view.title,47)<=1&&wrappedLines(view.status,47)<=2);
++    for(const auto* label:view.choices)assert(std::strlen(label)<=36);
++    const auto event=campaign.chooseMechanism(selection);
++    if(event.kind!=EventKind::None){
++      fit(event);
++      if(wrappedLines(event.text,47)>2){std::cerr<<"Mechanism feedback clips: "<<event.title<<" / "<<event.text<<'\n';assert(false);}
++    }
++  };
++  for(unsigned region=10;region<kRegionCount;++region){
++    assert(campaign.enterRegion(region));fit(campaign.region().name,campaign.region().introduction);
++    const auto& reach=hiddenReach(region);
++    for(unsigned site=0;site<reach.siteCount;++site)fit(reach.sites[site].name,reach.sites[site].text);
++    if(region==10){hiddenAt(0);fit(campaign.interact());hiddenAt(2);choice(0);choice(2);choice(1);}
++    if(region==11){hiddenAt(2);choice(0);choice(1);choice(2);hiddenAt(0);choice(0);choice(2);choice(1);hiddenAt(1);fit(campaign.interact());hiddenAt(2);choice(1);}
++    if(region==12){hiddenAt(2);choice(0);choice(1);choice(2);hiddenAt(0);choice(1);choice(2);choice(0);hiddenAt(1);choice(0);choice(2);choice(1);hiddenAt(2);choice(0);}
++    if(region==13){hiddenAt(0);fit(campaign.interact());hiddenAt(1);choice(0);choice(1);choice(2);hiddenAt(2);fit(campaign.interact());}
++    for(unsigned site=0;site<reach.siteCount;++site)if(reach.sites[site].action==HiddenAction::Record||reach.sites[site].action==HiddenAction::Keepsake){hiddenAt(site);fit(campaign.interact());}
++    assert(wrappedLines(campaign.objective(),37)<=2);
++  }
++  assert(campaign.state().hiddenCompleted);
++  assert(campaign.serialize(save.data(),save.size())==save.size());
++  assert(game.initialize(save.data(),save.size()));game.activate(UiAction::Continue);game.activate(UiAction::Journal);
++  assert(game.ui().journalPages==77);
++  for(unsigned page=0;page<game.ui().journalPages;++page){fit(game.ui().journalTitle,game.ui().journalBody,true);game.activate(UiAction::Next);}
++  std::cout<<"PASS narrative: "<<records<<" live story/event/journal layouts, all 77 journal pages and instrument text, objectives fit without clipping\n";
+ }
+diff --git a/tools/browser_campaign.py b/tools/browser_campaign.py
+index 8f0a729..b7f692d 100644
+--- a/tools/browser_campaign.py
++++ b/tools/browser_campaign.py
+@@ -57,7 +57,10 @@ def exercise_campaign(browser, url: str, output: Path, ready, check) -> dict:
+     def travel(region):
+         key("m");screen(3)
+         desired=1 if region>=6 else 0
+-        if value("_wander_atlas_page()")!=desired:click(220,16)
++        for _ in range(3):
++            if value("_wander_atlas_page()")==desired:break
++            key("ArrowDown")
++        check(value("_wander_atlas_page()")==desired,"Ordinary atlas controls select the requested journey")
+         nodes=[(36,88),(115,60),(115,123),(201,88),(281,60),(281,123)] if region<6 else [(42,92),(128,64),(128,122),(266,92)]
+         click(*nodes[region if region<6 else region-6]);check(value("_wander_selected_region()")==region,"Atlas selected reach "+str(region))
+         click(190,220);close();check(value("_wander_region()")==region,"Atlas ordinary travel reached "+str(region))
+@@ -91,7 +94,7 @@ def exercise_campaign(browser, url: str, output: Path, ready, check) -> dict:
+     travel(0);key("Space");screen(7)
+     check(value("_wander_complete()")==1 and value("_wander_beacons()")==6 and value("_wander_surveys()")==18 and value("_wander_relics()")==6,"Complete original browser expedition reaches homecoming with all keepsakes")
+     capture("campaign-original-ending");close()
+-    key("m");screen(3);click(220,16)
++    key("m");screen(3);key("ArrowDown")
+     check(value("_wander_atlas_page()")==1 and value("_wander_far_started()")==0,"Far atlas preview preserves the completed original before opt-in")
+     click(190,220);close()
+     check(value("_wander_far_started()")==1 and value("_wander_region()")==6 and value("_wander_complete()")==1,"Explicit ordinary atlas action starts the independent continuation")
+@@ -131,7 +134,7 @@ def exercise_campaign(browser, url: str, output: Path, ready, check) -> dict:
+     page.locator(".save-notes summary").click()
+     with page.expect_download() as download:page.locator("#export-legacy").click()
+     legacy=output/"completed-original-recovery.wander";download.value.save_as(legacy)
+-    check(len(backup.read_bytes())==144 and len(legacy.read_bytes())==96,"Full and explicitly original-only recovery exports keep their distinct formats")
++    check(len(backup.read_bytes())==value("_wander_record_size()") and len(legacy.read_bytes())==96,"Full and explicitly original-only recovery exports keep their distinct formats")
+     result={"ordinary_input":True,"accelerated_fixed_ticks":ticks,"progress_mutation":False,"teleportation":False,"original_branch_order":[0,2,1,3,5,4],"continuation_branch_order":[6,8,7,9],"final_state":state(),"captures":captures,"trace":trace}
+     (output/"campaign-witness.json").write_text(json.dumps(result,indent=2)+"\n")
+     context.close();return result
+diff --git a/tools/test_browser.py b/tools/test_browser.py
+index 31a50f4..f9d918a 100644
+--- a/tools/test_browser.py
++++ b/tools/test_browser.py
+@@ -18,7 +18,8 @@ def main() -> int:
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument("--executable", help="Optional installed Chromium binary")
+     parser.add_argument("--browser-arg", action="append", default=[], help="Additional launch argument, recorded in the result")
+-    parser.add_argument("--campaign", action="store_true", help="Complete both expeditions through ordinary input, accelerated simulation ticks")
++    parser.add_argument("--campaign", action="store_true", help="Complete all three expeditions through ordinary input, accelerated simulation ticks")
++    parser.add_argument("--hidden-only", action="store_true", help="Exercise Hidden Ways using an immutable qualified completed-Far journal")
+     parser.add_argument("--fixtures", type=Path, default=ROOT/"tests"/"fixtures"/"legacy", help="Genuine baseline journal fixtures")
+     parser.add_argument("--browser", choices=("chromium", "firefox"), default="chromium")
+     parser.add_argument("--directory", type=Path, default=ROOT / "build" / "web")
+@@ -188,6 +189,35 @@ def main() -> int:
+         check(value(unavailable_page, "_wander_screen()") == 6,
+               "Unavailable local storage reports backup guidance without interrupting play")
+         unavailable.close()
++        # A valid restore must not replace a live journey before persistence
++        # succeeds. Each injection exercises the actual DOM file-input path.
++        if hasattr(args,"campaign") and value(page,"_wander_record_size()")>=176:
++            restore_fixture=bytes.fromhex((args.fixtures/"completed-postgame.wander.hex").read_text())
++            def restore_state():
++                return page.evaluate("""()=>{const m=window.wanderTest.module;return {
++                  region:m._wander_region(),x:m._wander_x(),lane:m._wander_lane(),
++                  screen:m._wander_screen(),beacons:m._wander_beacons(),complete:m._wander_complete(),
++                  far:m._wander_far_started(),hidden:m._wander_hidden_started(),
++                  slots:Object.fromEntries(Object.entries(localStorage).filter(([k])=>k.startsWith('cyd-wander.journal.')))
++                };}""")
++            for fault in ("refuse_once","refuse_always","silent_noop"):
++                before=restore_state()
++                page.evaluate("""fault=>{
++                  window.restoreTestOriginalSet=Storage.prototype.setItem;
++                  window.restoreTestCalls=0;
++                  Storage.prototype.setItem=function(k,v){
++                    if(k.startsWith('cyd-wander.journal.')){
++                      const first=window.restoreTestCalls++===0;
++                      if(fault==='refuse_always'||(fault==='refuse_once'&&first))throw new DOMException('Injected restore refusal','QuotaExceededError');
++                      if(fault==='silent_noop'&&first)return;
++                    }
++                    return window.restoreTestOriginalSet.call(this,k,v);
++                  };
++                }""",fault)
++                page.locator("#save-file").set_input_files({"name":fault+".wander","mimeType":"application/octet-stream","buffer":restore_fixture})
++                page.wait_for_function("document.getElementById('save-status').textContent === 'RESTORE NOT SAVED'")
++                check(restore_state()==before,"Storage "+fault+" rejects a valid restore without changing live state or either journal slot")
++                page.evaluate("Storage.prototype.setItem=window.restoreTestOriginalSet")
+         campaign=None
+         if args.campaign:
+             from browser_campaign import exercise_campaign
+@@ -208,13 +238,14 @@ def main() -> int:
+                 with migrated.expect_download() as download:migrated.locator("#export-save").click()
+                 exported=output/(fixture.stem+"-migrated.wander");download.value.save_as(exported)
+                 current=exported.read_bytes()
+-                check(len(current)==144 and current[12+8:12+43]==data[12+8:12+43],
++                check(len(current)==record_size and current[12+8:12+43]==data[12+8:12+43],
+                       "Migrated export preserves every original state/settings field: "+fixture.stem)
+                 # A repaired outer and inner CRC must not bless semantic damage.
+                 bad=bytearray(current);bad[12+43]=2 # completed continuation without opting in
+                 bad[8:12]=((int.from_bytes(data[8:12],"little")+1)&0xffffffff).to_bytes(4,"little")
+-                bad[136:140]=zlib.crc32(bad[12:136]).to_bytes(4,"little")
+-                bad[140:144]=zlib.crc32(bad[:140]).to_bytes(4,"little")
++                inner_end=len(bad)-8;outer_end=len(bad)-4
++                bad[inner_end:outer_end]=zlib.crc32(bad[12:inner_end]).to_bytes(4,"little")
++                bad[outer_end:]=zlib.crc32(bad[:outer_end]).to_bytes(4,"little")
+                 mixed=browser.new_context(offline=True)
+                 mixed.add_init_script("localStorage.clear();for(const [key,value] of Object.entries("+
+                   json.dumps({"cyd-wander.journal.0":data.hex(),"cyd-wander.journal.1":bad.hex()})+"))localStorage.setItem(key,value);")
