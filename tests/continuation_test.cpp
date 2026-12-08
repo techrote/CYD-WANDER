@@ -221,8 +221,8 @@ void restoreReach(Game& game,unsigned region,bool optional) {
   for(int y=0;y<wander::kHeight;++y){game.renderSpan(0,y,wander::kWidth,pixels.data()+1);CHECK(pixels.front()==0xcafe&&pixels.back()==0xbeef);}
   std::cout<<"  restored new reach "<<region<<" via ordinary movement and contextual choices\n";
 }
-void completeJourney(bool optional,bool oppositeOrder) {
-  Game game;begin(game);
+void completeJourney(Game& game,bool optional,bool oppositeOrder) {
+  begin(game);
   CHECK(!game.campaign().state().continuationStarted);
   const unsigned normal[]={0,1,2,3,4,5},opposite[]={0,2,1,3,5,4};
   const unsigned* order=oppositeOrder?opposite:normal;
@@ -284,8 +284,10 @@ void heldKeysAreFenced() {
   game.key(Key::Enter,false);
 }
 } // namespace
+#ifndef WANDER_CONTINUATION_DRIVER_ONLY
 int main(int argc,char** argv){
   if(argc>1){captureRoot=argv[1];std::ofstream manifest(std::string(captureRoot)+"/manifest.csv");CHECK(manifest.good());manifest<<"file,region,x_q8,lane_q8,screen,beacon_mask,alignment_mask,intake,bypass,resonance_step,rgb565_fnv64\n";}
-  heldKeysAreFenced();completeJourney(true,false);captureRoot=nullptr;completeJourney(false,true);
+  heldKeysAreFenced();{Game game;completeJourney(game,true,false);}captureRoot=nullptr;{Game game;completeJourney(game,false,true);}
   std::cout<<"PASS continuation: "<<checks<<" checks; both original and expanded branch orders, optional-free ending, all keepsakes, three physical mechanisms, interruption/reload, reversible flow and postgame\n";
 }
+#endif

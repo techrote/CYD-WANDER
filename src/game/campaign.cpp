@@ -247,7 +247,7 @@ MechanismView Campaign::mechanism() const {
   } else if (r == 7) {
     static constexpr const char* status[3][3] = {
       {"No supply. The reservoir is dry.", "No supply. The cooling run is dry.", "No supply. Both channels are dry."},
-      {"A trickle reaches the reservoir alone.", "Cooling receives water; the reservoir is low.", "The open bypass drains the whole trickle."},
+      {"A trickle reaches the reservoir alone.", "Low flow. The cooling run stays dry.", "The open bypass drains the whole trickle."},
       {"Reservoir filled; the cooling run stays dry.", "Balanced: reservoir and cooling both flow.", "The open bypass drains the full supply."}
     };
     view.status = lit(r) ? "The beacon has latched the balanced flow." : status[progress_.flowIntake][progress_.flowBypass];
