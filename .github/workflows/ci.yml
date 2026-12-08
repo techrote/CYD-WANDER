@@ -28,6 +28,7 @@ jobs:
           set -o pipefail
           python tools/build.py host 2>&1 | tee build/qualification/native.log
           python tools/verify_legacy_compatibility.py 2>&1 | tee build/qualification/legacy-reader.log
+          python tests/serial_dispatch_test.py 2>&1 | tee build/qualification/serial-dispatch.log
           mkdir -p build/game-preview
           build/native/continuation_test build/game-preview > build/game-preview/witness.log
           python tools/gallery.py --input build/game-preview --output build/game-gallery --ordinary-input
@@ -37,6 +38,7 @@ jobs:
         run: |
           set -o pipefail
           python tools/build.py host --sanitize 2>&1 | tee build/qualification/sanitizer.log
+          python tests/serial_dispatch_test.py --sanitize 2>&1 | tee build/qualification/serial-dispatch-sanitized.log
       - name: Packaging tool checks
         run: |
           set -o pipefail
@@ -58,6 +60,7 @@ jobs:
             build/profiles/
             build/game-preview/
             build/game-gallery/
+            build/serial-review/**/serial_dispatch.cpp
           if-no-files-found: error
 
   browser:
