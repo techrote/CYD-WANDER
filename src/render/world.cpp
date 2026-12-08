@@ -1032,7 +1032,7 @@ class Worlds final : public Scene {
       route_phase_ = seed ? seed : info().default_seed;
       horizon_base_ = preset_ == 4 || preset_ == 6 ? 67 : preset_ == 7 ? 83 : 105;
       if(preset_>=9) {
-        constexpr int horizons[4]={96,82,100,92};
+        constexpr int horizons[4]={96,82,84,92};
         horizon_base_=horizons[preset_-9];buildContinuation(route_phase_);
       } else buildRenaissance(route_phase_);
       camera_x_ = 9 * 256;
@@ -1236,7 +1236,7 @@ void continuationPalette(unsigned region,visions::Palette& palette) {
   for(unsigned i=0;i<8;++i) {
     const unsigned intensity=112+i*20;
     palette.colors[248+i]=visions::rgb565(channel[0]*intensity/256,channel[1]*intensity/256,channel[2]*intensity/256);
-    palette.colors[240+i]=visions::rgb565((94+i*17),(142+i*14),(87+i*16));
+    palette.colors[240+i]=visions::rgb565((94+i*14),(171+i*11),(150+i*12));
   }
 }
 

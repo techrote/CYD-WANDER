@@ -28,7 +28,7 @@ def main():
     names=['aether','foundry','verdant','observatory']
     contact(output,output/'continuation.png',[f'{name}-44-waiting' for name in names],2)
     contact(output,output/'restoration.png',[f'{name}-68-{state}' for name in names for state in ['waiting','restored']],2)
-    contact(output,output/'intermediate-states.png',[f'foundry-state-{state}' for state in [0,2,6]]+[f'verdant-state-{state}' for state in [0,1,2]],3)
+    contact(output,output/'intermediate-states.png',[f'foundry-state-{state}' for state in [0,2,6]]+[f'verdant-state-{state}' for state in [0,1,3]],3)
     rows=list(csv.DictReader((output/'manifest.csv').open()))
     cards=[]
     for r in rows:

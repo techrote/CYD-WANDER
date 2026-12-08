@@ -34,7 +34,7 @@ def write_png(path: Path, width: int, height: int, pixels: bytes) -> None:
     scanlines = b"".join(b"\0" + pixels[y*width*3:(y+1)*width*3] for y in range(height))
     path.write_bytes(b"\x89PNG\r\n\x1a\n" +
                      chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0)) +
-                     chunk(b"tEXt", b"Source\0CYD-WANDER actual native Game::renderSpan; software capture, not physical LCD") +
+                     chunk(b"tEXt", b"Source\0CYD-WANDER actual shared C++ RGB565-derived software render; not physical LCD") +
                      chunk(b"IDAT", zlib.compress(scanlines, 9)) + chunk(b"IEND", b""))
 
 

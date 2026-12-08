@@ -36,7 +36,7 @@ void map(World& world,const RegionDef& region,const fs::path& path){
 }
 int main(int argc,char** argv){
  const fs::path directory=argc>1?fs::path(argv[1]):fs::path("build/world-preview");fs::create_directories(directory);
- std::ofstream manifest(directory/"manifest.csv");manifest<<"file,region,x_q8,lane_q8,restored,arena_bytes,scene_object_bytes,rgb565_fnv1a64\n";
+ std::ofstream manifest(directory/"manifest.csv");manifest<<"file,region,x_q8,lane_q8,restored,arena_bytes,scene_object_bytes,rgb565_fnv1a64,mechanism_kind,mechanism_state,survey_mask,beacon,relic\n";
  constexpr const char* names[]={"crystal","basalt","mycelial","cloudfall","obsidian","spectral","aether","foundry","verdant","observatory"};
  for(unsigned r=0;r<kRegionCount;++r){
   for(int x:{24,44,68,84})for(unsigned restored=0;restored<2;++restored){
@@ -44,19 +44,22 @@ int main(int argc,char** argv){
    if(r>=6)world.setRestoration(uint8_t(r-5),restored?(r==7?6:r==8?3:1):0);
    const auto name=std::string(names[r])+"-"+std::to_string(x)+(restored?"-restored":"-waiting")+".ppm";
    const auto hash=capture(world,directory/name);
-   manifest<<name<<','<<r<<','<<x*256<<",0,"<<restored<<','<<world.arenaUsed()<<','<<World::sceneObjectBytes()<<','<<std::hex<<hash<<std::dec<<'\n';
+   manifest<<name<<','<<r<<','<<x*256<<",0,"<<restored<<','<<world.arenaUsed()<<','<<World::sceneObjectBytes()<<','<<std::hex<<hash<<std::dec
+    <<','<<(r<6?0:r-5)<<','<<(r<6||!restored?0:r==7?6:r==8?3:1)<<','<<(restored?7:0)<<','<<restored<<",0\n";
    if(x==24&&!restored)map(world,kRegions[r],directory/(std::string(names[r])+"-route.ppm"));
   }
  }
  // Hold survey/beacon lighting fixed to isolate three intermediate responses.
  // These are rendering fixtures, deliberately separate from campaign witnesses.
- for(unsigned r:{7u,8u})for(unsigned phase=0;phase<3;++phase) {
-  World world;assert(world.enter(r,kRegions[r].seed,65*256,0));world.setProgress(3,false,false);
+ for(unsigned r:{7u,8u})for(unsigned phase=0;phase<(r==7?3u:4u);++phase) {
+  const int position=r==7?40:75;
+  World world;assert(world.enter(r,kRegions[r].seed,position*256,0));world.setProgress(3,false,false);
   const uint8_t state=r==7?(phase==0?0:phase==1?2:6):uint8_t(phase);
   world.setRestoration(uint8_t(r-5),state);
   const auto name=std::string(names[r])+"-state-"+std::to_string(state)+".ppm";
   const auto hash=capture(world,directory/name);
-  manifest<<name<<','<<r<<','<<65*256<<",0,0,"<<world.arenaUsed()<<','<<World::sceneObjectBytes()<<','<<std::hex<<hash<<std::dec<<'\n';
+  manifest<<name<<','<<r<<','<<position*256<<",0,0,"<<world.arenaUsed()<<','<<World::sceneObjectBytes()<<','<<std::hex<<hash<<std::dec
+   <<','<<(r-5)<<','<<unsigned(state)<<",3,0,0\n";
  }
  std::cout<<"Wrote actual shared World::renderSpan captures and read-only terrain route maps to "<<directory<<'\n';
 }

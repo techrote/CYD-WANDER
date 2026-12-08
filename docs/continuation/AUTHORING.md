@@ -23,8 +23,10 @@ arbitrary overhangs, underground voids or bridges over open space.
 `src/game/content.cpp` is the immutable campaign table. It holds region IDs,
 names, introductions, three site anchors and their useful clues, optional items,
 beacons, seeds and route coordinates. New names fit 24 characters and story
-paragraphs fit 180 characters; the native content and narrative tests enforce
-these small-display limits. Do not change old IDs or repurpose old progress bits.
+paragraphs fit 180 characters. A C++17 compile-time validator checks these
+limits, unique names, region/preset identity, route bounds, landmark order and
+beacon separation in every firmware/browser build. Native narrative tests also
+check display fit. Do not change old IDs or repurpose old progress bits.
 
 `src/render/world.cpp` contains the actual terrain recipes. The continuation
 uses presets 9–12 internally, independently of the six retained presets 3–8.
@@ -76,8 +78,8 @@ Open `build/world-preview/index.html`. The tool builds the real C++ terrain core
 and writes RGB565-derived images at route 24, 44, 68 and 84 in each region, before
 and after restoration. It also writes terrain route maps and isolated Foundry /
 Verdant intermediate-state comparisons with the same survey/beacon lighting.
-`manifest.csv` records region, position, arena bytes, scene-object bytes and the
-actual RGB565 FNV-1a frame hash.
+`manifest.csv` records region, position, mechanism kind/state, survey/beacon
+lighting, arena bytes, scene-object bytes and the actual RGB565 FNV-1a frame hash.
 
 These are explicit visual fixtures, not a gameplay witness. They never create a
 production teleport/unlock path. The independent game tests drive the ordinary
@@ -95,7 +97,9 @@ zoomed contact sheets are convenient but cannot replace the actual pixel scale.
 `World::tick` travel to every new anchor and off-lane keepsake, end-to-end route
 bounds, genuine joined-thread versus sequential projection, guarded split-span
 composition, invalid clipping calls, stationary calm invariants and exact
-restoration/revisit/reversal equivalence. It also bounds the arena, scene object
+restoration/revisit/reversal equivalence. An isolated mechanism matrix holds
+survey and beacon lighting fixed, so a changed image must come from the actual
+mechanism response. It also bounds the arena, scene object
 and world owner sizes. The actual game campaign tests cover input and progression.
 
 The first authoring pass retained tall symmetric legacy-style posts at every new
@@ -105,6 +109,16 @@ consoles, more open approaches, individual skies and a lower observatory rim.
 A later isolated-state review found water accents climbing adjacent post columns;
 low-channel painting was restricted to ground heights. These were visual defects
 found through genuine renderer output, not hypothetical concerns.
+
+An actual Game HUD review then showed that much of the Verdant response sat
+under the standing/control bars. The accepted revision lowered only that reach's
+fixed horizon from row 100 to 84, reduced foreground bed growth and introduced
+cool-mint interlaced ground bands. There is no dynamic pitch animation. At the
+same ordinary instrument pose, the ROOT-one to ROOT-three comparison now changes
+1,431 world pixels in rows 60–179, including 668 in rows 150–169. The rejected
+composition and accepted matched pair are retained in the gallery's negative
+evidence. These counts describe that exact captured pose, not universal visual
+legibility or physical-screen acceptance.
 
 Physical CYD frame time, heap fragmentation, DMA timing and LCD/touch appearance
 remain device measurements. Native pixel parity and host timing do not establish
