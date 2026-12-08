@@ -1,0 +1,89 @@
+#include "wander/ui.h"
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <cstdint>
+#include <iostream>
+
+using namespace wander;
+namespace {
+constexpr uint16_t guard=0xa65b;
+using Row=std::array<uint16_t,kUiWidth>;
+void seed(Row& row,int y){for(unsigned x=0;x<row.size();++x)row[x]=uint16_t(x*193u+unsigned(y)*71u);}
+void assertAction(const UiModel& m,int x,int y,UiAction expected){assert(hitTest(m,x,y)==expected);}
+void spans(){
+  for(unsigned mode=0;mode<=unsigned(Screen::Help);++mode){
+    for(unsigned variant=0;variant<3;++variant){
+      UiModel m;
+      m.screen=Screen(mode);m.settingsPage=uint8_t(variant);m.hasSave=(variant!=0);m.region=uint8_t(variant+2);
+      m.selectedRegion=uint8_t(variant+3);m.unlockedMask=31;m.beaconMask=7;m.canTravel=true;
+      m.notice=variant==1?"Your discoveries are safe. Keep exploring.":"";
+      m.highContrast=variant==2;m.leftHanded=variant==1;
+      m.title="A DISCOVERY THAT SPANS TWO LINES";
+      m.body="A long field record wraps at word boundaries. The remembered path crosses the crystal floodlands and turns beneath an ancient arch. Every strip must draw exactly the same pixels.";
+      m.journalTitle=m.title;m.journalBody=m.body;
+      for(int y=0;y<kUiHeight;++y){
+        Row full,segmented;seed(full,y);segmented=full;
+        drawRow(m,y,full.data());
+        for(int x=0;x<kUiWidth;){
+          const int count=std::min(kUiWidth-x,1+((x*7+y*11)%47));
+          drawSpan(m,x,y,count,segmented.data()+x);x+=count;
+        }
+        assert(full==segmented);
+        std::array<uint16_t,kUiWidth+16> bounded;bounded.fill(guard);
+        Row source;seed(source,y);std::copy(source.begin(),source.end(),bounded.begin()+8);
+        drawSpan(m,0,y,kUiWidth+100,bounded.data()+8);
+        assert(std::equal(full.begin(),full.end(),bounded.begin()+8));
+        assert(std::all_of(bounded.begin(),bounded.begin()+8,[](uint16_t p){return p==guard;}));
+        assert(std::all_of(bounded.end()-8,bounded.end(),[](uint16_t p){return p==guard;}));
+        bounded.fill(guard);bounded[8]=source.back();drawSpan(m,kUiWidth-1,y,50,bounded.data()+8);
+        assert(bounded[8]==full.back());
+        assert(std::all_of(bounded.begin(),bounded.begin()+8,[](uint16_t p){return p==guard;}));
+        assert(std::all_of(bounded.begin()+9,bounded.end(),[](uint16_t p){return p==guard;}));
+      }
+    }
+  }
+  UiModel m;m.screen=Screen::Atlas;m.selectedRegion=255;m.region=255;m.unlockedMask=255;m.beaconMask=255;
+  Row row{};for(int y=0;y<kUiHeight;++y)drawRow(m,y,row.data());
+  row.fill(guard);
+  drawSpan(m,-1,12,320,row.data());drawSpan(m,320,12,1,row.data());
+  drawSpan(m,0,-1,320,row.data());drawSpan(m,0,240,320,row.data());
+  drawSpan(m,0,12,0,row.data());drawSpan(m,0,12,-3,row.data());
+  drawSpan(m,0,12,320,nullptr);
+  assert(std::all_of(row.begin(),row.end(),[](uint16_t p){return p==guard;}));
+}
+void buttons(){
+  UiModel m;
+  assertAction(m,100,170,UiAction::NewJourney);assertAction(m,160,214,UiAction::Help);
+  m.hasSave=true;assertAction(m,160,170,UiAction::Continue);assertAction(m,90,208,UiAction::NewJourney);
+  assertAction(m,220,208,UiAction::Help);
+  m.screen=Screen::Explore;
+  assertAction(m,298,12,UiAction::Pause);assertAction(m,32,219,UiAction::Reverse);
+  assertAction(m,160,219,UiAction::Interact);assertAction(m,288,219,UiAction::Atlas);
+  assertAction(m,160,120,UiAction::None);
+  m.leftHanded=true;assertAction(m,32,219,UiAction::Atlas);assertAction(m,288,219,UiAction::Reverse);
+  m.screen=Screen::Pause;
+  assertAction(m,160,62,UiAction::Resume);assertAction(m,80,104,UiAction::Atlas);
+  assertAction(m,240,104,UiAction::Journal);assertAction(m,80,146,UiAction::Settings);
+  assertAction(m,240,146,UiAction::Help);assertAction(m,80,188,UiAction::Save);
+  assertAction(m,240,188,UiAction::ReturnCamp);
+  m.screen=Screen::Atlas;
+  constexpr int xs[]={36,115,115,201,281,281},ys[]={88,60,123,88,60,123};
+  for(unsigned i=0;i<6;++i)assertAction(m,xs[i],ys[i],UiAction(unsigned(UiAction::SelectRegion0)+i));
+  assertAction(m,160,220,UiAction::None);m.canTravel=true;assertAction(m,160,220,UiAction::Travel);
+  assertAction(m,40,220,UiAction::Back);
+  m.screen=Screen::Journal;
+  assertAction(m,30,220,UiAction::Previous);assertAction(m,160,220,UiAction::Back);assertAction(m,290,220,UiAction::Next);
+  m.screen=Screen::Settings;
+  constexpr UiAction first[]={UiAction::CycleSpeed,UiAction::CycleBrightness,UiAction::CycleSensitivity,UiAction::ToggleLeftHanded,UiAction::ToggleInvert};
+  constexpr UiAction second[]={UiAction::ToggleCompass,UiAction::ToggleHints,UiAction::ToggleMotion,UiAction::ToggleContrast,UiAction::None};
+  for(unsigned page=0;page<2;++page){m.settingsPage=uint8_t(page);for(unsigned row=0;row<5;++row)assertAction(m,160,50+int(row)*32,(page?second:first)[row]);}
+  m.screen=Screen::Dialogue;assertAction(m,160,219,UiAction::Resume);assertAction(m,160,120,UiAction::None);
+  m.screen=Screen::Ending;assertAction(m,160,219,UiAction::Resume);
+  m.screen=Screen::ConfirmNew;assertAction(m,80,217,UiAction::Cancel);assertAction(m,240,217,UiAction::ConfirmNew);
+  m.screen=Screen::Help;assertAction(m,160,220,UiAction::Back);
+  for(int i=0;i<240;++i){assertAction(m,-1,i,UiAction::None);assertAction(m,320,i,UiAction::None);}
+  for(int i=0;i<320;++i){assertAction(m,i,-1,UiAction::None);assertAction(m,i,240,UiAction::None);}
+}
+}
+int main(){spans();buttons();std::cout<<"PASS UI: 7,200 full/segmented rows, guarded clipping, all screen actions, handedness and settings pages\n";}

@@ -1,0 +1,164 @@
+#!/usr/bin/env python3
+"""Create a verified, complete four-region CYD flashing package.
+
+Packaging never opens a serial port. Clean committed sources are required unless
+--allow-dirty is explicitly requested for an unqualified development package.
+"""
+
+from __future__ import annotations
+
+import argparse
+import gzip
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import struct
+import subprocess
+import sys
+import zipfile
+
+from build_identity import verify_receipt
+
+ROOT = Path(__file__).resolve().parents[1]
+SEGMENTS = ((0x1000, "bootloader.bin"), (0x8000, "partitions.bin"),
+            (0xE000, "boot_app0.bin"), (0x10000, "firmware.bin"))
+
+
+def git(*args: str) -> str:
+    return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
+
+
+def sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def partition_app_size(data: bytes) -> int:
+    """Reject a mismatched partition image before producing a flash command."""
+    for index in range(0, len(data) - 31, 32):
+        magic, kind, subtype, offset, size = struct.unpack_from("<HBBII", data, index)
+        if magic == 0x50AA and kind == 0 and offset == 0x10000:
+            return size
+    raise RuntimeError("Partition table has no application at 0x10000")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--environment", default="cyd")
+    parser.add_argument("--allow-dirty", action="store_true")
+    parser.add_argument("--output", type=Path, default=ROOT / "build" / "delivery")
+    args = parser.parse_args()
+    commit = git("rev-parse", "HEAD")
+    dirty = bool(git("status", "--porcelain", "--untracked-files=all"))
+    if dirty and not args.allow_dirty:
+        raise RuntimeError("Commit the source changes before packaging, or explicitly use --allow-dirty")
+    build = ROOT / ".pio" / "build" / args.environment
+    receipt = build / "build-receipt.json"
+    build_record = verify_receipt("firmware", receipt)
+    pio_home = Path(os.environ.get("PLATFORMIO_CORE_DIR", Path.home() / ".platformio"))
+    boot_app = pio_home / "packages" / "framework-arduinoespressif32" / "tools" / "partitions" / "boot_app0.bin"
+    sources = {name: (boot_app if name == "boot_app0.bin" else build / name) for _, name in SEGMENTS}
+    for name, source in sources.items():
+        if not source.is_file() or source.stat().st_size == 0:
+            raise RuntimeError(f"Required flash image missing: {source}")
+        if name in ("bootloader.bin", "firmware.bin") and source.read_bytes()[0] != 0xE9:
+            raise RuntimeError(f"{name} is not an ESP image")
+    for (offset, name), (next_offset, _) in zip(SEGMENTS, SEGMENTS[1:]):
+        if sources[name].stat().st_size > next_offset - offset:
+            raise RuntimeError(f"{name} would overlap the next flash region")
+    app_limit = partition_app_size(sources["partitions.bin"].read_bytes())
+    if sources["firmware.bin"].stat().st_size > app_limit:
+        raise RuntimeError("Firmware exceeds the application partition")
+    suffix = "-development" if dirty else ""
+    name = f"CYD-WANDER-{commit[:12]}{suffix}"
+    destination = args.output.resolve() / name
+    destination.mkdir(parents=True, exist_ok=True)
+    # Existing files cannot silently survive into a package with the same name.
+    for previous in destination.iterdir():
+        if previous.is_file():
+            previous.unlink()
+        else:
+            shutil.rmtree(previous)
+    for filename, source in sources.items():
+        shutil.copy2(source, destination / filename)
+    elf = build / "firmware.elf"
+    if elf.is_file():
+        shutil.copy2(elf, destination / elf.name)
+    shutil.copy2(ROOT / "platformio.ini", destination / "platformio.ini")
+    shutil.copy2(ROOT / "THIRD_PARTY_NOTICES.md", destination / "THIRD_PARTY_NOTICES.md")
+    shutil.copytree(ROOT / "third_party", destination / "third_party")
+    shutil.copy2(receipt, destination / "build-receipt.json")
+    shutil.copy2(ROOT / "tools" / "package_verify.py", destination / "verify.py")
+    source_archive = subprocess.check_output(["git", "archive", "--format=tar", "HEAD"], cwd=ROOT)
+    (destination / "source.tar.gz").write_bytes(gzip.compress(source_archive, mtime=0))
+    (destination / "flash.bat").write_text(
+        '@echo off\r\nsetlocal\r\ncd /d "%~dp0"\r\n'
+        'if "%~1"=="" (\r\n  echo Usage: flash.bat COM_PORT\r\n  echo Example: flash.bat COM7\r\n  exit /b 2\r\n)\r\n'
+        'python verify.py\r\nif errorlevel 1 exit /b %errorlevel%\r\n'
+        'python -m esptool --chip esp32 --port "%~1" --baud 460800 --before default_reset --after hard_reset '
+        'write_flash --flash_mode dio --flash_freq 40m --flash_size 4MB '
+        '0x1000 bootloader.bin 0x8000 partitions.bin 0xe000 boot_app0.bin 0x10000 firmware.bin\r\n'
+        'exit /b %errorlevel%\r\n', encoding="ascii", newline="")
+    (destination / "flash.sh").write_text(
+        '#!/bin/sh\nset -eu\ncd "$(dirname "$0")"\n'
+        'if [ "$#" -ne 1 ]; then echo "Usage: ./flash.sh /dev/ttyUSB0" >&2; exit 2; fi\n'
+        'python3 verify.py\n'
+        'exec python3 -m esptool --chip esp32 --port "$1" --baud 460800 --before default_reset --after hard_reset '
+        'write_flash --flash_mode dio --flash_freq 40m --flash_size 4MB '
+        '0x1000 bootloader.bin 0x8000 partitions.bin 0xe000 boot_app0.bin 0x10000 firmware.bin\n', encoding="ascii")
+    (destination / "flash.sh").chmod(0o755)
+    (destination / "README-FLASH.md").write_text(
+        f"# CYD-WANDER firmware\n\nSource commit: `{commit}`.\n\n"
+        f"Source tree dirty at packaging: **{dirty}**. The source archive contains the committed tree only.\n\n"
+        "Target: classic ESP32-2432S028R, 320x240 ILI9341, resistive XPT2046, 4 MB flash, no PSRAM. "
+        "This is not firmware for the S3 or capacitive-touch variants.\n\n"
+        "1. Identify the connected board and its serial port.\n"
+        "2. Install Python, then `python -m pip install esptool==4.11.0`.\n"
+        "3. Close serial monitors. Run `flash.bat COM7` on Windows, substituting your actual port, "
+        "or `sh flash.sh /dev/ttyUSB0` on Linux.\n"
+        "4. If connection fails, hold BOOT, tap RESET, then retry. Release BOOT once connected.\n\n"
+        "The scripts write all four required images. They do not erase the entire chip; the NVS save "
+        "partition remains intact. To remove a saved expedition, use the game's new-game confirmation.\n\n"
+        "`manifest.json` records SHA-256 and size for every package file. The flash scripts verify these "
+        "before opening a serial port; `python verify.py` also checks them independently. "
+        "The manifest detects corruption, not publisher identity. `firmware.elf` supports debugging. "
+        "Compilation and host tests do not establish physical LCD orientation, touch response or frame rate.\n",
+        encoding="utf-8")
+    files = {path.relative_to(destination).as_posix(): {"bytes": path.stat().st_size, "sha256": sha256(path)}
+             for path in sorted(destination.rglob("*")) if path.is_file()}
+    manifest = {
+        "schema": 1,
+        "source_commit": commit,
+        "source_tree": git("rev-parse", "HEAD^{tree}"),
+        "source_dirty": dirty,
+        "source_archive_scope": "committed HEAD",
+        "build_input_fingerprint": build_record["input_fingerprint"],
+        "environment": args.environment,
+        "board": "ESP32-2432S028R",
+        "flash_bytes": 4194304,
+        "application_partition_bytes": app_limit,
+        "flash_mode": "dio",
+        "flash_frequency_hz": 40000000,
+        "lcd_frequency_hz": 40000000,
+        "physical_board_tested": False,
+        "segments": [{"offset": f"0x{offset:x}", "file": filename} for offset, filename in SEGMENTS],
+        "files": files,
+    }
+    (destination / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    archive = destination.with_suffix(".zip")
+    with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as package:
+        for path in sorted(destination.rglob("*")):
+            if path.is_file():
+                package.write(path, f"{name}/{path.relative_to(destination).as_posix()}")
+    print(json.dumps({"package": str(archive), "bytes": archive.stat().st_size,
+                      "sha256": sha256(archive), "source_commit": commit}, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except (RuntimeError, subprocess.CalledProcessError) as error:
+        print(f"Packaging failed: {error}", file=sys.stderr)
+        raise SystemExit(1)

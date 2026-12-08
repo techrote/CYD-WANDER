@@ -1,0 +1,145 @@
+#include "board.h"
+#include "wander/game.h"
+#include "wander/storage.h"
+#include "visions/display/esp32.h"
+#include <Preferences.h>
+#include <esp_heap_caps.h>
+#include <esp_timer.h>
+#include <algorithm>
+
+namespace {
+wander::board::Display lcd;
+wander::board::Touch touch;
+wander::Game* game=nullptr;
+Preferences preferences;
+visions::display::Pipeline pipeline;
+visions::display::LovyanStreamSink streamSink(lcd);
+visions::display::SerialRows rows;
+visions::display::Esp32Rows compute;
+visions::display::FrameStats frameStats;
+visions::Palette unusedPalette{};
+uint16_t* strips[2]={nullptr,nullptr};
+bool ready=false,touchReady=false,storageReady=false;
+uint32_t saveSequence=0;
+unsigned saveSlot=1;
+uint32_t lastStepMs=0,lastTouchMs=0,lastFrameMs=0,frames=0;
+uint32_t maxTouchGap=0;
+uint8_t brightness=0;
+constexpr unsigned kStripRows=8;
+
+struct GameScene final:visions::Scene {
+  const visions::SceneInfo& info()const override {static const visions::SceneInfo i={"wander","CYD WANDER","Exploration","","","",{"","",""},0,0};return i;}
+  bool init(visions::Arena&,uint32_t,unsigned)override{return true;}
+  void update(const visions::FrameContext&)override{}
+  void renderSpan(int x,int y,int count,uint16_t* out,const visions::RenderContext&)const override {game->renderSpan(x,y,count,out);}
+  uint64_t stateHash()const override{return game->world().stateHash();}
+} gameScene;
+
+void failure(const char* message) {
+  ready=false;Serial.printf("CYD-WANDER ERROR: %s\n",message);
+  lcd.fillScreen(TFT_BLACK);lcd.setTextColor(TFT_ORANGE);lcd.setCursor(12,24);
+  lcd.setTextSize(1);lcd.println("CYD WANDER");lcd.println(message);
+  lcd.println("Details on serial at 115200.");ledcWrite(0,180);
+}
+size_t readSlot(unsigned slot,uint8_t* bytes) {
+  if(!storageReady)return 0;
+  const char* name=slot?"save1":"save0";
+  if(preferences.getBytesLength(name)!=wander::storage::kRecordSize)return 0;
+  return preferences.getBytes(name,bytes,wander::storage::kRecordSize);
+}
+void persist() {
+  if(!game->needsSave())return;
+  uint8_t payload[wander::kSaveSize],record[wander::storage::kRecordSize],verify[wander::storage::kRecordSize];
+  if(!storageReady||game->save(payload,sizeof(payload))!=sizeof(payload)||
+     wander::storage::encodeRecord(record,sizeof(record),payload,saveSequence+1)!=sizeof(record)) {game->saved(false);return;}
+  const unsigned next=saveSlot^1u;
+  const char* name=next?"save1":"save0";
+  // NVS commits a complete blob before changing our active slot. A failed or
+  // interrupted new write leaves the previous validated record recoverable.
+  const bool written=preferences.putBytes(name,record,sizeof(record))==sizeof(record);
+  const bool checked=written&&readSlot(next,verify)==sizeof(verify)&&std::equal(record,record+sizeof(record),verify);
+  if(checked){++saveSequence;saveSlot=next;}
+  game->saved(checked);
+  Serial.printf("{\"type\":\"save\",\"ok\":%s,\"sequence\":%u}\n",checked?"true":"false",unsigned(saveSequence));
+}
+
+// Sampling can run between DMA strips, but input is dispatched only once the
+// frame returns. Never mutate a scene while a worker or display borrows it.
+struct QueuedTouch {wander::board::TouchSample sample;};
+QueuedTouch input[32];unsigned inputRead=0,inputWrite=0;uint32_t inputDrops=0;
+void pollTouch(void*) {
+  const uint32_t now=millis();if(now-lastTouchMs<8)return;
+  if(lastTouchMs)maxTouchGap=std::max(maxTouchGap,now-lastTouchMs);
+  lastTouchMs=now;if(!touchReady)return;
+  const auto s=touch.sample();if(!s.valid)return;
+  const unsigned next=(inputWrite+1)%32;
+  if(next==inputRead){++inputDrops;return;}
+  input[inputWrite].sample=s;inputWrite=next;
+}
+void dispatchTouch(){
+  while(inputRead!=inputWrite){const auto s=input[inputRead].sample;inputRead=(inputRead+1)%32;game->pointer(s.down,s.x,s.y,s.valid);}
+}
+void status(){
+  const auto& p=game->campaign().state();
+  Serial.printf("{\"type\":\"status\",\"ready\":true,\"region\":%u,\"x_q8\":%d,\"lane_q8\":%d,\"beacons\":%u,\"surveys\":%u,\"relics\":%u,\"complete\":%s,\"frames\":%u,\"present_us\":%llu,\"heap_free\":%u,\"heap_min\":%u,\"arena_bytes\":%u,\"strip_bytes\":%u,\"parallel_projection\":%s,\"touch_ready\":%s,\"touch_gap_ms_max\":%u,\"input_drops\":%u}\n",
+    p.region,p.xQ8,p.laneQ8,game->campaign().beaconCount(),game->campaign().totalSurveys(),game->campaign().relicCount(),p.completed?"true":"false",unsigned(frames),
+    (unsigned long long)frameStats.present_us,unsigned(ESP.getFreeHeap()),unsigned(ESP.getMinFreeHeap()),unsigned(game->world().arenaUsed()),unsigned(pipeline.scratchBytes()),compute.ready()?"true":"false",touchReady?"true":"false",unsigned(maxTouchGap),unsigned(inputDrops));
+}
+}
+void setup(){
+  Serial.begin(115200);pinMode(0,INPUT_PULLUP);
+  pinMode(21,OUTPUT);digitalWrite(21,LOW);ledcSetup(0,5000,8);ledcAttachPin(21,0);ledcWrite(0,0);
+  for(const int pin:{4,16,17}){pinMode(pin,OUTPUT);digitalWrite(pin,HIGH);}
+  if(!lcd.init()){Serial.println("CYD-WANDER: LCD failed");return;}
+  lcd.setRotation(5);lcd.setColorDepth(16);lcd.setSwapBytes(false);lcd.initDMA();lcd.fillScreen(TFT_BLACK);
+  if(lcd.width()!=320||lcd.height()!=240){failure("Unsupported display dimensions");return;}
+  for(auto& strip:strips)strip=static_cast<uint16_t*>(heap_caps_malloc(320*kStripRows*sizeof(uint16_t),MALLOC_CAP_INTERNAL|MALLOC_CAP_DMA));
+  if(!strips[0]||!strips[1]){failure("Not enough memory for display strips");return;}
+  game=new(std::nothrow) wander::Game;
+  if(!game){failure("Not enough memory for terrain");return;}
+  storageReady=preferences.begin("cyd-wander",false);
+  uint8_t a[wander::storage::kRecordSize],b[wander::storage::kRecordSize],payload[wander::kSaveSize];
+  const size_t aSize=readSlot(0,a),bSize=readSlot(1,b);
+  const bool found=wander::storage::newestRecord(a,aSize,b,bSize,payload,saveSequence,saveSlot);
+  if(!game->initialize(found?payload:nullptr,found?sizeof(payload):0)){failure("Terrain could not be initialized");return;}
+  visions::display::Config cfg;cfg.strip_rows=kStripRows;
+  if(!pipeline.configure(cfg,strips[0],strips[1],320*kStripRows)){failure("Display pipeline could not start");return;}
+  compute.begin(4096,1,0); // Sequential fallback is valid if a worker cannot start.
+  touchReady=touch.begin();ready=true;lastStepMs=millis();
+  Serial.println("CYD-WANDER / THE LANTERN ATLAS / classic ESP32");
+  Serial.println("? status | w walk/stop | r reverse | e interact | m menu | c continue | j journal | t atlas | s save");
+  if((aSize||bSize)&&!found)Serial.println("No valid save record: starting a fresh journey.");
+  status();
+}
+void loop(){
+  if(!ready){delay(20);return;}
+  pollTouch(nullptr);dispatchTouch();
+  static bool bootRaw=false,bootStable=false;static uint32_t bootChanged=0;
+  const uint32_t now=millis();const bool boot=digitalRead(0)==LOW;
+  if(boot!=bootRaw){bootRaw=boot;bootChanged=now;}
+  if(bootStable!=bootRaw&&now-bootChanged>=30){bootStable=bootRaw;if(bootStable)game->menu();}
+  while(Serial.available()){
+    const char c=char(Serial.read());
+    if(c=='?')status();
+    if(c=='w'){game->key(wander::Key::Enter,true);game->key(wander::Key::Enter,false);}
+    if(c=='r')game->activate(wander::UiAction::Reverse);
+    if(c=='e')game->activate(wander::UiAction::Interact);
+    if(c=='m')game->menu();
+    if(c=='c'){game->key(wander::Key::Enter,true);game->key(wander::Key::Enter,false);}
+    if(c=='j')game->activate(wander::UiAction::Journal);
+    if(c=='t')game->activate(wander::UiAction::Atlas);
+    if(c=='s')game->activate(wander::UiAction::Save);
+  }
+  game->advance(now-lastStepMs);lastStepMs=now;
+  const auto requested=game->campaign().settings().brightness;
+  if(brightness!=requested){brightness=requested;ledcWrite(0,unsigned(brightness)*255/100);}
+  persist();
+  // 30 Hz ceiling; the actual rate is measured on the device, not promised.
+  if(now-lastFrameMs<33){delay(1);return;}
+  lastFrameMs=now;
+  game->prepareFrame(compute.ready()?&compute:nullptr);
+  const bool okay=pipeline.present(gameScene,{unusedPalette,{},-1},streamSink,rows,frameStats,
+    {visions::display::esp32Micros,nullptr},nullptr,{pollTouch,nullptr});
+  if(!okay){failure("Display transfer stopped safely");return;}
+  ++frames;delay(1);
+}

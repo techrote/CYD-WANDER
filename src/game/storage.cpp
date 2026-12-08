@@ -1,0 +1,89 @@
+#include "wander/storage.h"
+
+#include <cstring>
+
+namespace wander::storage {
+namespace {
+
+uint16_t read16(const uint8_t* input) {
+  return uint16_t(input[0]) | (uint16_t(input[1]) << 8);
+}
+uint32_t read32(const uint8_t* input) {
+  return uint32_t(input[0]) | (uint32_t(input[1]) << 8) |
+         (uint32_t(input[2]) << 16) | (uint32_t(input[3]) << 24);
+}
+void write16(uint8_t* output, uint16_t value) {
+  output[0] = uint8_t(value); output[1] = uint8_t(value >> 8);
+}
+void write32(uint8_t* output, uint32_t value) {
+  for (unsigned n = 0; n < 4; ++n) output[n] = uint8_t(value >> (n * 8));
+}
+uint32_t crc32(const uint8_t* data, size_t size) {
+  uint32_t crc = 0xffffffffu;
+  for (size_t n = 0; n < size; ++n) {
+    crc ^= data[n];
+    for (unsigned bit = 0; bit < 8; ++bit)
+      crc = (crc >> 1) ^ (0xedb88320u & (0u - (crc & 1u)));
+  }
+  return ~crc;
+}
+bool inspect(const uint8_t* record, size_t size, uint32_t& sequence) {
+  if (!record || size != kRecordSize || std::memcmp(record, "WDRJ", 4) != 0 ||
+      read16(record + 4) != 1 || read16(record + 6) != kRecordSize ||
+      read32(record + kRecordSize - 4) != crc32(record, kRecordSize - 4)) return false;
+  Campaign candidate;
+  if (!candidate.deserialize(record + 12, kSaveSize)) return false;
+  sequence = read32(record + 8);
+  return true;
+}
+bool moreRecent(uint32_t candidate, uint32_t baseline) {
+  const uint32_t distance = candidate - baseline;
+  return distance != 0 && distance < 0x80000000u;
+}
+
+} // namespace
+
+size_t encodeRecord(uint8_t* output, size_t capacity, const uint8_t* payload,
+                    uint32_t sequence) {
+  if (!output || !payload || capacity < kRecordSize) return 0;
+  Campaign candidate;
+  if (!candidate.deserialize(payload, kSaveSize)) return 0;
+  // Keep overlapping/in-place encode well-defined, including an output whose
+  // header would otherwise overwrite the beginning of the source payload.
+  uint8_t copy[kSaveSize];
+  std::memcpy(copy, payload, kSaveSize);
+  std::memcpy(output, "WDRJ", 4);
+  write16(output + 4, 1); write16(output + 6, uint16_t(kRecordSize));
+  write32(output + 8, sequence);
+  std::memcpy(output + 12, copy, kSaveSize);
+  write32(output + kRecordSize - 4, crc32(output, kRecordSize - 4));
+  return kRecordSize;
+}
+
+bool decodeRecord(const uint8_t* record, size_t size, uint8_t* payloadOutput,
+                  uint32_t& sequenceOutput) {
+  if (!payloadOutput) return false;
+  uint32_t sequence;
+  if (!inspect(record, size, sequence)) return false;
+  std::memmove(payloadOutput, record + 12, kSaveSize);
+  sequenceOutput = sequence;
+  return true;
+}
+
+bool newestRecord(const uint8_t* a, size_t aSize, const uint8_t* b, size_t bSize,
+                  uint8_t* payloadOutput, uint32_t& sequenceOutput,
+                  unsigned& slotOutput) {
+  if (!payloadOutput) return false;
+  uint32_t sequenceA = 0, sequenceB = 0;
+  const bool validA = inspect(a, aSize, sequenceA), validB = inspect(b, bSize, sequenceB);
+  if (!validA && !validB) return false;
+  const unsigned slot = validB && (!validA || moreRecent(sequenceB, sequenceA)) ? 1u : 0u;
+  const uint8_t* selected = slot == 0 ? a : b;
+  const uint32_t sequence = slot == 0 ? sequenceA : sequenceB;
+  std::memmove(payloadOutput, selected + 12, kSaveSize);
+  sequenceOutput = sequence;
+  slotOutput = slot;
+  return true;
+}
+
+} // namespace wander::storage

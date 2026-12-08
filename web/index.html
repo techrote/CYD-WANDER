@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#091c20">
+  <meta name="description" content="A pocket expedition through six forgotten landscapes. Survey the quiet reaches. Bring the beacons home.">
+  <title>WANDER — The Lantern Atlas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="masthead">
+    <a class="wordmark" href="#" aria-label="Wander home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 30 16 16 30 2 16Z M16 9 23 16 16 23 9 16Z"/></svg>WANDER<span>THE LANTERN ATLAS</span></a>
+    <div class="edition"><i></i> POCKET EXPEDITION <span>01 / 06</span></div>
+    <a class="source-link" href="https://github.com/techrote/CYD-WANDER" target="_blank" rel="noopener noreferrer">FIELD NOTES <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="introduction">
+      <div class="eyebrow"><span>NO. 001</span> A SIGNAL IN THE SILENCE</div>
+      <h1>Some paths<br>are waiting<br>to be <em>found.</em></h1>
+      <p>Across flooded crystal and forgotten cities, six lights have gone quiet. Take the old trails. Record what remains. Bring the beacons home.</p>
+      <div class="journey-rule"><svg viewBox="0 0 130 24" aria-hidden="true"><path d="M8 12h114M8 5l7 7-7 7-7-7zM65 5l7 7-7 7-7-7zM122 5l7 7-7 7-7-7z"/></svg><span>LOOK CLOSELY.<br>WANDER AT YOUR OWN PACE.</span></div>
+      <div class="progress-heading">YOUR FIELD RECORD <span id="journey-state">READY TO DEPART</span></div>
+      <div class="statistics" aria-label="Journey progress">
+        <div><strong id="beacons">00<span>/06</span></strong><span>BEACONS</span></div>
+        <div><strong id="surveys">00<span>/18</span></strong><span>DISCOVERIES</span></div>
+        <div><strong id="relics">00<span>/06</span></strong><span>KEEPSAKES</span></div>
+      </div>
+      <div class="objective"><span>◈ NEXT IN YOUR ATLAS</span><p id="objective">Your journey begins on the Crystal Floodlands.</p></div>
+    </section>
+
+    <section class="expedition" aria-label="Playable exploration game">
+      <div class="terminal-heading"><span><i></i> THE WAYFINDER'S WINDOW</span><span id="region-name">CRYSTAL FLOODLANDS</span></div>
+      <div class="console" id="console">
+        <div class="corner screw-a"></div><div class="corner screw-b"></div><div class="corner screw-c"></div><div class="corner screw-d"></div>
+        <div class="screen-surround">
+          <canvas id="game" width="320" height="240" tabindex="0" aria-label="Wander game. Click Begin Journey or press Enter. Hold W or Up to walk, A and D or arrows to steer, Space to interact, Escape to pause."></canvas>
+          <div id="loading" role="status"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M40 5 75 40 40 75 5 40Z M40 23 57 40 40 57 23 40Z"/></svg><strong>OPENING THE ATLAS</strong><span>Preparing your expedition…</span></div>
+        </div>
+        <div class="console-base"><span>CYD <b>WANDER</b></span><span class="status-dot"><i></i><span id="save-status">JOURNAL READY</span></span><button id="fullscreen" aria-label="Enter fullscreen" title="Fullscreen">⛶</button></div>
+      </div>
+      <div class="toolbar" aria-label="Game controls">
+        <button id="menu-button"><span>☰</span> PAUSE <kbd>ESC</kbd></button>
+        <button id="atlas-button"><span>◇</span> ATLAS <kbd>M</kbd></button>
+        <button id="journal-button"><span>▤</span> JOURNAL <kbd>J</kbd></button>
+        <button id="help-button"><span>?</span> HOW TO PLAY <kbd>H</kbd></button>
+      </div>
+      <div class="control-note"><span>W A S D / ARROWS <b>MOVE</b></span><span>SPACE <b>INTERACT</b></span><span>R <b>REVERSE</b></span></div>
+      <p class="touch-note">Using touch? Tap the centre to walk or stop. Hold either side to steer. The lower edge holds your context action and atlas.</p>
+    </section>
+  </main>
+
+  <section class="reaches" aria-label="The six reaches">
+    <div class="reaches-title"><span>THE SIX REACHES</span><span>A WORLD REMEMBERED, ONE LIGHT AT A TIME</span></div>
+    <div class="region-list">
+      <div class="region current" data-region="0"><i></i><span>01</span><strong>Crystal<br>Floodlands</strong></div>
+      <div class="region" data-region="1"><i></i><span>02</span><strong>Basalt<br>Cathedral</strong></div>
+      <div class="region" data-region="2"><i></i><span>03</span><strong>Mycelial<br>Expanse</strong></div>
+      <div class="region" data-region="3"><i></i><span>04</span><strong>Cloudfall<br>Gorge</strong></div>
+      <div class="region" data-region="4"><i></i><span>05</span><strong>Obsidian<br>Metropolis</strong></div>
+      <div class="region" data-region="5"><i></i><span>06</span><strong>Spectral<br>Dunes</strong></div>
+    </div>
+  </section>
+  <footer><span>A SMALL WORLD. A COMPLETE JOURNEY.</span><div><button id="export-save">BACK UP JOURNAL ↗</button><button id="import-save">RESTORE JOURNAL ↙</button><input id="save-file" type="file" accept=".wander" hidden></div><span>MADE FOR CYD · PLAYABLE HERE</span></footer>
+  <div id="announcement" class="sr-only" aria-live="polite"></div>
+  <script src="wander.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

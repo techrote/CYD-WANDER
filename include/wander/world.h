@@ -1,0 +1,39 @@
+#pragma once
+#include "visions/scene.h"
+#include <cstdint>
+
+namespace wander {
+constexpr int kWidth=320, kHeight=240;
+constexpr unsigned kWorldBytes=101376;
+struct WorldPose { int xQ8=24*256, laneQ8=0, eye=0; uint16_t heading=0; };
+struct ProjectedPoint { int x=0,y=0,depth=0; bool visible=false; };
+
+// Owns exactly one original VISI0NS indexed terrain arena. Movement and
+// projection are separate: catch-up simulation never rasterizes extra frames.
+class World {
+ public:
+  World() = default;
+  ~World();
+  World(const World&)=delete;
+  World& operator=(const World&)=delete;
+  bool enter(unsigned region,uint32_t seed,int xQ8=24*256,int laneQ8=0);
+  void tick(int steer,int direction,unsigned speed,unsigned sensitivity);
+  void prepare(visions::ComputeExecutor* compute=nullptr,bool calm=false);
+  void renderSpan(int x,int y,int count,uint16_t* pixels) const;
+  WorldPose pose() const;
+  ProjectedPoint projectPoint(int xQ8,int laneQ8,int elevation=0) const;
+  void setProgress(uint8_t surveys,bool beacon,bool relic);
+  bool ready() const { return scene_!=nullptr; }
+  bool blocked() const { return blocked_; }
+  unsigned region() const { return region_; }
+  uint64_t stateHash() const;
+  size_t arenaUsed() const { return arenaUsed_; }
+ private:
+  alignas(16) uint8_t arena_[kWorldBytes]{};
+  visions::Scene* scene_=nullptr;
+  visions::Palette palette_{};
+  size_t arenaUsed_=0;
+  unsigned region_=0;
+  bool blocked_=false;
+};
+} // namespace wander
