@@ -112,9 +112,9 @@ void Game::activate(UiAction action) {
         selectedChoice_=uint8_t(int(action)-int(UiAction::Choice0));
         const auto event=campaign_.chooseMechanism(selectedChoice_);
         if(event.changed)savePending_=true;
-        mechanismFeedback_=event.kind==EventKind::MechanismSolved?"Restored. The beacon is ready.":
-          event.kind==EventKind::None?"Read the records or return to the trail.":
-          !event.changed?"No change. Your earlier progress is safe.":"";
+        // The instrument keeps the actual cause/result visible. Each mechanism
+        // response is bounded to the panel's two-line status area.
+        mechanismFeedback_=event.kind==EventKind::None?campaign_.mechanism().status:event.text;
       }
       break;
     case UiAction::ReturnCamp: travel(campaign_.currentRegion());break;

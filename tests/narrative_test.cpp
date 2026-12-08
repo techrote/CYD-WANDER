@@ -67,5 +67,31 @@ int main(){
   for(unsigned region=0;region<6;++region){
     assert(campaign.enterRegion(region));assert(wrappedLines(campaign.objective(),37)<=2);
   }
-  std::cout<<"PASS narrative: "<<records<<" live story/event/journal layouts, all 32 journal pages, objectives fit without clipping\n";
+  fit(campaign.beginContinuation());
+  for(unsigned region=6;region<kRegionCount;++region){
+    assert(campaign.enterRegion(region));const auto& def=campaign.region();
+    fit(def.name,def.introduction);fit(def.beaconName,def.beaconText);fit(def.relicName,def.relicText);
+    for(unsigned landmark=0;landmark<3;++landmark){
+      const auto& point=def.landmarks[landmark];fit(point.name,point.text);
+      campaign.updateLocation(point.xQ8,point.laneQ8,0);
+      if(region!=7&&landmark<2)fit(campaign.interact());
+      else{
+        const auto view=campaign.mechanism();assert(view.active);
+        assert(wrappedLines(view.title,47)<=1&&wrappedLines(view.body,47)<=3&&wrappedLines(view.status,47)<=2);
+        for(const auto* choice:view.choices)assert(std::strlen(choice)<=36);
+        if(region==7)fit(campaign.chooseMechanism(landmark==0?2:landmark==1?1:0));
+        else if(region==8){fit(campaign.chooseMechanism(0));fit(campaign.chooseMechanism(2));fit(campaign.chooseMechanism(1));}
+        else fit(campaign.chooseMechanism(region==6?1:0));
+      }
+      assert(wrappedLines(campaign.objective(),37)<=2);
+    }
+    campaign.updateLocation(def.relicXQ8,def.relicLaneQ8,0);fit(campaign.interact());
+    campaign.updateLocation(def.beaconXQ8,0,0);fit(campaign.interact());
+  }
+  assert(campaign.enterRegion(6));fit(campaign.interact());assert(campaign.state().continuationCompleted);
+  assert(campaign.serialize(save.data(),save.size())==save.size());
+  assert(game.initialize(save.data(),save.size()));game.activate(UiAction::Continue);game.activate(UiAction::Journal);
+  assert(game.ui().journalPages==54);
+  for(unsigned page=0;page<game.ui().journalPages;++page){fit(game.ui().journalTitle,game.ui().journalBody,true);game.activate(UiAction::Next);}
+  std::cout<<"PASS narrative: "<<records<<" live story/event/journal layouts, all 54 journal pages and instrument text, objectives fit without clipping\n";
 }

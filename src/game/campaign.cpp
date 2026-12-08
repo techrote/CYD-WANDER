@@ -284,7 +284,7 @@ Event Campaign::chooseMechanism(unsigned choice) {
       event.kind = EventKind::MechanismSolved;
       event.text = "The two bearings meet. The receiver holds a steady line to the beacon.";
       event.changed = true;
-    } else event.text = "The sight lines do not meet there. Both field records remain in your journal; try another direction.";
+    } else event.text = "The bearings do not meet there. Compare both field records and try another direction.";
   } else if (r == 7) {
     if (index < 2) {
       auto& setting = index == 0 ? progress_.flowIntake : progress_.flowBypass;
@@ -295,12 +295,12 @@ Event Campaign::chooseMechanism(unsigned choice) {
       if (progress_.flowIntake == 2 && progress_.flowBypass == 1) {
         event.changed = !discovered(r, 2); progress_.surveys[r] |= 4;
         event.kind = EventKind::MechanismSolved;
-        event.text = "Both channels answer. One measure turns the wheel; one waters the garden. Carry this balanced light to the beacon.";
-      } else event.text = "The gauge needs one measure for the wheel and one for the garden. Check the inlet and bypass; nothing has been lost.";
+        event.text = "Balanced: one measure turns the wheel and one waters the garden. The beacon is ready.";
+      } else event.text = "The wheel and garden each need one measure. Check the inlet and bypass.";
     } else if (choice == 1) {
       event.changed = progress_.flowIntake != 0 || progress_.flowBypass != 0;
       progress_.flowIntake = progress_.flowBypass = 0;
-      event.text = "Both valves return to their safe settings. Your records remain; choose a new route for the water.";
+      event.text = "Both valves are safely closed. Your records remain; choose a new water route.";
     } else event.text = mechanism().status;
   } else if (r == 8) {
     static constexpr unsigned sequence[] = {0, 2, 1};
@@ -308,9 +308,9 @@ Event Campaign::chooseMechanism(unsigned choice) {
       ++progress_.resonanceStep; event.changed = true;
       if (progress_.resonanceStep == 3) {
         progress_.surveys[r] |= 4; event.kind = EventKind::MechanismSolved;
-        event.text = "ROOT, SKY, RAIN. The living instrument remembers its cycle. A steady green light reaches toward the beacon.";
+        event.text = "ROOT, SKY, RAIN. The roots answer with steady light. The beacon is ready.";
       } else event.text = mechanism().status;
-    } else event.text = "That note does not belong next. The earlier notes stay remembered. Listen to the field records and try again.";
+    } else event.text = "That note is out of order. Earlier notes stay remembered; try another.";
   }
   if (event.changed) progress_.interactions = saturatingAdd(progress_.interactions, 1);
   return event;
