@@ -5,15 +5,20 @@
 
 namespace wander {
 
-constexpr unsigned kRegionCount = 6;
+constexpr unsigned kOriginalRegionCount = 6;
+constexpr unsigned kRegionCount = 10;
+constexpr unsigned kContinuationRegionCount = kRegionCount - kOriginalRegionCount;
 constexpr unsigned kLandmarksPerRegion = 3;
 constexpr unsigned kAllRegions = (1u << kRegionCount) - 1u;
+constexpr unsigned kAllOriginalRegions = (1u << kOriginalRegionCount) - 1u;
+constexpr unsigned kAllContinuationRegions = kAllRegions & ~kAllOriginalRegions;
 constexpr int kRouteStartQ8 = 20 * 256;
 constexpr int kCampQ8 = 24 * 256;
 constexpr int kRouteEndQ8 = 98 * 256;
 constexpr int kMaxLaneQ8 = 3 * 256;
 constexpr uint32_t kDefaultJourneySeed = 0x4c414e54u;
-constexpr size_t kSaveSize = 80;
+constexpr size_t kLegacySaveSize = 80;
+constexpr size_t kSaveSize = 128;
 
 struct LandmarkDef {
   const char* name;
@@ -62,17 +67,23 @@ struct Progress {
   uint32_t distanceQ8 = 0;
   uint32_t interactions = 0;
   uint8_t region = 0;
-  uint8_t visitedMask = 1;
-  uint8_t beaconMask = 0;
-  uint8_t relicMask = 0;
+  uint16_t visitedMask = 1;
+  uint16_t beaconMask = 0;
+  uint16_t relicMask = 0;
   uint8_t surveys[kRegionCount] = {};
   int16_t xQ8 = kCampQ8;
   int16_t laneQ8 = 0;
   bool completed = false;
   bool helpSeen = false;
+  bool continuationStarted = false;
+  bool continuationCompleted = false;
+  uint8_t alignmentMask = 0; // bit0 Aether receiver, bit1 Far Lantern return line.
+  uint8_t flowIntake = 0;    // 0 closed, 1 trickle, 2 full.
+  uint8_t flowBypass = 0;    // 0 hold, 1 divert, 2 open.
+  uint8_t resonanceStep = 0; // Correct prefix of ROOT, SKY, RAIN; 0..3.
 };
 
-enum class InteractionKind : uint8_t { None, Landmark, Relic, Beacon, Camp };
+enum class InteractionKind : uint8_t { None, Landmark, Relic, Beacon, Camp, Instrument };
 struct Interaction {
   InteractionKind kind = InteractionKind::None;
   uint8_t index = 0; // Landmark index, or region for other interactions.
@@ -83,14 +94,26 @@ struct Interaction {
 
 enum class EventKind : uint8_t {
   None, Surveyed, Revisited, RelicFound, BeaconLocked, BeaconLit, Rested,
-  JourneyComplete
+  JourneyComplete, MechanismChanged, MechanismSolved, ContinuationStarted,
+  ContinuationComplete
 };
 struct Event {
   EventKind kind = EventKind::None;
   const char* title = "";
   const char* text = "";
-  uint8_t newlyUnlocked = 0;
+  uint16_t newlyUnlocked = 0;
   bool changed = false;
+};
+
+// Immutable contextual mechanism view. Actions are authoritative only while the
+// player is within the named instrument's physical interaction radius.
+struct MechanismView {
+  bool active = false;
+  const char* title = "";
+  const char* body = "";
+  const char* status = "";
+  const char* choices[3] = {"", "", ""};
+  uint8_t enabledMask = 7;
 };
 
 class Campaign {
@@ -113,8 +136,15 @@ class Campaign {
   void updateLocation(int xQ8, int laneQ8, uint32_t elapsedMs);
   Interaction nearby() const;
   Event interact();
+  Event beginContinuation();
+  MechanismView mechanism() const;
+  Event chooseMechanism(unsigned choice);
+  unsigned mechanismKind(unsigned region) const;
+  uint8_t mechanismState(unsigned region) const;
+  bool restorationReady(unsigned region) const;
+  unsigned continuationCompletionPercent() const;
 
-  uint8_t unlockedMask() const;
+  uint16_t unlockedMask() const;
   bool unlocked(unsigned region) const;
   bool visited(unsigned region) const;
   bool lit(unsigned region) const;
@@ -125,7 +155,8 @@ class Campaign {
   unsigned beaconCount() const;
   unsigned relicCount() const;
   unsigned completionPercent() const;
-  bool allBeaconsLit() const { return progress_.beaconMask == kAllRegions; }
+  bool allBeaconsLit() const { return (progress_.beaconMask & kAllOriginalRegions) == kAllOriginalRegions; }
+  bool allContinuationBeaconsLit() const { return (progress_.beaconMask & kAllContinuationRegions) == kAllContinuationRegions; }
   // Directional objective location; when travel is needed, returns the safe
   // camp coordinate and objectiveRegion() names the destination on the atlas.
   unsigned objectiveRegion() const;
@@ -136,6 +167,9 @@ class Campaign {
   // Stable little-endian save format, independent of struct padding/ABI.
   // Failure leaves the current journey and settings completely unchanged.
   size_t serialize(uint8_t* output, size_t capacity) const;
+  // Exports the original journey without extension state. When standing in a
+  // continuation reach, the legacy recovery copy lands at the original camp.
+  size_t serializeLegacy(uint8_t* output, size_t capacity) const;
   bool deserialize(const uint8_t* input, size_t size);
 
  private:
