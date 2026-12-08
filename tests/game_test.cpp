@@ -230,6 +230,25 @@ void inputAndMenus() {
   press(game, Key::Menu); click(game, UiAction::ReturnCamp);
   CHECK(game.world().pose().xQ8 == wander::kCampQ8 && game.ui().screen == Screen::Explore);
 }
+void newJourneyKeepsSettings() {
+  Game game;begin(game);survey(game,0);
+  press(game,Key::Menu);click(game,UiAction::Settings);
+  for(UiAction action:{UiAction::CycleSpeed,UiAction::CycleBrightness,UiAction::CycleSensitivity,UiAction::ToggleLeftHanded,UiAction::ToggleInvert})click(game,action);
+  click(game,UiAction::Next);
+  for(UiAction action:{UiAction::ToggleCompass,UiAction::ToggleHints,UiAction::ToggleMotion,UiAction::ToggleContrast})click(game,action);
+  const auto configured=save(game);
+  CHECK(game.initialize(configured.data(),configured.size()));CHECK(game.ui().screen==Screen::Title);
+  click(game,UiAction::NewJourney);CHECK(game.ui().screen==Screen::ConfirmNew);
+  click(game,UiAction::Cancel);CHECK(save(game)==configured);
+  click(game,UiAction::NewJourney);click(game,UiAction::ConfirmNew);closeStory(game);
+  const auto restarted=save(game);
+  for(unsigned offset=39;offset<=42;++offset)CHECK(restarted[offset]==configured[offset]);
+  const auto& s=game.campaign().settings();
+  CHECK(s.speed==2&&s.brightness==100&&s.sensitivity==3);
+  CHECK(s.reducedMotion&&s.leftHanded&&s.highContrast&&s.invertSteering&&!s.showHints&&!s.showCompass);
+  CHECK(game.campaign().totalSurveys()==0&&game.campaign().beaconCount()==0&&game.campaign().relicCount()==0);
+  CHECK(!game.campaign().state().completed&&!game.campaign().state().continuationStarted);
+}
 unsigned overlayPixels(Game& game,wander::ProjectedPoint point) {
   CHECK(point.visible && point.y>=34 && point.y<=174);
   unsigned changed=0;
@@ -311,6 +330,6 @@ void physicalCueFeedback() {
 } // namespace
 
 int main() {
-  inputAndMenus(); physicalCueFeedback(); fullJourney();
+  inputAndMenus();newJourneyKeepsSettings();physicalCueFeedback();fullJourney();
   std::cout << "PASS integrated game: " << checks << " checks; complete six-world journey through real controls, save/resume, input isolation and all menus\n";
 }

@@ -54,6 +54,16 @@ void initializationIsAtomic(){
   game.advance(17);CHECK(game.world().pose().xQ8>pose.xQ8);game.key(Key::Forward,false);
   CHECK(game.initialize(incoming.data(),incoming.size()));CHECK(game.ui().screen==Screen::Title&&game.ui().hasSave);
   CHECK(game.save(after.data(),after.size())==after.size()&&after==incoming);
+  game.activate(UiAction::Continue);game.activate(UiAction::Pause);game.activate(UiAction::Settings);
+  for(UiAction action:{UiAction::CycleSpeed,UiAction::CycleBrightness,UiAction::CycleSensitivity,UiAction::ToggleLeftHanded,UiAction::ToggleInvert,
+      UiAction::ToggleCompass,UiAction::ToggleHints,UiAction::ToggleMotion,UiAction::ToggleContrast})game.activate(action);
+  CHECK(game.save(before.data(),before.size())==before.size());CHECK(game.initialize(before.data(),before.size()));
+  game.activate(UiAction::NewJourney);CHECK(game.ui().screen==Screen::ConfirmNew);
+  const auto retainedWorld=game.world().stateHash();failNothrow=true;game.activate(UiAction::ConfirmNew);CHECK(!failNothrow);
+  CHECK(game.ui().screen==Screen::ConfirmNew&&game.world().stateHash()==retainedWorld);
+  CHECK(game.save(after.data(),after.size())==after.size()&&after==before);
+  game.activate(UiAction::ConfirmNew);CHECK(game.ui().screen==Screen::Dialogue);CHECK(game.save(after.data(),after.size())==after.size());
+  for(unsigned offset=39;offset<=42;++offset)CHECK(after[offset]==before[offset]);
 }
 void transferDoesNotAllocate(){
   Campaign campaign;std::array<uint8_t,kSaveSize> payload{};std::array<uint8_t,kLegacySaveSize> old{};

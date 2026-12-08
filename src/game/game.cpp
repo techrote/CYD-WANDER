@@ -42,7 +42,7 @@ void Game::changeScreen(Screen screen) {
   screen_=screen;walking_=false;cancelInput();syncUi();
 }
 void Game::newJourney() {
-  Campaign candidate;candidate.newJourney();
+  Campaign candidate=campaign_;candidate.newJourney();
   if(!world_.enter(0,candidate.seedForRegion(0))) {showNotice("Unable to open this reach.");return;}
   campaign_=candidate;
   selectedRegion_=0;journalPage_=settingsPage_=atlasPage_=selectedChoice_=0;reverse_=false;endingContinuation_=false;
