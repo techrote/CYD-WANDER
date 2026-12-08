@@ -43,12 +43,15 @@ def main() -> int:
     if destination.exists():
         shutil.rmtree(destination)
     shutil.copytree(source, destination)
+    shutil.copy2(ROOT / "START-HERE.md", destination / "START-HERE.md")
     shutil.copy2(ROOT / "THIRD_PARTY_NOTICES.md", destination / "THIRD_PARTY_NOTICES.md")
     shutil.copytree(ROOT / "third_party", destination / "third_party")
     (destination / "000PLAY.bat").write_text(
         '@echo off\r\nstart "" "%~dp0index.html"\r\n', encoding="ascii", newline="")
     (destination / "README-PLAY.md").write_text(
         "# CYD-WANDER / The Lantern Atlas\n\n"
+        "**Experimental / Draft / HOLD for independent qualification and owner evaluation.** "
+        "Read `START-HERE.md` for play, journal transfer and device evaluation.\n\n"
         "Extract this ZIP into a folder, then double-click `000PLAY.bat` on Windows "
         "or open `index.html` directly in Firefox or Chromium. No installation, "
         "account, internet connection or local server is needed to play.\n\n"
@@ -56,6 +59,11 @@ def main() -> int:
         "The page includes keyboard and pointer instructions and save import/export. "
         "A browser's local save belongs to that browser and location; export a "
         "backup before moving the folder or clearing browser data.\n\n"
+        "Complete the original six-reach homecoming, then open the atlas and select "
+        "FAR LANTERNS to opt into four further reaches. Existing completed journals "
+        "can start immediately; both endings and both atlases remain available. "
+        "The continuation adds bearing alignment, reversible water routing and a "
+        "forgiving remembered-note instrument. Keepsakes remain optional.\n\n"
         f"Source commit: `{commit}`.\n\n"
         f"Source: https://github.com/techrote/CYD-WANDER/tree/{commit}\n\n"
         f"Source tree dirty at packaging: **{dirty}**.\n\n"

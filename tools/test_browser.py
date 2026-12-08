@@ -19,6 +19,7 @@ def main() -> int:
     parser.add_argument("--executable", help="Optional installed Chromium binary")
     parser.add_argument("--browser-arg", action="append", default=[], help="Additional launch argument, recorded in the result")
     parser.add_argument("--campaign", action="store_true", help="Complete both expeditions through ordinary input, accelerated simulation ticks")
+    parser.add_argument("--fixtures", type=Path, default=ROOT/"tests"/"fixtures"/"legacy", help="Genuine baseline journal fixtures")
     parser.add_argument("--browser", choices=("chromium", "firefox"), default="chromium")
     parser.add_argument("--directory", type=Path, default=ROOT / "build" / "web")
     parser.add_argument("--output", type=Path, default=ROOT / "build" / "browser-checks")
@@ -166,7 +167,7 @@ def main() -> int:
         if args.campaign:
             from browser_campaign import exercise_campaign
             campaign=exercise_campaign(browser,url,output,ready,check)
-            fixtures=ROOT/"tests"/"fixtures"/"legacy"
+            fixtures=args.fixtures
             for fixture in sorted(fixtures.glob("*.wander.hex")):
                 data=bytes.fromhex(fixture.read_text())
                 legacy=browser.new_context(offline=True)
@@ -186,7 +187,7 @@ def main() -> int:
                       "Migrated export preserves every original state/settings field: "+fixture.stem)
                 # A repaired outer and inner CRC must not bless semantic damage.
                 bad=bytearray(current);bad[12+43]=2 # completed continuation without opting in
-                bad[8:12]=(int.from_bytes(data[8:12],"little")+1).to_bytes(4,"little")
+                bad[8:12]=((int.from_bytes(data[8:12],"little")+1)&0xffffffff).to_bytes(4,"little")
                 bad[136:140]=zlib.crc32(bad[12:136]).to_bytes(4,"little")
                 bad[140:144]=zlib.crc32(bad[:140]).to_bytes(4,"little")
                 mixed=browser.new_context(offline=True)
@@ -204,6 +205,7 @@ def main() -> int:
                   "checks_passed": len(passed), "checks": passed, "page_errors": errors,
                   "network_requests": network, "physical_device_tested": False,
                   "build_input_fingerprint":source_receipt.get("input_fingerprint"),
+                  "test_driver_sha256":hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                   "tested_files":{name:hashlib.sha256((args.directory/name).read_bytes()).hexdigest() for name in ("index.html","app.js","wander.js")},
                   "complete_campaign_witness":bool(campaign)}
         (output / "report.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")

@@ -80,10 +80,17 @@ int main(int argc,char** argv) {
       for(uint16_t pixel:row){compositeHash^=pixel;compositeHash*=1099511628211ull;}
     }
     const uint64_t sceneHash=world.stateHash();
+    const auto tickStartPose=world.pose();
+    // World::tick takes steering, direction, speed and sensitivity. One call
+    // is the same fixed simulation step used by Game; the leading 0 is neutral
+    // steering, not an elapsed-time argument. Measure real forward movement.
     for(unsigned i=0;i<samples;++i){const uint64_t start=now(nullptr);world.tick(0,1,1,2);tick.push_back(elapsed(start));}
+    const auto tickEndPose=world.pose();
+    if(tickEndPose.xQ8<=tickStartPose.xQ8)return 5;
     std::printf("%s{\"region\":%u,\"name\":\"%s\",\"seed\":%u,\"x_q8\":%d,\"lane_q8\":0,\"scene_hash\":\"%016llx\",\"terrain_rgb565_hash\":\"%016llx\",\"terrain_ui_rgb565_hash\":\"%016llx\",\"generation_us\":%.3f,\"arena_used\":%zu,",
       comma?",":"",region,definition.name,unsigned(definition.seed),cell*256,(unsigned long long)sceneHash,(unsigned long long)terrainHash,(unsigned long long)compositeHash,generation,world.arenaUsed());comma=true;
-    metric("projection",projection);std::putchar(',');metric("terrain_rows",raster);std::putchar(',');metric("ui_overlay",overlay);std::putchar(',');metric("serial_strip_cpu_without_lcd",strips);std::putchar(',');metric("world_tick",tick);std::putchar('}');
+    std::printf("\"moving_tick_pose_delta_q8\":%d,",tickEndPose.xQ8-tickStartPose.xQ8);
+    metric("projection",projection);std::putchar(',');metric("terrain_rows",raster);std::putchar(',');metric("ui_overlay",overlay);std::putchar(',');metric("serial_strip_cpu_without_lcd",strips);std::putchar(',');metric("moving_world_tick",tick);std::putchar('}');
   }
   std::puts("]}");return 0;
 }
