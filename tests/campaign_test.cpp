@@ -168,7 +168,7 @@ void codec() {
   }
   // Deliberately re-checksummed but semantically impossible records.
   const unsigned invalidFields[][2] = {
-    {4, 3}, {6, 79}, {25, 0}, {27, 0x7f},
+    {4, wander::kSaveVersion + 1}, {6, 79}, {25, 0}, {27, 0x7f},
     {28, 6}, {29, 0}, {29, 63}, {30, 63}, {31, 63}, {32, 8},
     {33, 7}, {38, 1}, {38, 4}, {39, 19}, {39, 101}, {40, 0},
     {40, 6}, {41, 3}, {42, 64}, {43, 1}, {75, 1}

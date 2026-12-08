@@ -1,4 +1,5 @@
 #include "wander/game.h"
+#include "wander/hidden.h"
 
 #include <array>
 #include <cstdlib>
@@ -45,7 +46,10 @@ void capture(Game& game,const char* label){
   CHECK(out.good());
   const auto& p=game.campaign().state();
   std::ofstream manifest(std::string(captureRoot)+"/manifest.csv",std::ios::app);CHECK(manifest.good());
-  manifest<<name<<','<<unsigned(p.region)<<','<<p.xQ8<<','<<p.laneQ8<<','<<unsigned(game.ui().screen)<<','<<p.beaconMask<<','<<unsigned(p.alignmentMask)<<','<<unsigned(p.flowIntake)<<','<<unsigned(p.flowBypass)<<','<<unsigned(p.resonanceStep)<<','<<hash<<'\n';
+  const bool hidden=wander::isHiddenRegion(p.region);
+  manifest<<name<<','<<unsigned(p.region)<<','<<p.xQ8<<','<<p.laneQ8<<','<<unsigned(game.ui().screen)<<','<<p.beaconMask<<','<<unsigned(p.alignmentMask)<<','<<unsigned(p.flowIntake)<<','<<unsigned(p.flowBypass)<<','<<unsigned(p.resonanceStep)<<','<<hash
+    <<','<<unsigned(p.routeEdge)<<','<<p.routeLateralQ8<<','<<unsigned(p.hiddenSolvedMask)<<','<<(hidden?p.hiddenFound[p.region-10]:0)<<','<<(hidden?p.hiddenRoutes[p.region-10]:0)
+    <<','<<game.campaign().hiddenOpenEdges(p.region)<<','<<unsigned(wander::hiddenVisualState(p,p.region))<<','<<p.completed<<','<<p.continuationCompleted<<','<<p.hiddenStarted<<','<<p.hiddenCompleted<<'\n';
 }
 
 
@@ -286,7 +290,7 @@ void heldKeysAreFenced() {
 } // namespace
 #ifndef WANDER_CONTINUATION_DRIVER_ONLY
 int main(int argc,char** argv){
-  if(argc>1){captureRoot=argv[1];std::ofstream manifest(std::string(captureRoot)+"/manifest.csv");CHECK(manifest.good());manifest<<"file,region,x_q8,lane_q8,screen,beacon_mask,alignment_mask,intake,bypass,resonance_step,rgb565_fnv64\n";}
+  if(argc>1){captureRoot=argv[1];std::ofstream manifest(std::string(captureRoot)+"/manifest.csv");CHECK(manifest.good());manifest<<"file,region,x_q8,lane_q8,screen,beacon_mask,alignment_mask,intake,bypass,resonance_step,rgb565_fnv64,route_edge,route_lateral_q8,hidden_solved_mask,hidden_found_mask,hidden_routes_mask,open_edges,visual_state,original_ending,far_ending,hidden_started,hidden_ending\n";}
   heldKeysAreFenced();{Game game;completeJourney(game,true,false);}captureRoot=nullptr;{Game game;completeJourney(game,false,true);}
   std::cout<<"PASS continuation: "<<checks<<" checks; both original and expanded branch orders, optional-free ending, all keepsakes, three physical mechanisms, interruption/reload, reversible flow and postgame\n";
 }

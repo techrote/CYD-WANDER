@@ -1,12 +1,13 @@
 #pragma once
 #include <cstdint>
+#include "wander/routes.h"
 
 namespace wander {
 constexpr int kUiWidth = 320;
 constexpr int kUiHeight = 240;
 
 enum class Screen : uint8_t {
-  Title, Explore, Pause, Atlas, Journal, Settings, Dialogue, Ending, ConfirmNew, Help, Mechanism
+  Title, Explore, Pause, Atlas, Journal, Settings, Dialogue, Ending, ConfirmNew, Help, Mechanism, RouteMap
 };
 
 enum class UiAction : uint8_t {
@@ -16,7 +17,9 @@ enum class UiAction : uint8_t {
   ToggleLeftHanded, CycleSpeed, CycleBrightness, CycleSensitivity,
   SelectRegion0, SelectRegion1, SelectRegion2, SelectRegion3, SelectRegion4, SelectRegion5,
   SelectRegion6, SelectRegion7, SelectRegion8, SelectRegion9,
-  BeginContinuation, AtlasOriginal, AtlasContinuation, Choice0, Choice1, Choice2
+  BeginContinuation, AtlasOriginal, AtlasContinuation, Choice0, Choice1, Choice2,
+  SelectRegion10, SelectRegion11, SelectRegion12, SelectRegion13,
+  BeginHidden, AtlasHidden, LocalMap
 };
 
 // Immutable presentation snapshot. Strings remain owned by the caller and must
@@ -34,6 +37,16 @@ struct UiModel {
   uint8_t continuationSurveys = 0;
   uint8_t continuationBeacons = 0;
   uint8_t continuationRelics = 0;
+  uint8_t hiddenDiscoveries = 0;
+  uint8_t hiddenRestored = 0;
+  uint8_t hiddenSolvedMask = 0;
+  uint8_t routeEdge = 0;
+  uint8_t mapRegion = 0;
+  uint16_t routeOpenMask = 0;
+  uint16_t routeVisitedMask = 0;
+  int16_t mapXQ8 = 0;
+  int16_t mapYQ8 = 0;
+  const RouteGraph* localRoutes = nullptr;
   uint8_t surveys = 0;
   uint8_t surveyTotal = 18;
   uint8_t relics = 0;
@@ -65,6 +78,9 @@ struct UiModel {
   bool continuationAvailable = false;
   bool continuationStarted = false;
   bool continuationCompleted = false;
+  bool hiddenAvailable = false;
+  bool hiddenStarted = false;
+  bool hiddenCompleted = false;
   const char* mechanismTitle = "AN OLD INSTRUMENT";
   const char* mechanismBody = "Choose a setting. You can return and try again.";
   const char* mechanismStatus = "";
@@ -74,6 +90,7 @@ struct UiModel {
   const char* objective = "Find the first survey marker";
   const char* action = "SURVEY";
   const char* actionDetail = "Follow the trail to a landmark";
+  const char* navigationSign = "";
   const char* notice = "";
   const char* title = "A SIGNAL IN THE SILENCE";
   const char* body = "Six forgotten reaches. One patient journey. Follow the old paths, record what remains, and bring the beacons home.";

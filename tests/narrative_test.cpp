@@ -1,4 +1,5 @@
 #include "wander/game.h"
+#include "wander/hidden.h"
 #include <array>
 #include <cassert>
 #include <cstring>
@@ -68,7 +69,7 @@ int main(){
     assert(campaign.enterRegion(region));assert(wrappedLines(campaign.objective(),37)<=2);
   }
   fit(campaign.beginContinuation());
-  for(unsigned region=6;region<kRegionCount;++region){
+  for(unsigned region=6;region<kHiddenFirstRegion;++region){
     assert(campaign.enterRegion(region));const auto& def=campaign.region();
     fit(def.name,def.introduction);fit(def.beaconName,def.beaconText);fit(def.relicName,def.relicText);
     for(unsigned landmark=0;landmark<3;++landmark){
@@ -93,5 +94,39 @@ int main(){
   assert(game.initialize(save.data(),save.size()));game.activate(UiAction::Continue);game.activate(UiAction::Journal);
   assert(game.ui().journalPages==54);
   for(unsigned page=0;page<game.ui().journalPages;++page){fit(game.ui().journalTitle,game.ui().journalBody,true);game.activate(UiAction::Next);}
-  std::cout<<"PASS narrative: "<<records<<" live story/event/journal layouts, all 54 journal pages and instrument text, objectives fit without clipping\n";
+  fit(campaign.beginHidden());
+  const auto hiddenAt=[&](unsigned site){
+    const auto* def=hiddenSite(campaign.currentRegion(),site);assert(def);
+    const auto point=hiddenSitePoint(campaign.currentRegion(),site);
+    campaign.updateRouteLocation(def->xQ8,point.yQ8-64*256,def->lateralQ8,def->edge,0);
+    assert(campaign.nearby().index==site&&campaign.nearby().kind!=InteractionKind::None);
+  };
+  const auto choice=[&](unsigned selection){
+    const auto view=campaign.mechanism();assert(view.active);
+    if(wrappedLines(view.body,47)>3){std::cerr<<"Mechanism body clips: "<<view.title<<" / "<<view.body<<'\n';assert(false);}
+    assert(wrappedLines(view.title,47)<=1&&wrappedLines(view.status,47)<=2);
+    for(const auto* label:view.choices)assert(std::strlen(label)<=36);
+    const auto event=campaign.chooseMechanism(selection);
+    if(event.kind!=EventKind::None){
+      fit(event);
+      if(wrappedLines(event.text,47)>2){std::cerr<<"Mechanism feedback clips: "<<event.title<<" / "<<event.text<<'\n';assert(false);}
+    }
+  };
+  for(unsigned region=10;region<kRegionCount;++region){
+    assert(campaign.enterRegion(region));fit(campaign.region().name,campaign.region().introduction);
+    const auto& reach=hiddenReach(region);
+    for(unsigned site=0;site<reach.siteCount;++site)fit(reach.sites[site].name,reach.sites[site].text);
+    if(region==10){hiddenAt(0);fit(campaign.interact());hiddenAt(2);choice(0);choice(2);choice(1);}
+    if(region==11){hiddenAt(2);choice(0);choice(1);choice(2);hiddenAt(0);choice(0);choice(2);choice(1);hiddenAt(1);fit(campaign.interact());hiddenAt(2);choice(1);}
+    if(region==12){hiddenAt(2);choice(0);choice(1);choice(2);hiddenAt(0);choice(1);choice(2);choice(0);hiddenAt(1);choice(0);choice(2);choice(1);hiddenAt(2);choice(0);}
+    if(region==13){hiddenAt(0);fit(campaign.interact());hiddenAt(1);choice(0);choice(1);choice(2);hiddenAt(2);fit(campaign.interact());}
+    for(unsigned site=0;site<reach.siteCount;++site)if(reach.sites[site].action==HiddenAction::Record||reach.sites[site].action==HiddenAction::Keepsake){hiddenAt(site);fit(campaign.interact());}
+    assert(wrappedLines(campaign.objective(),37)<=2);
+  }
+  assert(campaign.state().hiddenCompleted);
+  assert(campaign.serialize(save.data(),save.size())==save.size());
+  assert(game.initialize(save.data(),save.size()));game.activate(UiAction::Continue);game.activate(UiAction::Journal);
+  assert(game.ui().journalPages==77);
+  for(unsigned page=0;page<game.ui().journalPages;++page){fit(game.ui().journalTitle,game.ui().journalBody,true);game.activate(UiAction::Next);}
+  std::cout<<"PASS narrative: "<<records<<" live story/event/journal layouts, all 77 journal pages and instrument text, objectives fit without clipping\n";
 }

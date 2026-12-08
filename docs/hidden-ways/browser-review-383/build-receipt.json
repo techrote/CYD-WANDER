@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "kind": "browser",
+  "input_fingerprint": "3ac62068f0dbbeba658bf70b7e2c0cf7e381e122b99c76663e060fc726cdadd4",
+  "inputs": {
+    "include/visions/build.h": "b0f6156271988ce8e7cfd9a38225f7aa9b91757de5fd47496e6a95c0038a1ae7",
+    "include/visions/compute.h": "a485ffc5ae6f03558c7a9adefa435094925e86705638c63399cde1ee77e0b711",
+    "include/visions/display/byte_order.h": "816afb81d34c721f9d725d2865821c62b27a3aadae211396cba588d36b4ef9f5",
+    "include/visions/display/esp32.h": "4ac622680245b1f012222f17f9250300c3ac5daa503339c11def814fbb86a458",
+    "include/visions/display/pipeline.h": "b32f31f4ae0960bd40486dd010b039de82737afab52616d49175e808bcea6f27",
+    "include/visions/population/common.h": "0ee8be2fc9472116f3a1095bb3ee0bbcfc61951539a55dc19f9d6f066b6616f5",
+    "include/visions/population/voxel_projection.h": "5c9023592152bda3fcfaf3c27aee73da6e649552ba13b4034d8ee1af3b0ecc3d",
+    "include/visions/population/voxel_route_audit.h": "00f65733b0662c32485918a63103239e8bb7cbd24f6094d404cd005a461992e9",
+    "include/visions/scene.h": "3089f9b47f442132580e6fc3dbc5cbe6bb7a4169c964a957236c09b4df0bf099",
+    "include/wander/campaign.h": "1515c7cc89e58c9aafdda70fe067212051fda1ca8084482672d3ebd1c6d8b433",
+    "include/wander/game.h": "5ef747904c78988b977a2eb1fdf29606b043b41f20734192c86fab0dd13ac99e",
+    "include/wander/hidden.h": "79f6b165a6d18d264bf369a32d16d261471d9a5add8ea99c86a827b5e681977e",
+    "include/wander/journal_transfer.h": "b3cf25df0af546cae94e6a7881e583ad6114496927c3aaab5babe348b997f626",
+    "include/wander/routes.h": "5b2e8a7b21d62942f2e9de11c684c471e7482d1d0337d1f94877cd531bcf0024",
+    "include/wander/storage.h": "e8b80350ef1403809b6b4503ea59a661d4859c72279e16175c12871f8bb23f75",
+    "include/wander/ui.h": "1171599618c1a0920f89e07c6f96d765dfbaea2d71e288eeaecff659a9a9ded7",
+    "include/wander/world.h": "8361b5d1e6e2a1962c1fb8bd6cbb2dbfadff421e6d5fcd7064311886a4edf9eb",
+    "src/display/byte_order.cpp": "bdd712c5c579dbccbec42b26b6bfcd8d7a85684ff60baf2c53ca2d0b20d8e5a9",
+    "src/display/esp32.cpp": "63173641973b67091ffb2d7e8e751dccd0eeb13d5729b5fa4c61195a8ff33888",
+    "src/display/pipeline.cpp": "50ea9bba70a4653b2b54ff2aa7553b878a1a5364decc6f3a898f338e6a6a99bb",
+    "src/game/campaign.cpp": "078bc991644de943b5c5e7d250cfeb41fdb0b4b3441085f9d117b384f093aa1d",
+    "src/game/content.cpp": "bd23bfde5c85e13c9d430a0590e3ea76c0853272803f0d32c0f961afc0abf533",
+    "src/game/game.cpp": "80cd44fc121c35e4a2573ca855588901a6d9050b5d0121cfa634f64560a0ff6b",
+    "src/game/hidden.cpp": "e1b386bb7950da2d6a85e0bc79dd4bd729923b2b0a5596a5ac1c1b09b210cf60",
+    "src/game/hidden_content.cpp": "4ddcd80a64c8505bf88910a04cd9409b27d87d26c7d18121cfa0619e3f3a5844",
+    "src/game/journal_transfer.cpp": "29f7f8ee7cd06908fafcd53d5fc5fa659c9e8a7f3d02d260d1bade4fa84c5db8",
+    "src/game/routes.cpp": "105d1b358859cc7d240cb9cf08bfdd01961c2cefe9dae484a5065b3a7c2b109d",
+    "src/game/save_codec.cpp": "84fefc3dd71923b9bead3aa9cd96b9b22012ef3acb53398e7e2a2e6cce90971a",
+    "src/game/storage.cpp": "443ca0f28ca2637acadcb77eda04bdc51a58acce3b0b1a2114f0ec16e7994683",
+    "src/platform/web/bridge.cpp": "b9c15c44278edb8831014bec2bc74ae65c602b980bc78192c8a268b4da7c5ad2",
+    "src/render/hidden_landscapes.h": "ab6bae1970ec458201941ba029c6dbcfc2093b2bcb031216f1d66d51055e63c8",
+    "src/render/palette.cpp": "2e4c811610d8a64e41c92925d5136ce0e2ddf2ecfac8c403bf568ddb432db33e",
+    "src/render/sine.cpp": "829ade9849c7b5165c9ab5b1f96ff212ae75f068caf84ba21da09e9853caeb10",
+    "src/render/world.cpp": "c9b52dc6275825c30c6592fefa9d00d99a923b67d2fbbb54d216ca5a2a541f29",
+    "src/ui/ui.cpp": "66c59c0add0d9c3d81e54acf14234b1d99fc2283bc10b64911b9106e0e6dfe6e",
+    "tools/build.py": "eb879de7639436756409f03a495a048b43c724fc0f358ddf691aeda67d8e39e2",
+    "tools/build_identity.py": "531edf3af782a2afb0e96ff9b643da6e70ad3eca655239d3f3562bf69d55ab6d",
+    "web/app.js": "54527e521536fd0cc9e88feb42f4e9f1c1827f14e824e558fe1d07e283b5f0ca",
+    "web/index.html": "7b65a3ae87c95db8c3ac46a78937b55bd53a314821d9d8beb007b99838e0bdde",
+    "web/style.css": "797e3ac336a7b13c940175770a56656082fdc15cb891fc33d187b4d3c185c6d9"
+  },
+  "outputs": {
+    "build/web/app.js": {
+      "bytes": 13187,
+      "sha256": "54527e521536fd0cc9e88feb42f4e9f1c1827f14e824e558fe1d07e283b5f0ca"
+    },
+    "build/web/index.html": {
+      "bytes": 7944,
+      "sha256": "7b65a3ae87c95db8c3ac46a78937b55bd53a314821d9d8beb007b99838e0bdde"
+    },
+    "build/web/style.css": {
+      "bytes": 12913,
+      "sha256": "797e3ac336a7b13c940175770a56656082fdc15cb891fc33d187b4d3c185c6d9"
+    },
+    "build/web/wander.js": {
+      "bytes": 292832,
+      "sha256": "b2529eb94f0b2b8eed5d17322824c65fa66ec37396af26245836eae639202a26"
+    }
+  }
+}

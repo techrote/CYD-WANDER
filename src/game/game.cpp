@@ -1,4 +1,5 @@
 #include "wander/game.h"
+#include "wander/hidden.h"
 #include <algorithm>
 #include <cstdio>
 #include <cstring>
@@ -10,6 +11,8 @@ bool isDown(const bool* keys,Key key){return keys[static_cast<unsigned>(key)];}
 const char* storyPrologue="The long night has left the Lantern Atlas blank. You are its last wayfinder. Cross six forgotten reaches, survey three landmarks in each, then wake their beacons. Their light will reveal the way onward. When all six shine, return to the first camp.";
 const char* continuationPrologue="The first Atlas is complete. Its far margin opens into four reaches: terraces, foundry, living mechanism and observatory. Read the field clues, restore the instruments and return their light to the terrace camp. This is another journey; your first ending remains yours.";
 const char* continuationEnding="The far lanterns answer the first six. Water, roots and sky now share a way home. The living garden has a future, the foundry has a purpose, and the observatory has someone to welcome. Leave one empty page for the next traveller. Both journeys remain open.";
+const char* hiddenPrologue="Beyond the lantern roads lie the paths that kept them alive. Choose a survey way, connect the quiet work of water and signal, then open a crossing for whoever comes next. The old journeys remain yours.";
+const char* hiddenEnding="The lights were never alone. Small roads carried flour, letters, seedlings and workers home. You joined those ways to the Atlas: a welcome for someone you may never meet. All three journeys remain open.";
 const char* storyEnding="Across the flooded crystal, the silent halls and the far dunes, six lights answer. The Atlas is whole again. You brought no empire back; you brought the paths home. Your journey is complete. Every reach remains open: find the hidden keepsakes and fill the last pages at your own pace.";
 }
 
@@ -21,16 +24,16 @@ bool Game::initialize(const uint8_t* saveData,size_t size) {
   const bool importing=saveData||size;
   if(importing&&(!saveData||!size||!candidate.deserialize(saveData,size)))return false;
   const auto& candidatePose=candidate.state();
-  if(!world_.enter(candidatePose.region,candidate.seedForRegion(candidatePose.region),candidatePose.xQ8,candidatePose.laneQ8))return false;
+  if(!world_.enter(candidatePose.region,candidate.seedForRegion(candidatePose.region),candidatePose.xQ8,candidatePose.laneQ8,&candidatePose))return false;
   campaign_=candidate;
   walking_=reverse_=false;pressed_=needsRelease_=dragged_=false;touchSteer_=0;
   accumulator_=ticks_=clockMs_=saveClockMs_=0;savePending_=saveFailed_=false;notice_="";noticeUntil_=0;
   std::fill_n(keys_,static_cast<unsigned>(Key::Count),false);
   std::fill_n(blockedKeys_,static_cast<unsigned>(Key::Count),false);
-  endingContinuation_=false;mechanismFeedback_="";selectedChoice_=0;
+  endingContinuation_=endingHidden_=false;mechanismFeedback_="";selectedChoice_=0;
   hasSave_=importing;
   const auto& p=campaign_.state();
-  selectedRegion_=p.region;atlasPage_=p.region>=kOriginalRegionCount?1:0;screen_=Screen::Title;syncUi();return true;
+  selectedRegion_=p.region;atlasPage_=isHiddenRegion(p.region)?2:p.region>=kOriginalRegionCount?1:0;screen_=Screen::Title;syncUi();return true;
 }
 void Game::showNotice(const char* text,uint32_t duration){notice_=text;noticeUntil_=clockMs_+duration;}
 void Game::cancelInput() {
@@ -45,16 +48,17 @@ void Game::newJourney() {
   Campaign candidate=campaign_;candidate.newJourney();
   if(!world_.enter(0,candidate.seedForRegion(0))) {showNotice("Unable to open this reach.");return;}
   campaign_=candidate;
-  selectedRegion_=0;journalPage_=settingsPage_=atlasPage_=selectedChoice_=0;reverse_=false;endingContinuation_=false;
+  selectedRegion_=0;journalPage_=settingsPage_=atlasPage_=selectedChoice_=0;reverse_=false;endingContinuation_=endingHidden_=false;
   messageTitle_="THE LANTERN ATLAS";messageBody_=storyPrologue;
   campaign_.markHelpSeen();savePending_=true;returnScreen_=Screen::Help;
   changeScreen(Screen::Dialogue);
 }
 void Game::travel(unsigned region) {
   if(!campaign_.unlocked(region)){showNotice("Restore the linked beacons to open this route.");syncUi();return;}
-  if(!world_.enter(region,campaign_.seedForRegion(region))) {showNotice("Unable to open this reach.");return;}
+  Campaign candidate=campaign_;candidate.enterRegion(region);
+  if(!world_.enter(region,candidate.seedForRegion(region),candidate.state().xQ8,candidate.state().laneQ8,&candidate.state())) {showNotice("Unable to open this reach.");return;}
   const bool first=!campaign_.visited(region);
-  campaign_.enterRegion(region);selectedRegion_=uint8_t(region);reverse_=false;
+  campaign_=candidate;selectedRegion_=uint8_t(region);reverse_=false;
   savePending_=true;
   if(first){messageTitle_=campaign_.region().name;messageBody_=campaign_.region().introduction;returnScreen_=Screen::Explore;changeScreen(Screen::Dialogue);}
   else {changeScreen(Screen::Explore);showNotice("Camp reached. Your journal is safe.");}
@@ -68,7 +72,7 @@ void Game::interact() {
     syncUi();return;
   }
   if(event.changed)savePending_=true;
-  if(event.kind==EventKind::JourneyComplete||event.kind==EventKind::ContinuationComplete){endingContinuation_=event.kind==EventKind::ContinuationComplete;changeScreen(Screen::Ending);return;}
+  if(event.kind==EventKind::JourneyComplete||event.kind==EventKind::ContinuationComplete||event.kind==EventKind::HiddenComplete){endingContinuation_=event.kind==EventKind::ContinuationComplete;endingHidden_=event.kind==EventKind::HiddenComplete;changeScreen(Screen::Ending);return;}
   messageTitle_=event.title;messageBody_=event.text;returnScreen_=Screen::Explore;
   changeScreen(Screen::Dialogue);
 }
@@ -85,8 +89,10 @@ void Game::menu() {
   else activate(UiAction::Back);
 }
 void Game::activate(UiAction action) {
-  const int select=int(action)-int(UiAction::SelectRegion0);
-  if(select>=0&&select<int(kRegionCount)) {selectedRegion_=uint8_t(select);syncUi();return;}
+  int select=int(action)-int(UiAction::SelectRegion0);
+  if(action>=UiAction::SelectRegion10&&action<=UiAction::SelectRegion13)select=10+int(action)-int(UiAction::SelectRegion10);
+  else if(select<0||select>=10)select=-1;
+  if(select>=0) {selectedRegion_=uint8_t(select);syncUi();return;}
   auto settings=campaign_.settings();
   bool settingsChanged=false;
   switch(action) {
@@ -99,11 +105,12 @@ void Game::activate(UiAction action) {
       else if(screen_==Screen::Help)changeScreen(returnScreen_);
       else if(screen_==Screen::Ending||screen_==Screen::Mechanism)changeScreen(Screen::Explore);
       else if(screen_==Screen::ConfirmNew)changeScreen(returnScreen_);
+      else if(screen_==Screen::RouteMap){const auto next=returnScreen_;returnScreen_=mapReturnScreen_;changeScreen(next);}
       else if(screen_==Screen::Atlas||screen_==Screen::Journal||screen_==Screen::Settings)changeScreen(returnScreen_);
       else changeScreen(Screen::Explore);
       break;
     case UiAction::Pause: menu();break;
-    case UiAction::Atlas: returnScreen_=screen_==Screen::Title?Screen::Title:screen_==Screen::Pause?Screen::Pause:Screen::Explore;selectedRegion_=uint8_t(campaign_.currentRegion());atlasPage_=selectedRegion_>=kOriginalRegionCount?1:0;changeScreen(Screen::Atlas);break;
+    case UiAction::Atlas: returnScreen_=screen_==Screen::Title?Screen::Title:screen_==Screen::Pause?Screen::Pause:Screen::Explore;selectedRegion_=uint8_t(campaign_.currentRegion());atlasPage_=isHiddenRegion(selectedRegion_)?2:selectedRegion_>=kOriginalRegionCount?1:0;changeScreen(Screen::Atlas);break;
     case UiAction::Journal: returnScreen_=screen_==Screen::Title?Screen::Title:screen_==Screen::Pause?Screen::Pause:Screen::Explore;journalPage_=0;changeScreen(Screen::Journal);break;
     case UiAction::Settings: returnScreen_=screen_;settingsPage_=0;changeScreen(Screen::Settings);break;
     case UiAction::Help: returnScreen_=screen_;changeScreen(Screen::Help);break;
@@ -111,9 +118,16 @@ void Game::activate(UiAction action) {
     case UiAction::Interact: if(screen_==Screen::Explore)interact();break;
     case UiAction::Travel: if(screen_==Screen::Atlas)travel(selectedRegion_);break;
     case UiAction::AtlasOriginal: if(screen_==Screen::Atlas){atlasPage_=0;selectedRegion_=uint8_t(campaign_.currentRegion()<6?campaign_.currentRegion():0);}break;
-    case UiAction::AtlasContinuation: if(screen_==Screen::Atlas&&campaign_.state().completed){atlasPage_=1;selectedRegion_=uint8_t(campaign_.currentRegion()>=6?campaign_.currentRegion():6);}break;
+    case UiAction::AtlasContinuation: if(screen_==Screen::Atlas&&campaign_.state().completed){atlasPage_=1;selectedRegion_=uint8_t(campaign_.currentRegion()>=6&&campaign_.currentRegion()<10?campaign_.currentRegion():6);}break;
+    case UiAction::AtlasHidden: if(screen_==Screen::Atlas&&campaign_.state().continuationCompleted){atlasPage_=2;selectedRegion_=uint8_t(isHiddenRegion(campaign_.currentRegion())?campaign_.currentRegion():10);}break;
     case UiAction::BeginContinuation:
       if(screen_==Screen::Atlas){const auto event=campaign_.beginContinuation();if(event.changed){savePending_=true;travel(6);}}
+      break;
+    case UiAction::BeginHidden:
+      if(screen_==Screen::Atlas){const auto event=campaign_.beginHidden();if(event.changed){savePending_=true;travel(10);}}
+      break;
+    case UiAction::LocalMap:
+      if(screen_==Screen::Atlas?isHiddenRegion(selectedRegion_):isHiddenRegion(campaign_.currentRegion())){mapReturnScreen_=returnScreen_;returnScreen_=screen_;changeScreen(Screen::RouteMap);}
       break;
     case UiAction::Choice0: case UiAction::Choice1: case UiAction::Choice2:
       if(screen_==Screen::Mechanism){
@@ -169,6 +183,11 @@ void Game::key(Key key,bool down) {
   const bool was=keys_[i];keys_[i]=down;
   if(!down||was)return;
   if(key==Key::Menu){menu();return;}
+  if(key==Key::LocalMap) {
+    if(screen_==Screen::RouteMap)activate(UiAction::Back);
+    else if(screen_==Screen::Explore||screen_==Screen::Pause||screen_==Screen::Atlas)activate(UiAction::LocalMap);
+    return;
+  }
   if(screen_==Screen::Mechanism){
     if(key==Key::Left||key==Key::Right){selectedChoice_=uint8_t((selectedChoice_+(key==Key::Right?1:2))%3);syncUi();}
     if(key==Key::Enter||key==Key::Interact)activate(UiAction(int(UiAction::Choice0)+selectedChoice_));
@@ -176,12 +195,16 @@ void Game::key(Key key,bool down) {
   }
   if(screen_==Screen::Atlas){
     if(key==Key::Left||key==Key::Right){
-      const unsigned first=atlasPage_?6:0,count=atlasPage_?4:6;
+      const unsigned first=atlasPage_==2?10:atlasPage_==1?6:0,count=atlasPage_?4:6;
       const unsigned current=selectedRegion_>=first&&selectedRegion_<first+count?selectedRegion_-first:0;
       selectedRegion_=uint8_t(first+(current+(key==Key::Right?1:count-1))%count);syncUi();
     }
-    if(key==Key::Enter||key==Key::Interact)activate(atlasPage_&&!campaign_.state().continuationStarted?UiAction::BeginContinuation:UiAction::Travel);
-    if(key==Key::Forward||key==Key::Backward)activate(atlasPage_?UiAction::AtlasOriginal:UiAction::AtlasContinuation);
+    if(key==Key::Enter||key==Key::Interact)activate(atlasPage_==2&&!campaign_.state().hiddenStarted?UiAction::BeginHidden:atlasPage_==1&&!campaign_.state().continuationStarted?UiAction::BeginContinuation:UiAction::Travel);
+    if(key==Key::Forward||key==Key::Backward) {
+      const unsigned pages=campaign_.state().continuationCompleted?3:campaign_.state().completed?2:1;
+      const unsigned next=(atlasPage_+(key==Key::Forward?1:pages-1))%pages;
+      activate(next==2?UiAction::AtlasHidden:next==1?UiAction::AtlasContinuation:UiAction::AtlasOriginal);
+    }
     return;
   }
   if(key==Key::Enter) {
@@ -202,6 +225,10 @@ void Game::advance(uint32_t elapsedMs) {
   elapsedMs=std::min(elapsedMs,100u);clockMs_+=elapsedMs;
   if(notice_&&*notice_&&int32_t(clockMs_-noticeUntil_)>=0)notice_="";
   if(screen_!=Screen::Explore){accumulator_=0;syncUi();return;}
+  if(isHiddenRegion(campaign_.currentRegion())) {
+    const auto& p=campaign_.state();
+    world_.setHiddenProgress(campaign_.hiddenOpenEdges(p.region),hiddenVisualState(p,p.region),p.hiddenFound[p.region-10]);
+  }
   accumulator_+=elapsedMs*60u;
   while(accumulator_>=1000u) {
     accumulator_-=1000u;++ticks_;
@@ -215,8 +242,11 @@ void Game::advance(uint32_t elapsedMs) {
     if(settings.invertSteering)steer=-steer;
     world_.tick(steer,direction,settings.speed,settings.sensitivity);
     const auto p=world_.pose();
-    campaign_.updateLocation(p.xQ8,p.laneQ8,ticks_%3==0?16u:17u);
-    if(world_.blocked()&&direction){walking_=false;showNotice("End of the trail. Reverse or open the atlas.");}
+    if(isHiddenRegion(campaign_.currentRegion())) {
+      const auto route=world_.routePosition();
+      campaign_.updateRouteLocation(p.xQ8,p.laneQ8,route.lateralQ8,route.edge,ticks_%3==0?16u:17u);
+    } else campaign_.updateLocation(p.xQ8,p.laneQ8,ticks_%3==0?16u:17u);
+    if(world_.blocked()&&direction){walking_=false;showNotice(isHiddenRegion(campaign_.currentRegion())?"Path boundary. Reverse, choose a fork, or inspect the gate.":"End of the trail. Reverse or open the atlas.");}
   }
   saveClockMs_+=elapsedMs;
   if(saveClockMs_>=30000){saveClockMs_=0;savePending_=true;}
@@ -227,10 +257,12 @@ void Game::buildJournal() {
   for(unsigned r=0;r<kRegionCount;++r)total+=campaign_.surveyCount(r)+unsigned(campaign_.hasRelic(r))+unsigned(campaign_.lit(r));
   const auto& p=campaign_.state();
   total+=unsigned(p.completed)+unsigned(p.continuationStarted)+unsigned(p.continuationCompleted);
+  total+=unsigned(p.hiddenStarted)+unsigned(p.hiddenCompleted);
+  for(unsigned r=10;r<kRegionCount;++r)for(unsigned i=0;i<hiddenReach(r).siteCount;++i)total+=unsigned(campaign_.hiddenFoundSite(r,i));
   ui_.journalPages=uint8_t(total);journalPage_=uint8_t(std::min(wanted,total-1));wanted=journalPage_;
   const char* title="THE WAYFINDER'S CHARTER";const char* body=storyPrologue;
   const auto add=[&](const char* nextTitle,const char* nextBody){++page;if(page==wanted){title=nextTitle;body=nextBody;}};
-  for(unsigned r=0;r<kRegionCount;++r) {
+  for(unsigned r=0;r<kHiddenFirstRegion;++r) {
     if(r==kOriginalRegionCount){
       if(p.completed)add("THE LIGHTS ANSWER",storyEnding);
       if(p.continuationStarted)add("THE FAR LANTERNS",continuationPrologue);
@@ -241,6 +273,10 @@ void Game::buildJournal() {
     if(campaign_.lit(r))add(region.beaconName,region.beaconText);
   }
   if(p.continuationCompleted)add("ROOM FOR THE NEXT LIGHT",continuationEnding);
+  if(p.hiddenStarted)add("THE HIDDEN WAYS",hiddenPrologue);
+  for(unsigned r=10;r<kRegionCount;++r)for(unsigned i=0;i<hiddenReach(r).siteCount;++i)
+    if(campaign_.hiddenFoundSite(r,i)){const auto& site=hiddenReach(r).sites[i];add(site.name,site.text);}
+  if(p.hiddenCompleted)add("THE COMMON ROAD",hiddenEnding);
   std::snprintf(journalTitle_,sizeof(journalTitle_),"%s",title);
   std::snprintf(journalBody_,sizeof(journalBody_),"%s",body);
   ui_.journalPage=journalPage_;ui_.journalTitle=journalTitle_;ui_.journalBody=journalBody_;
@@ -249,14 +285,35 @@ void Game::syncUi() {
   const auto& p=campaign_.state();const auto& s=campaign_.settings();
   ui_.screen=screen_;ui_.region=p.region;ui_.selectedRegion=selectedRegion_;ui_.atlasPage=atlasPage_;
   ui_.continuationAvailable=p.completed&&!p.continuationStarted;ui_.continuationStarted=p.continuationStarted;ui_.continuationCompleted=p.continuationCompleted;
+  ui_.hiddenAvailable=p.continuationCompleted&&!p.hiddenStarted;ui_.hiddenStarted=p.hiddenStarted;ui_.hiddenCompleted=p.hiddenCompleted;
+  ui_.hiddenSolvedMask=p.hiddenSolvedMask;ui_.hiddenDiscoveries=ui_.hiddenRestored=0;
+  for(unsigned r=10;r<kRegionCount;++r) {
+    ui_.hiddenRestored=uint8_t(ui_.hiddenRestored+unsigned(campaign_.restorationReady(r)));
+    for(unsigned i=0;i<hiddenReach(r).siteCount;++i)ui_.hiddenDiscoveries=uint8_t(ui_.hiddenDiscoveries+unsigned(campaign_.hiddenFoundSite(r,i)));
+  }
+  const unsigned mapRegion=(screen_==Screen::Atlas||(screen_==Screen::RouteMap&&returnScreen_==Screen::Atlas))?selectedRegion_:p.region;
+  ui_.mapRegion=uint8_t(mapRegion);ui_.localRoutes=routeGraph(mapRegion);ui_.routeEdge=mapRegion==p.region?p.routeEdge:kNoRoute;
+  ui_.routeOpenMask=campaign_.hiddenOpenEdges(mapRegion);
+  ui_.routeVisitedMask=isHiddenRegion(mapRegion)?p.hiddenRoutes[mapRegion-10]:0;
+  ui_.mapXQ8=mapRegion==p.region?p.xQ8:kCampQ8;ui_.mapYQ8=mapRegion==p.region?int16_t(64*256+p.laneQ8):64*256;
   ui_.surveyTotal=18;ui_.relicTotal=6;
   ui_.unlockedMask=campaign_.unlockedMask();ui_.visitedMask=p.visitedMask;ui_.beaconMask=p.beaconMask;
   ui_.surveys=ui_.relics=0;
   for(unsigned r=0;r<kOriginalRegionCount;++r){ui_.surveys=uint8_t(ui_.surveys+campaign_.surveyCount(r));ui_.relics=uint8_t(ui_.relics+unsigned(campaign_.hasRelic(r)));}
   ui_.continuationSurveys=ui_.continuationBeacons=ui_.continuationRelics=0;
-  for(unsigned r=kOriginalRegionCount;r<kRegionCount;++r){ui_.continuationSurveys=uint8_t(ui_.continuationSurveys+campaign_.surveyCount(r));ui_.continuationBeacons=uint8_t(ui_.continuationBeacons+unsigned(campaign_.lit(r)));ui_.continuationRelics=uint8_t(ui_.continuationRelics+unsigned(campaign_.hasRelic(r)));}
+  for(unsigned r=kOriginalRegionCount;r<kHiddenFirstRegion;++r){ui_.continuationSurveys=uint8_t(ui_.continuationSurveys+campaign_.surveyCount(r));ui_.continuationBeacons=uint8_t(ui_.continuationBeacons+unsigned(campaign_.lit(r)));ui_.continuationRelics=uint8_t(ui_.continuationRelics+unsigned(campaign_.hasRelic(r)));}
   ui_.regionSurveys=uint8_t(campaign_.surveyCount(screen_==Screen::Atlas?selectedRegion_:p.region));
+  ui_.regionSurveyTotal=3;
+  if(isHiddenRegion(p.region)) {
+    ui_.regionSurveys=0;ui_.regionSurveyTotal=hiddenReach(p.region).siteCount;
+    for(unsigned i=0;i<hiddenReach(p.region).siteCount;++i)ui_.regionSurveys=uint8_t(ui_.regionSurveys+unsigned(campaign_.hiddenFoundSite(p.region,i)));
+  }
   ui_.heading=world_.pose().heading;ui_.distance=uint16_t(std::abs(campaign_.objectiveXQ8()-p.xQ8)/256);
+  if(isHiddenRegion(p.region)&&campaign_.objectiveRegion()==p.region) {
+    const auto* site=hiddenSite(p.region,hiddenObjectiveSite(p));
+    const int distance=site?routeDistanceQ8(p.region,world_.routePosition(),site->edge,site->xQ8,campaign_.hiddenOpenEdges(p.region)):-1;
+    ui_.distance=uint16_t(distance<0?0:(distance+255)/256);
+  }
   ui_.playSeconds=p.elapsedMs/1000;ui_.tick=clockMs_/16;
   ui_.hasSave=hasSave_;ui_.walking=walking_||isDown(keys_,Key::Forward)||isDown(keys_,Key::Backward);
   ui_.reverse=reverse_;ui_.canTravel=campaign_.unlocked(selectedRegion_);ui_.completed=p.completed;
@@ -264,6 +321,8 @@ void Game::syncUi() {
   ui_.invertSteering=s.invertSteering;ui_.leftHanded=s.leftHanded;ui_.speed=s.speed;ui_.brightness=s.brightness;ui_.sensitivity=s.sensitivity;
   ui_.settingsPage=settingsPage_;ui_.saveFailed=saveFailed_;
   ui_.objective=campaign_.objective();ui_.notice=notice_;ui_.title=messageTitle_;ui_.body=messageBody_;
+  const int routeDirection=isDown(keys_,Key::Backward)?-1:isDown(keys_,Key::Forward)?1:reverse_?-1:1;
+  ui_.navigationSign=isHiddenRegion(p.region)?routeSign(p.region,world_.routePosition(),routeDirection,campaign_.hiddenOpenEdges(p.region)):"";
   ui_.selectedDescription=kRegions[selectedRegion_].introduction;
   const auto nearby=campaign_.nearby();
   const char* action="WALK / STOP";
@@ -273,12 +332,21 @@ void Game::syncUi() {
   if(nearby.kind==InteractionKind::Camp)action=campaign_.allBeaconsLit()&&!p.completed&&p.region==0?"COMPLETE THE ATLAS":
     campaign_.allContinuationBeaconsLit()&&p.continuationStarted&&!p.continuationCompleted&&p.region==6?"COMPLETE FAR LANTERNS":"REST AT CAMP";
   if(nearby.kind==InteractionKind::Instrument)action="USE INSTRUMENT";
+  if(isHiddenRegion(p.region)&&nearby.kind==InteractionKind::Landmark) {
+    const auto* site=hiddenSite(p.region,nearby.index);
+    action=site&&site->action==HiddenAction::CrossingEnd?"CROSS THE COMMON ROAD":nearby.completed?"READ AGAIN":"INSPECT";
+  }
   std::snprintf(actionText_,sizeof(actionText_),"%s",action);ui_.action=actionText_;
   if(nearby.kind!=InteractionKind::None)std::snprintf(detailText_,sizeof(detailText_),"%s",nearby.name);
   else if(campaign_.objectiveRegion()!=p.region)std::snprintf(detailText_,sizeof(detailText_),"Open atlas: %s",kRegions[campaign_.objectiveRegion()].name);
+  else if(isHiddenRegion(p.region)) {
+    const char* sign=ui_.navigationSign;
+    if(*sign)std::snprintf(detailText_,sizeof(detailText_),"%s",sign);
+    else std::snprintf(detailText_,sizeof(detailText_),"%s",routeGraph(p.region)->edges[p.routeEdge].name);
+  }
   else std::snprintf(detailText_,sizeof(detailText_),"%s: %u m",campaign_.objectiveXQ8()<p.xQ8?"Behind":"Ahead",unsigned(ui_.distance));
   ui_.actionDetail=detailText_;
-  if(screen_==Screen::Ending){ui_.title=endingContinuation_?"ROOM FOR THE NEXT LIGHT":"THE LIGHTS ANSWER";ui_.body=endingContinuation_?continuationEnding:storyEnding;}
+  if(screen_==Screen::Ending){ui_.title=endingHidden_?"THE COMMON ROAD":endingContinuation_?"ROOM FOR THE NEXT LIGHT":"THE LIGHTS ANSWER";ui_.body=endingHidden_?hiddenEnding:endingContinuation_?continuationEnding:storyEnding;}
   if(screen_==Screen::Mechanism){
     const auto view=campaign_.mechanism();ui_.mechanismTitle=view.title;ui_.mechanismBody=view.body;
     ui_.mechanismStatus=*mechanismFeedback_?mechanismFeedback_:view.status;
@@ -288,8 +356,10 @@ void Game::syncUi() {
   if(screen_==Screen::Journal)buildJournal();
 }
 void Game::prepareFrame(visions::ComputeExecutor* compute) {
-  const auto& p=campaign_.state();world_.setProgress(p.surveys[p.region],campaign_.lit(p.region),campaign_.hasRelic(p.region));
-  world_.setRestoration(uint8_t(campaign_.mechanismKind(p.region)),campaign_.mechanismState(p.region));
+  const auto& p=campaign_.state();
+  if(isHiddenRegion(p.region))world_.setHiddenProgress(campaign_.hiddenOpenEdges(p.region),hiddenVisualState(p,p.region),p.hiddenFound[p.region-10]);
+  else {world_.setProgress(p.surveys[p.region],campaign_.lit(p.region),campaign_.hasRelic(p.region));
+    world_.setRestoration(uint8_t(campaign_.mechanismKind(p.region)),campaign_.mechanismState(p.region));}
   if(screen_==Screen::Explore||screen_==Screen::Dialogue)
     world_.prepare(compute,campaign_.settings().reducedMotion);
   syncUi();prepareMarkers();
@@ -310,10 +380,20 @@ void Game::prepareMarkers() {
     while(i&&lights_[i-1].point.depth<point.depth){lights_[i]=lights_[i-1];--i;}
     lights_[i]={point,kind,lit};
   };
-  if(!campaign_.hasRelic(p.region))add(region.relicXQ8,region.relicLaneQ8,8,36,0,true);
-  add(region.beaconXQ8,0,18,48,1,campaign_.lit(p.region));
-  for(unsigned i=0;i<kLandmarksPerRegion;++i)if(campaign_.discovered(p.region,i))
-    add(region.landmarks[i].xQ8,region.landmarks[i].laneQ8,12,30,2,true);
+  if(isHiddenRegion(p.region)) {
+    const auto& reach=hiddenReach(p.region);
+    for(unsigned i=0;i<reach.siteCount;++i) {
+      const auto& site=reach.sites[i];if(!(campaign_.hiddenOpenEdges(p.region)&(1u<<site.edge)))continue;
+      const auto point=hiddenSitePoint(p.region,i);
+      add(point.xQ8,point.yQ8-64*256,10,36,site.action==HiddenAction::Keepsake?0:
+        site.action==HiddenAction::Record?2:1,campaign_.hiddenFoundSite(p.region,i));
+    }
+  } else {
+    if(!campaign_.hasRelic(p.region))add(region.relicXQ8,region.relicLaneQ8,8,36,0,true);
+    add(region.beaconXQ8,0,18,48,1,campaign_.lit(p.region));
+    for(unsigned i=0;i<kLandmarksPerRegion;++i)if(campaign_.discovered(p.region,i))
+      add(region.landmarks[i].xQ8,region.landmarks[i].laneQ8,12,30,2,true);
+  }
   if(campaign_.settings().showHints&&campaign_.objectiveRegion()==p.region)
     objectivePoint_=world_.projectPoint(campaign_.objectiveXQ8(),campaign_.objectiveLaneQ8(),18);
 }

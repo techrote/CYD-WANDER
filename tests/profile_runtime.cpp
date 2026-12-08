@@ -4,6 +4,10 @@
 #include "wander/ui.h"
 #include "wander/world.h"
 #include "visions/display/pipeline.h"
+#if __has_include("wander/hidden.h")
+#include "wander/hidden.h"
+#define WANDER_PROFILE_HIDDEN 1
+#endif
 #include <algorithm>
 #include <array>
 #include <chrono>
@@ -21,8 +25,8 @@ double percentile(std::vector<double> values,unsigned percent){
   std::sort(values.begin(),values.end());return values[(values.size()-1)*percent/100];
 }
 void metric(const char* name,const std::vector<double>& values) {
-  std::printf("\"%s\":{\"p50_us\":%.3f,\"p95_us\":%.3f,\"max_us\":%.3f}",name,
-    percentile(values,50),percentile(values,95),*std::max_element(values.begin(),values.end()));
+  std::printf("\"%s\":{\"p50_us\":%.3f,\"p95_us\":%.3f,\"p99_us\":%.3f,\"max_us\":%.3f}",name,
+    percentile(values,50),percentile(values,95),percentile(values,99),*std::max_element(values.begin(),values.end()));
 }
 class DiscardSink final:public visions::display::Sink {
  public:
@@ -50,6 +54,31 @@ template<class World> auto restoreScene(World& world,unsigned region,int)
   world.setRestoration(uint8_t(region-5),state);return true;
 }
 template<class World> bool restoreScene(World&,unsigned,long){return false;}
+bool hiddenScene(unsigned region) {
+#ifdef WANDER_PROFILE_HIDDEN
+  return wander::isHiddenRegion(region);
+#else
+  (void)region;return false;
+#endif
+}
+bool enterScene(wander::World& world,unsigned region,uint32_t seed,int x,bool restored) {
+#ifdef WANDER_PROFILE_HIDDEN
+  if(hiddenScene(region)) {
+    // Explicit renderer fixture, not a gameplay witness. Use the real graph
+    // and the same bounded visual/open-edge adapter as the live controller.
+    wander::Progress p;p.region=uint8_t(region);p.hiddenStarted=true;
+    p.routeEdge=uint8_t(x==24*256?0:3);p.xQ8=int16_t(x);
+    p.laneQ8=int16_t(wander::routeSample(region,p.routeEdge,x).yQ8-64*256);
+    if(restored) {
+      p.hiddenSolvedMask=15;p.meridianBearing=1;p.deltaGate=1;
+      p.worksRelayA=0;p.worksRelayB=1;p.crossingSetting=2;
+      for(unsigned r=10;r<14;++r)p.hiddenFound[r-10]=uint16_t((1u<<wander::hiddenReach(r).siteCount)-1u);
+    }
+    return world.enter(region,seed,x,p.laneQ8,&p);
+  }
+#endif
+  (void)restored;return world.enter(region,seed,x,0);
+}
 }
 int main(int argc,char** argv) {
   const unsigned samples=argc>1?unsigned(std::clamp(std::atoi(argv[1]),16,1000)):64;
@@ -65,9 +94,10 @@ int main(int argc,char** argv) {
   for(unsigned region=0;region<wander::kRegionCount;++region)
   for(unsigned restored=0;restored<(region>=6?2u:1u);++restored)for(int cell:{24,62}){
     const auto& definition=wander::regionDefinition(region);const uint64_t entry=now(nullptr);
-    if(!world.enter(region,definition.seed,cell*256,0))return 3;
-    const double generation=elapsed(entry);world.setProgress(restored?7:0,restored!=0,restored!=0);
-    if(restored&&!restoreScene(world,region,0))return 6;
+    if(!enterScene(world,region,definition.seed,cell*256,restored!=0))return 3;
+    const double generation=elapsed(entry);
+    if(!hiddenScene(region))world.setProgress(restored?7:0,restored!=0,restored!=0);
+    if(restored&&!hiddenScene(region)&&!restoreScene(world,region,0))return 6;
     wander::UiModel ui;ui.screen=wander::Screen::Explore;ui.region=uint8_t(region);ui.reducedMotion=true;
     ui.objective="Follow the path to the next instrument";ui.action="WALK / STOP";ui.actionDetail="Ahead: 12 m";
     CompositeScene composite;composite.world=&world;composite.ui=&ui;
@@ -97,8 +127,8 @@ int main(int argc,char** argv) {
     for(unsigned i=0;i<samples;++i){const uint64_t start=now(nullptr);world.tick(0,1,1,2);tick.push_back(elapsed(start));}
     const auto tickEndPose=world.pose();
     if(tickEndPose.xQ8<=tickStartPose.xQ8)return 5;
-    std::printf("%s{\"region\":%u,\"name\":\"%s\",\"seed\":%u,\"x_q8\":%d,\"lane_q8\":0,\"scene_hash\":\"%016llx\",\"terrain_rgb565_hash\":\"%016llx\",\"terrain_ui_rgb565_hash\":\"%016llx\",\"generation_us\":%.3f,\"arena_used\":%zu,",
-      comma?",":"",region,definition.name,unsigned(definition.seed),cell*256,(unsigned long long)sceneHash,(unsigned long long)terrainHash,(unsigned long long)compositeHash,generation,world.arenaUsed());comma=true;
+    std::printf("%s{\"region\":%u,\"name\":\"%s\",\"seed\":%u,\"x_q8\":%d,\"lane_q8\":%d,\"scene_hash\":\"%016llx\",\"terrain_rgb565_hash\":\"%016llx\",\"terrain_ui_rgb565_hash\":\"%016llx\",\"generation_us\":%.3f,\"arena_used\":%zu,",
+      comma?",":"",region,definition.name,unsigned(definition.seed),tickStartPose.xQ8,tickStartPose.laneQ8,(unsigned long long)sceneHash,(unsigned long long)terrainHash,(unsigned long long)compositeHash,generation,world.arenaUsed());comma=true;
     std::printf("\"restored\":%s,\"moving_tick_pose_delta_q8\":%d,",restored?"true":"false",tickEndPose.xQ8-tickStartPose.xQ8);
     metric("projection",projection);std::putchar(',');metric("terrain_rows",raster);std::putchar(',');metric("ui_overlay",overlay);std::putchar(',');metric("serial_strip_cpu_without_lcd",strips);std::putchar(',');metric("moving_world_tick",tick);std::putchar('}');
   }

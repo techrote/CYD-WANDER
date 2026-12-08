@@ -28,13 +28,13 @@ uint32_t crc32(const uint8_t* data, size_t size) {
   return ~crc;
 }
 bool inspect(const uint8_t* record, size_t size, uint32_t& sequence) {
-  if (!record || (size != kRecordSize && size != kLegacyRecordSize)) return false;
-  const bool legacy = size == kLegacyRecordSize;
+  if (!record || (size != kRecordSize && size != kFarRecordSize && size != kLegacyRecordSize)) return false;
+  const unsigned version = size == kLegacyRecordSize ? 1 : size == kFarRecordSize ? 2 : kSaveVersion;
   if (std::memcmp(record, "WDRJ", 4) != 0 ||
-      read16(record + 4) != (legacy ? 1u : 2u) || read16(record + 6) != size ||
+      read16(record + 4) != version || read16(record + 6) != size ||
       read32(record + size - 4) != crc32(record, size - 4)) return false;
   Campaign candidate;
-  if (!candidate.deserialize(record + 12, legacy ? kLegacySaveSize : kSaveSize)) return false;
+  if (!candidate.deserialize(record + 12, size - 16)) return false;
   sequence = read32(record + 8);
   return true;
 }
@@ -55,7 +55,7 @@ size_t encodeRecord(uint8_t* output, size_t capacity, const uint8_t* payload,
   uint8_t copy[kSaveSize];
   std::memcpy(copy, payload, kSaveSize);
   std::memcpy(output, "WDRJ", 4);
-  write16(output + 4, 2); write16(output + 6, uint16_t(kRecordSize));
+  write16(output + 4, kSaveVersion); write16(output + 6, uint16_t(kRecordSize));
   write32(output + 8, sequence);
   std::memcpy(output + 12, copy, kSaveSize);
   write32(output + kRecordSize - 4, crc32(output, kRecordSize - 4));
@@ -75,6 +75,21 @@ size_t encodeLegacyRecord(uint8_t* output, size_t capacity,
   std::memcpy(output + 12, copy, sizeof copy);
   write32(output + kLegacyRecordSize - 4, crc32(output, kLegacyRecordSize - 4));
   return kLegacyRecordSize;
+}
+
+size_t encodeFarRecord(uint8_t* output, size_t capacity,
+                      const uint8_t* farPayload, uint32_t sequence) {
+  if (!output || !farPayload || capacity < kFarRecordSize) return 0;
+  Campaign candidate;
+  if (!candidate.deserialize(farPayload, kFarSaveSize)) return 0;
+  uint8_t copy[kFarSaveSize];
+  std::memcpy(copy, farPayload, sizeof copy);
+  std::memcpy(output, "WDRJ", 4);
+  write16(output + 4, 2); write16(output + 6, uint16_t(kFarRecordSize));
+  write32(output + 8, sequence);
+  std::memcpy(output + 12, copy, sizeof copy);
+  write32(output + kFarRecordSize - 4, crc32(output, kFarRecordSize - 4));
+  return kFarRecordSize;
 }
 
 bool decodeRecord(const uint8_t* record, size_t size, uint8_t* payloadOutput,

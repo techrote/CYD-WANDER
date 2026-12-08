@@ -28,7 +28,7 @@ Command Parser::feed(char byte) {
     if(first_=='E'&&prefix_==6){command_=Command::Export;return command_;}
     if(first_!='I'||prefix_!=7){error_=Error::UnknownCommand;command_=Command::Error;return command_;}
     const size_t size=digits_/2;
-    if((digits_&1u)||(size!=storage::kRecordSize&&size!=storage::kLegacyRecordSize)){
+    if((digits_&1u)||(size!=storage::kRecordSize&&size!=storage::kFarRecordSize&&size!=storage::kLegacyRecordSize)){
       error_=Error::InvalidLength;command_=Command::Error;return command_;
     }
     uint32_t ignoredSequence=0;
@@ -67,7 +67,7 @@ const char* errorText(Error error) {
     case Error::None:return "no error";
     case Error::UnknownCommand:return "expected EXPORT or IMPORT";
     case Error::InvalidHex:return "invalid journal hex";
-    case Error::InvalidLength:return "journal must be 96 or 144 bytes";
+    case Error::InvalidLength:return "journal must be 96, 144 or 176 bytes";
     case Error::InvalidJournal:return "journal failed validation";
     case Error::LineTooLong:return "journal command too long";
   }

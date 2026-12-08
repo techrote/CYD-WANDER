@@ -1,9 +1,16 @@
-# Start here — The Lantern Atlas and the Far Lanterns
+# Start here — The Lantern Atlas, Far Lanterns and The Hidden Ways
 
 **Experimental / Draft / HOLD.** This is an owner-evaluation build of CYD-WANDER
-for the classic ESP32-2432S028R and an offline browser. The first six-reach game
-remains complete. Four new reaches open as a freely chosen second expedition
-after its homecoming. Nothing in the new expedition removes the first ending.
+for the classic ESP32-2432S028R and an offline browser. Three journeys now span
+fourteen reaches. Finish the original six-reach Lantern Atlas, opt into the four
+Far Lanterns, then rediscover forgotten crossings in The Hidden Ways. Each
+journey has its own ending and remains available afterward. A completed Far
+Lanterns save can begin the third expedition immediately.
+
+Check [Hidden Ways qualification](docs/hidden-ways/QUALIFICATION.md) for the
+candidate's exact build and download status. Earlier Lantern Atlas/Far Lanterns
+archives remain separately identified; their passing checks do not qualify a
+new three-journey archive.
 
 ## Play the offline browser edition
 
@@ -27,19 +34,24 @@ also provides fullscreen, journal, atlas, help and save controls.
 | Action | Touchscreen | Keyboard |
 | --- | --- | --- |
 | Move | Tap the centre to walk/stop | Hold W/Up or S/Down |
-| Steer into a side lane | Hold the left/right side | Hold A/D or Left/Right |
+| Steer or choose a physical branch | Hold the left/right side | Hold A/D or Left/Right |
 | Reverse cruise direction | Lower reverse button | R |
 | Use a nearby site or instrument | Large lower-centre button | Space |
 | Continue a story card | Continue button | Enter |
 | Choose an instrument setting | Tap one of three large choices | Left/Right selects; Enter applies |
 | Atlas / journal | Atlas button or pause menu | M / J |
+| Local route map in The Hidden Ways | Pause → Local routes, or Local map in its atlas | L opens/closes |
 | Choose a reach in the atlas | Tap a reach, then its travel/start button | Left/Right selects; Up/Down changes atlas page after homecoming; Enter/Space begins or travels |
 | Pause or go back | Upper-right menu / Back | Escape |
 
-Travel follows a continuous, bounded trail with side lanes. Sites and optional
-keepsakes lie at deliberate points along it. Move forward or reverse and steer
-toward a side light. There is no unrestricted free-roam camera, combat, hunger,
-damage or race against a timer. Stop whenever you want to look.
+The first ten reaches follow continuous bounded trails with side lanes. The
+Hidden Ways adds real forks, connecting paths, optional spurs and shortcuts.
+Hold the side you want as you approach a junction; its sign describes the paths
+in your travel direction. A centre path may be closed until its mechanism is
+restored. The local map shows actual connections: a diamond marks your current
+position, double lines show visited paths, and dashed lines with an X are closed.
+Reverse normally to leave a spur or return to a junction. There is no combat,
+hunger, damage or race against a timer. Stop whenever you want to look.
 
 The objective and distance at the top give a gentle route hint. The large context
 button changes when a nearby interaction is available. Menus stop movement.
@@ -88,7 +100,7 @@ clues, and the instrument panel explains its current state.
 
 Each new reach has one optional keepsake. Collection percentages include them:
 **80% with an ending complete is valid** when optional items were left behind.
-Both atlas pages remain open after both endings.
+Both earlier atlas pages remain open after their endings.
 
 <details>
 <summary>Instrument answers, if you want direct help</summary>
@@ -99,6 +111,44 @@ Aether's shelves agree on **EAST**. At the Foundry, choose **FULL** intake and
 The Observatory's records agree on **HOME**. Light each reach's beacon after its
 three sites are complete. These are comparisons of authored inscriptions and
 reversible settings, not numerical triangulation or free aiming.
+
+</details>
+
+## Begin and finish The Hidden Ways
+
+After the Far Lanterns homecoming, open its atlas page and choose **HIDDEN WAYS**,
+then **BEGIN HIDDEN WAYS**. Earlier discoveries, settings, journal entries and
+endings are retained. The new journey begins at Broken Meridian camp.
+
+| Reach | What to look for | What the work changes |
+| --- | --- | --- |
+| Broken Meridian | Upper and lower roads reveal different views of the broken survey scale; either bearing explains the receiver | Connect the receiver to open its shortcut and both middle reaches |
+| Copperglass Delta | Inspect a sluice and overflow gauge, then check the work road at its winch | Route water away from a solid causeway and latch the safe crossing |
+| Ashen Signal Works | Inspect two relays and their visible line, using the cross-yard connector or another approach | Join the relay windows, test the line and open the service road |
+| The Last Crossing | Read the freight register and consider what water and signal each promise at the wayhouse | Open the final crossing, walk through it and complete the journey at the far side |
+
+Delta and Works can be completed in either order. Both repairs open the Last
+Crossing. Each new reach also has a story spur and a keepsake; these eight
+optional finds do not gate the ending. Completion percentages include optional
+discovery, so an ending can be complete below 100%.
+
+Wrong settings are safe to change. The journal keeps discovered clues, and
+necessary long routes remain available. A latched shortcut stays open when you
+revisit a reversible mechanism. Camp return keeps your work, and an interrupted
+journey resumes standing still on its saved route edge. The third ending is at
+the far side of the Last Crossing; there is no extra mandatory return to camp.
+Afterward, all three atlas pages and earlier journal entries remain accessible.
+
+<details>
+<summary>Hidden Ways answers, if you want direct help</summary>
+
+Read either Meridian bearing and set the junction receiver to **THROUGH**.
+In the Delta, inspect the overflow gauge, choose **CHANNEL** at the head sluice,
+then **LATCH** at the crossing winch. In the Works, physically inspect/configure
+the yard relay to **MID** and the exit relay to **HOME**, then **TEST LINE** at
+the return board. Read the freight register at the Last Crossing, choose
+**BOTH** at its dial, then walk the opened road to **The Common Road**. Optional
+spur records and keepsakes can be visited before or after the ending.
 
 </details>
 
@@ -117,18 +167,26 @@ moving the folder, changing browsers or clearing browser data: local-file
 storage identity can depend on the browser profile and location. Browser storage
 is separate from ESP32 NVS; a web page does not silently read a connected board.
 
-Current saves contain a 128-byte version-2 campaign inside a 144-byte journal.
-The core migrates original 80-byte campaign payloads without changing progress,
-ending, settings or position. Public Restore and serial import accept complete
-**96-byte legacy or 144-byte current journal files**, not bare payloads. Two alternating slots recover a previous
-valid record when the newest is truncated, corrupted or semantically impossible,
-including during an upgrade.
+Current saves contain a **160-byte version-3 campaign inside a 176-byte journal**.
+The core reads original v1 and Far Lanterns v2 saves while retaining their
+progress, endings, settings and valid positions. Public Restore and serial import
+accept complete **96-byte v1, 144-byte v2 or 176-byte v3 journals**. Two alternating
+slots recover a previous valid record when the newest is truncated, corrupted or
+semantically impossible, including a mixed-version upgrade. Bare campaign
+payloads are not public backup files.
 
-Older binaries cannot read full new saves. **Export original only** in the
-browser's save notes makes a deliberate 96-byte old-format export. It keeps the
-original journey and settings and omits the continuation. If you were in a new
-reach, it places the exported original journey at the shore camp. Keep the full
-backup too, so you can return to the continuation in this build.
+**Back up journal** preserves all three journeys. The browser's save notes also
+offer two deliberate recovery exports for earlier binaries:
+
+| Export | What it keeps | Position when exported from a later reach |
+| --- | --- | --- |
+| Export original only | First six reaches, original ending and settings, in a 96-byte v1 journal | Crystal Floodlands shore camp |
+| Export Far Lanterns only | Both earlier journeys, their mechanisms/endings and settings, in a 144-byte v2 journal | Aether Terraces camp |
+
+Original-only export omits both later journeys; Far Lanterns export omits Hidden
+Ways progress. Older binaries cannot read a full v3 record. Keep a full backup
+as well as any recovery export. The [save-format guide](docs/hidden-ways/SAVE-FORMAT.md)
+documents the exact layouts and migration rules.
 
 ### Transfer a backup to or from the CYD
 
@@ -185,12 +243,16 @@ flash hardware or assume a COM port identity.
 | firmware.bin | 0x10000 |
 
 The scripts preserve NVS; ordinary application updates can migrate an existing
-save. Do not erase the chip to update the game. The physical matrix in the firmware package's
-`PHYSICAL-TESTS.md` (repository: `docs/renaissance/PHYSICAL-TESTS.md`) covers LCD colour/orientation, touch, input
-fences, sustained timing, heap, DMA ownership and power-loss recovery. Serial
+save. Do not erase the chip to update the game. The
+[Hidden Ways owner matrix](docs/hidden-ways/PHYSICAL-TESTS.md) adds physical
+junction choice, connector return, saved branches and all three journeys to
+the retained [classic CYD matrix](docs/renaissance/PHYSICAL-TESTS.md). Record LCD
+colour/orientation, touch, input fences, sustained timing, heap, DMA ownership
+and power-loss recovery against the exact package. Serial
 **?** at 115200 reports frame phases, memory and input service. Compiler resource
 figures and browser/native timings do not establish physical CYD FPS.
 
 For source builds, authoring and exact qualification evidence, see `README.md`,
-`docs/continuation/AUTHORING.md` and `docs/renaissance/QUALIFICATION.md` in the
-repository or the firmware package's source archive.
+`docs/hidden-ways/AUTHORING.md` and `docs/hidden-ways/QUALIFICATION.md` in the
+repository or the firmware package's source archive. The earlier qualification
+and authoring records remain available for their own checkpoints.

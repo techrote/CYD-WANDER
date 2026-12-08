@@ -1,0 +1,61 @@
+{
+  "kind": "matched-ordinary-single-contact-input-sightline-review",
+  "before": {
+    "commit": "40749472b2801d105e73ea3add5ef113884b6274",
+    "tree": "768ea24e06e4d9ae01dcc9efa12573472e00f881",
+    "capture": {
+      "file": "184-single-contact-left-fork.ppm",
+      "region": "10",
+      "x_q8": "10496",
+      "lane_q8": "-1048",
+      "screen": "1",
+      "beacon_mask": "1023",
+      "alignment_mask": "3",
+      "intake": "2",
+      "bypass": "1",
+      "resonance_step": "3",
+      "rgb565_fnv64": "10656368674988633491",
+      "route_edge": "1",
+      "route_lateral_q8": "-384",
+      "hidden_solved_mask": "15",
+      "hidden_found_mask": "31",
+      "hidden_routes_mask": "127",
+      "open_edges": "255",
+      "visual_state": "17",
+      "original_ending": "1",
+      "far_ending": "1",
+      "hidden_started": "1",
+      "hidden_ending": "1"
+    },
+    "png_sha256": "f3c27bac8a9f393dbac0d787ec266d816c5c64648480071b14ffcb2a4aa64a95"
+  },
+  "after": {
+    "commit": "7ca6450e84358a15e97ac94415ae942602840cdc",
+    "tree": "023f96984bec720e87ffa1bfee52c890ca41b16b",
+    "capture": {
+      "file": "184-single-contact-left-fork.ppm",
+      "region": "10",
+      "x_q8": "10496",
+      "lane_q8": "-1048",
+      "screen": "1",
+      "beacon_mask": "1023",
+      "alignment_mask": "3",
+      "intake": "2",
+      "bypass": "1",
+      "resonance_step": "3",
+      "rgb565_fnv64": "13119545322137967961",
+      "route_edge": "1",
+      "route_lateral_q8": "-384",
+      "hidden_solved_mask": "15",
+      "hidden_found_mask": "31",
+      "hidden_routes_mask": "127",
+      "open_edges": "255",
+      "visual_state": "17",
+      "original_ending": "1",
+      "far_ending": "1",
+      "hidden_started": "1",
+      "hidden_ending": "1"
+    },
+    "png_sha256": "80b60b2a7d73cef8c29ad493cc6acacbb0ba6ee824cea116c39f522ef0b5c1f8"
+  }
+}

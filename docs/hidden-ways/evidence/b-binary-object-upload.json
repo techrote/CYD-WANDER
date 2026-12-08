@@ -1,0 +1,2795 @@
+{
+  "schema": 1,
+  "repository": "techrote/CYD-WANDER",
+  "source_commit": "a857830783b7481b2f2d2a5a4a446deba8d2f231",
+  "source_tree": "724c534989c8ccdfcc09303632030a3dd5bcf32a",
+  "baseline_commit": "3254d833604b06a920aeffe15b0194da48108d91",
+  "publication_scope": "content-addressed binary Git blobs only; no refs or trees changed",
+  "uploads": [
+    {
+      "sha": "c7d4c403eefcd880dcbe99afbc1fd4ecb083ba8e",
+      "bytes": 56369,
+      "sha256": "f8e443ad45ba63f5811e449c214af970d65bd358e6bf12e9661b87f6364f8d2f",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/browser-review-383/far-atlas.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "c7d4c403eefcd880dcbe99afbc1fd4ecb083ba8e",
+      "status": "verified"
+    },
+    {
+      "sha": "d2892b96125e6b5be94cdd06b9ab0dae0b299424",
+      "bytes": 144,
+      "sha256": "ed76e1ff5288d4df82fb3b8c774de981ec490c291617b6b00c4c04f754de3ad7",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/browser-review-383/far-complete-v2.wander",
+          "mode": "100644"
+        }
+      ],
+      "returned": "d2892b96125e6b5be94cdd06b9ab0dae0b299424",
+      "status": "verified"
+    },
+    {
+      "sha": "0e6fb65e4b73992cefb6659fd546e6454b7e9bb9",
+      "bytes": 55799,
+      "sha256": "4657e2bd25fe5467e9010146cd98eb6beb6613d11e63394c23838ed776e37b22",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/browser-review-383/hidden-atlas-before-start.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "0e6fb65e4b73992cefb6659fd546e6454b7e9bb9",
+      "status": "verified"
+    },
+    {
+      "sha": "f7fe00a5bb7795e03b71e3e3025f57eff7afde0d",
+      "bytes": 176,
+      "sha256": "dcae0d8341f68691f313d660cf75f85675496543804c694faaa69e081f683ac8",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/browser-review-383/hidden-current-v3.wander",
+          "mode": "100644"
+        }
+      ],
+      "returned": "f7fe00a5bb7795e03b71e3e3025f57eff7afde0d",
+      "status": "verified"
+    },
+    {
+      "sha": "9fc93de5953afc04b4bb45d21b370c73537bfece",
+      "bytes": 58551,
+      "sha256": "d1985a67bbd3448b3ff1e5c3ed117e8ec48f5ea226a547c675cf117ac6c5358c",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/browser-review-383/hidden-introduction.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "9fc93de5953afc04b4bb45d21b370c73537bfece",
+      "status": "verified"
+    },
+    {
+      "sha": "8a65b464444f55979e98a785f8484d716a36fc99",
+      "bytes": 71275,
+      "sha256": "5f857d57dd1d0aba38e6eadf55d562ac6bce729fda0481675dfc59920a373f3b",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/browser-review-383/meridian-approach.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "8a65b464444f55979e98a785f8484d716a36fc99",
+      "status": "verified"
+    },
+    {
+      "sha": "5f18a396e804fffd9c8fec13f1adb4b48e3b3b88",
+      "bytes": 70029,
+      "sha256": "f4dadf9f8aadd8c7d3dddd71325dad5dbdfb0c40a7ded74ecca88ddae5a15318",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/browser-review-383/meridian-entry.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "5f18a396e804fffd9c8fec13f1adb4b48e3b3b88",
+      "status": "verified"
+    },
+    {
+      "sha": "1b08a21cc174f823efb259a6edbf47640526be8d",
+      "bytes": 71273,
+      "sha256": "cfdcb9fdcd8e99f077d2ab3a06cfdef67b91d92655d92cefdd17f5dba78c2345",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/browser-review-383/meridian-fork-sign.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "1b08a21cc174f823efb259a6edbf47640526be8d",
+      "status": "verified"
+    },
+    {
+      "sha": "2cc67f14972c426fad2c6fec9ec6befd88ad9f01",
+      "bytes": 53949,
+      "sha256": "eb3801c4a692a3e46244d198f8602f0e484b4c224257b61bac60fcf853749f28",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/browser-review-383/meridian-local-map-after-fork.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "2cc67f14972c426fad2c6fec9ec6befd88ad9f01",
+      "status": "verified"
+    },
+    {
+      "sha": "6afae2c42bc6648a6693d9c3d78cdadb1abb6198",
+      "bytes": 53785,
+      "sha256": "86dab7c4b85e121df03cb4b518f7a81c26e1e5d69cf43e2b95331afd26054f33",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/browser-review-383/meridian-local-map.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "6afae2c42bc6648a6693d9c3d78cdadb1abb6198",
+      "status": "verified"
+    },
+    {
+      "sha": "4faa03a4d2e0639a1d37b5fa7a3d615781bb0c32",
+      "bytes": 73812,
+      "sha256": "d4d209ad7814beae5cd2ff3883ca5c8c570f0e06ee48f271d0289e906859cb73",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/browser-review-383/meridian-upper-fork.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "4faa03a4d2e0639a1d37b5fa7a3d615781bb0c32",
+      "status": "verified"
+    },
+    {
+      "sha": "6a5e0d226bddb45d3da49617803269d83c67c2d5",
+      "bytes": 64366,
+      "sha256": "eb5fe0873e53310e7920dc58289c13af76863e202bfc954f7240081f22e934b7",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/browser-review-383/narrow-local-map.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "6a5e0d226bddb45d3da49617803269d83c67c2d5",
+      "status": "verified"
+    },
+    {
+      "sha": "2e14095c952cf840428033b4a14345c26ca8525f",
+      "bytes": 801331,
+      "sha256": "e630dd58ff1a87d434fb897f779f470c1005e498ac8ce73a65980bab147a66e9",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/browser-review-383/opening.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "2e14095c952cf840428033b4a14345c26ca8525f",
+      "status": "verified"
+    },
+    {
+      "sha": "c91a93476e08310213f358ef496687865520219c",
+      "bytes": 9653,
+      "sha256": "f20d03edffead5247ebb9444f627b0f18edd532694b9d69b0f906345e2d992bb",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gallery/crossing-entry-waiting.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "c91a93476e08310213f358ef496687865520219c",
+      "status": "verified"
+    },
+    {
+      "sha": "a835b4fcba4e97daad2b15ca0f3e9b0e92307531",
+      "bytes": 9821,
+      "sha256": "e496f4a5be56b82b10bc1549fd69bee105b79d48cabd52aae281227b31bb4055",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gallery/crossing-fork-restored.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "a835b4fcba4e97daad2b15ca0f3e9b0e92307531",
+      "status": "verified"
+    },
+    {
+      "sha": "ee158e2d6c30a08e1567f45d57f5b322a797ba94",
+      "bytes": 9678,
+      "sha256": "0a4905895d824fd818dcab29af38e8017889fe6aa9b25ebe6cfb17da1666f9c8",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gallery/crossing-fork-waiting.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "ee158e2d6c30a08e1567f45d57f5b322a797ba94",
+      "status": "verified"
+    },
+    {
+      "sha": "e54fb4e9754f6d13f91dc17d1ff80d0940486ac5",
+      "bytes": 12238,
+      "sha256": "80c37642842a018e088e2d1026c9fec6007441f5e666315ed43ccf8ebd603ab9",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gallery/crossing-join-waiting.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "e54fb4e9754f6d13f91dc17d1ff80d0940486ac5",
+      "status": "verified"
+    },
+    {
+      "sha": "305c8b0887f866a3723c4038ccf407aa6bc48dbd",
+      "bytes": 1687,
+      "sha256": "d7fcf4b1d85bae0a290878fb0fd1f18b81d4287b62fe4263c7b4bc6b20de166b",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gallery/crossing-map-open.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "305c8b0887f866a3723c4038ccf407aa6bc48dbd",
+      "status": "verified"
+    },
+    {
+      "sha": "72a0c7769baa54d7d408a45f7af5d9a341c453cc",
+      "bytes": 1671,
+      "sha256": "9da102ea3cb975433b8c820669dc05cb0c51c19fb11403f249544573d45151e9",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gallery/crossing-map-waiting.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "72a0c7769baa54d7d408a45f7af5d9a341c453cc",
+      "status": "verified"
+    },
+    {
+      "sha": "8b0a409e705ed13eda9c06bce4892d87324edfd0",
+      "bytes": 11350,
+      "sha256": "d01e5824dc3a50070b53edf87ba250628fcd0549ce81a1a5a31b00159e0145f0",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gallery/crossing-upper-waiting.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "8b0a409e705ed13eda9c06bce4892d87324edfd0",
+      "status": "verified"
+    },
+    {
+      "sha": "6162f818fda4fe872fa80a94815749e0d390fd98",
+      "bytes": 8694,
+      "sha256": "47f156754aa0e4b1c3124e2369ddb1f7a52cdcc466d43847c296cd06fe37bb0c",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gallery/delta-entry-waiting.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "6162f818fda4fe872fa80a94815749e0d390fd98",
+      "status": "verified"
+    },
+    {
+      "sha": "cad281d6d509188da24f63a714124562b8977faa",
+      "bytes": 8803,
+      "sha256": "e4fd626ec0670a781a6b56f75c25b0fa0aaebdae865a7e62b137304cf8923d4c",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gallery/delta-fork-restored.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "cad281d6d509188da24f63a714124562b8977faa",
+      "status": "verified"
+    },
+    {
+      "sha": "1af608cd990dfbf78e69a1b53049ff5212de1781",
+      "bytes": 8318,
+      "sha256": "4b6eb6250abf4806447832766bf4eae13055af995555f932add1226157b69561",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gallery/delta-fork-waiting.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "1af608cd990dfbf78e69a1b53049ff5212de1781",
+      "status": "verified"
+    },
+    {
+      "sha": "a1a81fec01a21f00f06772659603c6e3eeee5f52",
+      "bytes": 8645,
+      "sha256": "e71b27cb1cd11eab15ab7809ae44b723ed9c37b87db95fae610965844c8af966",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gallery/delta-join-waiting.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "a1a81fec01a21f00f06772659603c6e3eeee5f52",
+      "status": "verified"
+    },
+    {
+      "sha": "7eaa220061f651a1a4c449248d411ef5051e34c6",
+      "bytes": 1312,
+      "sha256": "acab9133b7e61b9a58d75a0ebc486b190d3a0e68d3c719dedb25cabf26da6dbf",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gallery/delta-map-open.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "7eaa220061f651a1a4c449248d411ef5051e34c6",
+      "status": "verified"
+    },
+    {
+      "sha": "aefa4cdef4446598e533aa3a4f3895ec8e977f7e",
+      "bytes": 1335,
+      "sha256": "7061a28f97f9b421c4ef01a6ad782ef0de927cd9b47a94ea864763890a4bfa6f",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gallery/delta-map-waiting.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "aefa4cdef4446598e533aa3a4f3895ec8e977f7e",
+      "status": "verified"
+    },
+    {
+      "sha": "b8a868fca57786c9411f4c865ec77d80077dfd83",
+      "bytes": 8875,
+      "sha256": "f0ecbe57d478e34a2e6b9d1df47bf4be9812b49c34d00626a0ed60d626b4a155",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gallery/delta-upper-waiting.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "b8a868fca57786c9411f4c865ec77d80077dfd83",
+      "status": "verified"
+    },
+    {
+      "sha": "b58fd74de2ff829a3cb8e03db39dace28d9b09f4",
+      "bytes": 51431,
+      "sha256": "717c0d2683966d90779142555f13ae215db2282ae67fd9fb1b5e1eff984071ea",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gallery/hidden-gates.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "b58fd74de2ff829a3cb8e03db39dace28d9b09f4",
+      "status": "verified"
+    },
+    {
+      "sha": "dc8e770a0ad64e364300bb8e2cbb948c0e4b90b0",
+      "bytes": 37046,
+      "sha256": "8ed62c0aad08b25476171231d4c7aeb1fab2d00123374a1bb674bb9671809ad7",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gallery/hidden-ways.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "dc8e770a0ad64e364300bb8e2cbb948c0e4b90b0",
+      "status": "verified"
+    },
+    {
+      "sha": "885366ed010a612b4c7846d5d6cd3f6da94347ce",
+      "bytes": 11270,
+      "sha256": "52b5bd5697d66d43a2524ae41af747ac56c8ea6833a843c9e9d1f82e99ec9bfd",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gallery/meridian-entry-waiting.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "885366ed010a612b4c7846d5d6cd3f6da94347ce",
+      "status": "verified"
+    },
+    {
+      "sha": "2409bc7e0885a4fef0a15b506f00a7b0848b642e",
+      "bytes": 12665,
+      "sha256": "cba28726ae91105a0f4bcaa435c2259edb8dec1d5281c675ee8373605c09528c",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gallery/meridian-fork-restored.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "2409bc7e0885a4fef0a15b506f00a7b0848b642e",
+      "status": "verified"
+    },
+    {
+      "sha": "1364e17c0ba0274561a0bd3158b6cbc86e4a8f1c",
+      "bytes": 11963,
+      "sha256": "487c74ed016f648b856d0e8e5ba7f5ebbc4df1bfd0fea7225464ab24debbfc37",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gallery/meridian-fork-waiting.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "1364e17c0ba0274561a0bd3158b6cbc86e4a8f1c",
+      "status": "verified"
+    },
+    {
+      "sha": "e58b39952cabc1fa135c9f56361c7494c850e3e8",
+      "bytes": 9456,
+      "sha256": "c4e18ade2f0a062103fec87dbfe28dc54f106f5387feaeb0a37cc986df590710",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gallery/meridian-join-waiting.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "e58b39952cabc1fa135c9f56361c7494c850e3e8",
+      "status": "verified"
+    },
+    {
+      "sha": "929bd7179d136dadcd868bb3a52ed26fa54f1d1c",
+      "bytes": 3078,
+      "sha256": "3dabc5be43e3af6b24da801ca6e1ad7fc0a34632de7e8885c4fee9be9f045d41",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gallery/meridian-map-open.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "929bd7179d136dadcd868bb3a52ed26fa54f1d1c",
+      "status": "verified"
+    },
+    {
+      "sha": "b0dc037a1ed68cb03c662b55267802075f5bc391",
+      "bytes": 2977,
+      "sha256": "20f599c5105e4233c14c9cf18465e17a8335a18eb0e7a4206419c233c40eef8c",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gallery/meridian-map-waiting.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "b0dc037a1ed68cb03c662b55267802075f5bc391",
+      "status": "verified"
+    },
+    {
+      "sha": "ed0a06ca73412e4af5e5a9e4af20509342bb5c17",
+      "bytes": 9547,
+      "sha256": "070cb606916352f41a95ad465000ffe2a0a3efad472e50e008962267ae92983e",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gallery/meridian-upper-waiting.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "ed0a06ca73412e4af5e5a9e4af20509342bb5c17",
+      "status": "verified"
+    },
+    {
+      "sha": "a0887cb6c25255fbe993762a01a48f4a230ee6cc",
+      "bytes": 8618,
+      "sha256": "0e6b71e7ab1f4022ce57e895e9a90e7b77eabc26421ebdc915ec40bd318f03d5",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gallery/works-entry-waiting.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "a0887cb6c25255fbe993762a01a48f4a230ee6cc",
+      "status": "verified"
+    },
+    {
+      "sha": "e939ce88b0dc5878fca9bbc77bfa9399f7aaa598",
+      "bytes": 8973,
+      "sha256": "353172d69ff779b7a87ff5109eda2678da659714107abb7fff9d9098b170e0da",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gallery/works-fork-restored.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "e939ce88b0dc5878fca9bbc77bfa9399f7aaa598",
+      "status": "verified"
+    },
+    {
+      "sha": "2ff9c7bc44fb05fda5c5810456089f41d96eff21",
+      "bytes": 8519,
+      "sha256": "4df5fcd08516a38aab0ce0c63bf44019f4deb80b0c255302bcc3f229f0c41d60",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gallery/works-fork-waiting.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "2ff9c7bc44fb05fda5c5810456089f41d96eff21",
+      "status": "verified"
+    },
+    {
+      "sha": "4537d704cca907d4cd91e5a06b9c1afa3413176c",
+      "bytes": 7617,
+      "sha256": "71cc1ee3ff53ad238ce35074bde4c9f7370bd658d7d158fc36ae1c21e7c9f4c7",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gallery/works-join-waiting.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "4537d704cca907d4cd91e5a06b9c1afa3413176c",
+      "status": "verified"
+    },
+    {
+      "sha": "0aea394ccee2c059264cd8f16bda8e308fc82db2",
+      "bytes": 2007,
+      "sha256": "1da285d19951f1c8c0c90b5eb313e54220efba5bca3903e22686f92c121dbe75",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gallery/works-map-open.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "0aea394ccee2c059264cd8f16bda8e308fc82db2",
+      "status": "verified"
+    },
+    {
+      "sha": "f0391ede72bb8959eb47e6862437e7107ab85af6",
+      "bytes": 1965,
+      "sha256": "cd99aba3c269fb40f4bb77eb685f25a789d2053229bd065c019178f7e167fa9b",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gallery/works-map-waiting.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "f0391ede72bb8959eb47e6862437e7107ab85af6",
+      "status": "verified"
+    },
+    {
+      "sha": "eeaec8a4366bd196f054cc86ade01280a7b915ea",
+      "bytes": 6088,
+      "sha256": "2d96ee80301bb6d50f72b33d7763fc6ab47ad38c464ec33ed46f97067fd00faf",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gallery/works-upper-waiting.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "eeaec8a4366bd196f054cc86ade01280a7b915ea",
+      "status": "verified"
+    },
+    {
+      "sha": "42d1c996a6b2f43b6558089baff39ebd610dd893",
+      "bytes": 3647,
+      "sha256": "139221e4699c303b300af1f082c50d38c314c16cee774f38117bd8a870891911",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/000-original-ending.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "42d1c996a6b2f43b6558089baff39ebd610dd893",
+      "status": "verified"
+    },
+    {
+      "sha": "2003e36620ed5a11ac3b7f506d72cf2aac08ebf5",
+      "bytes": 4567,
+      "sha256": "c67af3e2e795d735fc29205cf896303abe7f09d868c229d758db5a8ccc0063ba",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/001-far-lanterns-intro.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "2003e36620ed5a11ac3b7f506d72cf2aac08ebf5",
+      "status": "verified"
+    },
+    {
+      "sha": "08793505721f8395ca0fe739f0741093675b5330",
+      "bytes": 11875,
+      "sha256": "90fba8eb288a6fc0e1fda2b9d88d4add252514b5dd1d993495daa220915dadcc",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/003-instrument-approach.png",
+          "mode": "100644"
+        },
+        {
+          "path": "docs/hidden-ways/gameplay/005-instrument-result.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "08793505721f8395ca0fe739f0741093675b5330",
+      "status": "verified"
+    },
+    {
+      "sha": "54668864add4a8ac037cb7cef822bf3cbb758954",
+      "bytes": 2677,
+      "sha256": "93e72549677d8151884510eb1c794a8fffc78ac54239c7218a388ee292fcde78",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/004-instrument-open.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "54668864add4a8ac037cb7cef822bf3cbb758954",
+      "status": "verified"
+    },
+    {
+      "sha": "6d9ff90f77b1ffae9cc361d5376cc13e9d59256a",
+      "bytes": 11994,
+      "sha256": "25b1bf77ba8cd4dcf6898a66e00fd4303cb1fefdd13858cbf4ca29bdcf7aefbb",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/006-instrument-approach.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "6d9ff90f77b1ffae9cc361d5376cc13e9d59256a",
+      "status": "verified"
+    },
+    {
+      "sha": "a2af4d0efbe2d6470e5221a9ea1694ce2b0f39d7",
+      "bytes": 2694,
+      "sha256": "bdabcb4572d4db04a5afd342ac5e4460c754eae2d6a262d2385b68d30e3a012a",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/007-instrument-open.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "a2af4d0efbe2d6470e5221a9ea1694ce2b0f39d7",
+      "status": "verified"
+    },
+    {
+      "sha": "f3ec51978a4f5d23b3100057c99263990cf57077",
+      "bytes": 2961,
+      "sha256": "f15d8cb67047dbc775744dcc5b7ef385e88e9e3492cbef71b2f24698de950b79",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/008-instrument-choice.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "f3ec51978a4f5d23b3100057c99263990cf57077",
+      "status": "verified"
+    },
+    {
+      "sha": "d1d95efb32bc74c3a214b8e9065b177b7ccb1d2c",
+      "bytes": 12096,
+      "sha256": "ad2be2e69225dc3e8a15fdbc27a3bf2898f6c7b6be90d86fe7a441cd0685ea88",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/011-restored-save.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "d1d95efb32bc74c3a214b8e9065b177b7ccb1d2c",
+      "status": "verified"
+    },
+    {
+      "sha": "9c82bfd6904b774e11a6b4cc7f246c6e0b2d8bea",
+      "bytes": 8486,
+      "sha256": "2fb273abf0468b9e42280e697684956610742bcf89acba1bc2a798a83a094797",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/013-instrument-approach.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "9c82bfd6904b774e11a6b4cc7f246c6e0b2d8bea",
+      "status": "verified"
+    },
+    {
+      "sha": "9d03d4e06dac612ce271a32af70fb9903cce20f6",
+      "bytes": 2654,
+      "sha256": "b9890b888d348e767428cea6c2dc72255b7be8b735e518b90f654ae710ab3e1e",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/014-instrument-open.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "9d03d4e06dac612ce271a32af70fb9903cce20f6",
+      "status": "verified"
+    },
+    {
+      "sha": "fff08c81509242ae4fabf87faf3c90ca6427bac1",
+      "bytes": 2671,
+      "sha256": "5a3ee39b36117f659ad19538e86a1a9d8bbd3d69efb4d76bf10323aaa3e96914",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/015-instrument-choice.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "fff08c81509242ae4fabf87faf3c90ca6427bac1",
+      "status": "verified"
+    },
+    {
+      "sha": "cfc219a71254d0db550861dae231bc6375987fd4",
+      "bytes": 8517,
+      "sha256": "a8dedd6f65ffeb2a927ec859221e3004c0bd9c4ebc29057cb673adbae3fea840",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/016-instrument-result.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "cfc219a71254d0db550861dae231bc6375987fd4",
+      "status": "verified"
+    },
+    {
+      "sha": "c9d11508c23a9c8f6053eb54fe46b93177f12376",
+      "bytes": 9632,
+      "sha256": "df1d2f827b1b5c428ad5d7e886d057d8695dabf159cebda994c44e0d6b095180",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/017-instrument-approach.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "c9d11508c23a9c8f6053eb54fe46b93177f12376",
+      "status": "verified"
+    },
+    {
+      "sha": "98373b90d26dd2c4529eeb8cf74cac13ba5b9b59",
+      "bytes": 2628,
+      "sha256": "49bd9ffa7c6dab08a928c2115ce8272405b5f8da253745042d22b807e8fff0cc",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/018-instrument-open.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "98373b90d26dd2c4529eeb8cf74cac13ba5b9b59",
+      "status": "verified"
+    },
+    {
+      "sha": "aa89ccdc1274bcd35e23395e09865f61cc25daec",
+      "bytes": 2658,
+      "sha256": "b69cbd039170e6b618ca46e0863e9effbb7c3f916ce3c4a82d2a9355c343471b",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/019-instrument-choice.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "aa89ccdc1274bcd35e23395e09865f61cc25daec",
+      "status": "verified"
+    },
+    {
+      "sha": "eb5307980f00c322ed1e703fbafbb2ed7af191b7",
+      "bytes": 9703,
+      "sha256": "ebe38cf6824a5351fc09dd34d9d3caa5e694e50a7dff898dc049a47895c9880e",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/020-instrument-result.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "eb5307980f00c322ed1e703fbafbb2ed7af191b7",
+      "status": "verified"
+    },
+    {
+      "sha": "cda520be1eaf9697d6320566a4861371b708b284",
+      "bytes": 8813,
+      "sha256": "ae19429d2bbf1935b35cfbb4c3ab06b0570af187e9f84b2f320a1aa71541cef3",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/021-instrument-approach.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "cda520be1eaf9697d6320566a4861371b708b284",
+      "status": "verified"
+    },
+    {
+      "sha": "b758c0c350978cc9b18ef7ffd22c62041f2a82d8",
+      "bytes": 2802,
+      "sha256": "aedf74078d981d7a4949a3660be6706ffddf0a712486b62a48b3a239d6f904aa",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/022-instrument-open.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "b758c0c350978cc9b18ef7ffd22c62041f2a82d8",
+      "status": "verified"
+    },
+    {
+      "sha": "ccda0055bcf87647dcc4abead8f9609e2cc249d8",
+      "bytes": 3016,
+      "sha256": "2569d63ffe79718a4e6e62cc2484625e99ef50617852af1bf5d0d726edba8e04",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/023-instrument-choice.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "ccda0055bcf87647dcc4abead8f9609e2cc249d8",
+      "status": "verified"
+    },
+    {
+      "sha": "b11d4192eb40871bf5f2a6e84672280dde145966",
+      "bytes": 3014,
+      "sha256": "bef8b17e5bc8cc0437aa2439028eb6450707376150d01b1107f5b478d002cb13",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/024-instrument-choice.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "b11d4192eb40871bf5f2a6e84672280dde145966",
+      "status": "verified"
+    },
+    {
+      "sha": "60fb274ae543d9650d255383a02323749c5c7514",
+      "bytes": 8832,
+      "sha256": "c900da3b6006628f9871f286197373f0a1b3f9979418c2ca2cf65e3f50129981",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/025-instrument-result.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "60fb274ae543d9650d255383a02323749c5c7514",
+      "status": "verified"
+    },
+    {
+      "sha": "46261175763e771a5b8f38786fb730369ce5a33d",
+      "bytes": 8966,
+      "sha256": "0f6c180d73531c2b1477874610d0096dbbb37f45263c186b9c312b99379588dd",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/026-restored-save.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "46261175763e771a5b8f38786fb730369ce5a33d",
+      "status": "verified"
+    },
+    {
+      "sha": "c8fca5497488681eda449192a5d7b181548e6e86",
+      "bytes": 9575,
+      "sha256": "114d7911559fbe9257ce6e37d4fd0dd3ff662f37926e6c5c7ce4ac64698c646a",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/027-instrument-approach.png",
+          "mode": "100644"
+        },
+        {
+          "path": "docs/hidden-ways/gameplay/030-instrument-result.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "c8fca5497488681eda449192a5d7b181548e6e86",
+      "status": "verified"
+    },
+    {
+      "sha": "f6de943fcf5d28834baefb1abfb0925ff2cd5d6d",
+      "bytes": 2617,
+      "sha256": "41e97ce0add31dca25b78ae6345019c548170e99d1c3a013dfb75c67014828af",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/028-instrument-open.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "f6de943fcf5d28834baefb1abfb0925ff2cd5d6d",
+      "status": "verified"
+    },
+    {
+      "sha": "37e24464c70e7508452de29d11980b0c99b0270c",
+      "bytes": 2628,
+      "sha256": "7dccc95a1739e7143da119ce4830c0ba01273b8e6dba1a713dfcf5c9d49c29d1",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/029-instrument-choice.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "37e24464c70e7508452de29d11980b0c99b0270c",
+      "status": "verified"
+    },
+    {
+      "sha": "bb2aab255714167d9887b2eec931ec90db0febc5",
+      "bytes": 2653,
+      "sha256": "3ca2581e270f1ec21c894c535af5c3cd79bcdff5a6b30b86a85135a90631d1c0",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/032-instrument-open.png",
+          "mode": "100644"
+        },
+        {
+          "path": "docs/hidden-ways/gameplay/041-instrument-choice.png",
+          "mode": "100644"
+        },
+        {
+          "path": "docs/hidden-ways/gameplay/044-instrument-open.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "bb2aab255714167d9887b2eec931ec90db0febc5",
+      "status": "verified"
+    },
+    {
+      "sha": "7d65391d0cc26e0fcaddf54c169c8a16562bfef5",
+      "bytes": 8699,
+      "sha256": "1b9bb2bb1ec30e44a1200c8549018955506866bfadc18b9bef4445f5484e59fe",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/035-instrument-approach.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "7d65391d0cc26e0fcaddf54c169c8a16562bfef5",
+      "status": "verified"
+    },
+    {
+      "sha": "b4ef3246737716d718fc3456d0c81044555001da",
+      "bytes": 2791,
+      "sha256": "c1b15ed6bc77d805bc63e8215af3c660a3de511bbbb98cc6084b91575e0265d2",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/036-instrument-open.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "b4ef3246737716d718fc3456d0c81044555001da",
+      "status": "verified"
+    },
+    {
+      "sha": "a2e5716bb22676dcd19180d18c0abe62be9e1eef",
+      "bytes": 3030,
+      "sha256": "a0cb514e7cda8008452b481dd0d01765029c3d9764ebd74726671e019404bda7",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/037-instrument-choice.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "a2e5716bb22676dcd19180d18c0abe62be9e1eef",
+      "status": "verified"
+    },
+    {
+      "sha": "8d54fb41206363bccd2f790f180b525a2198957c",
+      "bytes": 8746,
+      "sha256": "a9a0ba64071b233653432c2be825eb992dde7e1e4a71e97decbcb01fe39ce3ec",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/038-instrument-result.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "8d54fb41206363bccd2f790f180b525a2198957c",
+      "status": "verified"
+    },
+    {
+      "sha": "8edc343bac4dbd007db2709c860cba333bcf0cdf",
+      "bytes": 8192,
+      "sha256": "d8a15de21ceb87a3d3003902332f4911d168ec4290962004b952e834d86fb445",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/039-instrument-approach.png",
+          "mode": "100644"
+        },
+        {
+          "path": "docs/hidden-ways/gameplay/046-instrument-result.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "8edc343bac4dbd007db2709c860cba333bcf0cdf",
+      "status": "verified"
+    },
+    {
+      "sha": "e83f3eadb035c789a3a6776925b9f419a2a78236",
+      "bytes": 2680,
+      "sha256": "df00382012e12f821b05d768483e3aa6fa4217347795e09b1e3dc2b8eb52a4de",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/040-instrument-open.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "e83f3eadb035c789a3a6776925b9f419a2a78236",
+      "status": "verified"
+    },
+    {
+      "sha": "e8dacecd8ab78155838d5fbf07d8727f10eebcbd",
+      "bytes": 8427,
+      "sha256": "bae6391fae664a0a54b2f803e5a5742cb4db20a551eed40a06cf486840155fc5",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/042-instrument-result.png",
+          "mode": "100644"
+        },
+        {
+          "path": "docs/hidden-ways/gameplay/043-instrument-approach.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "e8dacecd8ab78155838d5fbf07d8727f10eebcbd",
+      "status": "verified"
+    },
+    {
+      "sha": "3b1562ba04c57b2f683cf48dfd6b5d468b152bdd",
+      "bytes": 8644,
+      "sha256": "8c777fd4e1dfcd9e90c92d70ab804fa2415d6084d7d3ad2d7da322963785aa2d",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/047-restored-save.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "3b1562ba04c57b2f683cf48dfd6b5d468b152bdd",
+      "status": "verified"
+    },
+    {
+      "sha": "1ac132bca3ac629143bff823b97126ba66906055",
+      "bytes": 12487,
+      "sha256": "b68c80b2623eab8145a2a23a243e9e5f21cf9a0bb99d5769b521d9240edfbbb3",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/049-instrument-approach.png",
+          "mode": "100644"
+        },
+        {
+          "path": "docs/hidden-ways/gameplay/051-instrument-result.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "1ac132bca3ac629143bff823b97126ba66906055",
+      "status": "verified"
+    },
+    {
+      "sha": "e995349cb90a635475ef4c7913dc75c001f5dc50",
+      "bytes": 2708,
+      "sha256": "a18cd13ff4c2385c3421b8ea94ca25462102da65ef91b42a2974222f71610b73",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/050-instrument-open.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "e995349cb90a635475ef4c7913dc75c001f5dc50",
+      "status": "verified"
+    },
+    {
+      "sha": "99400b207e4c394d349efc731b14c84bb36bbfb4",
+      "bytes": 12565,
+      "sha256": "17694f2cf83e83c4b7181cbac5eda7beb200e658adcece7cab7a94fafcacaf7f",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/052-instrument-approach.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "99400b207e4c394d349efc731b14c84bb36bbfb4",
+      "status": "verified"
+    },
+    {
+      "sha": "d755c9b257ceb83c99b135a6d2b162bd7e116bb5",
+      "bytes": 2689,
+      "sha256": "b46fbc0337bd562021892179fbac59e97bcd39b2937f42e18302756f162c53b8",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/053-instrument-open.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "d755c9b257ceb83c99b135a6d2b162bd7e116bb5",
+      "status": "verified"
+    },
+    {
+      "sha": "ada86139172555668408f3e28d0a60919775d484",
+      "bytes": 2743,
+      "sha256": "44c1981548c8a8b0f91202116645f681dbdb96e326fd59e7cc884ba09263c99a",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/055-instrument-choice.png",
+          "mode": "100644"
+        },
+        {
+          "path": "docs/hidden-ways/gameplay/059-instrument-open.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "ada86139172555668408f3e28d0a60919775d484",
+      "status": "verified"
+    },
+    {
+      "sha": "76088b110f609c830543baf0807173b7037990ac",
+      "bytes": 12617,
+      "sha256": "11dbc3766e126abd752c611bfac91071c807c7ee4ea86291fc2c6872f89bc7a0",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/056-instrument-result.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "76088b110f609c830543baf0807173b7037990ac",
+      "status": "verified"
+    },
+    {
+      "sha": "aac5ea0b4c0c838f663b7ace455e3e533f8c814e",
+      "bytes": 12190,
+      "sha256": "8e4ebbcaf88f4af0d53cc1b7be805b218a3f066f092775600983be8538e6f74b",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/062-restored-save.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "aac5ea0b4c0c838f663b7ace455e3e533f8c814e",
+      "status": "verified"
+    },
+    {
+      "sha": "36a21614d9a7a22a74437d895eda4de8180b2119",
+      "bytes": 9970,
+      "sha256": "e2559c9ecbffa36c5c4dbba23fda629091d5862985a5f4156913b85dac302855",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/064-instrument-approach.png",
+          "mode": "100644"
+        },
+        {
+          "path": "docs/hidden-ways/gameplay/066-instrument-result.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "36a21614d9a7a22a74437d895eda4de8180b2119",
+      "status": "verified"
+    },
+    {
+      "sha": "7e349f67fffafecb2304a3edf85d53c4bc01ce01",
+      "bytes": 2704,
+      "sha256": "764863158e2f9b13fe35ebac49a106b809640fe31d1b281e4cc730643b323d38",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/065-instrument-open.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "7e349f67fffafecb2304a3edf85d53c4bc01ce01",
+      "status": "verified"
+    },
+    {
+      "sha": "4fd48b9b6252885edbcca17b4cb59dbb524b2b50",
+      "bytes": 10025,
+      "sha256": "16f0604b8e463ad706b4041d1aac7fe8e4bae2cb80d9c4667b711c608f54bf9a",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/067-instrument-approach.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "4fd48b9b6252885edbcca17b4cb59dbb524b2b50",
+      "status": "verified"
+    },
+    {
+      "sha": "08c127e8280da132a29c47e81f9d434ebab6fbe3",
+      "bytes": 2719,
+      "sha256": "47158666859443c038825cf3bc1c49acfb08b6b77a3c2c1ccff11885b9be862d",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/068-instrument-open.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "08c127e8280da132a29c47e81f9d434ebab6fbe3",
+      "status": "verified"
+    },
+    {
+      "sha": "9dc9a5bc97038c32e2b5c26d6ae8fa6a299c276f",
+      "bytes": 2987,
+      "sha256": "65105fde74a310283a6f4976f032a4cd40454390961a9dcfa8ddf2de16177d0b",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/069-instrument-choice.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "9dc9a5bc97038c32e2b5c26d6ae8fa6a299c276f",
+      "status": "verified"
+    },
+    {
+      "sha": "6b3f3af5789b6798626e428300d168245a4d74ca",
+      "bytes": 2857,
+      "sha256": "cf50b61258cfc0641a7e6e9d70174b76de7aa6eabd235159694c3cad93418f0b",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/070-instrument-choice.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "6b3f3af5789b6798626e428300d168245a4d74ca",
+      "status": "verified"
+    },
+    {
+      "sha": "182b6868412b15430dd41b97f53023985385a8cb",
+      "bytes": 8902,
+      "sha256": "2d66236f6b961a441810a1b08c13515342275a51bc7720a99a0a0c14af99782a",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/072-restored-save.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "182b6868412b15430dd41b97f53023985385a8cb",
+      "status": "verified"
+    },
+    {
+      "sha": "bbe161a9327468b62b9d4b6b32850b578808989e",
+      "bytes": 11162,
+      "sha256": "0e1d01fc419fd6736fe3605e3743aaf75f46c1e095f8889e92c86f05380ee7f5",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/074-restored-save.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "bbe161a9327468b62b9d4b6b32850b578808989e",
+      "status": "verified"
+    },
+    {
+      "sha": "6e755a12605f0dd2363dd416709b31f9f976502e",
+      "bytes": 7429,
+      "sha256": "2bebbc8ab2117beb7255d0897bb1e273d654e5c1a1fff0ee90b5749d1578a849",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/075-instrument-approach.png",
+          "mode": "100644"
+        },
+        {
+          "path": "docs/hidden-ways/gameplay/077-instrument-result.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "6e755a12605f0dd2363dd416709b31f9f976502e",
+      "status": "verified"
+    },
+    {
+      "sha": "11bb2fbc0278281db203fd8d37f5ef8383834c8b",
+      "bytes": 2630,
+      "sha256": "50eeb1d164f166a4e0a45521cf0ffd30ace044263e7e7aba5f8f01e7c524a7ff",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/076-instrument-open.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "11bb2fbc0278281db203fd8d37f5ef8383834c8b",
+      "status": "verified"
+    },
+    {
+      "sha": "d0cbc4353ef627fa7708d158cae02946c371662a",
+      "bytes": 10943,
+      "sha256": "8e3e2de782039343f08a0927a3ca8cefdfd3a83bf9d19dcf12bad6f09d09af63",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/078-hidden-expedition-begins.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "d0cbc4353ef627fa7708d158cae02946c371662a",
+      "status": "verified"
+    },
+    {
+      "sha": "98c957b0fab7795f3ec0326699ff0444b5921cb2",
+      "bytes": 2620,
+      "sha256": "46f19b105adbb5c59f6737ad34cea78c7a6d009875635fa8f8983fe52828d590",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/079-hidden-local-map.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "98c957b0fab7795f3ec0326699ff0444b5921cb2",
+      "status": "verified"
+    },
+    {
+      "sha": "82a7fe0a073b6495093b5b126f3351ee5bc6d975",
+      "bytes": 8104,
+      "sha256": "62c982cde435dfbb4012c251062815544ac5f7f41a4f5b80df99d48285c533a1",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/080-hidden-site-approach.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "82a7fe0a073b6495093b5b126f3351ee5bc6d975",
+      "status": "verified"
+    },
+    {
+      "sha": "96c4d211fc60547249c95523bc69e516b7eb1597",
+      "bytes": 4133,
+      "sha256": "0e1b2ec6bc0f018cb39e369ea233d4757668412789a9f72b19f62e842a32ca30",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/081-hidden-record.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "96c4d211fc60547249c95523bc69e516b7eb1597",
+      "status": "verified"
+    },
+    {
+      "sha": "6df5ac454bfa7331811587e98e385f111288a696",
+      "bytes": 9229,
+      "sha256": "1e4e131ea00a5911434773f499acdab8a4dc0cd999e2766ca685b06f35f73aa9",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/082-hidden-site-approach.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "6df5ac454bfa7331811587e98e385f111288a696",
+      "status": "verified"
+    },
+    {
+      "sha": "ebcb79586687a7d0fdb1ca83dd41a2c181cb3159",
+      "bytes": 2719,
+      "sha256": "cb19ace2ca92fcb6f401bc78f38ef8cbc64747bdc5a1989ae0b2f20e09081c90",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/083-hidden-mechanism.png",
+          "mode": "100644"
+        },
+        {
+          "path": "docs/hidden-ways/gameplay/088-hidden-mechanism.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "ebcb79586687a7d0fdb1ca83dd41a2c181cb3159",
+      "status": "verified"
+    },
+    {
+      "sha": "d773ee73de7907c2955a2b13ff9cfa3547580ce1",
+      "bytes": 2753,
+      "sha256": "444cdfd306a44f717ed9b6f19f664106a02109804782604c1cbce26e924a2304",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/084-instrument-choice.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "d773ee73de7907c2955a2b13ff9cfa3547580ce1",
+      "status": "verified"
+    },
+    {
+      "sha": "9639b05e71b366e409b34924de4bf1b885066d24",
+      "bytes": 9230,
+      "sha256": "701a6f64f8a32de2e91af977bed01362c37628d4bca4cd21f5b7af322efbc762",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/085-instrument-result.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "9639b05e71b366e409b34924de4bf1b885066d24",
+      "status": "verified"
+    },
+    {
+      "sha": "4cce3e1372541882ce0143c3ceae2905e16ea7ca",
+      "bytes": 9261,
+      "sha256": "51b902be6c6c694b951720f3316aac904137dcc40d3465ff2a8dddd41203ebba",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/086-restored-save.png",
+          "mode": "100644"
+        },
+        {
+          "path": "docs/hidden-ways/gameplay/087-hidden-site-approach.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "4cce3e1372541882ce0143c3ceae2905e16ea7ca",
+      "status": "verified"
+    },
+    {
+      "sha": "596fd007e41bb6e5b88364c7c08db77256047d3d",
+      "bytes": 2960,
+      "sha256": "9efad130be0f9293b21739140fd14782ec45abba9f290bd3bacad6e4131267ae",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/089-instrument-choice.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "596fd007e41bb6e5b88364c7c08db77256047d3d",
+      "status": "verified"
+    },
+    {
+      "sha": "e10c1510815ddd9aae0f4b069625b6bf730d6658",
+      "bytes": 9252,
+      "sha256": "b0bbf0d8512aec8c219f5e97b274cc28e32a2d54d3347c61f9fc24e43d07d04d",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/090-instrument-result.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "e10c1510815ddd9aae0f4b069625b6bf730d6658",
+      "status": "verified"
+    },
+    {
+      "sha": "71122abf53a1219849a1e57da440cff343de23b3",
+      "bytes": 9579,
+      "sha256": "32948ecb3a02560e5805e322717ec92325f4b2a470e6af82166608189889ce70",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/091-hidden-site-approach.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "71122abf53a1219849a1e57da440cff343de23b3",
+      "status": "verified"
+    },
+    {
+      "sha": "b7fcf844f8fcf838b7b154c8b8a0df730f0d2c5c",
+      "bytes": 3928,
+      "sha256": "aee8ffa6e990334b1a8fb06dd2eb4129fa7ea9d7eb1567afa421b90b5f3942be",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/092-hidden-record.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "b7fcf844f8fcf838b7b154c8b8a0df730f0d2c5c",
+      "status": "verified"
+    },
+    {
+      "sha": "cb50db57ed6982ae83b041553255d5a5428e5d03",
+      "bytes": 6057,
+      "sha256": "6811a96af23a1437384c03202a3dcbd803a15b90bae2e0b5690b6b1446ae68ca",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/093-hidden-site-approach.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "cb50db57ed6982ae83b041553255d5a5428e5d03",
+      "status": "verified"
+    },
+    {
+      "sha": "dd888b849271bd62dca652f88ea365577d21f39d",
+      "bytes": 3033,
+      "sha256": "0b26f3c3953428a9cad603cafff1379de8c67eddfaec350d1d9715c6c700fa5e",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/094-hidden-record.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "dd888b849271bd62dca652f88ea365577d21f39d",
+      "status": "verified"
+    },
+    {
+      "sha": "4b10b772b12029b313318ad3b781b9697af22bf7",
+      "bytes": 5732,
+      "sha256": "267c1f0c85ac431821c926458dbe1fda2eded6912744a9642aa346d67fd2553e",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/095-hidden-site-approach.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "4b10b772b12029b313318ad3b781b9697af22bf7",
+      "status": "verified"
+    },
+    {
+      "sha": "9b7668c92b6bdf183501b704f5f70c1e24312d9b",
+      "bytes": 2915,
+      "sha256": "8d2d9a592eeb45ca26e67c6d0f2c6508631b78791e72b2af5bb6240f02c40ec9",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/096-hidden-record.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "9b7668c92b6bdf183501b704f5f70c1e24312d9b",
+      "status": "verified"
+    },
+    {
+      "sha": "2159565270b3ecad57bd70094ef6a9ac59cc8a6d",
+      "bytes": 9150,
+      "sha256": "4fee3c1d4e514a704594717662a9be29b7b3230a5c34dc951b36b4f5641b30b5",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/097-hidden-reach-entry.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "2159565270b3ecad57bd70094ef6a9ac59cc8a6d",
+      "status": "verified"
+    },
+    {
+      "sha": "00e50f2c7e1e9f13cd4bf538d2929caf14c05ea3",
+      "bytes": 8974,
+      "sha256": "9c22de3585efbd93d31e6e199bee9fc471fdd0c952ac2c1380dce4de214af1e7",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/098-hidden-site-approach.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "00e50f2c7e1e9f13cd4bf538d2929caf14c05ea3",
+      "status": "verified"
+    },
+    {
+      "sha": "354eb02d92514f49ad8b066e385f2ab8b13d6edb",
+      "bytes": 2642,
+      "sha256": "ab62c95628546c29307b4f00f73e52cf692bf9a0df52583e43b600f0e7e46684",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/099-hidden-mechanism.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "354eb02d92514f49ad8b066e385f2ab8b13d6edb",
+      "status": "verified"
+    },
+    {
+      "sha": "ed7ca69f8d4599c83475bb8f88c9b37157cfeee0",
+      "bytes": 2621,
+      "sha256": "a2e9b58ab7b34a15e784f66515f3b7d607cd77ea6620856dded53be7a94dac8e",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/100-instrument-choice.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "ed7ca69f8d4599c83475bb8f88c9b37157cfeee0",
+      "status": "verified"
+    },
+    {
+      "sha": "ef7fe1886fbd5dc34b52dd463d08aef3902fc882",
+      "bytes": 9091,
+      "sha256": "2cdb933117e6682e5385822f362f3b15484dd8535c68eaa2fb0849323dd62555",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/101-instrument-result.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "ef7fe1886fbd5dc34b52dd463d08aef3902fc882",
+      "status": "verified"
+    },
+    {
+      "sha": "bd5c13e8f7917af19d7c24c46d7e0db352b699dc",
+      "bytes": 9185,
+      "sha256": "f8322a49b5f07291a449c45faafde7adce92272a24ea1c744eff01dabe5acde4",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/102-hidden-site-approach.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "bd5c13e8f7917af19d7c24c46d7e0db352b699dc",
+      "status": "verified"
+    },
+    {
+      "sha": "8e479602062f9698a614b0a090f5f69b0b9b5950",
+      "bytes": 3912,
+      "sha256": "6c8cead2f6260ddd815cced012bab07a2d23e75fb07e6a11141b283bfbcf43a7",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/103-hidden-record.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "8e479602062f9698a614b0a090f5f69b0b9b5950",
+      "status": "verified"
+    },
+    {
+      "sha": "05e32d717b871f2d5b46af26639c0c28850f2646",
+      "bytes": 8439,
+      "sha256": "0adfef3afb88c76572dfb523d6adeb6d4096ee95aad75946994bb57baf7d1efc",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/104-hidden-site-approach.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "05e32d717b871f2d5b46af26639c0c28850f2646",
+      "status": "verified"
+    },
+    {
+      "sha": "4ca7f84a6250a90ee675a2f22c6435aa1b6206bb",
+      "bytes": 2821,
+      "sha256": "295514781a34e37573d78f83042364e02b1e7aeed0bb1fb400ff882c2042a6c6",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/105-hidden-mechanism.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "4ca7f84a6250a90ee675a2f22c6435aa1b6206bb",
+      "status": "verified"
+    },
+    {
+      "sha": "a627217c03a22183fe74edb0438b8d6817d1023b",
+      "bytes": 2974,
+      "sha256": "bdaa51b2a3959ca2af5fe6cb0f5f17ad2251b01b3c119101301a61a1d288c3a5",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/106-instrument-choice.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "a627217c03a22183fe74edb0438b8d6817d1023b",
+      "status": "verified"
+    },
+    {
+      "sha": "9c321f232d810565e3e4320151dded65a2d428c5",
+      "bytes": 8439,
+      "sha256": "5598a9b5af3775d39df21818729e069758e18085d0bcfadcf2fe0f1353531c8c",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/107-instrument-result.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "9c321f232d810565e3e4320151dded65a2d428c5",
+      "status": "verified"
+    },
+    {
+      "sha": "1be487a9d8730e61b4e64efedc4e180250d26d4b",
+      "bytes": 8382,
+      "sha256": "e862a489d95e9121627726d36bcce813e2fa73fa7ae54a661e06bd8f38a623e0",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/108-restored-save.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "1be487a9d8730e61b4e64efedc4e180250d26d4b",
+      "status": "verified"
+    },
+    {
+      "sha": "18ec55843aa7803449259399f52c471967b8eeb9",
+      "bytes": 8606,
+      "sha256": "005e4bb1c736478c6744ccd183fdcfef17311e8dee6092b0dedf6088c64655ba",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/109-hidden-reach-entry.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "18ec55843aa7803449259399f52c471967b8eeb9",
+      "status": "verified"
+    },
+    {
+      "sha": "80078014c699f457dc6442010126764c00bc2ca1",
+      "bytes": 8315,
+      "sha256": "60ce6cad5cf4f6530a0b8e8f2afb73f4ecab7dfd4b51f3b674cc03063e505af9",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/110-hidden-site-approach.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "80078014c699f457dc6442010126764c00bc2ca1",
+      "status": "verified"
+    },
+    {
+      "sha": "9399713dde38cbf353db9fde2f549f8dd6fce0c8",
+      "bytes": 2620,
+      "sha256": "777eb221a29e5d5f78b7bd7c3e1a998be66d6d84e45b58d3f1565ddd9a4c8212",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/111-hidden-mechanism.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "9399713dde38cbf353db9fde2f549f8dd6fce0c8",
+      "status": "verified"
+    },
+    {
+      "sha": "7083aa41d8e4ffedbbce35370965f6abea00cb04",
+      "bytes": 2626,
+      "sha256": "d0c3fdcfecb45a89318a8ed15ba79683fa000f406a4159f00e5c921370477bdb",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/112-instrument-choice.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "7083aa41d8e4ffedbbce35370965f6abea00cb04",
+      "status": "verified"
+    },
+    {
+      "sha": "1f75d43ec26ed1315fbfaa92bb9686747bbb0a33",
+      "bytes": 8624,
+      "sha256": "4fc3995bc3ef4243bb5c6fddac5163c08db73a931b6a880872c4493596843298",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/113-instrument-result.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "1f75d43ec26ed1315fbfaa92bb9686747bbb0a33",
+      "status": "verified"
+    },
+    {
+      "sha": "d84a7ee6fc9aa728f769e6b6c5e907082d66087d",
+      "bytes": 8332,
+      "sha256": "8efdab8cd8584d9ffc7e29a1f58dba64e71fbae44d2d2a52d2981a8ffbdba7a8",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/114-restored-save.png",
+          "mode": "100644"
+        },
+        {
+          "path": "docs/hidden-ways/gameplay/115-opened-delta-shortcut.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "d84a7ee6fc9aa728f769e6b6c5e907082d66087d",
+      "status": "verified"
+    },
+    {
+      "sha": "61f2260d32d84665431d430f5a698b3ddccb1488",
+      "bytes": 8472,
+      "sha256": "7387ce854034d7b641fe04ef85bdba575d519423dd2678d0f0889bf27e493fa0",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/116-hidden-site-approach.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "61f2260d32d84665431d430f5a698b3ddccb1488",
+      "status": "verified"
+    },
+    {
+      "sha": "d0ab6661d0d3b88b166e15d092a873e8fe6e2fb3",
+      "bytes": 2824,
+      "sha256": "c11d28be7632c28c9982b546b9fc94e4ba80f92bb02a6b19e2a77a072b76ac17",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/117-hidden-mechanism.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "d0ab6661d0d3b88b166e15d092a873e8fe6e2fb3",
+      "status": "verified"
+    },
+    {
+      "sha": "3bee71287ed91ff67d69edf04a05d939432c4bfd",
+      "bytes": 3035,
+      "sha256": "cee054b73fbca98a7bea9459f427ff7252cc08507e7613e82ec2066c5d667d18",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/118-instrument-choice.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "3bee71287ed91ff67d69edf04a05d939432c4bfd",
+      "status": "verified"
+    },
+    {
+      "sha": "5490046a2953a78535f18c42701f011dffae117f",
+      "bytes": 8496,
+      "sha256": "e53f03007042f2d2a22f2d085e16c1509289ba238dc2548f45c79ff1893c4ce2",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/119-instrument-result.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "5490046a2953a78535f18c42701f011dffae117f",
+      "status": "verified"
+    },
+    {
+      "sha": "49f1e1ee9a358454bbd14b229e91741750d9cefd",
+      "bytes": 8793,
+      "sha256": "609a70f23e9f2162fdbeae808c1e5c51a1fc163b7a107680074f540adfcd78bd",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/120-hidden-reach-entry.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "49f1e1ee9a358454bbd14b229e91741750d9cefd",
+      "status": "verified"
+    },
+    {
+      "sha": "ad5d2a85eed2f26e4bb6a982f87a53b93d22fd2c",
+      "bytes": 8529,
+      "sha256": "d2c8c18b6cdc3fb5ddafae837af927d91ef64bfcbbcdbc2ff3dd903bf2fd40fd",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/121-hidden-site-approach.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "ad5d2a85eed2f26e4bb6a982f87a53b93d22fd2c",
+      "status": "verified"
+    },
+    {
+      "sha": "89bacb1a2a26440c0b2c0445e7e4ef2f20e73ca7",
+      "bytes": 2670,
+      "sha256": "f8e80ea319fe984a730a5e6d399befd83a0b9a765d9c85a6c0530dfc06b82774",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/122-hidden-mechanism.png",
+          "mode": "100644"
+        },
+        {
+          "path": "docs/hidden-ways/gameplay/123-instrument-choice.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "89bacb1a2a26440c0b2c0445e7e4ef2f20e73ca7",
+      "status": "verified"
+    },
+    {
+      "sha": "5c93fc67eee203b87f43f7b9b2470b14c916172a",
+      "bytes": 8436,
+      "sha256": "e40c35df40845fe02235df6605dad3339c9ead606bc18b02bd4f000d4174a41c",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/124-instrument-result.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "5c93fc67eee203b87f43f7b9b2470b14c916172a",
+      "status": "verified"
+    },
+    {
+      "sha": "2e704099f8de036554b43c831112d6af822ebbea",
+      "bytes": 7535,
+      "sha256": "3a1252f49243761a24c15ef295221ffd11270bef2a3ff2fd51e6acef83d4263e",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/125-hidden-site-approach.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "2e704099f8de036554b43c831112d6af822ebbea",
+      "status": "verified"
+    },
+    {
+      "sha": "da6e9852550106ac48f4ad9dd880c3a80ab902c8",
+      "bytes": 3313,
+      "sha256": "4bd1e8a4a43d914b00983bca220ca49cb088b30329ac57fbe80cae2c3815a3dc",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/126-hidden-record.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "da6e9852550106ac48f4ad9dd880c3a80ab902c8",
+      "status": "verified"
+    },
+    {
+      "sha": "7bdbb313d6c6e07e9cabb6d7c5c64886ba80a552",
+      "bytes": 6395,
+      "sha256": "8761bba6cc785572512eac947e478c9dc2d683ff18fc88a18715c292a42e7851",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/127-hidden-site-approach.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "7bdbb313d6c6e07e9cabb6d7c5c64886ba80a552",
+      "status": "verified"
+    },
+    {
+      "sha": "b2887b7f95f205b0c6b83e413f31d7f0f57d5c2d",
+      "bytes": 3591,
+      "sha256": "25d80669713950eabad9256a9a8fefbc8b8c5e55a3a84db79e10eecf7937d522",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/128-hidden-record.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "b2887b7f95f205b0c6b83e413f31d7f0f57d5c2d",
+      "status": "verified"
+    },
+    {
+      "sha": "f15761d55a86deaa7fc990c5476f9f3ca4295121",
+      "bytes": 6435,
+      "sha256": "5e59b4557fc2152acde2779787d9b3604837a26ee5818db5a75a8a7a2a06e4b7",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/129-restored-save.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "f15761d55a86deaa7fc990c5476f9f3ca4295121",
+      "status": "verified"
+    },
+    {
+      "sha": "23c910f5b0b654d0ae43e32fcaeae9ba4057d3f1",
+      "bytes": 8833,
+      "sha256": "76e1448e0501a2b9459c9ad7b5afbba443b0763cedecad9fb7141f3155ab33b5",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/130-hidden-reach-entry.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "23c910f5b0b654d0ae43e32fcaeae9ba4057d3f1",
+      "status": "verified"
+    },
+    {
+      "sha": "292d01ca53619e3395a2fc84ff60bf26b5ba5da8",
+      "bytes": 6215,
+      "sha256": "a305490d55b6392d28b1cdf8b2851ff62de3db7d2ca79e4cc71665b2306612ca",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/131-hidden-site-approach.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "292d01ca53619e3395a2fc84ff60bf26b5ba5da8",
+      "status": "verified"
+    },
+    {
+      "sha": "b67a801a2229e60c1599125b21320b1ab41f3e9b",
+      "bytes": 2630,
+      "sha256": "30c2def8229625b6a3b672db4bda4a69caa367640556280bd903a6911c56aac4",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/132-hidden-mechanism.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "b67a801a2229e60c1599125b21320b1ab41f3e9b",
+      "status": "verified"
+    },
+    {
+      "sha": "985b25ed4c3e0b42eed24f8ea4b7b91bdaf5dcfd",
+      "bytes": 2583,
+      "sha256": "177099c65baa6c7ca3eb09c0fb247c500babdb5795cc869cec178246944285a7",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/133-instrument-choice.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "985b25ed4c3e0b42eed24f8ea4b7b91bdaf5dcfd",
+      "status": "verified"
+    },
+    {
+      "sha": "1942b7a11c2ecf26a7f6ed35a29f6fdec5e9d361",
+      "bytes": 6218,
+      "sha256": "7ceb965dc823539aa891465000cb11c642dc7727cc278fe2ae92f9cbbc5bd093",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/134-instrument-result.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "1942b7a11c2ecf26a7f6ed35a29f6fdec5e9d361",
+      "status": "verified"
+    },
+    {
+      "sha": "62e0a4885aae27654e191e8e1331a701ea6ba6cc",
+      "bytes": 8771,
+      "sha256": "1ace776379cec1d1ddf8370f8b8a127bb6ff02ebe9cea78840def041faf08c25",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/135-cross-yard-link.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "62e0a4885aae27654e191e8e1331a701ea6ba6cc",
+      "status": "verified"
+    },
+    {
+      "sha": "e5861fcd274adb6534b1029cef497f167fae283e",
+      "bytes": 7705,
+      "sha256": "c989b22b7f56aa93066edcd3390190a4d643a4787bcee0bc53d347a9175ebecb",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/136-hidden-site-approach.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "e5861fcd274adb6534b1029cef497f167fae283e",
+      "status": "verified"
+    },
+    {
+      "sha": "2307da33526415470db82db4d27931292411e4bc",
+      "bytes": 2488,
+      "sha256": "dcb9a64fbc824296b323b2ec35b03d619418fcd2efd8c8aa823989479ac8db45",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/137-hidden-mechanism.png",
+          "mode": "100644"
+        },
+        {
+          "path": "docs/hidden-ways/gameplay/146-hidden-mechanism.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "2307da33526415470db82db4d27931292411e4bc",
+      "status": "verified"
+    },
+    {
+      "sha": "1dac58af33314925d7c8aa2a6ed7ee8e52512894",
+      "bytes": 2496,
+      "sha256": "79564445666974f75194c81068dda6c6b64ddea18628444b8326dbc63b334bb6",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/138-instrument-choice.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "1dac58af33314925d7c8aa2a6ed7ee8e52512894",
+      "status": "verified"
+    },
+    {
+      "sha": "8bb90fb2e40eacf28ad86c68cb185aafa2f52d1d",
+      "bytes": 7705,
+      "sha256": "d0727b4e341745d88d2b3f1fe95b1e11713f2be82d002ec94e9d88fadbe653ff",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/139-instrument-result.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "8bb90fb2e40eacf28ad86c68cb185aafa2f52d1d",
+      "status": "verified"
+    },
+    {
+      "sha": "1b7691af78489fc3c3075d0d20f2fbe613dbfbcd",
+      "bytes": 9602,
+      "sha256": "d75445721b6aad70dd362daf44211e9410c4a109cd1d2a699d2acebb2afd4792",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/140-hidden-site-approach.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "1b7691af78489fc3c3075d0d20f2fbe613dbfbcd",
+      "status": "verified"
+    },
+    {
+      "sha": "5f311d6fe17d135081232bee1aea20d84563e7c9",
+      "bytes": 2712,
+      "sha256": "921e5d45be0c610f20e14f8d72c679cfd83bd6da82092f43ac298f03f93a1d23",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/141-hidden-mechanism.png",
+          "mode": "100644"
+        },
+        {
+          "path": "docs/hidden-ways/gameplay/142-instrument-choice.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "5f311d6fe17d135081232bee1aea20d84563e7c9",
+      "status": "verified"
+    },
+    {
+      "sha": "92adafbb059769e341474ad1e0942b6e1642de61",
+      "bytes": 9598,
+      "sha256": "af3a3bd29ef222231415cba5040c6fc3fa97655ec1b36adf2009d348fa04207e",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/143-instrument-result.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "92adafbb059769e341474ad1e0942b6e1642de61",
+      "status": "verified"
+    },
+    {
+      "sha": "8965793b34fb11f6ea2d660f9853f6e99cc54461",
+      "bytes": 9483,
+      "sha256": "ed644e602c107bde0f9b263ed1217074e398a6b31d4d939b245d9468b1226d54",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/144-restored-save.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "8965793b34fb11f6ea2d660f9853f6e99cc54461",
+      "status": "verified"
+    },
+    {
+      "sha": "5cc01feea2c4eb828184f88af856eb4f3bc07706",
+      "bytes": 7896,
+      "sha256": "25828d86600164592b2339dc5eea28b344287d8764b3a2afd6d872c9218c96df",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/145-hidden-site-approach.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "5cc01feea2c4eb828184f88af856eb4f3bc07706",
+      "status": "verified"
+    },
+    {
+      "sha": "8714718f3f5174c68bd43d1b649261ac745fa6f2",
+      "bytes": 2462,
+      "sha256": "2301d50e4a51ac567e434f8d32767fdb18a33a2262163bbcc32aa13d1c3012c8",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/147-instrument-choice.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "8714718f3f5174c68bd43d1b649261ac745fa6f2",
+      "status": "verified"
+    },
+    {
+      "sha": "9999f7c51bc78a2b27ecce90369a279e258bdf4e",
+      "bytes": 7945,
+      "sha256": "6a34e14cd8c53127963eaf69b92f1e25067ea1915feecc7f54a40402976132a6",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/148-instrument-result.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "9999f7c51bc78a2b27ecce90369a279e258bdf4e",
+      "status": "verified"
+    },
+    {
+      "sha": "649effd2d716f3763f888ae9ff71d462e9a15e31",
+      "bytes": 9565,
+      "sha256": "1474f8da0dba2cbdd82074122305b168f22f88704ed1251314807371cf985dbd",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/149-hidden-site-approach.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "649effd2d716f3763f888ae9ff71d462e9a15e31",
+      "status": "verified"
+    },
+    {
+      "sha": "fbbf825ef862d331c0c807a90785ee1d384b7723",
+      "bytes": 2679,
+      "sha256": "5cb86f1b4030d92eb2cd9972c4c47298f370858f5c1c9d19bdeb4e3b0f0bb7f5",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/150-hidden-mechanism.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "fbbf825ef862d331c0c807a90785ee1d384b7723",
+      "status": "verified"
+    },
+    {
+      "sha": "38ba62c5032798b3350fe77d35781e20bff58a31",
+      "bytes": 2939,
+      "sha256": "8d517ffe1c19ab85c8b9a73accb58e8936c513c75664c25cdfe966037efac202",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/151-instrument-choice.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "38ba62c5032798b3350fe77d35781e20bff58a31",
+      "status": "verified"
+    },
+    {
+      "sha": "e8fabb5d06948c5f684782e4fd0d0ffd46f0b695",
+      "bytes": 9716,
+      "sha256": "c8acc32831daff2d9aa90660e4bc84b7fc9607b87db95d3fa178bd4049c04e8e",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/152-instrument-result.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "e8fabb5d06948c5f684782e4fd0d0ffd46f0b695",
+      "status": "verified"
+    },
+    {
+      "sha": "9032306d538c42f64caa98dc0b682b668509ff38",
+      "bytes": 7715,
+      "sha256": "e95ec09170b26b893d36ec08906548b25ab3fb01729bd41ead373c843574fc60",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/153-hidden-site-approach.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "9032306d538c42f64caa98dc0b682b668509ff38",
+      "status": "verified"
+    },
+    {
+      "sha": "6fc35a7adfe99405dd81225e2144373a71c4ed66",
+      "bytes": 3966,
+      "sha256": "ad8fd23486ffe1ff0a74c12c7636aeef867b628c8e49e82fc6fa861e86f017bb",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/154-hidden-record.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "6fc35a7adfe99405dd81225e2144373a71c4ed66",
+      "status": "verified"
+    },
+    {
+      "sha": "defa2ccf9af9fc43b017887436eb0ba279852ac7",
+      "bytes": 3449,
+      "sha256": "7ee6dcfb72f6d08c9dea849e3d03487f0bd3ae4a342209797f6672ce391b2140",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/155-hidden-site-approach.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "defa2ccf9af9fc43b017887436eb0ba279852ac7",
+      "status": "verified"
+    },
+    {
+      "sha": "96063d7ea3ff0b969569056c827ff53bda87b8e2",
+      "bytes": 3000,
+      "sha256": "a4c9ba3dd0dbe38e4e8ae3d24c24dac58eedbe7cbd3e1c8e9952201d952392b5",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/156-hidden-record.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "96063d7ea3ff0b969569056c827ff53bda87b8e2",
+      "status": "verified"
+    },
+    {
+      "sha": "b63e545259097040748bcf1804b17727c10ec8ff",
+      "bytes": 3628,
+      "sha256": "7155250fbcaed4904bf9c51854754b4caa283813ed28dda6602ce41283472fe6",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/157-hidden-site-approach.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "b63e545259097040748bcf1804b17727c10ec8ff",
+      "status": "verified"
+    },
+    {
+      "sha": "0a5ce22a6b4736c26e36ebd7ec6e4971588f11cd",
+      "bytes": 3421,
+      "sha256": "a3f23f14f5843fa1d52f10dbf5c9c8d7848ce2cda8e3ccdf82113c1b10284a5e",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/158-hidden-record.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "0a5ce22a6b4736c26e36ebd7ec6e4971588f11cd",
+      "status": "verified"
+    },
+    {
+      "sha": "3a0ee6bfb00c7b5a8ad085691e28acd685b3009e",
+      "bytes": 3669,
+      "sha256": "01d29d55b3172fc79361eea520dff9168ba2c1021ca172a382f3fedc42cbb322",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/159-restored-save.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "3a0ee6bfb00c7b5a8ad085691e28acd685b3009e",
+      "status": "verified"
+    },
+    {
+      "sha": "e42a83dde3ddc74fe5c8d8a02639fdc169b72783",
+      "bytes": 9927,
+      "sha256": "6042b302df10d35a23c284b6762e9bf3783d039f7b073b256ef3cfa7b9215158",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/160-hidden-reach-entry.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "e42a83dde3ddc74fe5c8d8a02639fdc169b72783",
+      "status": "verified"
+    },
+    {
+      "sha": "f460983c7de4fcdc284892c0d18b6bdd4b4d6c5b",
+      "bytes": 11302,
+      "sha256": "51b9b6dad33bc18ff4f8f871ce199ef96c8bdf1c0eb47b8f446f3099588d489b",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/161-hidden-site-approach.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "f460983c7de4fcdc284892c0d18b6bdd4b4d6c5b",
+      "status": "verified"
+    },
+    {
+      "sha": "20393427eb6c9ed186e2af9d54aa495a89e2d476",
+      "bytes": 4647,
+      "sha256": "16fff1c3aeed26c8d0aa1a77befcdaeef629bb3d61334b5b6f14323a1f9cb2df",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/162-hidden-record.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "20393427eb6c9ed186e2af9d54aa495a89e2d476",
+      "status": "verified"
+    },
+    {
+      "sha": "a6955aa3607fa3297e4d2f9f454b9d2e2001d6bf",
+      "bytes": 12518,
+      "sha256": "1dbd35b98e161b9f7745b6a2ef8176f0455b99f7652d2557e010252ffb12d2f9",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/163-hidden-site-approach.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "a6955aa3607fa3297e4d2f9f454b9d2e2001d6bf",
+      "status": "verified"
+    },
+    {
+      "sha": "a489f428ab3126052bddd050afcd71d32226e7f1",
+      "bytes": 2658,
+      "sha256": "12f044b10488e6eb21edad2557b6103c592fd6ae11e971148813a633466cfe00",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/164-hidden-mechanism.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "a489f428ab3126052bddd050afcd71d32226e7f1",
+      "status": "verified"
+    },
+    {
+      "sha": "57e2e0d776458e51d259cfe589affeb874351267",
+      "bytes": 2781,
+      "sha256": "e7c4dced484e173d73e1ddf1ac2e5dfdacd3f3e8178ef7347813604001eb799c",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/165-instrument-choice.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "57e2e0d776458e51d259cfe589affeb874351267",
+      "status": "verified"
+    },
+    {
+      "sha": "ba1e8cd796b92b43e78df1ee6b34eb6b30081a54",
+      "bytes": 2783,
+      "sha256": "3d8482ef1ae8a91b817bb51abbde0db597aa735b503e751cdfbc09a9c09d4c5c",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/166-instrument-choice.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "ba1e8cd796b92b43e78df1ee6b34eb6b30081a54",
+      "status": "verified"
+    },
+    {
+      "sha": "0e5674026403af9e9d9881aeae67cef0c2052f2f",
+      "bytes": 2810,
+      "sha256": "62884af1f60c8ef0db9acc7f6ab1d4b00acf1981c24562abd3e75350bb14dfe5",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/167-instrument-choice.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "0e5674026403af9e9d9881aeae67cef0c2052f2f",
+      "status": "verified"
+    },
+    {
+      "sha": "35198d3ba11e87be4581c5a19277d9d57bc459ca",
+      "bytes": 12606,
+      "sha256": "111ee285d962a17eb62b8dfd210a2192cf8a131bae856d42874865db205b22ac",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/168-instrument-result.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "35198d3ba11e87be4581c5a19277d9d57bc459ca",
+      "status": "verified"
+    },
+    {
+      "sha": "6b2b2fb75522f2b6a8baed67d8ba6e9b8854efae",
+      "bytes": 8986,
+      "sha256": "54db8a1849d4f882e5094d7e8bf2d4b9d440b973182271c9fbf67705a7b7af52",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/169-restored-save.png",
+          "mode": "100644"
+        },
+        {
+          "path": "docs/hidden-ways/gameplay/170-the-last-crossing.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "6b2b2fb75522f2b6a8baed67d8ba6e9b8854efae",
+      "status": "verified"
+    },
+    {
+      "sha": "3b916721066093e2ca7d6386d4cd144c30b030a8",
+      "bytes": 8346,
+      "sha256": "d19ead9f102aad2678b0ee8525c61ad2258c0350a108800a7e248d762c983602",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/171-hidden-site-approach.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "3b916721066093e2ca7d6386d4cd144c30b030a8",
+      "status": "verified"
+    },
+    {
+      "sha": "6aa39390ed832efc26218b8ff81783e12365c17c",
+      "bytes": 4040,
+      "sha256": "5c8fbffe4cec96702d5ca3cffa7ea89d4b03a105deba842526837d6f0bc19a2a",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/172-hidden-ending.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "6aa39390ed832efc26218b8ff81783e12365c17c",
+      "status": "verified"
+    },
+    {
+      "sha": "03812b140558bee5ddbb33ae4f40864994437c5d",
+      "bytes": 11769,
+      "sha256": "f562622e258aadb828f39a4e70d25e67f1071d41750743e9b33c299a315be53e",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/173-hidden-site-approach.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "03812b140558bee5ddbb33ae4f40864994437c5d",
+      "status": "verified"
+    },
+    {
+      "sha": "9b7712f09119ae89b34e9dcddbcb1075a001e3e3",
+      "bytes": 4746,
+      "sha256": "ee958a372020c879ee35c126129eb78911b783c50a5dee768c151857caf0d6f0",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/174-hidden-record.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "9b7712f09119ae89b34e9dcddbcb1075a001e3e3",
+      "status": "verified"
+    },
+    {
+      "sha": "4783280e7fb59a9d840d31013c945066857595a2",
+      "bytes": 10380,
+      "sha256": "aa405d4987f0803b88af7304332d202b9170e795624ae9d055622c09f2bfe1ad",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/175-hidden-site-approach.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "4783280e7fb59a9d840d31013c945066857595a2",
+      "status": "verified"
+    },
+    {
+      "sha": "17f68917301dd7c481bbc60ec9cbc9e02337d3f0",
+      "bytes": 4314,
+      "sha256": "f474e673eec821afc281b8e2cbf71dbe6e544124c51b37f75939998ccda1b4c3",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/176-hidden-record.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "17f68917301dd7c481bbc60ec9cbc9e02337d3f0",
+      "status": "verified"
+    },
+    {
+      "sha": "177e3af58971a7a1b3968dc1a24d6a8132f6e63d",
+      "bytes": 10306,
+      "sha256": "c22241445b6d4a990d09200a6d3078aa0f77d377f8862e96182e667569a07740",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/177-restored-save.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "177e3af58971a7a1b3968dc1a24d6a8132f6e63d",
+      "status": "verified"
+    },
+    {
+      "sha": "ff80ac9863c83b8cfbcdd4ce607d8021048e68ec",
+      "bytes": 7312,
+      "sha256": "24398b870a29a9b395af5c71276c4b3dcf746b9f60e90c74d6c608c1b41d5d15",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/178-hidden-reach-entry.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "ff80ac9863c83b8cfbcdd4ce607d8021048e68ec",
+      "status": "verified"
+    },
+    {
+      "sha": "25f50b6fd017d377ef597f01ea0de23e9756f0a7",
+      "bytes": 8415,
+      "sha256": "63876d607202e1ef24a716db7ca9916536ba203264f66e7f2d4ecf335f53eafc",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/179-hidden-reach-entry.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "25f50b6fd017d377ef597f01ea0de23e9756f0a7",
+      "status": "verified"
+    },
+    {
+      "sha": "eb8070963834022ffe5817b3f6418fd7744d163c",
+      "bytes": 11283,
+      "sha256": "9433b9c158534b4bb2fbe9f5416176d06c04e607a20e9cc868575c3690b7f167",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/180-hidden-reach-entry.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "eb8070963834022ffe5817b3f6418fd7744d163c",
+      "status": "verified"
+    },
+    {
+      "sha": "132625d9fdbda181fbc9471b4aba3469fe3202bf",
+      "bytes": 9580,
+      "sha256": "8267cfc20cc25c66bc3b759ec1eab07f7b2b83308c78b69e16b01ac454b66a69",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/181-restored-save.png",
+          "mode": "100644"
+        },
+        {
+          "path": "docs/hidden-ways/gameplay/182-calm-hints-off-route.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "132625d9fdbda181fbc9471b4aba3469fe3202bf",
+      "status": "verified"
+    },
+    {
+      "sha": "68cb1f0d9cfe698bbacb09899745446778525684",
+      "bytes": 10890,
+      "sha256": "6330fc718b6357f4b1011d72b8603e726aac24f3a30e5ce663249d8a43093368",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/183-hidden-reach-entry.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "68cb1f0d9cfe698bbacb09899745446778525684",
+      "status": "verified"
+    },
+    {
+      "sha": "555f009d246cab4e60b39f503ffb300cf3769227",
+      "bytes": 7170,
+      "sha256": "80b60b2a7d73cef8c29ad493cc6acacbb0ba6ee824cea116c39f522ef0b5c1f8",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/184-single-contact-left-fork.png",
+          "mode": "100644"
+        },
+        {
+          "path": "docs/hidden-ways/review/meridian-fork-after.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "555f009d246cab4e60b39f503ffb300cf3769227",
+      "status": "verified"
+    },
+    {
+      "sha": "0213fcee612027c28313ee1fabb0a6185b8c05b9",
+      "bytes": 11370,
+      "sha256": "824b439741c5dde954545cc31bf7b6956800f66a3f31c746b113ba5c555d7201",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/185-single-contact-return.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "0213fcee612027c28313ee1fabb0a6185b8c05b9",
+      "status": "verified"
+    },
+    {
+      "sha": "15fd4fd38b866b5ca1ffa09dd37543a791852785",
+      "bytes": 10613,
+      "sha256": "ce42a8d5a80b57a2bca46d05db69f517958443351210a20ff419f97b45a2984f",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/expedition.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "15fd4fd38b866b5ca1ffa09dd37543a791852785",
+      "status": "verified"
+    },
+    {
+      "sha": "c080f8b5985e9b9243750241bda74b66b2f7c207",
+      "bytes": 9311,
+      "sha256": "aeb08879fad2bd31adeb13eae02c4b2204045b03bfe40a041e03325e56d02f24",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/hidden-mechanisms.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "c080f8b5985e9b9243750241bda74b66b2f7c207",
+      "status": "verified"
+    },
+    {
+      "sha": "7fb1af5fcb00c84c68b343d8c9561bebb33d8ff5",
+      "bytes": 39161,
+      "sha256": "ef169a011872c984e37b202f6edf3cc901090351b10b77a810e1de54a3049edc",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/hidden-reaches.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "7fb1af5fcb00c84c68b343d8c9561bebb33d8ff5",
+      "status": "verified"
+    },
+    {
+      "sha": "9c9bda21c9ce7ef6a01d3d39af1a918121c7cabc",
+      "bytes": 27705,
+      "sha256": "ffc7e3679d5fb847d48ac47c6083e3ea8952ec7e0fb541d5fb03dde168695506",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/gameplay/hidden-route-witnesses.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "9c9bda21c9ce7ef6a01d3d39af1a918121c7cabc",
+      "status": "verified"
+    },
+    {
+      "sha": "387d8f4b4b484578ab7a9f900f9c634c99da31de",
+      "bytes": 5562,
+      "sha256": "f3c27bac8a9f393dbac0d787ec266d816c5c64648480071b14ffcb2a4aa64a95",
+      "paths": [
+        {
+          "path": "docs/hidden-ways/review/meridian-fork-before.png",
+          "mode": "100644"
+        }
+      ],
+      "returned": "387d8f4b4b484578ab7a9f900f9c634c99da31de",
+      "status": "verified"
+    }
+  ],
+  "reused_baseline_blobs": [
+    {
+      "path": "docs/hidden-ways/gameplay/002-reach-entry.png",
+      "mode": "100644",
+      "sha": "5eeba43a51c3f4d577a7eca1784c40817f10885a",
+      "bytes": 9964,
+      "reason": "already in qualified predecessor"
+    },
+    {
+      "path": "docs/hidden-ways/gameplay/009-instrument-choice.png",
+      "mode": "100644",
+      "sha": "367a982c3419050c54c420602b3d76ff701fa21a",
+      "bytes": 2834,
+      "reason": "already in qualified predecessor"
+    },
+    {
+      "path": "docs/hidden-ways/gameplay/010-instrument-result.png",
+      "mode": "100644",
+      "sha": "9d1ff51ae6ad9da71c9f429f37162251919500a2",
+      "bytes": 11979,
+      "reason": "already in qualified predecessor"
+    },
+    {
+      "path": "docs/hidden-ways/gameplay/012-reach-entry.png",
+      "mode": "100644",
+      "sha": "efbec48c49ef215eded7c048ec5110c0dcc0fc74",
+      "bytes": 8958,
+      "reason": "already in qualified predecessor"
+    },
+    {
+      "path": "docs/hidden-ways/gameplay/031-instrument-approach.png",
+      "mode": "100644",
+      "sha": "871a81bbb98f2d1c473a8cccd3bc505c190d258a",
+      "bytes": 8596,
+      "reason": "already in qualified predecessor"
+    },
+    {
+      "path": "docs/hidden-ways/gameplay/033-instrument-choice.png",
+      "mode": "100644",
+      "sha": "28535281e81b8f6e9823de68d7351abc5261bda1",
+      "bytes": 2676,
+      "reason": "already in qualified predecessor"
+    },
+    {
+      "path": "docs/hidden-ways/gameplay/034-instrument-result.png",
+      "mode": "100644",
+      "sha": "930bb3aaa985a0d7fe9e5e5951fe73b9a6dccf3e",
+      "bytes": 8280,
+      "reason": "already in qualified predecessor"
+    },
+    {
+      "path": "docs/hidden-ways/gameplay/045-instrument-choice.png",
+      "mode": "100644",
+      "sha": "28535281e81b8f6e9823de68d7351abc5261bda1",
+      "bytes": 2676,
+      "reason": "already in qualified predecessor"
+    },
+    {
+      "path": "docs/hidden-ways/gameplay/048-reach-entry.png",
+      "mode": "100644",
+      "sha": "e8343973e38062ebb087f281e9353beb4846667f",
+      "bytes": 11354,
+      "reason": "already in qualified predecessor"
+    },
+    {
+      "path": "docs/hidden-ways/gameplay/054-instrument-choice.png",
+      "mode": "100644",
+      "sha": "71a7330ea4f8731f35eba7a08a3bfcd2d73182bf",
+      "bytes": 2885,
+      "reason": "already in qualified predecessor"
+    },
+    {
+      "path": "docs/hidden-ways/gameplay/057-restored-save.png",
+      "mode": "100644",
+      "sha": "275540a3c08ca59d54ee5e3f00275f564289641b",
+      "bytes": 12465,
+      "reason": "already in qualified predecessor"
+    },
+    {
+      "path": "docs/hidden-ways/gameplay/058-instrument-approach.png",
+      "mode": "100644",
+      "sha": "275540a3c08ca59d54ee5e3f00275f564289641b",
+      "bytes": 12465,
+      "reason": "already in qualified predecessor"
+    },
+    {
+      "path": "docs/hidden-ways/gameplay/060-instrument-choice.png",
+      "mode": "100644",
+      "sha": "71a7330ea4f8731f35eba7a08a3bfcd2d73182bf",
+      "bytes": 2885,
+      "reason": "already in qualified predecessor"
+    },
+    {
+      "path": "docs/hidden-ways/gameplay/061-instrument-result.png",
+      "mode": "100644",
+      "sha": "c01a38df3bb4ecad7579e523a0edd88338a5f6b5",
+      "bytes": 12521,
+      "reason": "already in qualified predecessor"
+    },
+    {
+      "path": "docs/hidden-ways/gameplay/063-reach-entry.png",
+      "mode": "100644",
+      "sha": "168128c305df2c43b44673223bc6d1abf429af21",
+      "bytes": 9116,
+      "reason": "already in qualified predecessor"
+    },
+    {
+      "path": "docs/hidden-ways/gameplay/071-instrument-result.png",
+      "mode": "100644",
+      "sha": "c6fa0a0137629e3e0b91321afa96a892599da4c6",
+      "bytes": 10009,
+      "reason": "already in qualified predecessor"
+    },
+    {
+      "path": "docs/hidden-ways/gameplay/073-far-lanterns-ending.png",
+      "mode": "100644",
+      "sha": "5162596d398b3bc9c501aba32e500188313e0ae5",
+      "bytes": 4285,
+      "reason": "already in qualified predecessor"
+    }
+  ],
+  "failures": []
+}

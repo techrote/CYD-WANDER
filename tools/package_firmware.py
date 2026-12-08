@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create a verified, complete four-region CYD flashing package.
+"""Create a verified, complete four-image CYD flashing package.
 
 Packaging never opens a serial port. Clean committed sources are required unless
 --allow-dirty is explicitly requested for an unqualified development package.
@@ -88,7 +88,12 @@ def main() -> int:
     shutil.copy2(ROOT / "platformio.ini", destination / "platformio.ini")
     shutil.copy2(ROOT / "THIRD_PARTY_NOTICES.md", destination / "THIRD_PARTY_NOTICES.md")
     shutil.copy2(ROOT / "START-HERE.md", destination / "START-HERE.md")
-    shutil.copy2(ROOT / "docs" / "renaissance" / "PHYSICAL-TESTS.md", destination / "PHYSICAL-TESTS.md")
+    shutil.copy2(ROOT / "docs" / "hidden-ways" / "PHYSICAL-TESTS.md", destination / "PHYSICAL-TESTS.md")
+    for relative in ("docs/hidden-ways/QUALIFICATION.md", "docs/hidden-ways/SAVE-FORMAT.md",
+                     "docs/hidden-ways/PHYSICAL-TESTS.md", "docs/renaissance/PHYSICAL-TESTS.md"):
+        target = destination / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT / relative, target)
     (destination / "tools").mkdir(exist_ok=True)
     shutil.copy2(ROOT / "tools" / "transfer_journal.py", destination / "tools" / "transfer_journal.py")
     shutil.copytree(ROOT / "third_party", destination / "third_party")
@@ -126,9 +131,10 @@ def main() -> int:
         f"Source tree dirty at packaging: **{dirty}**. The source archive contains the committed tree only.\n\n"
         "Target: classic ESP32-2432S028R, 320x240 ILI9341, resistive XPT2046, 4 MB flash, no PSRAM. "
         "This is not firmware for the S3 or capacitive-touch variants.\n\n"
-        "The original six-reach journey remains complete. After its homecoming, "
-        "FAR LANTERNS on the atlas offers a separate four-reach continuation; "
-        "completed original saves can opt in without replaying their discoveries.\n\n"
+        "The original six-reach journey remains complete. Its homecoming opens "
+        "the four Far Lanterns; that second homecoming opens the four Hidden Ways. "
+        "All three journeys have independent endings and remain accessible. "
+        "A completed Far Lanterns save can begin Hidden Ways without replay.\n\n"
         "1. Identify the connected board and its serial port.\n"
         "2. Install Python, then `python -m pip install esptool==4.11.0`.\n"
         "3. Close serial monitors. Run `flash.bat COM7` on Windows, substituting your actual port, "
@@ -136,7 +142,10 @@ def main() -> int:
         "4. If connection fails, hold BOOT, tap RESET, then retry. Release BOOT once connected.\n\n"
         "The scripts write all four required images. They do not erase the entire chip; the NVS save "
         "partition remains intact. To remove a saved expedition, use the game's new-game confirmation.\n\n"
-        "`PHYSICAL-TESTS.md` is the unrun owner evaluation matrix. Optional journal "
+        "`PHYSICAL-TESTS.md` is the unrun Hidden Ways owner evaluation matrix; "
+        "the retained classic matrix is under `docs/renaissance`. Concise "
+        "qualification and three-era save guides are under `docs/hidden-ways`; "
+        "the complete source/evidence is in `source.tar.gz`. Optional journal "
         "transfer uses `python tools/transfer_journal.py backup --port YOUR_PORT backup.wander` "
         "or `restore --port YOUR_PORT backup.wander`; install pyserial first and close "
         "other serial monitors. Only an explicitly supplied port is opened.\n\n"

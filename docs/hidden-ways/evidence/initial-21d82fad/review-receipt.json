@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "scope": "Initial successor head, not a final all-lanes-qualified candidate",
+  "reviewer": "Specialist B; independent download and Git comparison",
+  "source_commit": "21d82fad15ded6caa92c9ad498e60d88306ec286",
+  "source_tree": "de8658eefdd876457dfc4b94ab1400f4c7dfd9fb",
+  "local_integrated_commit_with_identical_tree": "6454a21c7d3ac48402dc22a643c801fd3fc31eed",
+  "workflow_run": 48172484877,
+  "firmware_artifact_id": 16222872528,
+  "artifact_url": "https://github.com/techrote/CYD-WANDER/actions/runs/48172484877/artifacts/16222872528",
+  "outer_artifact": {
+    "file": "cyd-firmware-21d82fad-outer.zip",
+    "bytes": 9554632,
+    "sha256": "9027814a2aa05eca998668eb3ae31378d5e1de83f25fe555b8b1a5483b328deb"
+  },
+  "inner_package": {
+    "file": "CYD-WANDER-21d82fad15de.zip",
+    "bytes": 9616521,
+    "sha256": "b84c77a3076eeee0f257fec31456459746ca250123e3e606c69192ed9f801357"
+  },
+  "commands": [
+    "python tools/inspect_archive.py INNER.zip --output EMPTY_DIRECTORY",
+    "python tools/verify_package_source.py EXTRACTED_ROOT --repository REPOSITORY --expected-commit 21d82fad15ded6caa92c9ad498e60d88306ec286 --output firmware-git-source.json"
+  ],
+  "all_commands_exit_code": 0,
+  "browser_package_produced": false,
+  "browser_failure": "Hosted Firefox timed out at second actual touchscreen tap opening RouteMap; browser_hidden.py line 371. Packaging and extracted-browser steps were skipped.",
+  "physical_board_tested": false,
+  "retained_evidence": {
+    "browser-job-147853786369.log": {
+      "bytes": 127101,
+      "sha256": "b5902e9801590ee3018238af326e26a1a4248b88056c974b272ab7036f61d1de"
+    },
+    "firmware-build-receipt.json": {
+      "bytes": 4703,
+      "sha256": "65b479df2132a3d699f3b150b42e8fb8d299f435a8555ae46522cfaa74ce89c7"
+    },
+    "firmware-git-source.json": {
+      "bytes": 398,
+      "sha256": "b7af5a7e19d02170c574cdaeb142f12c1e0feaff2c3e7516fb5f53d28111d712"
+    },
+    "firmware-inspection.json": {
+      "bytes": 1504,
+      "sha256": "d39048f20aa7130b48a524331c1555fb11f722063f1552d4f03ee98ca2d57d4c"
+    },
+    "firmware-inspection.log": {
+      "bytes": 1579,
+      "sha256": "dc5a153b4a98c185500c0ec015ec0ee77591f17e623d402927d915718e4d3b89"
+    },
+    "firmware-manifest.json": {
+      "bytes": 4745,
+      "sha256": "9d3cf52b3adcdf8c604c4a7da0199f6103f823172aa6aea8fd73795e27f9793a"
+    },
+    "firmware-resource-report.json": {
+      "bytes": 33311,
+      "sha256": "4b532afc5b28e1fa6d3f1ba9123d3759593cefd1e62dd881bbba12b9acd08ea9"
+    },
+    "workflow-artifacts.json": {
+      "bytes": 3450,
+      "sha256": "061181f5650890cf6308d7d770bf1e290b4fd1deddd93eeeb9258f5389bd75d3"
+    },
+    "workflow-jobs.json": {
+      "bytes": 7206,
+      "sha256": "af8f02f39a14fcd1748e6e4851c3ec55d27d5f227b94e5e79488933303c63ac7"
+    }
+  }
+}

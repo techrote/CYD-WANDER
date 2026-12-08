@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "source_commit": "3254d833604b06a920aeffe15b0194da48108d91",
+  "source_tree": "9b2dd7202f1c742aa6ca06b892bbbeddea493ba1",
+  "expected_commit_matched": true,
+  "build_kind": "browser",
+  "git_source_files": 213,
+  "receipt_inputs_verified_against_git": 33,
+  "source_archive_files_verified_against_git": 0,
+  "source_archive_required": false,
+  "physical_board_tested": false
+}

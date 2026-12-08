@@ -1,10 +1,10 @@
 # CYD WANDER
 
-### The Lantern Atlas · Far Lanterns continuation
+### The Lantern Atlas · Far Lanterns · The Hidden Ways
 
-A quiet exploration game for the **classic ESP32-2432S028R CYD**, with an offline browser edition built from the same C++ game. Cross six forgotten reaches and restore the Lantern Atlas. After its homecoming, choose a second expedition through four new landscapes: compare bearings, route water through an abandoned foundry, teach a garden its remembered call, and bring the far lantern's reply home. Both journeys have their own ending, and both worlds stay open afterward.
+A quiet exploration game for the **classic ESP32-2432S028R CYD**, with an offline browser edition built from the same C++ game. Cross six forgotten reaches and restore the Lantern Atlas. Continue through four Far Lanterns landscapes, then choose a third expedition along forgotten service roads, survey paths and crossings. Fourteen reaches support three separate endings and continued travel afterward. The Hidden Ways adds physical route choices and connected environmental machinery while retaining the earlier journeys.
 
-**Experimental / Draft / HOLD.** Begin with [START-HERE](START-HERE.md), then see the [current qualification record](docs/renaissance/QUALIFICATION.md). No physical-board acceptance or public release is implied.
+**Experimental / Draft / HOLD.** Begin with [START-HERE](START-HERE.md), then see [Hidden Ways qualification and delivery status](docs/hidden-ways/QUALIFICATION.md). The [qualified predecessor record](docs/renaissance/QUALIFICATION.md) remains separate. No merge, Ready transition, physical-board acceptance or public release is implied.
 
 ![The six playable reaches](docs/screenshots/worlds.png)
 
@@ -12,13 +12,13 @@ Built from the current [CYD-WANDERER](https://github.com/techrote/CYD-WANDERER) 
 
 ## Play
 
-The [Actions page](https://github.com/techrote/CYD-WANDER/actions/workflows/ci.yml) builds a **browser offline package** and a **complete CYD firmware package** for each source revision. Open a successful run and download its named artifact.
+The [Actions workflow](https://github.com/techrote/CYD-WANDER/actions/workflows/ci.yml) contains the **offline browser** and **complete CYD firmware** package lanes. Use the exact successful candidate run and artifact identities recorded in [qualification](docs/hidden-ways/QUALIFICATION.md). The preserved [predecessor run](https://github.com/techrote/CYD-WANDER/actions/runs/48148594875) contains the earlier two-journey product; those archives do not contain Hidden Ways.
 
 **Browser:** extract the `CYD-WANDER-Browser-…zip` package, then open `index.html`. On Windows, `000PLAY.bat` opens it in your default browser. The WebAssembly game is embedded in the local script, so no server, installation, account, or network connection is needed during play. The browser edition uses exactly the firmware's game, terrain, campaign, UI and save codecs. Local browser saves and device saves are separate.
 
 **CYD:** the firmware is for the **classic ESP32-2432S028R with an ILI9341 panel**, 4 MB flash and no PSRAM. Use the package's `flash.bat COMx` on Windows or `flash.sh /dev/ttyUSBx` on Linux, replacing the example with the port you have verified. The package verifies its files and writes the bootloader, partition table, boot application and game at their explicit offsets. See [hardware and flashing](docs/HARDWARE.md). A successful compilation is not a physical screen/touch qualification.
 
-## Your expedition
+## The original Lantern Atlas
 
 | Reach | Landscape | What opens the route |
 | --- | --- | --- |
@@ -58,6 +58,25 @@ The [authored gallery](docs/continuation/gallery/README.md) includes genuine ren
 
 ![The title, discoveries, atlas, journal and ending](docs/screenshots/journey.png)
 
+## The Hidden Ways
+
+Complete Far Lanterns, open its atlas page, choose **HIDDEN WAYS**, then **BEGIN HIDDEN WAYS**. A completed Far Lanterns save can start immediately. The third expedition appends four reaches and retains the two earlier endings, all earlier instrument meanings and the first 54 journal pages.
+
+| Reach | Landscape and route choice | Environmental work |
+| --- | --- | --- |
+| Broken Meridian | Displaced mineral ridges, a fallen measuring scale and upper/lower survey roads | Either bearing can explain the receiver; connecting it opens a shortcut and both middle reaches |
+| Copperglass Delta | A broad water basin, stepped embankments, a retaining reservoir and a service causeway | Diagnose a sluice and gauge, route the flow, then latch the safe crossing |
+| Ashen Signal Works | Roofless industrial shells, low ash yards and a cross-yard connector | Configure two relays, observe their windows and test the connected line |
+| The Last Crossing | A quiet high basin, star field and roofless wayhouse | Combine the water and signal repairs, open the road and complete the journey at its far side |
+
+Delta and Works can be completed in either order; both are required before the Last Crossing. New route graphs have physical junctions, reconnections, reversible spur visits and newly opened shortcuts. Ordinary left/right steering selects a branch. The local map shows the same graph and gate state used by movement. Completed shortcuts remain available when reversible mechanisms are revisited.
+
+The expedition contains 21 sites, including eight optional story/keepsake finds. Optional discoveries do not gate its ending. The small records describe the people who kept these roads useful, and the conclusion joins their everyday work to the earlier lantern journeys. There is no combat, inventory grind or timed failure. All three atlas pages remain accessible after the third ending.
+
+![Four new reaches through the actual Game HUD](docs/hidden-ways/gameplay/hidden-reaches.png)
+
+The [ordinary-input gameplay gallery](docs/hidden-ways/gameplay/README.md) contains native 320×240 frames, route and mechanism state, input traces, a third ending and exact source receipts. The separate [terrain authoring study](docs/hidden-ways/gallery/README.md) provides maps and matched restoration views; [visual review](docs/hidden-ways/review/README.md) retains an obstructed first-fork composition and its correction. Editable content and route contracts are in [Hidden Ways authoring](docs/hidden-ways/AUTHORING.md).
+
 ## Controls
 
 ### On the CYD or a touchscreen
@@ -65,11 +84,12 @@ The [authored gallery](docs/continuation/gallery/README.md) includes genuine ren
 | Control | Action |
 | --- | --- |
 | Tap the middle of the world view | Start or stop walking |
-| Hold the left / right side of the world view | Steer into the side lanes |
+| Hold the left / right side of the world view | Steer; choose a physical branch at Hidden Ways junctions |
 | Lower left button | Reverse or face forward along the route |
 | Lower centre button | Survey, collect, restore, rest, or walk/stop when nothing is nearby |
 | Lower right button | Open the atlas |
 | Upper right menu icon | Pause |
+| Pause → Local routes, or the Hidden Ways atlas's Local map | Inspect current, visited and closed paths |
 | Physical **BOOT** button after startup | Open or close the pause menu |
 
 Movement stops in menus and discovery cards. A held touch cannot leak into a newly opened screen. Dragging does not count as a tap. The left-handed option exchanges the reverse and atlas buttons. Hold BOOT during reset only when you deliberately want the ESP32 flashing bootloader.
@@ -85,6 +105,7 @@ Movement stops in menus and discovery cards. A held touch cannot leak into a new
 | Space | Context action |
 | R | Reverse the touch/cruise walking direction |
 | M | Atlas |
+| L | Open/close the local route map in Hidden Ways |
 | J | Field journal |
 | H | Help |
 | Escape | Pause/back |
@@ -102,11 +123,11 @@ The settings menu exposes gentle/normal/brisk walking pace, steering sensitivity
 
 The campaign automatically saves after discoveries, beacon activation, travel, settings changes, entering pause and periodically during exploration. You can also save explicitly from pause. Continuing a journey restores the exact region, route position, side lane, progress and settings; it resumes standing still.
 
-The current payload is **128 bytes** inside a **144-byte version-2 journal**, with explicit little-endian fields, semantic validation and two CRCs. The core migrates original **80-byte payloads** with their discoveries, ending, position and settings intact. Public Restore and serial import accept complete **96-byte legacy or 144-byte current journal files**, not bare payloads. Both platforms retain two alternating slots. Invalid newest records fall back to the preceding valid slot, including across format versions; a new slot is read back before it becomes active. The codec does not rely on C++ struct packing.
+The current payload is **160 bytes** inside a **176-byte version-3 journal**, with explicit little-endian fields, semantic validation and two CRCs. The core retains v1 and v2 decoding, old IDs, discoveries, endings, settings and valid positions. Public Restore and serial import accept complete **96-byte v1, 144-byte v2 or 176-byte v3 journals**. Bare payloads are not public backup files. Both platforms retain two alternating slots, with deterministic sequence wrap/tie rules and recovery across mixed versions. The [three-era save contract](docs/hidden-ways/SAVE-FORMAT.md) documents exact layouts and transactions.
 
-**Back up journal** preserves the complete current game. **Export original only** exports the old 96-byte format for an older binary: it keeps the first journey and settings, omits the continuation, and moves a traveller in a new reach to the original shore camp. Older binaries reject full new-format saves. Keep the complete backup too.
+**Back up journal** preserves all three journeys. **Export original only** produces a 96-byte v1 record, keeps the first journey/settings and maps a later-region position to Crystal camp. **Export Far Lanterns only** produces a 144-byte v2 record, keeps both earlier journeys/settings and maps a Hidden position to Aether camp. The first export omits both later journeys; the second omits Hidden Ways. Older binaries reject full v3 saves, so keep the complete backup as well.
 
-If browser storage is disabled or full, the game remains playable and shows a save failure. Use **Back up journal** to download a file; restore validates the complete record before replacing your current journey. Clearing site data, deleting the browser profile or erasing the device's NVS removes those local saves. A new journey requires confirmation when a valid save already exists.
+If browser storage is disabled or full, the game remains playable and shows a save failure. Use **Back up journal** to download a file. Restore validates first, writes and verifies storage, then replaces the live journey. A refused write leaves the live journey unchanged; a failed cleanup explicitly warns that a staged import may load after reopening. Local-file storage can vary by browser profile and folder location. Clearing browser data or erasing device NVS removes its saves. A new journey requires confirmation when a valid save already exists.
 
 ## Build from source
 
@@ -116,10 +137,13 @@ If browser storage is disabled or full, the game remains playable and shows a sa
 python tools/build.py host
 ASAN_OPTIONS=detect_leaks=0 python tools/build.py host --sanitize
 python tools/verify_legacy_compatibility.py
+python tools/verify_far_compatibility.py
 python -m unittest discover -s tools -p 'test_*.py'
 python tests/journal_transfer_cli_test.py
 python tests/serial_dispatch_test.py
 ASAN_OPTIONS=detect_leaks=0 python tests/serial_dispatch_test.py --sanitize
+python tools/preview_worlds.py --hidden-only
+python tools/capture_hidden_game.py
 ```
 
 Requires a C++17 compiler and Python 3. Native tests exercise the **actual gameplay and terrain implementation**, including complete original and expanded playthroughs using regular controls. The preview executable writes genuine 320×240 frames and a manifest into `build/previews`. `python tools/gallery.py` converts them to the checked-in screenshot gallery without third-party Python dependencies. The old-reader check needs full Git history. ASan/UBSan runs above disable LeakSanitizer in unsupported execution environments; no leak-sanitizer coverage is claimed.
@@ -150,18 +174,18 @@ The exact platform, framework, compiler, display driver and touch driver pins ar
 
 | Area | Implementation and checks |
 | --- | --- |
-| Campaign | Six original and four opt-in reaches, two endings, both branch orders, ten optional keepsakes and persistent instruments |
-| Real movement | Full route witness reaches every objective and off-lane keepsake through the terrain camera and ordinary controls |
+| Campaign | Six original, four Far Lanterns and four Hidden Ways reaches; three endings and independent middle branches |
+| Real movement | Legacy trails retain their contracts; new graphs support physical forks, loops, spurs and authoritative gates |
 | Input | Press/release fencing, invalid acquisition handling, drag rejection, menu isolation, held key cancellation, and stop/reverse tested |
-| Saving | Every record bit corruption, all truncated-write lengths, invalid progress with a valid CRC, sequence wrap and recovery tested |
-| Rendering | All six original terrain styles, fixed-memory overlays, pure split-span compositing, clipping guards, actual UI and story layouts tested |
+| Saving | Three admitted journal versions, deliberate older-reader exports, semantic validation, mixed-slot recovery and staged restore |
+| Rendering | 24 original and 32 independent Far Lanterns RGB565 references; new graph clearance, fixed-memory overlays and split-span parity |
 | Comfort | Stationary calm mode produces a stable world viewport; physical clues remain when guidance is disabled |
-| Firmware | Classic ESP32 target is compiled in CI and packaged with all required flash images |
-| Browser | The compiled game runs offline; browser checks cover input, persistence and recovery |
+| Firmware | Pinned classic ESP32 build and complete four-image packaging lane; candidate result is recorded separately |
+| Browser | Shared C++ WebAssembly game with offline packaging and browser input/storage lanes; final candidate passes remain separate |
 
 The original terrain arena is **101,376 bytes**: a 128×128 height map, packed materials and a 320×240 indexed image. The display uses two **5,120-byte DMA strips**. Gameplay, journal and rendering allocate no memory per frame. Terrain projection runs once per presented frame; movement uses a separate 60 Hz fixed step. The preserved synchronous worker can divide projection across both ESP32 cores; a sequential fallback remains valid. Serial `?` reports live frame timing, heap, input queue and progress on real hardware.
 
-Host timing, browser timing and firmware compiler resource reports are separate from **physical CYD measurements**. Physical frame rate, LCD colour/orientation, touch calibration, backlight operation and power interruption recovery still need confirmation on the owner's board. See [current qualification](docs/renaissance/QUALIFICATION.md) and the [retained baseline record](docs/QUALIFICATION.md) for measured builds and checks, and [the source provenance](docs/PROVENANCE.md) for exact donor identities.
+Host timing, browser timing and firmware compiler resource reports are separate from **physical CYD measurements**. Physical frame rate, LCD colour/orientation, touch calibration, backlight operation and power interruption recovery still need confirmation on the owner's board. See [Hidden Ways qualification](docs/hidden-ways/QUALIFICATION.md), its [owner evaluation matrix](docs/hidden-ways/PHYSICAL-TESTS.md), the [retained Far Lanterns record](docs/renaissance/QUALIFICATION.md) and [source provenance](docs/PROVENANCE.md). Historical passes do not admit a new candidate automatically.
 
 ## Source and notices
 

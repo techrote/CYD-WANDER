@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "kind": "executed-local-platform-checkpoints",
+  "physical_device_tested": false,
+  "published_initial_source": "21d82fad15ded6caa92c9ad498e60d88306ec286",
+  "initial_local_source": "6454a21c7d3ac48402dc22a643c801fd3fc31eed",
+  "source_tree": "de8658eefdd876457dfc4b94ab1400f4c7dfd9fb",
+  "touch_driver_commit": "7af7e8ad815ab4bd9a38c640c697016f2d831481",
+  "files": {
+    "firefox-cumulative-report.json": {
+      "bytes": 29730,
+      "sha256": "8f657e6aff5a7d9862fb12fe0b7c6bd6e415c1077ad7dd5086389a24fbd8ec67"
+    },
+    "firefox-full-campaign-witness.json": {
+      "bytes": 75432,
+      "sha256": "dd6731b5042d058441eae1dca1599491f9b5af8e6d7525e2572ce51dbf252865"
+    },
+    "firefox-hidden-witness.json": {
+      "bytes": 40200,
+      "sha256": "6dc0619439fdbdac0de3b56fd0274ba4c7e8ef31dde04de107f5341f76ed1595"
+    },
+    "firefox-v2-upgrade-witness.json": {
+      "bytes": 34439,
+      "sha256": "311e837ab30747a181939b4cb2f4bd7749e31607e6c04f4df3363fd09c1855a8"
+    },
+    "firefox-touch-release-report.json": {
+      "bytes": 10900,
+      "sha256": "ed796124f94d0f53b24ec766b7c134d0da406a865269c1870846b9f16263806c"
+    },
+    "firefox-touch-release-witness.json": {
+      "bytes": 34441,
+      "sha256": "b964742df5b58f66f4d6996bf8f8e026f961025ad9311b652608e4c697bf259f"
+    },
+    "browser-build-receipt.json": {
+      "bytes": 4728,
+      "sha256": "1e4100a4b9e17d540f60dc36d4661fb136f0d0e96b140287a7cf5a988325e347"
+    },
+    "profile-baseline-3254.json": {
+      "bytes": 33535,
+      "sha256": "c07b3133ef165839afd5b19aab3f65e6a9c3a7dfc6dda4341a5ad786fa809f84"
+    },
+    "profile-candidate-checkpoint.json": {
+      "bytes": 51994,
+      "sha256": "a6ffe592584af5c4c725bf14498c2723a4ed5be1a8eddf652fedc6cbd9bd0636"
+    },
+    "adverse-firefox-missing-rollback.log": {
+      "bytes": 2927,
+      "sha256": "06678763e16892a3dc72fd0f329ff2b22bd5cf658f6fbca8096cc15ed3c2b436"
+    },
+    "adverse-firefox-navigation-assumption.log": {
+      "bytes": 2788,
+      "sha256": "894ebda66ce81558d692d2251039532a3cd92a53f6843edbbe99cfab720bc89c"
+    },
+    "adverse-chromium-local-binary.log": {
+      "bytes": 5845,
+      "sha256": "37d50dbd309af85d4551fedca92fa15adb0c89eb04f28c28b85a492782197d44"
+    }
+  },
+  "notes": [
+    "Initial local Firefox full campaign passed422 checks before the hosted rapid-second-tap race was exposed. The retained focused rerun passes134 checks after a normal animation-frame release sample was added.",
+    "Browser compiled-input fingerprint matches all40 exact inputs at initial published21d. Source commit identities for historical receipts are preserved, not relabelled.",
+    "Profile harness was modified during measurement, so source_dirty=true is retained. Baseline source is exact3254; candidate runtime inputs match6454. This is checkpoint evidence, not final exact-head CI.",
+    "Local Chromium wrapper exists but its real executable is absent. Local download was forbidden403; hosted Chromium at initial21d passed.",
+    "Default LeakSanitizer is unavailable under host tracing; see retained A log."
+  ],
+  "verified_browser_input_count": 40,
+  "build_input_fingerprint": "c9a1d5d7161c7d5a9f378d934f98257e2e2958be2beb9d18f29a047a9374712b",
+  "matched_old_reference_scene_count": 28,
+  "new_hidden_scene_count": 16
+}

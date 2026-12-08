@@ -4,13 +4,13 @@
   const $ = id => document.getElementById(id);
   const canvas = $('game'), context = canvas.getContext('2d', { alpha: false });
   const loading = $('loading');
-  const regionNames = ['CRYSTAL FLOODLANDS', 'BASALT CATHEDRAL', 'MYCELIAL EXPANSE', 'CLOUDFALL GORGE', 'OBSIDIAN METROPOLIS', 'SPECTRAL DUNES', 'AETHER TERRACES', 'SILENT FOUNDRY', 'VERDANT MECHANISM', 'FAR LANTERN OBSERVATORY'];
-  const keys = {KeyW:0,ArrowUp:0,KeyS:1,ArrowDown:1,KeyA:2,ArrowLeft:2,KeyD:3,ArrowRight:3,Space:4,Escape:5,KeyM:6,KeyJ:7,KeyH:8,Enter:9,KeyR:10,KeyP:11};
+  const regionNames = ['CRYSTAL FLOODLANDS', 'BASALT CATHEDRAL', 'MYCELIAL EXPANSE', 'CLOUDFALL GORGE', 'OBSIDIAN METROPOLIS', 'SPECTRAL DUNES', 'AETHER TERRACES', 'SILENT FOUNDRY', 'VERDANT MECHANISM', 'FAR LANTERN OBSERVATORY', 'BROKEN MERIDIAN', 'COPPERGLASS DELTA', 'ASHEN SIGNAL WORKS', 'LAST CROSSING'];
+  const keys = {KeyW:0,ArrowUp:0,KeyS:1,ArrowDown:1,KeyA:2,ArrowLeft:2,KeyD:3,ArrowRight:3,Space:4,Escape:5,KeyM:6,KeyJ:7,KeyH:8,Enter:9,KeyR:10,KeyP:11,KeyL:12};
   const slotKey = i => 'cyd-wander.journal.' + i;
   let module, activePointer = null, lastTime = 0, lastFrame = 0, lastUi = 0, lastObjective = '', destroyed = false, fractionalMs = 0;
   let storageUsable = true;
   const decode = value => {
-    if (typeof value !== 'string' || (value.length !== module._wander_legacy_record_size()*2 && value.length !== module._wander_record_size()*2) || !/^[0-9a-f]+$/i.test(value)) return new Uint8Array();
+    if (typeof value !== 'string' || ![module._wander_legacy_record_size(),module._wander_far_record_size(),module._wander_record_size()].includes(value.length/2) || !/^[0-9a-f]+$/i.test(value)) return new Uint8Array();
     return Uint8Array.from(value.match(/../g), byte => parseInt(byte, 16));
   };
   const encode = value => Array.from(value, byte => byte.toString(16).padStart(2,'0')).join('');
@@ -39,7 +39,7 @@
     $('surveys').innerHTML=String(surveys).padStart(2,'0')+'<span>/18</span>';
     $('relics').innerHTML=String(relics).padStart(2,'0')+'<span>/06</span>';
     $('region-name').textContent=regionNames[region];
-    document.querySelector('.edition span').textContent=String(region+1).padStart(2,'0')+(region<6?' / 06':' / 10');
+    document.querySelector('.edition span').textContent=String(region+1).padStart(2,'0')+(region<6?' / 06':region<10?' / 10':' / 14');
     document.querySelectorAll('.region').forEach((item,i)=>item.classList.toggle('current',i===region));
     const objective=module.ccall('wander_objective','string',[],[]);
     $('objective').textContent=objective;
@@ -49,6 +49,11 @@
     $('far-progress').textContent=farStarted
       ? module._wander_far_beacons()+'/4 LIGHTS · '+module._wander_far_surveys()+'/12 SITES · '+module._wander_far_relics()+'/4 KEEPSAKES'+(farComplete?' · THE FAR LIGHTS ANSWER':'')
       : 'AFTER HOMECOMING: OPEN THE ATLAS AND CHOOSE FAR LANTERNS';
+    const hiddenStarted=module._wander_hidden_started(),hiddenComplete=module._wander_hidden_complete();
+    $('hidden-reaches').hidden=!farComplete&&!hiddenStarted;
+    $('hidden-progress').textContent=hiddenStarted
+      ? module._wander_hidden_restored()+'/4 WAYS RESTORED · '+module._wander_hidden_discoveries()+' FIELD RECORDS'+(hiddenComplete?' · THE HIDDEN WAYS REMAIN OPEN':'')
+      : 'AFTER THE FAR LIGHTS ANSWER: CHOOSE THE HIDDEN WAYS IN THE ATLAS';
     const screen=module._wander_screen(),exploring=screen===1||screen===2;
     $('atlas-button').disabled=!exploring;$('journal-button').disabled=!exploring;
     $('help-button').disabled=!(exploring||screen===0);
@@ -105,24 +110,61 @@
       try{if(document.fullscreenElement)await document.exitFullscreen();else await $('console').requestFullscreen();canvas.focus({preventScroll:true});}
       catch(error){announce('Fullscreen is unavailable in this browser.');}
     });
-    function exportJournal(legacy=false) {
-      const p=legacy?module._wander_legacy_record():module._wander_record(),size=legacy?module._wander_legacy_record_size():module._wander_record_size();
+    function exportJournal(era=3) {
+      const p=era===1?module._wander_legacy_record():era===2?module._wander_far_record():module._wander_record();
+      const size=era===1?module._wander_legacy_record_size():era===2?module._wander_far_record_size():module._wander_record_size();
       if(!p){status('BACKUP UNAVAILABLE',true);return;}
       const blob=new Blob([module.HEAPU8.slice(p,p+size)],{type:'application/octet-stream'}),url=URL.createObjectURL(blob),link=document.createElement('a');
-      link.href=url;link.download=legacy?'lantern-atlas-original-only.wander':'lantern-atlas.wander';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
-      status(legacy?'ORIGINAL RECOVERY COPY SAVED':'JOURNAL BACKED UP');announce(legacy?'Original journey recovery copy downloaded. Keep the full journal backup to retain the Far Lanterns.':'Complete journal backup downloaded.');
+      link.href=url;link.download=era===1?'lantern-atlas-original-only.wander':era===2?'lantern-atlas-far-lanterns-only.wander':'lantern-atlas.wander';
+      document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+      status(era===1?'ORIGINAL RECOVERY COPY SAVED':era===2?'FAR LANTERNS RECOVERY COPY SAVED':'JOURNAL BACKED UP');
+      announce(era===1?'Original journey recovery copy downloaded. Keep a full backup for the other journeys.':era===2?'Far Lanterns recovery copy downloaded. Hidden Ways data is omitted. Keep a full backup too.':'Complete three-journey backup downloaded.');
     }
     $('export-save').addEventListener('click',()=>exportJournal());
-    $('export-legacy').addEventListener('click',()=>exportJournal(true));
+    $('export-legacy').addEventListener('click',()=>exportJournal(1));
+    $('export-far').addEventListener('click',()=>exportJournal(2));
     $('import-save').addEventListener('click',()=>{$('save-file').value='';$('save-file').click();});
     $('save-file').addEventListener('change',async event=>{
       const file=event.target.files[0];if(!file)return;
-      if(file.size!==module._wander_legacy_record_size()&&file.size!==module._wander_record_size()){announce('This is not a valid Wander journal. Your current journey is unchanged.');status('JOURNAL NOT RECOGNISED',true);return;}
+      if(![module._wander_legacy_record_size(),module._wander_far_record_size(),module._wander_record_size()].includes(file.size)){announce('This is not a valid Wander journal. Your current journey is unchanged.');status('JOURNAL NOT RECOGNISED',true);return;}
       const bytes=new Uint8Array(await file.arrayBuffer());
       if(!window.confirm('Restore this journal and replace the current journey? Back up your current journal first if you want to keep it.'))return;
-      const okay=module.ccall('wander_import','number',['array','number'],[bytes,bytes.length]);
-      if(okay){saveIfNeeded();refreshUi();announce('Journal restored. Choose Continue Journey.');canvas.focus({preventScroll:true});}
-      else{announce('The journal failed validation. Your current journey is unchanged.');status('JOURNAL NOT RECOGNISED',true);}
+      const prepared=module.ccall('wander_prepare_import','number',['array','number'],[bytes,bytes.length]);
+      if(!prepared){announce('The journal failed validation. Your current journey is unchanged.');status('JOURNAL NOT RECOGNISED',true);return;}
+      const destination=slotKey(module._wander_save_slot());
+      const record=encode(module.HEAPU8.slice(prepared,prepared+module._wander_record_size()));
+      let previous=null,writeAttempted=false,committed=false;
+      try {
+        previous=localStorage.getItem(destination);
+        writeAttempted=true;
+        localStorage.setItem(destination,record);
+        if(localStorage.getItem(destination)!==record)throw new Error('Restore readback failed');
+        if(!module._wander_commit_import())throw new Error('The terrain could not be initialized');
+        committed=true;
+      } catch(error) {
+        module._wander_cancel_import();
+        let recovered=!writeAttempted;
+        if(writeAttempted&&!committed){
+          try {
+            // A refused write may have left the destination byte-exact. Do
+            // not require another write merely to confirm that safe outcome.
+            recovered=localStorage.getItem(destination)===previous;
+            if(!recovered){
+              if(previous===null)localStorage.removeItem(destination);else localStorage.setItem(destination,previous);
+              recovered=localStorage.getItem(destination)===previous;
+            }
+          } catch(cleanupError){recovered=false;}
+        }
+        storageUsable=false;
+        status(recovered?'RESTORE NOT SAVED':'RESTORE CLEANUP FAILED',true);
+        announce(recovered?'Restore could not be saved. Your current journey and earlier journal slots are unchanged.':
+          'Restore could not finish. Your live journey is unchanged, but the staged import may load on restart. Keep a full backup.');
+        return;
+      }
+      if(committed){
+        storageUsable=true;releasePointer();refreshUi();
+        status('JOURNAL RESTORED');announce('Journal restored and saved. Choose Continue Journey.');canvas.focus({preventScroll:true});
+      }
     });
     // Qualification uses the same public input and telemetry as the player.
     // There is no separate game implementation or progress/unlock shortcut.

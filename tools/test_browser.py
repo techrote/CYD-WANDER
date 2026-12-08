@@ -18,7 +18,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--executable", help="Optional installed Chromium binary")
     parser.add_argument("--browser-arg", action="append", default=[], help="Additional launch argument, recorded in the result")
-    parser.add_argument("--campaign", action="store_true", help="Complete both expeditions through ordinary input, accelerated simulation ticks")
+    parser.add_argument("--campaign", action="store_true", help="Complete all three expeditions through ordinary input, accelerated simulation ticks")
+    parser.add_argument("--hidden-only", action="store_true", help="Exercise Hidden Ways using an immutable qualified completed-Far journal")
     parser.add_argument("--fixtures", type=Path, default=ROOT/"tests"/"fixtures"/"legacy", help="Genuine baseline journal fixtures")
     parser.add_argument("--browser", choices=("chromium", "firefox"), default="chromium")
     parser.add_argument("--directory", type=Path, default=ROOT / "build" / "web")
@@ -188,6 +189,40 @@ def main() -> int:
         check(value(unavailable_page, "_wander_screen()") == 6,
               "Unavailable local storage reports backup guidance without interrupting play")
         unavailable.close()
+        # A valid restore must not replace a live journey before persistence
+        # succeeds. Each injection exercises the actual DOM file-input path.
+        if hasattr(args,"campaign") and value(page,"_wander_record_size()")>=176:
+            restore_fixture=bytes.fromhex((args.fixtures/"completed-postgame.wander.hex").read_text())
+            def restore_state():
+                return page.evaluate("""()=>{const m=window.wanderTest.module;return {
+                  region:m._wander_region(),x:m._wander_x(),lane:m._wander_lane(),
+                  screen:m._wander_screen(),beacons:m._wander_beacons(),complete:m._wander_complete(),
+                  far:m._wander_far_started(),hidden:m._wander_hidden_started(),
+                  slots:Object.fromEntries(Object.entries(localStorage).filter(([k])=>k.startsWith('cyd-wander.journal.')))
+                };}""")
+            for fault in ("refuse_once","refuse_always","silent_noop"):
+                before=restore_state()
+                page.evaluate("""fault=>{
+                  window.restoreTestOriginalSet=Storage.prototype.setItem;
+                  window.restoreTestCalls=0;
+                  Storage.prototype.setItem=function(k,v){
+                    if(k.startsWith('cyd-wander.journal.')){
+                      const first=window.restoreTestCalls++===0;
+                      if(fault==='refuse_always'||(fault==='refuse_once'&&first))throw new DOMException('Injected restore refusal','QuotaExceededError');
+                      if(fault==='silent_noop'&&first)return;
+                    }
+                    return window.restoreTestOriginalSet.call(this,k,v);
+                  };
+                }""",fault)
+                page.locator("#save-file").set_input_files({"name":fault+".wander","mimeType":"application/octet-stream","buffer":restore_fixture})
+                try:
+                    page.wait_for_function("window.restoreTestCalls > 0 && document.getElementById('save-status').textContent === 'RESTORE NOT SAVED'")
+                except Exception:
+                    print(json.dumps({"restore_fault":fault,"status":page.locator("#save-status").text_content(),
+                                      "storage_calls":page.evaluate("window.restoreTestCalls"),"state":restore_state()}),flush=True)
+                    raise
+                check(restore_state()==before,"Storage "+fault+" rejects a valid restore without changing live state or either journal slot")
+                page.evaluate("()=>{Storage.prototype.setItem=window.restoreTestOriginalSet;}")
         campaign=None
         if args.campaign:
             from browser_campaign import exercise_campaign
@@ -208,13 +243,14 @@ def main() -> int:
                 with migrated.expect_download() as download:migrated.locator("#export-save").click()
                 exported=output/(fixture.stem+"-migrated.wander");download.value.save_as(exported)
                 current=exported.read_bytes()
-                check(len(current)==144 and current[12+8:12+43]==data[12+8:12+43],
+                check(len(current)==record_size and current[12+8:12+43]==data[12+8:12+43],
                       "Migrated export preserves every original state/settings field: "+fixture.stem)
                 # A repaired outer and inner CRC must not bless semantic damage.
                 bad=bytearray(current);bad[12+43]=2 # completed continuation without opting in
                 bad[8:12]=((int.from_bytes(data[8:12],"little")+1)&0xffffffff).to_bytes(4,"little")
-                bad[136:140]=zlib.crc32(bad[12:136]).to_bytes(4,"little")
-                bad[140:144]=zlib.crc32(bad[:140]).to_bytes(4,"little")
+                inner_end=len(bad)-8;outer_end=len(bad)-4
+                bad[inner_end:outer_end]=zlib.crc32(bad[12:inner_end]).to_bytes(4,"little")
+                bad[outer_end:]=zlib.crc32(bad[:outer_end]).to_bytes(4,"little")
                 mixed=browser.new_context(offline=True)
                 mixed.add_init_script("localStorage.clear();for(const [key,value] of Object.entries("+
                   json.dumps({"cyd-wander.journal.0":data.hex(),"cyd-wander.journal.1":bad.hex()})+"))localStorage.setItem(key,value);")
@@ -223,6 +259,10 @@ def main() -> int:
                       "Mixed-size slots reject semantically corrupt newest journal with repaired CRCs: "+fixture.stem)
                 mixed.close();legacy.close()
             check(len(list(fixtures.glob("*.wander.hex")))==4,"All four genuine baseline journal fixtures were exercised in the browser")
+        hidden_upgrade=None
+        if (args.campaign or args.hidden_only) and record_size>=176:
+            from browser_hidden import exercise_hidden_upgrade
+            hidden_upgrade=exercise_hidden_upgrade(browser,url,output,ready,check)
         check(not errors and not network, "All browser flows finish without page errors or network dependencies")
         receipt=args.directory.resolve()/"build-receipt.json"
         source_receipt=json.loads(receipt.read_text()) if receipt.is_file() else {}
@@ -233,7 +273,9 @@ def main() -> int:
                   "build_input_fingerprint":source_receipt.get("input_fingerprint"),
                   "test_driver_sha256":hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                   "tested_files":{name:hashlib.sha256((args.directory/name).read_bytes()).hexdigest() for name in ("index.html","app.js","wander.js")},
-                  "complete_campaign_witness":bool(campaign)}
+                  "complete_campaign_witness":bool(campaign),
+                  "complete_three_journey_witness":bool(campaign and campaign.get("hidden_journey")),
+                  "opposite_order_optional_free_v2_upgrade":bool(hidden_upgrade)}
         (output / "report.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
         print(json.dumps(result, indent=2))
         context.close(); browser.close()

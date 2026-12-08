@@ -1,0 +1,170 @@
+{
+  "kind": "independent-interim-browser-upgrade-and-route-review",
+  "browser": "Firefox",
+  "version": "153.0",
+  "source_commit": "383b7c69fe14c115cfce973fbf4e2a3efdffc503",
+  "source_tree": "367ec07e724ed85fb725a6cd2df6ce1b674de01b",
+  "build_input_fingerprint": "3ac62068f0dbbeba658bf70b7e2c0cf7e381e122b99c76663e060fc726cdadd4",
+  "offline_file_url": true,
+  "native_capture_css": "canvas width320px height240px",
+  "imported_fixture_producer": "3254d833604b06a920aeffe15b0194da48108d91",
+  "fixture_sha256": "ed76e1ff5288d4df82fb3b8c774de981ec490c291617b6b00c4c04f754de3ad7",
+  "input": "DOM pointer/keyboard; accelerated fixed-step clock only",
+  "complete_three_journey_playthrough": false,
+  "checks": [
+    "Actual v2 import retains both earlier endings and leaves Hidden Ways optional",
+    "Completed Far save opens its actual atlas page",
+    "Pointer selects the third atlas",
+    "Normal atlas control begins the third expedition without replay",
+    "The local map stops movement",
+    "Browser keyboard moves the graph camera",
+    "Ordinary browser left steering selects the upper physical branch",
+    "Browser blur stops the graph camera and clears held input",
+    "Narrow browser layout has no horizontal overflow",
+    "Actual browser download writes a complete v3 journal",
+    "All interim review flows have zero page errors and runtime network requests"
+  ],
+  "captures": [
+    {
+      "file": "far-atlas.png",
+      "region": 6,
+      "edge": 0,
+      "x_q8": 6144,
+      "lane_q8": 0,
+      "screen": 3
+    },
+    {
+      "file": "hidden-atlas-before-start.png",
+      "region": 6,
+      "edge": 0,
+      "x_q8": 6144,
+      "lane_q8": 0,
+      "screen": 3
+    },
+    {
+      "file": "hidden-introduction.png",
+      "region": 10,
+      "edge": 0,
+      "x_q8": 6144,
+      "lane_q8": 0,
+      "screen": 6
+    },
+    {
+      "file": "meridian-entry.png",
+      "region": 10,
+      "edge": 0,
+      "x_q8": 6144,
+      "lane_q8": 0,
+      "screen": 1
+    },
+    {
+      "file": "meridian-local-map.png",
+      "region": 10,
+      "edge": 0,
+      "x_q8": 6144,
+      "lane_q8": 0,
+      "screen": 11
+    },
+    {
+      "file": "meridian-approach.png",
+      "region": 10,
+      "edge": 0,
+      "x_q8": 6720,
+      "lane_q8": 0,
+      "screen": 1
+    },
+    {
+      "file": "meridian-fork-sign.png",
+      "region": 10,
+      "edge": 0,
+      "x_q8": 8704,
+      "lane_q8": 0,
+      "screen": 1
+    },
+    {
+      "file": "meridian-upper-fork.png",
+      "region": 10,
+      "edge": 1,
+      "x_q8": 9248,
+      "lane_q8": -70,
+      "screen": 1
+    },
+    {
+      "file": "meridian-local-map-after-fork.png",
+      "region": 10,
+      "edge": 1,
+      "x_q8": 9248,
+      "lane_q8": -70,
+      "screen": 11
+    },
+    {
+      "file": "narrow-local-map.png",
+      "region": 10,
+      "edge": 1,
+      "x_q8": 9248,
+      "lane_q8": -70,
+      "screen": 11
+    }
+  ],
+  "page_errors": [],
+  "network_requests": [],
+  "physical_device_tested": false,
+  "files": {
+    "hidden-current-v3.wander": {
+      "bytes": 176,
+      "sha256": "dcae0d8341f68691f313d660cf75f85675496543804c694faaa69e081f683ac8"
+    },
+    "narrow-local-map.png": {
+      "bytes": 64366,
+      "sha256": "eb5fe0873e53310e7920dc58289c13af76863e202bfc954f7240081f22e934b7"
+    },
+    "meridian-local-map-after-fork.png": {
+      "bytes": 53949,
+      "sha256": "eb3801c4a692a3e46244d198f8602f0e484b4c224257b61bac60fcf853749f28"
+    },
+    "meridian-upper-fork.png": {
+      "bytes": 73812,
+      "sha256": "d4d209ad7814beae5cd2ff3883ca5c8c570f0e06ee48f271d0289e906859cb73"
+    },
+    "meridian-fork-sign.png": {
+      "bytes": 71273,
+      "sha256": "cfdcb9fdcd8e99f077d2ab3a06cfdef67b91d92655d92cefdd17f5dba78c2345"
+    },
+    "meridian-approach.png": {
+      "bytes": 71275,
+      "sha256": "5f857d57dd1d0aba38e6eadf55d562ac6bce729fda0481675dfc59920a373f3b"
+    },
+    "meridian-local-map.png": {
+      "bytes": 53785,
+      "sha256": "86dab7c4b85e121df03cb4b518f7a81c26e1e5d69cf43e2b95331afd26054f33"
+    },
+    "meridian-entry.png": {
+      "bytes": 70029,
+      "sha256": "f4dadf9f8aadd8c7d3dddd71325dad5dbdfb0c40a7ded74ecca88ddae5a15318"
+    },
+    "hidden-introduction.png": {
+      "bytes": 58551,
+      "sha256": "d1985a67bbd3448b3ff1e5c3ed117e8ec48f5ea226a547c675cf117ac6c5358c"
+    },
+    "hidden-atlas-before-start.png": {
+      "bytes": 55799,
+      "sha256": "4657e2bd25fe5467e9010146cd98eb6beb6613d11e63394c23838ed776e37b22"
+    },
+    "far-atlas.png": {
+      "bytes": 56369,
+      "sha256": "f8e443ad45ba63f5811e449c214af970d65bd358e6bf12e9661b87f6364f8d2f"
+    },
+    "review.py": {
+      "bytes": 6146,
+      "sha256": "3659e14771b81e8235b0939fbcd446ad7e658fa89a29bcdd3a796fc8a358cc7a"
+    },
+    "opening.png": {
+      "bytes": 801331,
+      "sha256": "e630dd58ff1a87d434fb897f779f470c1005e498ac8ce73a65980bab147a66e9"
+    },
+    "far-complete-v2.wander": {
+      "bytes": 144,
+      "sha256": "ed76e1ff5288d4df82fb3b8c774de981ec490c291617b6b00c4c04f754de3ad7"
+    }
+  }
+}

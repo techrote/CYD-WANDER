@@ -57,7 +57,10 @@ def exercise_campaign(browser, url: str, output: Path, ready, check) -> dict:
     def travel(region):
         key("m");screen(3)
         desired=1 if region>=6 else 0
-        if value("_wander_atlas_page()")!=desired:click(220,16)
+        for _ in range(3):
+            if value("_wander_atlas_page()")==desired:break
+            key("ArrowDown")
+        check(value("_wander_atlas_page()")==desired,"Ordinary atlas controls select the requested journey")
         nodes=[(36,88),(115,60),(115,123),(201,88),(281,60),(281,123)] if region<6 else [(42,92),(128,64),(128,122),(266,92)]
         click(*nodes[region if region<6 else region-6]);check(value("_wander_selected_region()")==region,"Atlas selected reach "+str(region))
         click(190,220);close();check(value("_wander_region()")==region,"Atlas ordinary travel reached "+str(region))
@@ -91,7 +94,7 @@ def exercise_campaign(browser, url: str, output: Path, ready, check) -> dict:
     travel(0);key("Space");screen(7)
     check(value("_wander_complete()")==1 and value("_wander_beacons()")==6 and value("_wander_surveys()")==18 and value("_wander_relics()")==6,"Complete original browser expedition reaches homecoming with all keepsakes")
     capture("campaign-original-ending");close()
-    key("m");screen(3);click(220,16)
+    key("m");screen(3);key("ArrowDown")
     check(value("_wander_atlas_page()")==1 and value("_wander_far_started()")==0,"Far atlas preview preserves the completed original before opt-in")
     click(190,220);close()
     check(value("_wander_far_started()")==1 and value("_wander_region()")==6 and value("_wander_complete()")==1,"Explicit ordinary atlas action starts the independent continuation")
@@ -131,7 +134,11 @@ def exercise_campaign(browser, url: str, output: Path, ready, check) -> dict:
     page.locator(".save-notes summary").click()
     with page.expect_download() as download:page.locator("#export-legacy").click()
     legacy=output/"completed-original-recovery.wander";download.value.save_as(legacy)
-    check(len(backup.read_bytes())==144 and len(legacy.read_bytes())==96,"Full and explicitly original-only recovery exports keep their distinct formats")
-    result={"ordinary_input":True,"accelerated_fixed_ticks":ticks,"progress_mutation":False,"teleportation":False,"original_branch_order":[0,2,1,3,5,4],"continuation_branch_order":[6,8,7,9],"final_state":state(),"captures":captures,"trace":trace}
+    check(len(backup.read_bytes())==value("_wander_record_size()") and len(legacy.read_bytes())==96,"Full and explicitly original-only recovery exports keep their distinct formats")
+    hidden=None
+    if value("_wander_record_size()")>=176:
+        from browser_hidden import exercise_hidden_on_page
+        hidden=exercise_hidden_on_page(page,output,check,optional=True,opposite=False,label="campaign-hidden")
+    result={"ordinary_input":True,"accelerated_fixed_ticks":ticks,"progress_mutation":False,"teleportation":False,"original_branch_order":[0,2,1,3,5,4],"continuation_branch_order":[6,8,7,9],"final_state":state(),"captures":captures,"trace":trace,"hidden_journey":hidden}
     (output/"campaign-witness.json").write_text(json.dumps(result,indent=2)+"\n")
     context.close();return result

@@ -6,7 +6,7 @@
 #include <cstdint>
 
 namespace wander {
-enum class Key : uint8_t { Forward, Backward, Left, Right, Interact, Menu, Atlas, Journal, Help, Enter, Reverse, Save, Count };
+enum class Key : uint8_t { Forward, Backward, Left, Right, Interact, Menu, Atlas, Journal, Help, Enter, Reverse, Save, LocalMap, Count };
 
 // The device, browser and automated route witness all drive this same owner.
 // Drawing is pure; only this controller may change camera, menus or progress.
@@ -35,10 +35,10 @@ class Game {
   Campaign campaign_;
   World world_;
   UiModel ui_;
-  Screen screen_=Screen::Title,returnScreen_=Screen::Pause;
+  Screen screen_=Screen::Title,returnScreen_=Screen::Pause,mapReturnScreen_=Screen::Explore;
   bool keys_[static_cast<unsigned>(Key::Count)]{};
   bool blockedKeys_[static_cast<unsigned>(Key::Count)]{};
-  bool hasSave_=false,savePending_=false,saveFailed_=false,endingContinuation_=false;
+  bool hasSave_=false,savePending_=false,saveFailed_=false,endingContinuation_=false,endingHidden_=false;
   bool walking_=false,reverse_=false,pressed_=false,needsRelease_=false,dragged_=false;
   int pressX_=0,pressY_=0,touchSteer_=0;
   UiAction pressedAction_=UiAction::None;
@@ -50,7 +50,7 @@ class Game {
   const char* mechanismFeedback_="";
   char actionText_[32]{},detailText_[100]{},journalTitle_[64]{},journalBody_[640]{};
   struct PhysicalLight { ProjectedPoint point; uint8_t kind=0; bool lit=false; };
-  PhysicalLight lights_[5]{};
+  PhysicalLight lights_[8]{};
   unsigned lightCount_=0;
   ProjectedPoint objectivePoint_{};
   void changeScreen(Screen screen);

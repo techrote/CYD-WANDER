@@ -1,0 +1,1666 @@
+{
+  "ordinary_input": true,
+  "accelerated_fixed_ticks": 13145,
+  "progress_mutation": false,
+  "teleportation": false,
+  "original_branch_order": [
+    0,
+    2,
+    1,
+    3,
+    5,
+    4
+  ],
+  "continuation_branch_order": [
+    6,
+    8,
+    7,
+    9
+  ],
+  "final_state": {
+    "region": 9,
+    "x": 6144,
+    "lane": 0,
+    "screen": 1,
+    "beacons": 6,
+    "surveys": 18,
+    "relics": 6,
+    "complete": 1,
+    "far_beacons": 4,
+    "far_surveys": 12,
+    "far_relics": 4,
+    "far_started": 1,
+    "far_complete": 1
+  },
+  "captures": [
+    "campaign-original-ending.png",
+    "campaign-aether-arrival.png",
+    "campaign-aether-alignment.png",
+    "campaign-verdant-arrival.png",
+    "campaign-verdant-restoration.png",
+    "campaign-foundry-arrival.png",
+    "campaign-foundry-balanced.png",
+    "campaign-observatory-arrival.png",
+    "campaign-far-ending.png"
+  ],
+  "trace": [
+    {
+      "action": "held-key travel",
+      "target": [
+        8192,
+        0
+      ],
+      "result": {
+        "steps": 116,
+        "x": 8048,
+        "lane": 0
+      },
+      "region": 0
+    },
+    {
+      "action": "survey",
+      "site": 0,
+      "region": 0,
+      "x": 8048,
+      "lane": 0,
+      "screen": 1,
+      "beacons": 0,
+      "surveys": 1,
+      "relics": 0,
+      "complete": 0,
+      "far_beacons": 0,
+      "far_surveys": 0,
+      "far_relics": 0,
+      "far_started": 0,
+      "far_complete": 0
+    },
+    {
+      "action": "held-key travel",
+      "target": [
+        12544,
+        -256
+      ],
+      "result": {
+        "steps": 267,
+        "x": 12400,
+        "lane": -228
+      },
+      "region": 0
+    },
+    {
+      "action": "survey",
+      "site": 1,
+      "region": 0,
+      "x": 12400,
+      "lane": -228,
+      "screen": 1,
+      "beacons": 0,
+      "surveys": 2,
+      "relics": 0,
+      "complete": 0,
+      "far_beacons": 0,
+      "far_surveys": 0,
+      "far_relics": 0,
+      "far_started": 0,
+      "far_complete": 0
+    },
+    {
+      "action": "held-key travel",
+      "target": [
+        14848,
+        -512
+      ],
+      "result": {
+        "steps": 141,
+        "x": 14704,
+        "lane": -484
+      },
+      "region": 0
+    },
+    {
+      "action": "keepsake",
+      "region": 0,
+      "x": 14704,
+      "lane": -484,
+      "screen": 1,
+      "beacons": 0,
+      "surveys": 2,
+      "relics": 1,
+      "complete": 0,
+      "far_beacons": 0,
+      "far_surveys": 0,
+      "far_relics": 0,
+      "far_started": 0,
+      "far_complete": 0
+    },
+    {
+      "action": "held-key travel",
+      "target": [
+        17920,
+        256
+      ],
+      "result": {
+        "steps": 189,
+        "x": 17776,
+        "lane": 264
+      },
+      "region": 0
+    },
+    {
+      "action": "survey",
+      "site": 2,
+      "region": 0,
+      "x": 17776,
+      "lane": 264,
+      "screen": 1,
+      "beacons": 0,
+      "surveys": 3,
+      "relics": 1,
+      "complete": 0,
+      "far_beacons": 0,
+      "far_surveys": 0,
+      "far_relics": 0,
+      "far_started": 0,
+      "far_complete": 0
+    },
+    {
+      "action": "held-key travel",
+      "target": [
+        22784,
+        0
+      ],
+      "result": {
+        "steps": 299,
+        "x": 22656,
+        "lane": 28
+      },
+      "region": 0
+    },
+    {
+      "action": "beacon",
+      "region": 0,
+      "x": 22656,
+      "lane": 28,
+      "screen": 1,
+      "beacons": 1,
+      "surveys": 3,
+      "relics": 1,
+      "complete": 0,
+      "far_beacons": 0,
+      "far_surveys": 0,
+      "far_relics": 0,
+      "far_started": 0,
+      "far_complete": 0
+    },
+    {
+      "action": "held-key travel",
+      "target": [
+        7936,
+        -256
+      ],
+      "result": {
+        "steps": 101,
+        "x": 7808,
+        "lane": -214
+      },
+      "region": 2
+    },
+    {
+      "action": "survey",
+      "site": 0,
+      "region": 2,
+      "x": 7808,
+      "lane": -214,
+      "screen": 1,
+      "beacons": 1,
+      "surveys": 4,
+      "relics": 1,
+      "complete": 0,
+      "far_beacons": 0,
+      "far_surveys": 0,
+      "far_relics": 0,
+      "far_started": 0,
+      "far_complete": 0
+    },
+    {
+      "action": "held-key travel",
+      "target": [
+        12800,
+        256
+      ],
+      "result": {
+        "steps": 297,
+        "x": 12656,
+        "lane": 228
+      },
+      "region": 2
+    },
+    {
+      "action": "survey",
+      "site": 1,
+      "region": 2,
+      "x": 12656,
+      "lane": 228,
+      "screen": 1,
+      "beacons": 1,
+      "surveys": 5,
+      "relics": 1,
+      "complete": 0,
+      "far_beacons": 0,
+      "far_surveys": 0,
+      "far_relics": 0,
+      "far_started": 0,
+      "far_complete": 0
+    },
+    {
+      "action": "fresh WASM reload",
+      "region": 2,
+      "x": 12656,
+      "lane": 228,
+      "screen": 0,
+      "beacons": 1,
+      "surveys": 5,
+      "relics": 1,
+      "complete": 0,
+      "far_beacons": 0,
+      "far_surveys": 0,
+      "far_relics": 0,
+      "far_started": 0,
+      "far_complete": 0
+    },
+    {
+      "action": "held-key travel",
+      "target": [
+        15616,
+        -512
+      ],
+      "result": {
+        "steps": 172,
+        "x": 15472,
+        "lane": -520
+      },
+      "region": 2
+    },
+    {
+      "action": "keepsake",
+      "region": 2,
+      "x": 15472,
+      "lane": -520,
+      "screen": 1,
+      "beacons": 1,
+      "surveys": 5,
+      "relics": 2,
+      "complete": 0,
+      "far_beacons": 0,
+      "far_surveys": 0,
+      "far_relics": 0,
+      "far_started": 0,
+      "far_complete": 0
+    },
+    {
+      "action": "held-key travel",
+      "target": [
+        18688,
+        0
+      ],
+      "result": {
+        "steps": 189,
+        "x": 18544,
+        "lane": 10
+      },
+      "region": 2
+    },
+    {
+      "action": "survey",
+      "site": 2,
+      "region": 2,
+      "x": 18544,
+      "lane": 10,
+      "screen": 1,
+      "beacons": 1,
+      "surveys": 6,
+      "relics": 2,
+      "complete": 0,
+      "far_beacons": 0,
+      "far_surveys": 0,
+      "far_relics": 0,
+      "far_started": 0,
+      "far_complete": 0
+    },
+    {
+      "action": "held-key travel",
+      "target": [
+        23296,
+        0
+      ],
+      "result": {
+        "steps": 283,
+        "x": 23152,
+        "lane": 10
+      },
+      "region": 2
+    },
+    {
+      "action": "beacon",
+      "region": 2,
+      "x": 23152,
+      "lane": 10,
+      "screen": 1,
+      "beacons": 2,
+      "surveys": 6,
+      "relics": 2,
+      "complete": 0,
+      "far_beacons": 0,
+      "far_surveys": 0,
+      "far_relics": 0,
+      "far_started": 0,
+      "far_complete": 0
+    },
+    {
+      "action": "held-key travel",
+      "target": [
+        8448,
+        256
+      ],
+      "result": {
+        "steps": 132,
+        "x": 8304,
+        "lane": 228
+      },
+      "region": 1
+    },
+    {
+      "action": "survey",
+      "site": 0,
+      "region": 1,
+      "x": 8304,
+      "lane": 228,
+      "screen": 1,
+      "beacons": 2,
+      "surveys": 7,
+      "relics": 2,
+      "complete": 0,
+      "far_beacons": 0,
+      "far_surveys": 0,
+      "far_relics": 0,
+      "far_started": 0,
+      "far_complete": 0
+    },
+    {
+      "action": "held-key travel",
+      "target": [
+        13056,
+        0
+      ],
+      "result": {
+        "steps": 283,
+        "x": 12912,
+        "lane": 28
+      },
+      "region": 1
+    },
+    {
+      "action": "survey",
+      "site": 1,
+      "region": 1,
+      "x": 12912,
+      "lane": 28,
+      "screen": 1,
+      "beacons": 2,
+      "surveys": 8,
+      "relics": 2,
+      "complete": 0,
+      "far_beacons": 0,
+      "far_surveys": 0,
+      "far_relics": 0,
+      "far_started": 0,
+      "far_complete": 0
+    },
+    {
+      "action": "held-key travel",
+      "target": [
+        15360,
+        512
+      ],
+      "result": {
+        "steps": 142,
+        "x": 15216,
+        "lane": 484
+      },
+      "region": 1
+    },
+    {
+      "action": "keepsake",
+      "region": 1,
+      "x": 15216,
+      "lane": 484,
+      "screen": 1,
+      "beacons": 2,
+      "surveys": 8,
+      "relics": 3,
+      "complete": 0,
+      "far_beacons": 0,
+      "far_surveys": 0,
+      "far_relics": 0,
+      "far_started": 0,
+      "far_complete": 0
+    },
+    {
+      "action": "held-key travel",
+      "target": [
+        18432,
+        -256
+      ],
+      "result": {
+        "steps": 189,
+        "x": 18288,
+        "lane": -264
+      },
+      "region": 1
+    },
+    {
+      "action": "survey",
+      "site": 2,
+      "region": 1,
+      "x": 18288,
+      "lane": -264,
+      "screen": 1,
+      "beacons": 2,
+      "surveys": 9,
+      "relics": 3,
+      "complete": 0,
+      "far_beacons": 0,
+      "far_surveys": 0,
+      "far_relics": 0,
+      "far_started": 0,
+      "far_complete": 0
+    },
+    {
+      "action": "held-key travel",
+      "target": [
+        23040,
+        0
+      ],
+      "result": {
+        "steps": 282,
+        "x": 22896,
+        "lane": -28
+      },
+      "region": 1
+    },
+    {
+      "action": "beacon",
+      "region": 1,
+      "x": 22896,
+      "lane": -28,
+      "screen": 1,
+      "beacons": 3,
+      "surveys": 9,
+      "relics": 3,
+      "complete": 0,
+      "far_beacons": 0,
+      "far_surveys": 0,
+      "far_relics": 0,
+      "far_started": 0,
+      "far_complete": 0
+    },
+    {
+      "action": "held-key travel",
+      "target": [
+        8192,
+        256
+      ],
+      "result": {
+        "steps": 117,
+        "x": 8048,
+        "lane": 224
+      },
+      "region": 3
+    },
+    {
+      "action": "survey",
+      "site": 0,
+      "region": 3,
+      "x": 8048,
+      "lane": 224,
+      "screen": 1,
+      "beacons": 3,
+      "surveys": 10,
+      "relics": 3,
+      "complete": 0,
+      "far_beacons": 0,
+      "far_surveys": 0,
+      "far_relics": 0,
+      "far_started": 0,
+      "far_complete": 0
+    },
+    {
+      "action": "held-key travel",
+      "target": [
+        13312,
+        -256
+      ],
+      "result": {
+        "steps": 314,
+        "x": 13168,
+        "lane": -228
+      },
+      "region": 3
+    },
+    {
+      "action": "survey",
+      "site": 1,
+      "region": 3,
+      "x": 13168,
+      "lane": -228,
+      "screen": 1,
+      "beacons": 3,
+      "surveys": 11,
+      "relics": 3,
+      "complete": 0,
+      "far_beacons": 0,
+      "far_surveys": 0,
+      "far_relics": 0,
+      "far_started": 0,
+      "far_complete": 0
+    },
+    {
+      "action": "held-key travel",
+      "target": [
+        15872,
+        512
+      ],
+      "result": {
+        "steps": 156,
+        "x": 15728,
+        "lane": 520
+      },
+      "region": 3
+    },
+    {
+      "action": "keepsake",
+      "region": 3,
+      "x": 15728,
+      "lane": 520,
+      "screen": 1,
+      "beacons": 3,
+      "surveys": 11,
+      "relics": 4,
+      "complete": 0,
+      "far_beacons": 0,
+      "far_surveys": 0,
+      "far_relics": 0,
+      "far_started": 0,
+      "far_complete": 0
+    },
+    {
+      "action": "held-key travel",
+      "target": [
+        18944,
+        0
+      ],
+      "result": {
+        "steps": 189,
+        "x": 18800,
+        "lane": 15
+      },
+      "region": 3
+    },
+    {
+      "action": "survey",
+      "site": 2,
+      "region": 3,
+      "x": 18800,
+      "lane": 15,
+      "screen": 1,
+      "beacons": 3,
+      "surveys": 12,
+      "relics": 4,
+      "complete": 0,
+      "far_beacons": 0,
+      "far_surveys": 0,
+      "far_relics": 0,
+      "far_started": 0,
+      "far_complete": 0
+    },
+    {
+      "action": "held-key travel",
+      "target": [
+        23552,
+        0
+      ],
+      "result": {
+        "steps": 283,
+        "x": 23408,
+        "lane": 15
+      },
+      "region": 3
+    },
+    {
+      "action": "beacon",
+      "region": 3,
+      "x": 23408,
+      "lane": 15,
+      "screen": 1,
+      "beacons": 4,
+      "surveys": 12,
+      "relics": 4,
+      "complete": 0,
+      "far_beacons": 0,
+      "far_surveys": 0,
+      "far_relics": 0,
+      "far_started": 0,
+      "far_complete": 0
+    },
+    {
+      "action": "held-key travel",
+      "target": [
+        8960,
+        -256
+      ],
+      "result": {
+        "steps": 163,
+        "x": 8816,
+        "lane": -228
+      },
+      "region": 5
+    },
+    {
+      "action": "survey",
+      "site": 0,
+      "region": 5,
+      "x": 8816,
+      "lane": -228,
+      "screen": 1,
+      "beacons": 4,
+      "surveys": 13,
+      "relics": 4,
+      "complete": 0,
+      "far_beacons": 0,
+      "far_surveys": 0,
+      "far_relics": 0,
+      "far_started": 0,
+      "far_complete": 0
+    },
+    {
+      "action": "held-key travel",
+      "target": [
+        13824,
+        0
+      ],
+      "result": {
+        "steps": 299,
+        "x": 13696,
+        "lane": -28
+      },
+      "region": 5
+    },
+    {
+      "action": "survey",
+      "site": 1,
+      "region": 5,
+      "x": 13696,
+      "lane": -28,
+      "screen": 1,
+      "beacons": 4,
+      "surveys": 14,
+      "relics": 4,
+      "complete": 0,
+      "far_beacons": 0,
+      "far_surveys": 0,
+      "far_relics": 0,
+      "far_started": 0,
+      "far_complete": 0
+    },
+    {
+      "action": "held-key travel",
+      "target": [
+        16384,
+        512
+      ],
+      "result": {
+        "steps": 156,
+        "x": 16240,
+        "lane": 513
+      },
+      "region": 5
+    },
+    {
+      "action": "keepsake",
+      "region": 5,
+      "x": 16240,
+      "lane": 513,
+      "screen": 1,
+      "beacons": 4,
+      "surveys": 14,
+      "relics": 5,
+      "complete": 0,
+      "far_beacons": 0,
+      "far_surveys": 0,
+      "far_relics": 0,
+      "far_started": 0,
+      "far_complete": 0
+    },
+    {
+      "action": "held-key travel",
+      "target": [
+        19456,
+        256
+      ],
+      "result": {
+        "steps": 189,
+        "x": 19312,
+        "lane": 284
+      },
+      "region": 5
+    },
+    {
+      "action": "survey",
+      "site": 2,
+      "region": 5,
+      "x": 19312,
+      "lane": 284,
+      "screen": 1,
+      "beacons": 4,
+      "surveys": 15,
+      "relics": 5,
+      "complete": 0,
+      "far_beacons": 0,
+      "far_surveys": 0,
+      "far_relics": 0,
+      "far_started": 0,
+      "far_complete": 0
+    },
+    {
+      "action": "held-key travel",
+      "target": [
+        24064,
+        0
+      ],
+      "result": {
+        "steps": 283,
+        "x": 23920,
+        "lane": 28
+      },
+      "region": 5
+    },
+    {
+      "action": "beacon",
+      "region": 5,
+      "x": 23920,
+      "lane": 28,
+      "screen": 1,
+      "beacons": 5,
+      "surveys": 15,
+      "relics": 5,
+      "complete": 0,
+      "far_beacons": 0,
+      "far_surveys": 0,
+      "far_relics": 0,
+      "far_started": 0,
+      "far_complete": 0
+    },
+    {
+      "action": "held-key travel",
+      "target": [
+        8704,
+        0
+      ],
+      "result": {
+        "steps": 149,
+        "x": 8576,
+        "lane": 0
+      },
+      "region": 4
+    },
+    {
+      "action": "survey",
+      "site": 0,
+      "region": 4,
+      "x": 8576,
+      "lane": 0,
+      "screen": 1,
+      "beacons": 5,
+      "surveys": 16,
+      "relics": 5,
+      "complete": 0,
+      "far_beacons": 0,
+      "far_surveys": 0,
+      "far_relics": 0,
+      "far_started": 0,
+      "far_complete": 0
+    },
+    {
+      "action": "held-key travel",
+      "target": [
+        13568,
+        256
+      ],
+      "result": {
+        "steps": 298,
+        "x": 13424,
+        "lane": 228
+      },
+      "region": 4
+    },
+    {
+      "action": "survey",
+      "site": 1,
+      "region": 4,
+      "x": 13424,
+      "lane": 228,
+      "screen": 1,
+      "beacons": 5,
+      "surveys": 17,
+      "relics": 5,
+      "complete": 0,
+      "far_beacons": 0,
+      "far_surveys": 0,
+      "far_relics": 0,
+      "far_started": 0,
+      "far_complete": 0
+    },
+    {
+      "action": "held-key travel",
+      "target": [
+        16128,
+        -512
+      ],
+      "result": {
+        "steps": 157,
+        "x": 15984,
+        "lane": -520
+      },
+      "region": 4
+    },
+    {
+      "action": "keepsake",
+      "region": 4,
+      "x": 15984,
+      "lane": -520,
+      "screen": 1,
+      "beacons": 5,
+      "surveys": 17,
+      "relics": 6,
+      "complete": 0,
+      "far_beacons": 0,
+      "far_surveys": 0,
+      "far_relics": 0,
+      "far_started": 0,
+      "far_complete": 0
+    },
+    {
+      "action": "held-key travel",
+      "target": [
+        19200,
+        -256
+      ],
+      "result": {
+        "steps": 189,
+        "x": 19056,
+        "lane": -284
+      },
+      "region": 4
+    },
+    {
+      "action": "survey",
+      "site": 2,
+      "region": 4,
+      "x": 19056,
+      "lane": -284,
+      "screen": 1,
+      "beacons": 5,
+      "surveys": 18,
+      "relics": 6,
+      "complete": 0,
+      "far_beacons": 0,
+      "far_surveys": 0,
+      "far_relics": 0,
+      "far_started": 0,
+      "far_complete": 0
+    },
+    {
+      "action": "held-key travel",
+      "target": [
+        23808,
+        0
+      ],
+      "result": {
+        "steps": 283,
+        "x": 23664,
+        "lane": -28
+      },
+      "region": 4
+    },
+    {
+      "action": "beacon",
+      "region": 4,
+      "x": 23664,
+      "lane": -28,
+      "screen": 1,
+      "beacons": 6,
+      "surveys": 18,
+      "relics": 6,
+      "complete": 0,
+      "far_beacons": 0,
+      "far_surveys": 0,
+      "far_relics": 0,
+      "far_started": 0,
+      "far_complete": 0
+    },
+    {
+      "action": "held-key travel",
+      "target": [
+        8448,
+        -512
+      ],
+      "result": {
+        "steps": 133,
+        "x": 8304,
+        "lane": -484
+      },
+      "region": 6
+    },
+    {
+      "action": "survey",
+      "site": 0,
+      "region": 6,
+      "x": 8304,
+      "lane": -484,
+      "screen": 1,
+      "beacons": 6,
+      "surveys": 18,
+      "relics": 6,
+      "complete": 1,
+      "far_beacons": 0,
+      "far_surveys": 1,
+      "far_relics": 0,
+      "far_started": 1,
+      "far_complete": 0
+    },
+    {
+      "action": "held-key travel",
+      "target": [
+        13312,
+        512
+      ],
+      "result": {
+        "steps": 298,
+        "x": 13168,
+        "lane": 510
+      },
+      "region": 6
+    },
+    {
+      "action": "survey",
+      "site": 1,
+      "region": 6,
+      "x": 13168,
+      "lane": 510,
+      "screen": 1,
+      "beacons": 6,
+      "surveys": 18,
+      "relics": 6,
+      "complete": 1,
+      "far_beacons": 0,
+      "far_surveys": 2,
+      "far_relics": 0,
+      "far_started": 1,
+      "far_complete": 0
+    },
+    {
+      "action": "held-key travel",
+      "target": [
+        18944,
+        0
+      ],
+      "result": {
+        "steps": 345,
+        "x": 18800,
+        "lane": 26
+      },
+      "region": 6
+    },
+    {
+      "action": "open instrument",
+      "site": 2,
+      "region": 6,
+      "x": 18800,
+      "lane": 26,
+      "screen": 10,
+      "beacons": 6,
+      "surveys": 18,
+      "relics": 6,
+      "complete": 1,
+      "far_beacons": 0,
+      "far_surveys": 2,
+      "far_relics": 0,
+      "far_started": 1,
+      "far_complete": 0
+    },
+    {
+      "action": "held-key travel",
+      "target": [
+        15616,
+        -512
+      ],
+      "result": {
+        "steps": 186,
+        "x": 15760,
+        "lane": -518
+      },
+      "region": 6
+    },
+    {
+      "action": "keepsake",
+      "region": 6,
+      "x": 15760,
+      "lane": -518,
+      "screen": 1,
+      "beacons": 6,
+      "surveys": 18,
+      "relics": 6,
+      "complete": 1,
+      "far_beacons": 0,
+      "far_surveys": 3,
+      "far_relics": 1,
+      "far_started": 1,
+      "far_complete": 0
+    },
+    {
+      "action": "held-key travel",
+      "target": [
+        23040,
+        0
+      ],
+      "result": {
+        "steps": 438,
+        "x": 22896,
+        "lane": -15
+      },
+      "region": 6
+    },
+    {
+      "action": "beacon",
+      "region": 6,
+      "x": 22896,
+      "lane": -15,
+      "screen": 1,
+      "beacons": 6,
+      "surveys": 18,
+      "relics": 6,
+      "complete": 1,
+      "far_beacons": 1,
+      "far_surveys": 3,
+      "far_relics": 1,
+      "far_started": 1,
+      "far_complete": 0
+    },
+    {
+      "action": "held-key travel",
+      "target": [
+        8192,
+        -256
+      ],
+      "result": {
+        "steps": 117,
+        "x": 8048,
+        "lane": -224
+      },
+      "region": 8
+    },
+    {
+      "action": "survey",
+      "site": 0,
+      "region": 8,
+      "x": 8048,
+      "lane": -224,
+      "screen": 1,
+      "beacons": 6,
+      "surveys": 18,
+      "relics": 6,
+      "complete": 1,
+      "far_beacons": 1,
+      "far_surveys": 4,
+      "far_relics": 1,
+      "far_started": 1,
+      "far_complete": 0
+    },
+    {
+      "action": "held-key travel",
+      "target": [
+        13056,
+        256
+      ],
+      "result": {
+        "steps": 299,
+        "x": 12928,
+        "lane": 230
+      },
+      "region": 8
+    },
+    {
+      "action": "survey",
+      "site": 1,
+      "region": 8,
+      "x": 12928,
+      "lane": 230,
+      "screen": 1,
+      "beacons": 6,
+      "surveys": 18,
+      "relics": 6,
+      "complete": 1,
+      "far_beacons": 1,
+      "far_surveys": 5,
+      "far_relics": 1,
+      "far_started": 1,
+      "far_complete": 0
+    },
+    {
+      "action": "held-key travel",
+      "target": [
+        19200,
+        0
+      ],
+      "result": {
+        "steps": 376,
+        "x": 19056,
+        "lane": 28
+      },
+      "region": 8
+    },
+    {
+      "action": "open instrument",
+      "site": 2,
+      "region": 8,
+      "x": 19056,
+      "lane": 28,
+      "screen": 10,
+      "beacons": 6,
+      "surveys": 18,
+      "relics": 6,
+      "complete": 1,
+      "far_beacons": 1,
+      "far_surveys": 5,
+      "far_relics": 1,
+      "far_started": 1,
+      "far_complete": 0
+    },
+    {
+      "action": "fresh WASM reload",
+      "region": 8,
+      "x": 19056,
+      "lane": 28,
+      "screen": 0,
+      "beacons": 6,
+      "surveys": 18,
+      "relics": 6,
+      "complete": 1,
+      "far_beacons": 1,
+      "far_surveys": 5,
+      "far_relics": 1,
+      "far_started": 1,
+      "far_complete": 0
+    },
+    {
+      "action": "held-key travel",
+      "target": [
+        16128,
+        -512
+      ],
+      "result": {
+        "steps": 171,
+        "x": 16272,
+        "lane": -530
+      },
+      "region": 8
+    },
+    {
+      "action": "keepsake",
+      "region": 8,
+      "x": 16272,
+      "lane": -530,
+      "screen": 1,
+      "beacons": 6,
+      "surveys": 18,
+      "relics": 6,
+      "complete": 1,
+      "far_beacons": 1,
+      "far_surveys": 6,
+      "far_relics": 2,
+      "far_started": 1,
+      "far_complete": 0
+    },
+    {
+      "action": "held-key travel",
+      "target": [
+        23552,
+        0
+      ],
+      "result": {
+        "steps": 437,
+        "x": 23408,
+        "lane": -7
+      },
+      "region": 8
+    },
+    {
+      "action": "beacon",
+      "region": 8,
+      "x": 23408,
+      "lane": -7,
+      "screen": 1,
+      "beacons": 6,
+      "surveys": 18,
+      "relics": 6,
+      "complete": 1,
+      "far_beacons": 2,
+      "far_surveys": 6,
+      "far_relics": 2,
+      "far_started": 1,
+      "far_complete": 0
+    },
+    {
+      "action": "held-key travel",
+      "target": [
+        8448,
+        -256
+      ],
+      "result": {
+        "steps": 133,
+        "x": 8304,
+        "lane": -228
+      },
+      "region": 7
+    },
+    {
+      "action": "open instrument",
+      "site": 0,
+      "region": 7,
+      "x": 8304,
+      "lane": -228,
+      "screen": 10,
+      "beacons": 6,
+      "surveys": 18,
+      "relics": 6,
+      "complete": 1,
+      "far_beacons": 2,
+      "far_surveys": 6,
+      "far_relics": 2,
+      "far_started": 1,
+      "far_complete": 0
+    },
+    {
+      "action": "held-key travel",
+      "target": [
+        12544,
+        256
+      ],
+      "result": {
+        "steps": 251,
+        "x": 12416,
+        "lane": 228
+      },
+      "region": 7
+    },
+    {
+      "action": "open instrument",
+      "site": 1,
+      "region": 7,
+      "x": 12416,
+      "lane": 228,
+      "screen": 10,
+      "beacons": 6,
+      "surveys": 18,
+      "relics": 6,
+      "complete": 1,
+      "far_beacons": 2,
+      "far_surveys": 7,
+      "far_relics": 2,
+      "far_started": 1,
+      "far_complete": 0
+    },
+    {
+      "action": "held-key travel",
+      "target": [
+        18944,
+        0
+      ],
+      "result": {
+        "steps": 392,
+        "x": 18800,
+        "lane": 28
+      },
+      "region": 7
+    },
+    {
+      "action": "open instrument",
+      "site": 2,
+      "region": 7,
+      "x": 18800,
+      "lane": 28,
+      "screen": 10,
+      "beacons": 6,
+      "surveys": 18,
+      "relics": 6,
+      "complete": 1,
+      "far_beacons": 2,
+      "far_surveys": 8,
+      "far_relics": 2,
+      "far_started": 1,
+      "far_complete": 0
+    },
+    {
+      "action": "held-key travel",
+      "target": [
+        8448,
+        -256
+      ],
+      "result": {
+        "steps": 626,
+        "x": 8592,
+        "lane": -228
+      },
+      "region": 7
+    },
+    {
+      "action": "open instrument",
+      "site": 0,
+      "region": 7,
+      "x": 8592,
+      "lane": -228,
+      "screen": 10,
+      "beacons": 6,
+      "surveys": 18,
+      "relics": 6,
+      "complete": 1,
+      "far_beacons": 2,
+      "far_surveys": 9,
+      "far_relics": 2,
+      "far_started": 1,
+      "far_complete": 0
+    },
+    {
+      "action": "held-key travel",
+      "target": [
+        12544,
+        256
+      ],
+      "result": {
+        "steps": 234,
+        "x": 12400,
+        "lane": 228
+      },
+      "region": 7
+    },
+    {
+      "action": "open instrument",
+      "site": 1,
+      "region": 7,
+      "x": 12400,
+      "lane": 228,
+      "screen": 10,
+      "beacons": 6,
+      "surveys": 18,
+      "relics": 6,
+      "complete": 1,
+      "far_beacons": 2,
+      "far_surveys": 9,
+      "far_relics": 2,
+      "far_started": 1,
+      "far_complete": 0
+    },
+    {
+      "action": "held-key travel",
+      "target": [
+        18944,
+        0
+      ],
+      "result": {
+        "steps": 393,
+        "x": 18800,
+        "lane": 28
+      },
+      "region": 7
+    },
+    {
+      "action": "open instrument",
+      "site": 2,
+      "region": 7,
+      "x": 18800,
+      "lane": 28,
+      "screen": 10,
+      "beacons": 6,
+      "surveys": 18,
+      "relics": 6,
+      "complete": 1,
+      "far_beacons": 2,
+      "far_surveys": 9,
+      "far_relics": 2,
+      "far_started": 1,
+      "far_complete": 0
+    },
+    {
+      "action": "held-key travel",
+      "target": [
+        15872,
+        512
+      ],
+      "result": {
+        "steps": 171,
+        "x": 16016,
+        "lane": 484
+      },
+      "region": 7
+    },
+    {
+      "action": "keepsake",
+      "region": 7,
+      "x": 16016,
+      "lane": 484,
+      "screen": 1,
+      "beacons": 6,
+      "surveys": 18,
+      "relics": 6,
+      "complete": 1,
+      "far_beacons": 2,
+      "far_surveys": 9,
+      "far_relics": 3,
+      "far_started": 1,
+      "far_complete": 0
+    },
+    {
+      "action": "held-key travel",
+      "target": [
+        23296,
+        0
+      ],
+      "result": {
+        "steps": 437,
+        "x": 23152,
+        "lane": 28
+      },
+      "region": 7
+    },
+    {
+      "action": "beacon",
+      "region": 7,
+      "x": 23152,
+      "lane": 28,
+      "screen": 1,
+      "beacons": 6,
+      "surveys": 18,
+      "relics": 6,
+      "complete": 1,
+      "far_beacons": 3,
+      "far_surveys": 9,
+      "far_relics": 3,
+      "far_started": 1,
+      "far_complete": 0
+    },
+    {
+      "action": "held-key travel",
+      "target": [
+        8704,
+        -512
+      ],
+      "result": {
+        "steps": 149,
+        "x": 8576,
+        "lane": -484
+      },
+      "region": 9
+    },
+    {
+      "action": "survey",
+      "site": 0,
+      "region": 9,
+      "x": 8576,
+      "lane": -484,
+      "screen": 1,
+      "beacons": 6,
+      "surveys": 18,
+      "relics": 6,
+      "complete": 1,
+      "far_beacons": 3,
+      "far_surveys": 10,
+      "far_relics": 3,
+      "far_started": 1,
+      "far_complete": 0
+    },
+    {
+      "action": "held-key travel",
+      "target": [
+        13824,
+        512
+      ],
+      "result": {
+        "steps": 313,
+        "x": 13680,
+        "lane": 510
+      },
+      "region": 9
+    },
+    {
+      "action": "survey",
+      "site": 1,
+      "region": 9,
+      "x": 13680,
+      "lane": 510,
+      "screen": 1,
+      "beacons": 6,
+      "surveys": 18,
+      "relics": 6,
+      "complete": 1,
+      "far_beacons": 3,
+      "far_surveys": 11,
+      "far_relics": 3,
+      "far_started": 1,
+      "far_complete": 0
+    },
+    {
+      "action": "held-key travel",
+      "target": [
+        19456,
+        0
+      ],
+      "result": {
+        "steps": 346,
+        "x": 19312,
+        "lane": 26
+      },
+      "region": 9
+    },
+    {
+      "action": "open instrument",
+      "site": 2,
+      "region": 9,
+      "x": 19312,
+      "lane": 26,
+      "screen": 10,
+      "beacons": 6,
+      "surveys": 18,
+      "relics": 6,
+      "complete": 1,
+      "far_beacons": 3,
+      "far_surveys": 11,
+      "far_relics": 3,
+      "far_started": 1,
+      "far_complete": 0
+    },
+    {
+      "action": "held-key travel",
+      "target": [
+        16640,
+        512
+      ],
+      "result": {
+        "steps": 155,
+        "x": 16784,
+        "lane": 484
+      },
+      "region": 9
+    },
+    {
+      "action": "keepsake",
+      "region": 9,
+      "x": 16784,
+      "lane": 484,
+      "screen": 1,
+      "beacons": 6,
+      "surveys": 18,
+      "relics": 6,
+      "complete": 1,
+      "far_beacons": 3,
+      "far_surveys": 12,
+      "far_relics": 4,
+      "far_started": 1,
+      "far_complete": 0
+    },
+    {
+      "action": "held-key travel",
+      "target": [
+        24064,
+        0
+      ],
+      "result": {
+        "steps": 438,
+        "x": 23920,
+        "lane": 28
+      },
+      "region": 9
+    },
+    {
+      "action": "beacon",
+      "region": 9,
+      "x": 23920,
+      "lane": 28,
+      "screen": 1,
+      "beacons": 6,
+      "surveys": 18,
+      "relics": 6,
+      "complete": 1,
+      "far_beacons": 4,
+      "far_surveys": 12,
+      "far_relics": 4,
+      "far_started": 1,
+      "far_complete": 0
+    },
+    {
+      "action": "fresh WASM reload",
+      "region": 6,
+      "x": 6144,
+      "lane": 0,
+      "screen": 0,
+      "beacons": 6,
+      "surveys": 18,
+      "relics": 6,
+      "complete": 1,
+      "far_beacons": 4,
+      "far_surveys": 12,
+      "far_relics": 4,
+      "far_started": 1,
+      "far_complete": 1
+    }
+  ]
+}

@@ -30,9 +30,14 @@ void endings(){
   assert(expanded!=frameHash(original));
   continuation.body="Leave an empty page for the next traveller.";
   assert(frameHash(continuation)!=expanded); // The actual supplied story is drawn.
+  UiModel hidden=continuation;hidden.hiddenCompleted=true;
+  hidden.body="The last crossing is open. Every earlier journey remains yours.";
+  assert(frameHash(hidden)!=frameHash(original));assert(frameHash(hidden)!=frameHash(continuation));
+  const auto hiddenStory=frameHash(hidden);hidden.body="The quiet service roads now belong to everyone.";
+  assert(frameHash(hidden)!=hiddenStory);
 }
 void spans(){
-  for(unsigned mode=0;mode<=unsigned(Screen::Mechanism);++mode){
+  for(unsigned mode=0;mode<=unsigned(Screen::RouteMap);++mode){
     for(unsigned variant=0;variant<6;++variant){
       UiModel m;
       m.screen=Screen(mode);m.settingsPage=uint8_t(variant);m.hasSave=(variant!=0);m.region=uint8_t(variant+2);
@@ -42,6 +47,7 @@ void spans(){
       m.choiceEnabledMask=uint8_t(variant%2?7:5);m.selectedChoice=uint8_t(variant%3);
       m.mechanismTitle="THE WATER INTAKE";m.mechanismBody="Three old settings share the water. The channel can be restored without a time limit. Every choice can be tried again.";
       m.mechanismStatus="INTAKE: HIGH / BYPASS: DIVERT";m.choice0="CLOSE INTAKE";m.choice1="LOW FLOW";m.choice2="HIGH FLOW";
+      m.navigationSign=variant==5?"LEFT upper / CENTRE shortcut / RIGHT lower":"";
       m.notice=variant==1?"Your discoveries are safe. Keep exploring.":"";
       m.highContrast=variant==2;m.leftHanded=variant==1;
       m.title="A DISCOVERY THAT SPANS TWO LINES";
@@ -68,8 +74,33 @@ void spans(){
       }
     }
   }
+  for(unsigned region=10;region<14;++region){
+    UiModel map;map.screen=Screen::RouteMap;map.region=uint8_t(region);map.mapRegion=uint8_t(region);map.localRoutes=routeGraph(region);
+    map.routeEdge=2;map.routeOpenMask=allRouteEdges(region)&~(1u<<7);map.routeVisitedMask=7;
+    UiModel inspected=map;inspected.routeEdge=kNoRoute;
+    const auto sameReach=frameHash(inspected);inspected.region=0;
+    assert(frameHash(inspected)==sameReach); // The inspected graph owns map geometry.
+    const auto point=routeSample(region,2,60*256);map.mapXQ8=int16_t(point.xQ8);map.mapYQ8=int16_t(point.yQ8);
+    for(int y=0;y<kUiHeight;++y){
+      Row full{},split{};drawRow(map,y,full.data());
+      for(int x=0;x<kUiWidth;x+=23)drawSpan(map,x,y,std::min(23,kUiWidth-x),split.data()+x);
+      assert(full==split);
+    }
+  }
   UiModel m;m.screen=Screen::Atlas;m.selectedRegion=255;m.region=255;m.unlockedMask=255;m.beaconMask=255;
   Row row{};for(int y=0;y<kUiHeight;++y)drawRow(m,y,row.data());
+  // A stale UI selection must stay within its displayed atlas page. In
+  // particular, a third-page selection below 10 must never underflow a shift.
+  for(unsigned page=0;page<3;++page)for(unsigned selected:{0u,255u}){
+    UiModel invalid;invalid.screen=Screen::Atlas;invalid.atlasPage=uint8_t(page);
+    invalid.selectedRegion=uint8_t(selected);invalid.region=255;
+    invalid.unlockedMask=16383;invalid.beaconMask=1023;invalid.hiddenSolvedMask=15;
+    invalid.continuationStarted=true;invalid.hiddenStarted=true;
+    UiModel canonical=invalid;
+    const unsigned first=page==2?10:page==1?6:0,last=page==2?13:page==1?9:5;
+    canonical.selectedRegion=uint8_t(std::clamp(selected,first,last));
+    assert(frameHash(invalid)==frameHash(canonical));
+  }
   row.fill(guard);
   drawSpan(m,-1,12,320,row.data());drawSpan(m,320,12,1,row.data());
   drawSpan(m,0,-1,320,row.data());drawSpan(m,0,240,320,row.data());
@@ -107,6 +138,18 @@ void buttons(){
   m.continuationAvailable=false;assertAction(m,160,220,UiAction::None);
   m.continuationStarted=true;assertAction(m,160,220,UiAction::Travel);
   m.canTravel=false;assertAction(m,160,220,UiAction::None);
+  m.atlasPage=1;m.hiddenAvailable=true;
+  assertAction(m,250,177,UiAction::AtlasHidden);
+  m.atlasPage=2;m.selectedRegion=10;
+  assertAction(m,220,16,UiAction::AtlasContinuation);
+  assertAction(m,250,177,UiAction::AtlasOriginal);
+  for(unsigned i=0;i<4;++i)assertAction(m,fxs[i],fys[i],UiAction(unsigned(UiAction::SelectRegion10)+i));
+  assertAction(m,160,220,UiAction::BeginHidden);
+  m.hiddenAvailable=false;assertAction(m,160,220,UiAction::None);
+  m.hiddenStarted=true;m.localRoutes=routeGraph(10);m.canTravel=true;
+  assertAction(m,130,220,UiAction::LocalMap);assertAction(m,230,220,UiAction::Travel);
+  m.screen=Screen::Pause;assertAction(m,240,146,UiAction::LocalMap);
+  m.screen=Screen::RouteMap;assertAction(m,160,220,UiAction::Back);assertAction(m,297,16,UiAction::Back);
   m.screen=Screen::Mechanism;
   for(unsigned i=0;i<3;++i)assertAction(m,160,117+int(i)*35,UiAction(unsigned(UiAction::Choice0)+i));
   m.choiceEnabledMask=5;assertAction(m,160,152,UiAction::None);
@@ -126,4 +169,4 @@ void buttons(){
   for(int i=0;i<320;++i){assertAction(m,i,-1,UiAction::None);assertAction(m,i,240,UiAction::None);}
 }
 }
-int main(){spans();buttons();endings();std::cout<<"PASS UI: 15,840 full/segmented rows, guarded clipping, both atlases, explicit continuation, three-choice instruments, handedness, settings pages, original ending golden and distinct authored continuation ending\n";}
+int main(){spans();buttons();endings();std::cout<<"PASS UI: 18,240 full/segmented rows, guarded clipping, three atlases and authoritative local maps, explicit expeditions, three-choice instruments, handedness, settings pages, original ending golden and distinct authored continuation ending\n";}

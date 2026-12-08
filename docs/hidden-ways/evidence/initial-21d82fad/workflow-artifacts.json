@@ -1,0 +1,80 @@
+{
+  "artifacts": [
+    {
+      "id": 16223571612,
+      "name": "native-previews-21d82fad15ded6caa92c9ad498e60d88306ec286",
+      "size_in_bytes": 1459594,
+      "url": "https://api.github.com/repos/techrote/CYD-WANDER/actions/artifacts/16223571612",
+      "archive_download_url": "https://api.github.com/repos/techrote/CYD-WANDER/actions/artifacts/16223571612/zip",
+      "expired": false,
+      "created_at": "2026-12-08T22:07:51Z",
+      "expires_at": "2027-03-08T22:05:26Z",
+      "updated_at": "2026-12-08T22:07:51Z",
+      "digest": "sha256:5a1cde860b340779aa3ee48e9c96e21a5f033ffbdb36f9bc6897b313e6780cee",
+      "workflow_run": {
+        "id": 48172484877,
+        "repository_id": 1487810246,
+        "head_repository_id": 1487810246,
+        "head_branch": "renaissance/hidden-ways-002",
+        "head_sha": "21d82fad15ded6caa92c9ad498e60d88306ec286"
+      }
+    },
+    {
+      "id": 16223322253,
+      "name": "browser-checks-21d82fad15ded6caa92c9ad498e60d88306ec286",
+      "size_in_bytes": 17932267,
+      "url": "https://api.github.com/repos/techrote/CYD-WANDER/actions/artifacts/16223322253",
+      "archive_download_url": "https://api.github.com/repos/techrote/CYD-WANDER/actions/artifacts/16223322253/zip",
+      "expired": false,
+      "created_at": "2026-12-08T22:08:41Z",
+      "expires_at": "2027-03-08T22:05:26Z",
+      "updated_at": "2026-12-08T22:08:41Z",
+      "digest": "sha256:95df79f05d2abc99b6c4b303f54b9a9cac27ac81dbddede9ec0acfcb04182f43",
+      "workflow_run": {
+        "id": 48172484877,
+        "repository_id": 1487810246,
+        "head_repository_id": 1487810246,
+        "head_branch": "renaissance/hidden-ways-002",
+        "head_sha": "21d82fad15ded6caa92c9ad498e60d88306ec286"
+      }
+    },
+    {
+      "id": 16222872528,
+      "name": "cyd-firmware-21d82fad15ded6caa92c9ad498e60d88306ec286",
+      "size_in_bytes": 9554632,
+      "url": "https://api.github.com/repos/techrote/CYD-WANDER/actions/artifacts/16222872528",
+      "archive_download_url": "https://api.github.com/repos/techrote/CYD-WANDER/actions/artifacts/16222872528/zip",
+      "expired": false,
+      "created_at": "2026-12-08T22:06:21Z",
+      "expires_at": "2027-03-08T22:05:26Z",
+      "updated_at": "2026-12-08T22:06:21Z",
+      "digest": "sha256:9027814a2aa05eca998668eb3ae31378d5e1de83f25fe555b8b1a5483b328deb",
+      "workflow_run": {
+        "id": 48172484877,
+        "repository_id": 1487810246,
+        "head_repository_id": 1487810246,
+        "head_branch": "renaissance/hidden-ways-002",
+        "head_sha": "21d82fad15ded6caa92c9ad498e60d88306ec286"
+      }
+    },
+    {
+      "id": 16222467691,
+      "name": "firmware-evidence-21d82fad15ded6caa92c9ad498e60d88306ec286",
+      "size_in_bytes": 719402,
+      "url": "https://api.github.com/repos/techrote/CYD-WANDER/actions/artifacts/16222467691",
+      "archive_download_url": "https://api.github.com/repos/techrote/CYD-WANDER/actions/artifacts/16222467691/zip",
+      "expired": false,
+      "created_at": "2026-12-08T22:06:22Z",
+      "expires_at": "2027-03-08T22:05:26Z",
+      "updated_at": "2026-12-08T22:06:22Z",
+      "digest": "sha256:5a1ca6cd181e441e8482e3d70b8f796182fb7d7bd0dd53c09ffe7c9502fae461",
+      "workflow_run": {
+        "id": 48172484877,
+        "repository_id": 1487810246,
+        "head_repository_id": 1487810246,
+        "head_branch": "renaissance/hidden-ways-002",
+        "head_sha": "21d82fad15ded6caa92c9ad498e60d88306ec286"
+      }
+    }
+  ]
+}
