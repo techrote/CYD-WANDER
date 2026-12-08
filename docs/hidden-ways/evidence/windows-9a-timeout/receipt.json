@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "source_commit": "9a2068a58410f474e3df8bc3e4e457bd9d35254a",
+  "source_tree": "af8e6a1ed3c5e7e3e15b11d503eef86cc69e20e6",
+  "run_id": 48174081997,
+  "job_id": 147861541947,
+  "actual_package_inspection": "pass",
+  "actual_launcher_exit_code": 0,
+  "launcher_process_observation": "failed: unfiltered PowerShell CIM enumeration exceeded ten-second query timeout",
+  "separate_windows_full_campaign": "pass",
+  "log": {
+    "file": "windows-job-147861541947.log",
+    "bytes": 79800,
+    "sha256": "6b6f343e2166eb92e3972ebd6b358c0528111e9747c91c99e4806e398b2cc3d0"
+  },
+  "correction": "Filter CIM to browser processes; retain exact extracted-index command-line requirement; permit bounded cold-service retry under45second overall observation deadline.",
+  "later_pass_claimed": false,
+  "physical_device_tested": false
+}

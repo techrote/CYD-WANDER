@@ -44,18 +44,32 @@ def main() -> int:
                                       text=True, stdout=log, stderr=subprocess.STDOUT, timeout=20, check=True)
         report["launcher_exit_code"] = launched.returncode
         report["launcher_output"] = launch_log.read_text()
-        script = ("Get-CimInstance Win32_Process | Where-Object { $_.Name -in "
-                  "@('msedge.exe','chrome.exe','firefox.exe','brave.exe','opera.exe') } | "
+        # Ask CIM for browser processes only. Enumerating every runner process
+        # exceeded the original ten-second query limit on a real Windows job.
+        # A cold CIM service may still need one bounded retry. Success continues
+        # to require an actual browser command naming this extracted index.
+        script = ("Get-CimInstance Win32_Process -Filter \"Name='msedge.exe' OR "
+                  "Name='chrome.exe' OR Name='firefox.exe' OR Name='brave.exe' OR Name='opera.exe'\" | "
                   "Select-Object ProcessId,Name,CommandLine | ConvertTo-Json -Compress")
         target = str(index).replace("\\", "/").casefold()
         matches = []
-        deadline = time.monotonic() + 15
+        report["process_query_attempts"] = []
+        deadline = time.monotonic() + 45
         while time.monotonic() < deadline:
-            result = subprocess.run(["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", script],
-                                    text=True, capture_output=True, timeout=10, check=True)
+            timeout = min(30, max(0.1, deadline - time.monotonic()))
+            started = time.monotonic()
+            try:
+                result = subprocess.run(["powershell.exe", "-NoLogo", "-NoProfile", "-NonInteractive", "-Command", script],
+                                        text=True, capture_output=True, timeout=timeout, check=True)
+            except subprocess.TimeoutExpired:
+                report["process_query_attempts"].append({"seconds": time.monotonic() - started,
+                                                          "timed_out": True})
+                continue
             processes = json.loads(result.stdout) if result.stdout.strip() else []
             if isinstance(processes, dict):
                 processes = [processes]
+            report["process_query_attempts"].append({"seconds": time.monotonic() - started,
+                                                      "timed_out": False, "browser_process_count": len(processes)})
             matches = [p for p in processes if target in unquote(p.get("CommandLine") or "").replace("\\", "/").casefold()]
             if matches:
                 break
