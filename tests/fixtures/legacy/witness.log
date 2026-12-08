@@ -1,0 +1,4 @@
+new-journey region=0 xQ8=6144 laneQ8=0 surveys=0 beacons=0 relics=0 completed=0 sequence=3
+partial-side-lane region=2 xQ8=15472 laneQ8=-520 surveys=5 beacons=1 relics=2 completed=0 sequence=4294967295
+completed-postgame region=5 xQ8=16770 laneQ8=484 surveys=18 beacons=6 relics=6 completed=1 sequence=0
+required-only region=0 xQ8=6144 laneQ8=0 surveys=18 beacons=6 relics=0 completed=1 sequence=123

@@ -6,7 +6,7 @@ constexpr int kUiWidth = 320;
 constexpr int kUiHeight = 240;
 
 enum class Screen : uint8_t {
-  Title, Explore, Pause, Atlas, Journal, Settings, Dialogue, Ending, ConfirmNew, Help
+  Title, Explore, Pause, Atlas, Journal, Settings, Dialogue, Ending, ConfirmNew, Help, Mechanism
 };
 
 enum class UiAction : uint8_t {
@@ -14,7 +14,9 @@ enum class UiAction : uint8_t {
   Settings, Help, Back, Reverse, Interact, Travel, ReturnCamp, Save, Previous, Next,
   ToggleCompass, ToggleHints, ToggleMotion, ToggleContrast, ToggleInvert,
   ToggleLeftHanded, CycleSpeed, CycleBrightness, CycleSensitivity,
-  SelectRegion0, SelectRegion1, SelectRegion2, SelectRegion3, SelectRegion4, SelectRegion5
+  SelectRegion0, SelectRegion1, SelectRegion2, SelectRegion3, SelectRegion4, SelectRegion5,
+  SelectRegion6, SelectRegion7, SelectRegion8, SelectRegion9,
+  BeginContinuation, AtlasOriginal, AtlasContinuation, Choice0, Choice1, Choice2
 };
 
 // Immutable presentation snapshot. Strings remain owned by the caller and must
@@ -23,9 +25,15 @@ struct UiModel {
   Screen screen = Screen::Title;
   uint8_t region = 0;
   uint8_t selectedRegion = 0;
-  uint8_t unlockedMask = 1;
-  uint8_t visitedMask = 1;
-  uint8_t beaconMask = 0;
+  uint16_t unlockedMask = 1;
+  uint16_t visitedMask = 1;
+  uint16_t beaconMask = 0;
+  uint8_t atlasPage = 0;
+  uint8_t choiceEnabledMask = 7;
+  uint8_t selectedChoice = 0;
+  uint8_t continuationSurveys = 0;
+  uint8_t continuationBeacons = 0;
+  uint8_t continuationRelics = 0;
   uint8_t surveys = 0;
   uint8_t surveyTotal = 18;
   uint8_t relics = 0;
@@ -54,6 +62,15 @@ struct UiModel {
   bool leftHanded = false;
   bool saveFailed = false;
   bool completed = false;
+  bool continuationAvailable = false;
+  bool continuationStarted = false;
+  bool continuationCompleted = false;
+  const char* mechanismTitle = "AN OLD INSTRUMENT";
+  const char* mechanismBody = "Choose a setting. You can return and try again.";
+  const char* mechanismStatus = "";
+  const char* choice0 = "FIRST SETTING";
+  const char* choice1 = "SECOND SETTING";
+  const char* choice2 = "THIRD SETTING";
   const char* objective = "Find the first survey marker";
   const char* action = "SURVEY";
   const char* actionDetail = "Follow the trail to a landmark";

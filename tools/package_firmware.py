@@ -87,8 +87,19 @@ def main() -> int:
         shutil.copy2(elf, destination / elf.name)
     shutil.copy2(ROOT / "platformio.ini", destination / "platformio.ini")
     shutil.copy2(ROOT / "THIRD_PARTY_NOTICES.md", destination / "THIRD_PARTY_NOTICES.md")
+    shutil.copy2(ROOT / "START-HERE.md", destination / "START-HERE.md")
+    shutil.copy2(ROOT / "docs" / "renaissance" / "PHYSICAL-TESTS.md", destination / "PHYSICAL-TESTS.md")
+    (destination / "tools").mkdir(exist_ok=True)
+    shutil.copy2(ROOT / "tools" / "transfer_journal.py", destination / "tools" / "transfer_journal.py")
     shutil.copytree(ROOT / "third_party", destination / "third_party")
     shutil.copy2(receipt, destination / "build-receipt.json")
+    resource_report = ROOT / "build" / "qualification" / "firmware-resources.json"
+    if resource_report.is_file():
+        resource = json.loads(resource_report.read_text(encoding="utf-8"))
+        if (resource.get("source_commit") != commit or resource.get("source_dirty") is not False or
+                resource.get("linked_elf", {}).get("sha256") != sha256(elf)):
+            raise RuntimeError("Firmware resource report is stale; regenerate it for this clean source and ELF")
+        shutil.copy2(resource_report, destination / "resource-report.json")
     shutil.copy2(ROOT / "tools" / "package_verify.py", destination / "verify.py")
     source_archive = subprocess.check_output(["git", "archive", "--format=tar", "HEAD"], cwd=ROOT)
     (destination / "source.tar.gz").write_bytes(gzip.compress(source_archive, mtime=0))
@@ -110,9 +121,14 @@ def main() -> int:
     (destination / "flash.sh").chmod(0o755)
     (destination / "README-FLASH.md").write_text(
         f"# CYD-WANDER firmware\n\nSource commit: `{commit}`.\n\n"
+        "**Experimental / Draft / HOLD for independent qualification and owner evaluation.** "
+        "Read `START-HERE.md` before playing, transferring journals or evaluating hardware.\n\n"
         f"Source tree dirty at packaging: **{dirty}**. The source archive contains the committed tree only.\n\n"
         "Target: classic ESP32-2432S028R, 320x240 ILI9341, resistive XPT2046, 4 MB flash, no PSRAM. "
         "This is not firmware for the S3 or capacitive-touch variants.\n\n"
+        "The original six-reach journey remains complete. After its homecoming, "
+        "FAR LANTERNS on the atlas offers a separate four-reach continuation; "
+        "completed original saves can opt in without replaying their discoveries.\n\n"
         "1. Identify the connected board and its serial port.\n"
         "2. Install Python, then `python -m pip install esptool==4.11.0`.\n"
         "3. Close serial monitors. Run `flash.bat COM7` on Windows, substituting your actual port, "
@@ -120,6 +136,10 @@ def main() -> int:
         "4. If connection fails, hold BOOT, tap RESET, then retry. Release BOOT once connected.\n\n"
         "The scripts write all four required images. They do not erase the entire chip; the NVS save "
         "partition remains intact. To remove a saved expedition, use the game's new-game confirmation.\n\n"
+        "`PHYSICAL-TESTS.md` is the unrun owner evaluation matrix. Optional journal "
+        "transfer uses `python tools/transfer_journal.py backup --port YOUR_PORT backup.wander` "
+        "or `restore --port YOUR_PORT backup.wander`; install pyserial first and close "
+        "other serial monitors. Only an explicitly supplied port is opened.\n\n"
         "`manifest.json` records SHA-256 and size for every package file. The flash scripts verify these "
         "before opening a serial port; `python verify.py` also checks them independently. "
         "The manifest detects corruption, not publisher identity. `firmware.elf` supports debugging. "

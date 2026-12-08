@@ -60,6 +60,8 @@ class Esp32Rows final : public RowExecutor, public ComputeExecutor {
   void end();
   bool ready() const { return task_ != nullptr; }
   unsigned stackHighWaterBytes() const;
+  RenderTimes computeTimes() const { return compute_times_; }
+  uint64_t computeDispatchUs() const { return compute_dispatch_us_; }
   RenderTimes render(const Scene&, const RenderContext&, Rect, uint16_t*, Clock) override;
   // Simulation and rendering share this task; neither operation may be nested.
   void forRows(unsigned rows, Function function, void* context) override;
@@ -68,6 +70,7 @@ class Esp32Rows final : public RowExecutor, public ComputeExecutor {
     const Scene* scene; const RenderContext* context; Rect rect; uint16_t* pixels; Clock clock;
     Function function = nullptr; void* compute_context = nullptr;
     unsigned row_begin = 0, row_end = 0;
+    uint64_t dispatch_started_us = 0;
   };
   static void run(void* self);
   void loop();
@@ -77,6 +80,9 @@ class Esp32Rows final : public RowExecutor, public ComputeExecutor {
   std::atomic<bool> stopping_{false};
   std::atomic<bool> completed_{false};
   uint64_t worker_us_ = 0;
+  uint64_t worker_dispatch_us_ = 0;
+  RenderTimes compute_times_{};
+  uint64_t compute_dispatch_us_ = 0;
 };
 
 uint64_t esp32Micros(void* unused);

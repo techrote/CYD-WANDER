@@ -4,8 +4,10 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
+import zlib
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -15,6 +17,9 @@ def main() -> int:
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--executable", help="Optional installed Chromium binary")
+    parser.add_argument("--browser-arg", action="append", default=[], help="Additional launch argument, recorded in the result")
+    parser.add_argument("--campaign", action="store_true", help="Complete both expeditions through ordinary input, accelerated simulation ticks")
+    parser.add_argument("--fixtures", type=Path, default=ROOT/"tests"/"fixtures"/"legacy", help="Genuine baseline journal fixtures")
     parser.add_argument("--browser", choices=("chromium", "firefox"), default="chromium")
     parser.add_argument("--directory", type=Path, default=ROOT / "build" / "web")
     parser.add_argument("--output", type=Path, default=ROOT / "build" / "browser-checks")
@@ -53,7 +58,7 @@ def main() -> int:
         if args.executable:
             options["executable_path"] = args.executable
         if args.browser == "chromium":
-            options["args"] = ["--no-sandbox", "--disable-dev-shm-usage"]
+            options["args"] = ["--no-sandbox", "--disable-dev-shm-usage", *args.browser_arg]
         browser = getattr(playwright, args.browser).launch(**options)
         context = browser.new_context(viewport={"width": 1440, "height": 1000}, offline=True, accept_downloads=True)
         page = context.new_page()
@@ -100,17 +105,18 @@ def main() -> int:
 
         page.wait_for_function("Object.keys(localStorage).filter(k => k.startsWith('cyd-wander.journal.')).length === 2")
         saves = page.evaluate("Object.fromEntries(Object.entries(localStorage).filter(([k]) => k.startsWith('cyd-wander.journal.')))")
-        check(all(len(item) == 192 for item in saves.values()), "Two complete journal records are persisted")
+        record_size=value(page,"_wander_record_size()")
+        check(all(len(item) == record_size*2 for item in saves.values()), "Two complete journal records are persisted")
         with page.expect_download() as download:
             page.locator("#export-save").click()
         backup = output / "roundtrip.wander"
         download.value.save_as(backup)
         data = backup.read_bytes()
-        check(len(data) == 96 and data[:4] == b"WDRJ", "Journal export downloads a full validated-format record")
+        check(len(data) == record_size and data[:4] == b"WDRJ", "Journal export downloads a full validated-format record")
 
         # A correctly sized corrupt import must not change current state.
         page.on("dialog", lambda dialog: dialog.accept())
-        page.locator("#save-file").set_input_files({"name": "broken.wander", "mimeType": "application/octet-stream", "buffer": bytes(96)})
+        page.locator("#save-file").set_input_files({"name": "broken.wander", "mimeType": "application/octet-stream", "buffer": bytes(record_size)})
         page.wait_for_function("document.getElementById('save-status').textContent === 'JOURNAL NOT RECOGNISED'")
         check(value(page, "_wander_x()") == paused and value(page, "_wander_screen()") == 2,
               "Corrupt journal import leaves the live journey and screen unchanged")
@@ -133,6 +139,31 @@ def main() -> int:
         check(page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"),
               "Narrow layout fits the viewport and scaled canvas hit-testing reaches pause")
         page.screenshot(path=str(output / "mobile.png"), full_page=True)
+
+        # A mouse at scaled coordinates does not exercise the browser's touch
+        # event path. Use a separate real touchscreen-enabled offline context;
+        # omit is_mobile because Firefox does not implement that emulation flag.
+        touch_context=browser.new_context(viewport={"width":390,"height":844},has_touch=True,offline=True)
+        touch_page=touch_context.new_page();ready(touch_page)
+        def tap(logical_x,logical_y):
+            x,y=canvas_point(touch_page,logical_x,logical_y)
+            touch_page.touchscreen.tap(x,y)
+            touch_page.wait_for_timeout(80) # A released physical sample reaches the shared controller.
+        tap(160,174);screen(touch_page,6)
+        tap(160,220);screen(touch_page,9)
+        tap(160,220);screen(touch_page,1)
+        check(True,"Actual touchscreen taps traverse title, story and help in a narrow offline viewport")
+        touch_start=value(touch_page,"_wander_x()")
+        tap(160,120);touch_page.wait_for_timeout(400)
+        check(value(touch_page,"_wander_x()")>touch_start,"Actual touchscreen tap starts normal shared-core walking")
+        tap(160,120);touch_stopped=value(touch_page,"_wander_x()")
+        touch_page.wait_for_timeout(180)
+        check(value(touch_page,"_wander_x()")==touch_stopped,"Actual touchscreen tap stops walking without held-input leakage")
+        tap(300,12);screen(touch_page,2)
+        check(touch_page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"),
+              "Actual scaled touchscreen coordinates reach pause with no narrow-layout overflow")
+        touch_page.screenshot(path=str(output/"mobile-touch.png"),full_page=True)
+        touch_context.close()
 
         # Install corrupted saves before page startup, after any prior pagehide
         # save has finished. The previous complete slot must be recovered.
@@ -157,10 +188,52 @@ def main() -> int:
         check(value(unavailable_page, "_wander_screen()") == 6,
               "Unavailable local storage reports backup guidance without interrupting play")
         unavailable.close()
+        campaign=None
+        if args.campaign:
+            from browser_campaign import exercise_campaign
+            campaign=exercise_campaign(browser,url,output,ready,check)
+            fixtures=args.fixtures
+            for fixture in sorted(fixtures.glob("*.wander.hex")):
+                data=bytes.fromhex(fixture.read_text())
+                legacy=browser.new_context(offline=True)
+                legacy.add_init_script("localStorage.clear();localStorage.setItem('cyd-wander.journal.0',"+json.dumps(data.hex())+");")
+                migrated=legacy.new_page();ready(migrated)
+                expected={"region":data[40],"x":int.from_bytes(data[36:38],"little"),
+                          "lane":int.from_bytes(data[38:40],"little",signed=True),
+                          "beacons":data[42].bit_count(),"relics":data[43].bit_count(),
+                          "surveys":sum(b.bit_count() for b in data[44:50]),"complete":data[50]&1}
+                check(all(value(migrated,"_wander_"+key+"()")==item for key,item in expected.items()),
+                      "Legacy browser journal preserves exact progress and pose: "+fixture.stem)
+                check(value(migrated,"_wander_far_started()")==0,"Legacy migration leaves the continuation optional: "+fixture.stem)
+                with migrated.expect_download() as download:migrated.locator("#export-save").click()
+                exported=output/(fixture.stem+"-migrated.wander");download.value.save_as(exported)
+                current=exported.read_bytes()
+                check(len(current)==144 and current[12+8:12+43]==data[12+8:12+43],
+                      "Migrated export preserves every original state/settings field: "+fixture.stem)
+                # A repaired outer and inner CRC must not bless semantic damage.
+                bad=bytearray(current);bad[12+43]=2 # completed continuation without opting in
+                bad[8:12]=((int.from_bytes(data[8:12],"little")+1)&0xffffffff).to_bytes(4,"little")
+                bad[136:140]=zlib.crc32(bad[12:136]).to_bytes(4,"little")
+                bad[140:144]=zlib.crc32(bad[:140]).to_bytes(4,"little")
+                mixed=browser.new_context(offline=True)
+                mixed.add_init_script("localStorage.clear();for(const [key,value] of Object.entries("+
+                  json.dumps({"cyd-wander.journal.0":data.hex(),"cyd-wander.journal.1":bad.hex()})+"))localStorage.setItem(key,value);")
+                recovered=mixed.new_page();ready(recovered)
+                check(all(value(recovered,"_wander_"+key+"()")==item for key,item in expected.items()) and value(recovered,"_wander_far_started()")==0,
+                      "Mixed-size slots reject semantically corrupt newest journal with repaired CRCs: "+fixture.stem)
+                mixed.close();legacy.close()
+            check(len(list(fixtures.glob("*.wander.hex")))==4,"All four genuine baseline journal fixtures were exercised in the browser")
         check(not errors and not network, "All browser flows finish without page errors or network dependencies")
-        result = {"browser": args.browser, "version": browser.version, "offline_file_url": True,
+        receipt=args.directory.resolve()/"build-receipt.json"
+        source_receipt=json.loads(receipt.read_text()) if receipt.is_file() else {}
+        result = {"browser": args.browser, "version": browser.version, "launch_arguments":options.get("args",[]), "offline_file_url": True,
                   "checks_passed": len(passed), "checks": passed, "page_errors": errors,
-                  "network_requests": network, "physical_device_tested": False}
+                  "network_requests": network, "physical_device_tested": False,
+                  "actual_browser_touchscreen_context":True,
+                  "build_input_fingerprint":source_receipt.get("input_fingerprint"),
+                  "test_driver_sha256":hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                  "tested_files":{name:hashlib.sha256((args.directory/name).read_bytes()).hexdigest() for name in ("index.html","app.js","wander.js")},
+                  "complete_campaign_witness":bool(campaign)}
         (output / "report.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
         print(json.dumps(result, indent=2))
         context.close(); browser.close()

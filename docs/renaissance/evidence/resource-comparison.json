@@ -1,0 +1,240 @@
+{
+  "baseline": {
+    "schema": 1,
+    "source_commit": "e376edd06ef5416a61dbdeb195a496d0c8812784",
+    "source_tree": "64c07900c501678b578cdc1d8e7889460d765ac7",
+    "source_dirty": false,
+    "target": "classic ESP32 Xtensa LX6, 32-bit, no PSRAM",
+    "compiler": "xtensa-esp32-elf-g++ (crosstool-NG esp-2021r2-patch5) 8.4.0",
+    "layout_method": "data-only target-compiled object with firmware Arduino/ESP32 defines; no target execution",
+    "layout_compile_command": [
+      "/tmp/cyd-wander-pio/packages/toolchain-xtensa-esp32/bin/xtensa-esp32-elf-g++",
+      "-std=gnu++17",
+      "-O2",
+      "-DARDUINO=10819",
+      "-DARDUINO_ARCH_ESP32",
+      "-DWANDER_ESP32=1",
+      "-fno-exceptions",
+      "-fno-rtti",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-I/workspace/scratch/e517b601b9c8/c-baseline/include",
+      "-I/workspace/scratch/e517b601b9c8/c-baseline",
+      "-c",
+      "/workspace/scratch/e517b601b9c8/embedded-recovered/build/profiles/target-layout/layout.cpp",
+      "-o",
+      "/workspace/scratch/e517b601b9c8/embedded-recovered/build/profiles/target-layout/layout.o"
+    ],
+    "layout_bytes": {
+      "game_including_world_arena": 103152,
+      "world_including_arena": 101904,
+      "campaign": 124,
+      "progress": 32,
+      "ui_model": 80,
+      "terrain_scene_object": 76,
+      "terrain_arena": 101376,
+      "dma_strip_pair": 10240,
+      "worker_stack_requested": 4096,
+      "save_payload": 80,
+      "journal_record": 96,
+      "save_adapter_local_arrays": 272,
+      "load_adapter_local_arrays": 272,
+      "serial_parser": 0,
+      "serial_receive_buffer_requested": 256
+    },
+    "serial_rx_extra_request_vs_baseline": 0,
+    "layout_probe_sha256": "6bf95378b44b02465a375c86cd4d3baa44963906a023733ac6a4be98b1b96a8c",
+    "known_persistent_heap_requests": 117820,
+    "region_change_additional_scene_peak": 76,
+    "largest_explicit_heap_request": 103152,
+    "physical_device_tested": false,
+    "budget_bytes": {
+      "static_dram": 32768,
+      "image": 573440,
+      "partition": 1310720,
+      "game": 106496,
+      "terrain_scene": 128,
+      "ui_model": 192,
+      "serial_parser": 320
+    },
+    "notes": [
+      "World arena is embedded in Game; do not add it a second time.",
+      "Two DMA strips are individually allocated 5120-byte internal DMA blocks.",
+      "A region transition allocates the new bounded scene object before deleting the previous one; arena is reused.",
+      "Worker stack request excludes task-control blocks and scheduler overhead.",
+      "Serial parser is static storage, already included in linked DRAM; UART receive buffer is a separate framework runtime request (256 baseline, 512 with import).",
+      "Framework, display-driver, NVS, scheduler, loop/other task stacks and allocator overhead are not inferred from this layout table.",
+      "Save/load array figures exclude nested codec frames and compiler stack spills; board stack high-water telemetry is required.",
+      "Runtime free/minimum/largest-block internal and DMA heap, fragmentation, DMA timing and physical FPS remain unmeasured without a board."
+    ],
+    "linked_elf": {
+      "sha256": "ae4b106332be413e98f91b2a02e36019d699092345f3af6cd9135ef7852fa37d",
+      "static_dram_bytes": 25248,
+      "image_bytes": 513712,
+      "app_partition_bytes": 1310720,
+      "application_usage_bytes": 513345
+    }
+  },
+  "candidate": {
+    "schema": 1,
+    "source_commit": "0408f814d9823e40ca849dd20b6211284867ee43",
+    "source_tree": "b5f2b0c898bf4eeff938feaf09d1159606eafa31",
+    "source_dirty": false,
+    "target": "classic ESP32 Xtensa LX6, 32-bit, no PSRAM",
+    "compiler": "xtensa-esp32-elf-g++ (crosstool-NG esp-2021r2-patch5) 8.4.0",
+    "layout_method": "data-only target-compiled object with firmware Arduino/ESP32 defines; no target execution",
+    "layout_compile_command": [
+      "/home/runner/.platformio/packages/toolchain-xtensa-esp32/bin/xtensa-esp32-elf-g++",
+      "-std=gnu++17",
+      "-O2",
+      "-DARDUINO=10819",
+      "-DARDUINO_ARCH_ESP32",
+      "-DWANDER_ESP32=1",
+      "-fno-exceptions",
+      "-fno-rtti",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-I/home/runner/work/CYD-WANDER/CYD-WANDER/include",
+      "-I/home/runner/work/CYD-WANDER/CYD-WANDER",
+      "-c",
+      "/home/runner/work/CYD-WANDER/CYD-WANDER/build/qualification/target-layout/layout.cpp",
+      "-o",
+      "/home/runner/work/CYD-WANDER/CYD-WANDER/build/qualification/target-layout/layout.o"
+    ],
+    "layout_bytes": {
+      "game_including_world_arena": 103216,
+      "world_including_arena": 101904,
+      "campaign": 140,
+      "progress": 48,
+      "ui_model": 116,
+      "terrain_scene_object": 80,
+      "terrain_arena": 101376,
+      "dma_strip_pair": 10240,
+      "worker_stack_requested": 4096,
+      "save_payload": 128,
+      "journal_record": 144,
+      "save_adapter_local_arrays": 416,
+      "load_adapter_local_arrays": 416,
+      "serial_parser": 152,
+      "serial_receive_buffer_requested": 512
+    },
+    "serial_rx_extra_request_vs_baseline": 256,
+    "layout_probe_sha256": "580777041886dccb833337ca1372b11ab84bb235e10f976c434cd2ade141adca",
+    "known_persistent_heap_requests": 118144,
+    "region_change_additional_scene_peak": 80,
+    "largest_explicit_heap_request": 103216,
+    "physical_device_tested": false,
+    "budget_bytes": {
+      "static_dram": 32768,
+      "image": 573440,
+      "partition": 1310720,
+      "game": 106496,
+      "terrain_scene": 128,
+      "ui_model": 192,
+      "serial_parser": 320
+    },
+    "notes": [
+      "World arena is embedded in Game; do not add it a second time.",
+      "Two DMA strips are individually allocated 5120-byte internal DMA blocks.",
+      "A region transition allocates the new bounded scene object before deleting the previous one; arena is reused.",
+      "Worker stack request excludes task-control blocks and scheduler overhead.",
+      "Serial parser is static storage, already included in linked DRAM; UART receive buffer is a separate framework runtime request (256 baseline, 512 with import).",
+      "Framework, display-driver, NVS, scheduler, loop/other task stacks and allocator overhead are not inferred from this layout table.",
+      "Save/load array figures exclude nested codec frames and compiler stack spills; board stack high-water telemetry is required.",
+      "Runtime free/minimum/largest-block internal and DMA heap, fragmentation, DMA timing and physical FPS remain unmeasured without a board."
+    ],
+    "linked_elf": {
+      "sha256": "2861ea9e90c2076e6b5dee462c00068803fc0321cbafbecae852d357a8a1a37a",
+      "static_dram_bytes": 25480,
+      "image_bytes": 534496,
+      "app_partition_bytes": 1310720,
+      "application_usage_bytes": 534125
+    }
+  },
+  "matched_reference_images": [
+    {
+      "region": 0,
+      "x_q8": 6144,
+      "terrain_rgb565_hash": "71d275a0144828af",
+      "terrain_ui_rgb565_hash": "df51f418b6e68b9b",
+      "equal": true
+    },
+    {
+      "region": 0,
+      "x_q8": 15872,
+      "terrain_rgb565_hash": "e16ba9532d7045a7",
+      "terrain_ui_rgb565_hash": "607ba1e9833023ec",
+      "equal": true
+    },
+    {
+      "region": 1,
+      "x_q8": 6144,
+      "terrain_rgb565_hash": "e9f2e1019f4a01b4",
+      "terrain_ui_rgb565_hash": "cb8c0a0abb8e0252",
+      "equal": true
+    },
+    {
+      "region": 1,
+      "x_q8": 15872,
+      "terrain_rgb565_hash": "67e0cba640f4085e",
+      "terrain_ui_rgb565_hash": "aea69876f27aaf56",
+      "equal": true
+    },
+    {
+      "region": 2,
+      "x_q8": 6144,
+      "terrain_rgb565_hash": "b3b48a1125d7dbb3",
+      "terrain_ui_rgb565_hash": "a742f928a34e2e67",
+      "equal": true
+    },
+    {
+      "region": 2,
+      "x_q8": 15872,
+      "terrain_rgb565_hash": "b40cf9c20b727b41",
+      "terrain_ui_rgb565_hash": "e23d9f0f8ca82e74",
+      "equal": true
+    },
+    {
+      "region": 3,
+      "x_q8": 6144,
+      "terrain_rgb565_hash": "7a0238dab5ab357f",
+      "terrain_ui_rgb565_hash": "b4a5d8f60a3da32f",
+      "equal": true
+    },
+    {
+      "region": 3,
+      "x_q8": 15872,
+      "terrain_rgb565_hash": "2092375939aff993",
+      "terrain_ui_rgb565_hash": "8a16d68c80000b57",
+      "equal": true
+    },
+    {
+      "region": 4,
+      "x_q8": 6144,
+      "terrain_rgb565_hash": "2a7121ee703a284f",
+      "terrain_ui_rgb565_hash": "97ce4787672b9c59",
+      "equal": true
+    },
+    {
+      "region": 4,
+      "x_q8": 15872,
+      "terrain_rgb565_hash": "309896e5ac17a708",
+      "terrain_ui_rgb565_hash": "8329c0159cb56ab7",
+      "equal": true
+    },
+    {
+      "region": 5,
+      "x_q8": 6144,
+      "terrain_rgb565_hash": "031cf08b433cbb68",
+      "terrain_ui_rgb565_hash": "358717071333e812",
+      "equal": true
+    },
+    {
+      "region": 5,
+      "x_q8": 15872,
+      "terrain_rgb565_hash": "5636fee319556963",
+      "terrain_ui_rgb565_hash": "2cbae5fb48ae3ffc",
+      "equal": true
+    }
+  ]
+}

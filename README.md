@@ -1,8 +1,10 @@
 # CYD WANDER
 
-### The Lantern Atlas
+### The Lantern Atlas · Far Lanterns continuation
 
-A complete, quiet exploration campaign for the **classic ESP32-2432S028R CYD**, with an offline browser edition built from the same C++ game. Cross six forgotten reaches, survey their landmarks, recover hidden keepsakes, and restore a chain of beacons. When all six lights answer, return to the first camp to finish the Atlas. The world stays open afterward.
+A quiet exploration game for the **classic ESP32-2432S028R CYD**, with an offline browser edition built from the same C++ game. Cross six forgotten reaches and restore the Lantern Atlas. After its homecoming, choose a second expedition through four new landscapes: compare bearings, route water through an abandoned foundry, teach a garden its remembered call, and bring the far lantern's reply home. Both journeys have their own ending, and both worlds stay open afterward.
+
+**Experimental / Draft / HOLD.** Begin with [START-HERE](START-HERE.md), then see the [current qualification record](docs/renaissance/QUALIFICATION.md). No physical-board acceptance or public release is implied.
 
 ![The six playable reaches](docs/screenshots/worlds.png)
 
@@ -32,6 +34,27 @@ Each reach has **three authored survey sites**, **one optional keepsake** off th
 The landscapes use the example's continuous, bounded trail navigation. Walk forward or back, steer into side lanes, stop to observe, and travel between unlocked reaches using the atlas. There is no time limit, combat, hunger meter or loss of discoveries. A region's camp is always reachable through the atlas or pause menu. This is a focused expedition along authored trails, not an unrestricted open-world terrain editor.
 
 Discoveries add their stories to the field journal. Restored landmarks and beacons visibly light up in the landscape. Collecting all six optional keepsakes fills the remaining pages; they are not required to complete the main journey. The ending and postgame journal persist across restarts.
+
+### The Far Lanterns
+
+After the original homecoming, open the atlas, choose **FAR LANTERNS**, then **BEGIN FAR LANTERNS**. Existing completed saves can begin immediately. Previewing the second atlas does not start it; beginning it preserves every original discovery and the first ending.
+
+| Reach | Landscape and purpose | Restoration |
+| --- | --- | --- |
+| Aether Terraces | Mineral shelves, exposed ridges and distant signal pylons | Compare two inscribed bearings and align a receiver |
+| Silent Foundry | Industrial mesas, a reservoir, cooling channels and a kiln | Adjust two reversible valves, test the gauge, then latch the balanced flow |
+| Verdant Mechanism | Rooted crowns, stepped gardens and a rain instrument | Play a three-note call; correct notes survive mistakes and reloads |
+| Far Lantern Observatory | Open night panorama, crater rim and stepped bowl | Read homeward records, align the meridian, and return its light |
+
+Lighting Aether's beacon opens Foundry and Verdant together; they can be completed in either order. Their replies open the Observatory. Return to **Aether camp** after lighting all four new beacons for the independent ending. Four new keepsakes are optional; the journal has 54 bounded pages across both expeditions. An optional-free journey may show 80% collection progress while its ending is complete.
+
+Instruments use three large choices, explicit feedback and no timing test. Foundry settings can be reversed until its beacon preserves the balanced result. The living mechanism remembers each correct note. Restoration changes the rendered channels, ground traces and garden beds on later visits, including with calm motion enabled. Bearing puzzles compare written environmental clues; they do not require free aiming or numerical triangulation.
+
+Editable definitions, terrain recipes and the shared-core route inspector are documented in [content authoring](docs/continuation/AUTHORING.md).
+
+![The four authored continuation reaches](docs/continuation/gallery/continuation.png)
+
+The [authored gallery](docs/continuation/gallery/README.md) includes genuine renderer frames, route maps, restoration comparisons and retained rejected compositions. The [final gameplay gallery](docs/renaissance/gallery/README.md) records ordinary-input arrivals, instruments and the separate ending at the frozen runtime source.
 
 ![The title, discoveries, atlas, journal and ending](docs/screenshots/journey.png)
 
@@ -67,6 +90,8 @@ Movement stops in menus and discovery cards. A held touch cannot leak into a new
 | Escape | Pause/back |
 | P | Save now while exploring |
 
+Inside the atlas, Left/Right selects a reach, Up/Down switches atlas pages after homecoming, and Enter/Space begins or travels.
+
 The browser pauses when it loses focus. Touch, pointer and keyboard input all drive the same controller. Its surrounding buttons offer pause, atlas, journal, help and fullscreen. The lower page includes journal backup and restore; a backup is a small `.wander` file.
 
 ### Comfort and guidance
@@ -77,7 +102,9 @@ The settings menu exposes gentle/normal/brisk walking pace, steering sensitivity
 
 The campaign automatically saves after discoveries, beacon activation, travel, settings changes, entering pause and periodically during exploration. You can also save explicitly from pause. Continuing a journey restores the exact region, route position, side lane, progress and settings; it resumes standing still.
 
-The portable campaign payload is **80 bytes**, with explicit little-endian fields, a version and CRC. The storage journal wraps it in a **96-byte record** with a sequence and its own checksum. Both the CYD's NVS storage and the browser keep two alternating slots. A partial, corrupted or semantically impossible newest record is rejected and the preceding valid one is loaded. A new slot is read back before it becomes active. The codec does not rely on C++ struct packing.
+The current payload is **128 bytes** inside a **144-byte version-2 journal**, with explicit little-endian fields, semantic validation and two CRCs. The core migrates original **80-byte payloads** with their discoveries, ending, position and settings intact. Public Restore and serial import accept complete **96-byte legacy or 144-byte current journal files**, not bare payloads. Both platforms retain two alternating slots. Invalid newest records fall back to the preceding valid slot, including across format versions; a new slot is read back before it becomes active. The codec does not rely on C++ struct packing.
+
+**Back up journal** preserves the complete current game. **Export original only** exports the old 96-byte format for an older binary: it keeps the first journey and settings, omits the continuation, and moves a traveller in a new reach to the original shore camp. Older binaries reject full new-format saves. Keep the complete backup too.
 
 If browser storage is disabled or full, the game remains playable and shows a save failure. Use **Back up journal** to download a file; restore validates the complete record before replacing your current journey. Clearing site data, deleting the browser profile or erasing the device's NVS removes those local saves. A new journey requires confirmation when a valid save already exists.
 
@@ -87,11 +114,15 @@ If browser storage is disabled or full, the game remains playable and shows a sa
 
 ```sh
 python tools/build.py host
-python tools/build.py host --sanitize
+ASAN_OPTIONS=detect_leaks=0 python tools/build.py host --sanitize
+python tools/verify_legacy_compatibility.py
 python -m unittest discover -s tools -p 'test_*.py'
+python tests/journal_transfer_cli_test.py
+python tests/serial_dispatch_test.py
+ASAN_OPTIONS=detect_leaks=0 python tests/serial_dispatch_test.py --sanitize
 ```
 
-Requires a C++17 compiler and Python 3. Native tests exercise the **actual gameplay and terrain implementation**, including a complete playthrough using the regular controls. The preview executable writes genuine 320×240 frames and a manifest into `build/previews`. `python tools/gallery.py` converts them to the checked-in screenshot gallery without third-party Python dependencies.
+Requires a C++17 compiler and Python 3. Native tests exercise the **actual gameplay and terrain implementation**, including complete original and expanded playthroughs using regular controls. The preview executable writes genuine 320×240 frames and a manifest into `build/previews`. `python tools/gallery.py` converts them to the checked-in screenshot gallery without third-party Python dependencies. The old-reader check needs full Git history. ASan/UBSan runs above disable LeakSanitizer in unsupported execution environments; no leak-sanitizer coverage is claimed.
 
 ### Offline browser edition
 
@@ -119,7 +150,7 @@ The exact platform, framework, compiler, display driver and touch driver pins ar
 
 | Area | Implementation and checks |
 | --- | --- |
-| Campaign | Six regions, 18 surveys, six keepsakes, branched unlocks, an ending and postgame; both branch orders and optional-free completion tested |
+| Campaign | Six original and four opt-in reaches, two endings, both branch orders, ten optional keepsakes and persistent instruments |
 | Real movement | Full route witness reaches every objective and off-lane keepsake through the terrain camera and ordinary controls |
 | Input | Press/release fencing, invalid acquisition handling, drag rejection, menu isolation, held key cancellation, and stop/reverse tested |
 | Saving | Every record bit corruption, all truncated-write lengths, invalid progress with a valid CRC, sequence wrap and recovery tested |
@@ -130,7 +161,7 @@ The exact platform, framework, compiler, display driver and touch driver pins ar
 
 The original terrain arena is **101,376 bytes**: a 128×128 height map, packed materials and a 320×240 indexed image. The display uses two **5,120-byte DMA strips**. Gameplay, journal and rendering allocate no memory per frame. Terrain projection runs once per presented frame; movement uses a separate 60 Hz fixed step. The preserved synchronous worker can divide projection across both ESP32 cores; a sequential fallback remains valid. Serial `?` reports live frame timing, heap, input queue and progress on real hardware.
 
-Host timing, browser timing and firmware compiler resource reports are separate from **physical CYD measurements**. Physical frame rate, LCD colour/orientation, touch calibration, backlight operation and power interruption recovery still need confirmation on the owner's board. See [qualification](docs/QUALIFICATION.md) for the measured build and checks, and [the source provenance](docs/PROVENANCE.md) for exact donor identities.
+Host timing, browser timing and firmware compiler resource reports are separate from **physical CYD measurements**. Physical frame rate, LCD colour/orientation, touch calibration, backlight operation and power interruption recovery still need confirmation on the owner's board. See [current qualification](docs/renaissance/QUALIFICATION.md) and the [retained baseline record](docs/QUALIFICATION.md) for measured builds and checks, and [the source provenance](docs/PROVENANCE.md) for exact donor identities.
 
 ## Source and notices
 

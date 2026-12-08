@@ -12,6 +12,8 @@ enum class Key : uint8_t { Forward, Backward, Left, Right, Interact, Menu, Atlas
 // Drawing is pure; only this controller may change camera, menus or progress.
 class Game {
  public:
+  // Explicit invalid payloads or scene allocation failure preserve the live
+  // campaign, world, input and UI. A successful load opens the title screen.
   bool initialize(const uint8_t* save=nullptr,size_t size=0);
   void advance(uint32_t elapsedMs);
   void pointer(bool down,int x,int y,bool valid=true);
@@ -35,15 +37,17 @@ class Game {
   UiModel ui_;
   Screen screen_=Screen::Title,returnScreen_=Screen::Pause;
   bool keys_[static_cast<unsigned>(Key::Count)]{};
-  bool hasSave_=false,savePending_=false,saveFailed_=false;
+  bool blockedKeys_[static_cast<unsigned>(Key::Count)]{};
+  bool hasSave_=false,savePending_=false,saveFailed_=false,endingContinuation_=false;
   bool walking_=false,reverse_=false,pressed_=false,needsRelease_=false,dragged_=false;
   int pressX_=0,pressY_=0,touchSteer_=0;
   UiAction pressedAction_=UiAction::None;
   uint32_t accumulator_=0,ticks_=0,clockMs_=0,saveClockMs_=0,noticeUntil_=0;
-  uint8_t selectedRegion_=0,journalPage_=0,settingsPage_=0;
+  uint8_t selectedRegion_=0,journalPage_=0,settingsPage_=0,atlasPage_=0,selectedChoice_=0;
   const char* messageTitle_="";
   const char* messageBody_="";
   const char* notice_="";
+  const char* mechanismFeedback_="";
   char actionText_[32]{},detailText_[100]{},journalTitle_[64]{},journalBody_[640]{};
   struct PhysicalLight { ProjectedPoint point; uint8_t kind=0; bool lit=false; };
   PhysicalLight lights_[5]{};

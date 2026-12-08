@@ -1,0 +1,121 @@
+{
+  "world_source_commit": "25ed17671d602185a53d17ac6c010a85922e70c4",
+  "world_blob": "649d5b109fd00871d18526e40294343c19ece485",
+  "rejected_world_commit": "7ccb071e2b4980050c52f23b67cf4069bf66158a",
+  "rejected_world_blob": "6ce8e3ba265120d6644d4dfe35f828e4522b17d1",
+  "purpose": "Controlled native Game HUD comparison using the same immutable development snapshot for all other portable inputs; not a clean-source release qualification. Parent final integrated captures supersede this development comparison.",
+  "compiler": "c++ (Debian 14.2.0-19) 14.2.0",
+  "flags": [
+    "-std=c++17",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic"
+  ],
+  "inputs": {
+    "include/visions/compute.h": {
+      "sha256": "a485ffc5ae6f03558c7a9adefa435094925e86705638c63399cde1ee77e0b711",
+      "git_blob": "98df30acaa3c33c7331f6cc144c89cbb55ec6071"
+    },
+    "include/visions/build.h": {
+      "sha256": "b0f6156271988ce8e7cfd9a38225f7aa9b91757de5fd47496e6a95c0038a1ae7",
+      "git_blob": "2a907b605d060900a7c20c4b5226cc48f87964d2"
+    },
+    "include/visions/scene.h": {
+      "sha256": "3089f9b47f442132580e6fc3dbc5cbe6bb7a4169c964a957236c09b4df0bf099",
+      "git_blob": "07f03a5159ec67f680080cd3035fd7dcae5dd498"
+    },
+    "include/wander/world.h": {
+      "sha256": "ec0eee333656b8668dd9d2a7a82c03f4bc2a5bf702f0999e96332f857cdeb1b3",
+      "git_blob": "557782db76bbd863bda23e173c8e78f6aa8a5794"
+    },
+    "include/wander/storage.h": {
+      "sha256": "bde5f2d70bb252d5f0dfd4a9fab9f42d6ba4e46520799120130f120f9c5b3dc7",
+      "git_blob": "d9d312700710218c70261996e20f80225690ed6e"
+    },
+    "include/wander/ui.h": {
+      "sha256": "9ba4de40f1654b587abbc530af817a162f4e87189ee92eda9e3c80352f0810a3",
+      "git_blob": "498a7afd1dea2fc3d6f87cec5ccf1ff0d1a19833"
+    },
+    "include/wander/campaign.h": {
+      "sha256": "331deed6447b9dcaffa94a1278414820f3f791d31b85f7dbc55aa2b07eefe5e8",
+      "git_blob": "68b6ac2fba2f64e952b3344be99be477c8cc598b"
+    },
+    "include/wander/game.h": {
+      "sha256": "9091c38e5ba2cfa8328a99447b15618327eff0cb4bdb2d2698e9d989ceee7a12",
+      "git_blob": "2d3e0d6b2f6028a8abdc5358c89d8e1e0791dc3b"
+    },
+    "include/visions/population/common.h": {
+      "sha256": "0ee8be2fc9472116f3a1095bb3ee0bbcfc61951539a55dc19f9d6f066b6616f5",
+      "git_blob": "4535b159a37ad0fe70eeb8f658860d9fc4b97f9e"
+    },
+    "include/visions/population/voxel_projection.h": {
+      "sha256": "5c9023592152bda3fcfaf3c27aee73da6e649552ba13b4034d8ee1af3b0ecc3d",
+      "git_blob": "8806889c41ff694db145dd4ab452cb9acece826d"
+    },
+    "include/visions/population/voxel_route_audit.h": {
+      "sha256": "00f65733b0662c32485918a63103239e8bb7cbd24f6094d404cd005a461992e9",
+      "git_blob": "24fdfa77b62619352d4753971a956cf162198e3a"
+    },
+    "include/visions/display/byte_order.h": {
+      "sha256": "816afb81d34c721f9d725d2865821c62b27a3aadae211396cba588d36b4ef9f5",
+      "git_blob": "7f552a3b8f525467b5e1897da54cbdfb00b385b4"
+    },
+    "include/visions/display/pipeline.h": {
+      "sha256": "b32f31f4ae0960bd40486dd010b039de82737afab52616d49175e808bcea6f27",
+      "git_blob": "eb604ae6d3d7a01e7dfc4c53d86bb325ecd695f3"
+    },
+    "include/visions/display/esp32.h": {
+      "sha256": "fd5b22dada00cd0314133c0a3b3a57276af23e0e39f8275195bb5ec01fcc199f",
+      "git_blob": "a9283dcf62caf4c7ced1beaed60316f951957712"
+    },
+    "src/game/game.cpp": {
+      "sha256": "c80e418f7991b690a3a6a6828f42f47945512876187085ac58e14413720e3bd1",
+      "git_blob": "b09efac37fc85c77ba16c9880b6d93048cbd116f"
+    },
+    "src/game/content.cpp": {
+      "sha256": "3471b0f8f8c2131b0bbe127713c690cc16a7d2b8594acfc4ac90f7231de594c8",
+      "git_blob": "13552f5f3980042da7b9a41f41b358e352450258"
+    },
+    "src/game/campaign.cpp": {
+      "sha256": "9e8bedb9d38fc1cc79512c641fd68db0d062c95b04f5ae17b3bccf4cb8e2a082",
+      "git_blob": "194fbb492312910a8c406556c5ebb18cdacfb47d"
+    },
+    "src/game/storage.cpp": {
+      "sha256": "ff791d5a0955655228ecc509cc4522f6b24d208ebcfdccd838e27fa670c023bd",
+      "git_blob": "10267aff27b9894a0fa098b4de52f9f316450679"
+    },
+    "src/render/sine.cpp": {
+      "sha256": "829ade9849c7b5165c9ab5b1f96ff212ae75f068caf84ba21da09e9853caeb10",
+      "git_blob": "6e9a7bb476f185d1002c89071fcad780d395a634"
+    },
+    "src/render/palette.cpp": {
+      "sha256": "2e4c811610d8a64e41c92925d5136ce0e2ddf2ecfac8c403bf568ddb432db33e",
+      "git_blob": "edffc7dbeef5f689b95b54633ef1bb970ab7c4ed"
+    },
+    "src/render/world.cpp": {
+      "sha256": "ce4efc23146753e4b8162e518de3848aeb37bf493f1c1be89de8a8447da58f5b",
+      "git_blob": "649d5b109fd00871d18526e40294343c19ece485"
+    },
+    "src/display/esp32.cpp": {
+      "sha256": "e8e91123d28ccaadc99278f3d0a66936ea855584f83db27aa3e247cbcdf7eba0",
+      "git_blob": "0786d01de0df142bab53d351ff7821a9e23991bc"
+    },
+    "src/display/pipeline.cpp": {
+      "sha256": "50ea9bba70a4653b2b54ff2aa7553b878a1a5364decc6f3a898f338e6a6a99bb",
+      "git_blob": "60a0478eef937112a903ce3e920f0b662e44324f"
+    },
+    "src/display/byte_order.cpp": {
+      "sha256": "bdd712c5c579dbccbec42b26b6bfcd8d7a85684ff60baf2c53ca2d0b20d8e5a9",
+      "git_blob": "94df5ad84ab846b4da54b223b7b6f7ad6cba6eb1"
+    },
+    "src/ui/ui.cpp": {
+      "sha256": "cb2b4f53dde762c93adfd23f06ff57b608e44b7c8487e685aa60b3a59089e341",
+      "git_blob": "6a42bba52007ee8223151a00ec6da896079608bc"
+    },
+    "tests/continuation_test.cpp": {
+      "sha256": "dcb10d844b1e15649a548332bee4cd15bf18b434dab1c81d9903f7632fd00d7a",
+      "git_blob": "f95976479294fe8c2e203dab2fcb7845b3222442"
+    }
+  }
+}

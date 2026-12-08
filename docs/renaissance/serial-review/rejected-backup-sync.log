@@ -1,0 +1,11 @@
+Production ESP32 source SHA256 c6eac64fdcb56e5852e2565b34f27bbd3bc95d4803944780ed777ffced13a324
+Production CLI source SHA256 9474cb92ef69d48aa545c4db1d7481d0e7fb7f492090e42d9fc545d1f0bcfad3
+serial-review:185: preferences.writes==0&&live()==beforeBackup
+Traceback (most recent call last):
+  File "<review-worktree>/tests/serial_dispatch_test.py", line 98, in <module>
+    main()
+  File "<review-worktree>/tests/serial_dispatch_test.py", line 94, in main
+    subprocess.run([str(executable)], check=True)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['<review-worktree>/build/serial-review/c6eac64fdcb5-9474cb92ef69/native/serial-dispatch']' returned non-zero exit status 1.

@@ -4,15 +4,23 @@
 
 namespace wander::storage {
 
-// Fixed little-endian journal envelope: 12-byte header, the 80-byte campaign
-// payload and a CRC32 over the complete preceding 92 bytes. No struct ABI leaks.
+// Version 2: 12-byte header, 128-byte campaign, 4-byte envelope CRC.
+// Version 1 journals remain readable. Decoding always returns a canonical
+// current payload, so callers never reinterpret legacy offsets or padding.
 constexpr size_t kRecordSize = 12 + kSaveSize + 4;
+constexpr size_t kLegacyRecordSize = 96;
 
 // Each payload buffer must hold kSaveSize bytes. Returns kRecordSize or zero.
 // The campaign payload is validated before any output is changed.
 size_t encodeRecord(uint8_t* output, size_t capacity, const uint8_t* payload,
                     uint32_t sequence);
 
+// Explicit original-journey recovery export. The caller must deliberately use
+// Campaign::serializeLegacy; this function never silently discards new state.
+size_t encodeLegacyRecord(uint8_t* output, size_t capacity,
+                          const uint8_t* legacyPayload, uint32_t sequence);
+
+// Accepts exact 96-byte/v1 or 144-byte/v2 records and migrates v1 atomically.
 // Checks the outer header/CRC and inner campaign CRC/semantics. Failure leaves
 // payloadOutput and sequenceOutput completely unchanged.
 bool decodeRecord(const uint8_t* record, size_t size, uint8_t* payloadOutput,

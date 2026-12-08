@@ -1,0 +1,32 @@
+{
+  "source_commit": "0408f814d9823e40ca849dd20b6211284867ee43",
+  "source_tree": "b5f2b0c898bf4eeff938feaf09d1159606eafa31",
+  "source_clean": true,
+  "compiler": "c++ (Debian 14.2.0-19) 14.2.0",
+  "command": [
+    "c++",
+    "-std=c++17",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-I/tmp/lantern-independent-0408/include",
+    "/tmp/lantern-independent-0408/tests/continuation_test.cpp",
+    "/tmp/lantern-independent-0408/src/game/campaign.cpp",
+    "/tmp/lantern-independent-0408/src/game/content.cpp",
+    "/tmp/lantern-independent-0408/src/game/game.cpp",
+    "/tmp/lantern-independent-0408/src/game/journal_transfer.cpp",
+    "/tmp/lantern-independent-0408/src/game/storage.cpp",
+    "/tmp/lantern-independent-0408/src/render/palette.cpp",
+    "/tmp/lantern-independent-0408/src/render/sine.cpp",
+    "/tmp/lantern-independent-0408/src/render/world.cpp",
+    "/tmp/lantern-independent-0408/src/display/byte_order.cpp",
+    "/tmp/lantern-independent-0408/src/display/esp32.cpp",
+    "/tmp/lantern-independent-0408/src/display/pipeline.cpp",
+    "/tmp/lantern-independent-0408/src/ui/ui.cpp",
+    "-o",
+    "/tmp/lantern-independent-0408/build/independent-review/continuation_test"
+  ],
+  "log_sha256": "a2608caf8bd5a170af869c836f19de9943e31cb956834d45ead74669540af36c",
+  "physical_board_tested": false
+}
