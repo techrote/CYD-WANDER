@@ -12,11 +12,16 @@ using Row=std::array<uint16_t,kUiWidth>;
 void seed(Row& row,int y){for(unsigned x=0;x<row.size();++x)row[x]=uint16_t(x*193u+unsigned(y)*71u);}
 void assertAction(const UiModel& m,int x,int y,UiAction expected){assert(hitTest(m,x,y)==expected);}
 void spans(){
-  for(unsigned mode=0;mode<=unsigned(Screen::Help);++mode){
-    for(unsigned variant=0;variant<3;++variant){
+  for(unsigned mode=0;mode<=unsigned(Screen::Mechanism);++mode){
+    for(unsigned variant=0;variant<6;++variant){
       UiModel m;
       m.screen=Screen(mode);m.settingsPage=uint8_t(variant);m.hasSave=(variant!=0);m.region=uint8_t(variant+2);
-      m.selectedRegion=uint8_t(variant+3);m.unlockedMask=31;m.beaconMask=7;m.canTravel=true;
+      m.selectedRegion=uint8_t(variant+3);m.unlockedMask=1023;m.beaconMask=455;m.canTravel=true;
+      m.atlasPage=uint8_t(variant>=3);m.continuationAvailable=variant>=2;
+      m.continuationStarted=variant>=4;m.continuationCompleted=variant==5;
+      m.choiceEnabledMask=uint8_t(variant%2?7:5);m.selectedChoice=uint8_t(variant%3);
+      m.mechanismTitle="THE WATER INTAKE";m.mechanismBody="Three old settings share the water. The channel can be restored without a time limit. Every choice can be tried again.";
+      m.mechanismStatus="INTAKE: HIGH / BYPASS: DIVERT";m.choice0="CLOSE INTAKE";m.choice1="LOW FLOW";m.choice2="HIGH FLOW";
       m.notice=variant==1?"Your discoveries are safe. Keep exploring.":"";
       m.highContrast=variant==2;m.leftHanded=variant==1;
       m.title="A DISCOVERY THAT SPANS TWO LINES";
@@ -72,6 +77,21 @@ void buttons(){
   for(unsigned i=0;i<6;++i)assertAction(m,xs[i],ys[i],UiAction(unsigned(UiAction::SelectRegion0)+i));
   assertAction(m,160,220,UiAction::None);m.canTravel=true;assertAction(m,160,220,UiAction::Travel);
   assertAction(m,40,220,UiAction::Back);
+  assertAction(m,220,16,UiAction::None);
+  m.continuationAvailable=true;assertAction(m,220,16,UiAction::AtlasContinuation);
+  m.atlasPage=1;m.selectedRegion=6;
+  constexpr int fxs[]={42,128,128,266},fys[]={92,64,122,92};
+  for(unsigned i=0;i<4;++i)assertAction(m,fxs[i],fys[i],UiAction(unsigned(UiAction::SelectRegion6)+i));
+  assertAction(m,220,16,UiAction::AtlasOriginal);
+  assertAction(m,160,220,UiAction::BeginContinuation);
+  m.continuationAvailable=false;assertAction(m,160,220,UiAction::None);
+  m.continuationStarted=true;assertAction(m,160,220,UiAction::Travel);
+  m.canTravel=false;assertAction(m,160,220,UiAction::None);
+  m.screen=Screen::Mechanism;
+  for(unsigned i=0;i<3;++i)assertAction(m,160,117+int(i)*35,UiAction(unsigned(UiAction::Choice0)+i));
+  m.choiceEnabledMask=5;assertAction(m,160,152,UiAction::None);
+  assertAction(m,160,220,UiAction::Back);assertAction(m,297,16,UiAction::Back);
+  assertAction(m,160,100,UiAction::None);assertAction(m,160,133,UiAction::None);
   m.screen=Screen::Journal;
   assertAction(m,30,220,UiAction::Previous);assertAction(m,160,220,UiAction::Back);assertAction(m,290,220,UiAction::Next);
   m.screen=Screen::Settings;
@@ -86,4 +106,4 @@ void buttons(){
   for(int i=0;i<320;++i){assertAction(m,i,-1,UiAction::None);assertAction(m,i,240,UiAction::None);}
 }
 }
-int main(){spans();buttons();std::cout<<"PASS UI: 7,200 full/segmented rows, guarded clipping, all screen actions, handedness and settings pages\n";}
+int main(){spans();buttons();std::cout<<"PASS UI: 15,840 full/segmented rows, guarded clipping, both atlases, explicit continuation, three-choice instruments, handedness and settings pages\n";}
