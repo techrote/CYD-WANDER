@@ -1,0 +1,149 @@
+Processing cyd (platform: espressif32 @ 7.1.3; board: esp32dev; framework: arduino)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32dev.html
+PLATFORM: Espressif 32 (7.1.3) > Espressif ESP32 Dev Module
+HARDWARE: ESP32 240MHz, 320KB RAM, 4MB Flash
+DEBUG: Current (cmsis-dap) External (cmsis-dap, esp-bridge, esp-prog, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - framework-arduinoespressif32 @ 4.20017.260907+sha.dcc1105b 
+ - tool-esptoolpy @ 2.41100.260830 (4.11.0) 
+ - tool-scons @ 4.40801.0 (4.8.1) 
+ - toolchain-xtensa-esp32 @ 8.4.0+2021r2-patch5
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 35 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- LovyanGFX @ 1.2.32
+|-- XPT2046_Touchscreen @ 0.0.0+sha.d57f64c
+|-- Preferences @ 2.0.0
+|-- SPI @ 2.0.0
+Building in release mode
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/libd60/LovyanGFX/lgfx/Fonts/IPA/lgfx_font_japan.c.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/libd60/LovyanGFX/lgfx/Fonts/efont/lgfx_efont_cn.c.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/libd60/LovyanGFX/lgfx/Fonts/efont/lgfx_efont_ja.c.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/libd60/LovyanGFX/lgfx/Fonts/efont/lgfx_efont_kr.c.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/libd60/LovyanGFX/lgfx/Fonts/efont/lgfx_efont_tw.c.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/libd60/LovyanGFX/lgfx/utility/lgfx_miniz.c.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/libd60/LovyanGFX/lgfx/utility/lgfx_pngle.c.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/libd60/LovyanGFX/lgfx/utility/lgfx_qoi.c.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/libd60/LovyanGFX/lgfx/utility/lgfx_qrcode.c.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/libd60/LovyanGFX/lgfx/utility/lgfx_tjpgd.c.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/libd60/LovyanGFX/lgfx/v1/LGFXBase.cpp.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/libd60/LovyanGFX/lgfx/v1/lgfx_fonts.cpp.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/libd60/LovyanGFX/lgfx/v1/lgfx_v1.cpp.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/libd60/LovyanGFX/lgfx/v1/lgfx_v1_panel.cpp.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/libd60/LovyanGFX/lgfx/v1/lgfx_v1_platforms.cpp.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/libd60/LovyanGFX/lgfx/v1/lgfx_v1_touch.cpp.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/libd60/LovyanGFX/lgfx/v1/panel/Panel_M5HDMI.cpp.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/libd60/LovyanGFX/lgfx/v1/touch/Touch_GSLx680.cpp.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/src/display/byte_order.cpp.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/src/display/esp32.cpp.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/src/display/pipeline.cpp.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/src/game/campaign.cpp.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/src/game/content.cpp.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/src/game/game.cpp.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/src/game/hidden.cpp.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/src/game/hidden_content.cpp.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/src/game/journal_transfer.cpp.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/src/game/routes.cpp.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/src/game/save_codec.cpp.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/src/game/storage.cpp.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/src/platform/esp32/main.cpp.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/src/render/palette.cpp.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/src/render/sine.cpp.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/src/render/world.cpp.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/src/ui/ui.cpp.o
+Building /home/agent/cyd003-living-v3-target/build/cyd/bootloader.bin
+esptool.py v4.11.0
+Creating esp32 image...
+Merged 1 ELF section
+Successfully created esp32 image.
+Generating partitions /home/agent/cyd003-living-v3-target/build/cyd/partitions.bin
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/libf6c/SPI/SPI.cpp.o
+Archiving /home/agent/cyd003-living-v3-target/build/cyd/libf6c/libSPI.a
+Indexing /home/agent/cyd003-living-v3-target/build/cyd/libf6c/libSPI.a
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/lib0ea/Wire/Wire.cpp.o
+Archiving /home/agent/cyd003-living-v3-target/build/cyd/lib0ea/libWire.a
+Indexing /home/agent/cyd003-living-v3-target/build/cyd/lib0ea/libWire.a
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/lib021/XPT2046_Touchscreen/XPT2046_Touchscreen.cpp.o
+Archiving /home/agent/cyd003-living-v3-target/build/cyd/lib021/libXPT2046_Touchscreen.a
+Indexing /home/agent/cyd003-living-v3-target/build/cyd/lib021/libXPT2046_Touchscreen.a
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/lib0de/Preferences/Preferences.cpp.o
+Archiving /home/agent/cyd003-living-v3-target/build/cyd/lib0de/libPreferences.a
+Indexing /home/agent/cyd003-living-v3-target/build/cyd/lib0de/libPreferences.a
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/FrameworkArduino/Esp.cpp.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/FrameworkArduino/FirmwareMSC.cpp.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/FrameworkArduino/FunctionalInterrupt.cpp.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/FrameworkArduino/HWCDC.cpp.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/FrameworkArduino/HardwareSerial.cpp.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/FrameworkArduino/IPAddress.cpp.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/FrameworkArduino/IPv6Address.cpp.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/FrameworkArduino/MD5Builder.cpp.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/FrameworkArduino/Print.cpp.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/FrameworkArduino/Stream.cpp.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/FrameworkArduino/StreamString.cpp.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/FrameworkArduino/Tone.cpp.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/FrameworkArduino/USB.cpp.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/FrameworkArduino/USBCDC.cpp.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/FrameworkArduino/USBMSC.cpp.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/FrameworkArduino/WMath.cpp.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/FrameworkArduino/WString.cpp.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/FrameworkArduino/base64.cpp.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/FrameworkArduino/cbuf.cpp.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/FrameworkArduino/esp32-hal-adc.c.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/FrameworkArduino/esp32-hal-bt.c.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/FrameworkArduino/esp32-hal-cpu.c.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/FrameworkArduino/esp32-hal-dac.c.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/FrameworkArduino/esp32-hal-gpio.c.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/FrameworkArduino/esp32-hal-i2c-slave.c.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/FrameworkArduino/esp32-hal-i2c.c.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/FrameworkArduino/esp32-hal-ledc.c.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/FrameworkArduino/esp32-hal-matrix.c.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/FrameworkArduino/esp32-hal-misc.c.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/FrameworkArduino/esp32-hal-psram.c.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/FrameworkArduino/esp32-hal-rgb-led.c.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/FrameworkArduino/esp32-hal-rmt.c.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/FrameworkArduino/esp32-hal-sigmadelta.c.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/FrameworkArduino/esp32-hal-spi.c.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/FrameworkArduino/esp32-hal-time.c.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/FrameworkArduino/esp32-hal-timer.c.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/FrameworkArduino/esp32-hal-tinyusb.c.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/FrameworkArduino/esp32-hal-touch.c.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/FrameworkArduino/esp32-hal-uart.c.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/FrameworkArduino/firmware_msc_fat.c.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/FrameworkArduino/libb64/cdecode.c.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/FrameworkArduino/libb64/cencode.c.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/FrameworkArduino/main.cpp.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/FrameworkArduino/stdlib_noniso.c.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/FrameworkArduino/wiring_pulse.c.o
+Compiling /home/agent/cyd003-living-v3-target/build/cyd/FrameworkArduino/wiring_shift.c.o
+Archiving /home/agent/cyd003-living-v3-target/build/cyd/libFrameworkArduino.a
+Indexing /home/agent/cyd003-living-v3-target/build/cyd/libFrameworkArduino.a
+Linking /home/agent/cyd003-living-v3-target/build/cyd/firmware.elf
+Retrieving maximum program size /home/agent/cyd003-living-v3-target/build/cyd/firmware.elf
+Checking size /home/agent/cyd003-living-v3-target/build/cyd/firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [=         ]   7.8% (used 25512 bytes from 327680 bytes)
+Flash: [====      ]  42.6% (used 557885 bytes from 1310720 bytes)
+Building /home/agent/cyd003-living-v3-target/build/cyd/firmware.bin
+esptool.py v4.11.0
+Creating esp32 image...
+Merged 2 ELF sections
+Successfully created esp32 image.
+record_firmware(["/home/agent/cyd003-living-v3-target/build/cyd/firmware.bin"], ["/home/agent/cyd003-living-v3-target/build/cyd/firmware.elf"])
+*** [/home/agent/cyd003-living-v3-target/build/cyd/firmware.bin] ValueError : '/home/agent/cyd003-living-v3-target/build/cyd/bootloader.bin' is not in the subpath of '/tmp/cyd003-living-v3'
+Traceback (most recent call last):
+  File "/tmp/cyd003-tools/platformio/packages/tool-scons/scons-local-4.8.1/SCons/Action.py", line 1441, in execute
+    result = self.execfunction(target=target, source=rsources, env=env)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/cyd003-living-v3/tools/pio_receipt.py", line 13, in record_firmware
+    write_receipt("firmware", directory / "build-receipt.json",
+  File "/tmp/cyd003-living-v3/tools/build_identity.py", line 39, in write_receipt
+    "outputs": {path.relative_to(ROOT).as_posix(): {"bytes": path.stat().st_size, "sha256": digest(path)}
+                ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 682, in relative_to
+    raise ValueError(f"{str(self)!r} is not in the subpath of {str(other)!r}")
+ValueError: '/home/agent/cyd003-living-v3-target/build/cyd/bootloader.bin' is not in the subpath of '/tmp/cyd003-living-v3'
+========================= [FAILED] Took 57.64 seconds =========================

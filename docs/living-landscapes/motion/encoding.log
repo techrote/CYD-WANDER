@@ -1,0 +1,72 @@
+[rawvideo @ 0x55e5c00d1440] Estimating duration from bitrate, this may be inaccurate
+Input #0, rawvideo, from '/workspace/scratch/6e8064d7788a/living-landscapes/build/living-motion-8lidmzur/rainward-r14-hints-off.rgb':
+  Duration: 00:00:11.49, start: 0.000000, bitrate: 54211 kb/s
+  Stream #0:0: Video: rawvideo (RGB[24] / 0x18424752), rgb24, 320x240, 54211 kb/s, 29.41 tbr, 29.41 tbn
+Stream mapping:
+  Stream #0:0 -> #0:0 (rawvideo (native) -> vp8 (libvpx))
+Press [q] to stop, [?] for help
+[libvpx @ 0x55e5c00da6c0] v1.15.0
+Output #0, webm, to '/home/agent/cyd003-living-build/final-motion/rainward-r14-hints-off.webm':
+  Metadata:
+    encoder         : Lavf61.7.103
+  Stream #0:0: Video: vp8, yuv420p(tv, progressive), 320x240, q=2-31, 650 kb/s, 29.41 fps, 1k tbn
+      Metadata:
+        encoder         : Lavc61.19.101 libvpx
+      Side data:
+        cpb: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A
+frame=  174 fps=0.0 q=24.0 size=     182KiB time=00:00:05.91 bitrate= 251.4kbits/s speed=11.8x    frame=  290 fps=290 q=29.0 size=     512KiB time=00:00:09.86 bitrate= 425.4kbits/s speed=9.84x    [out#0/webm @ 0x55e5c00dbb40] video:761KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.368854%
+frame=  338 fps=297 q=11.0 Lsize=     764KiB time=00:00:11.49 bitrate= 544.8kbits/s speed=10.1x    
+[rawvideo @ 0x557873dd5440] Estimating duration from bitrate, this may be inaccurate
+Input #0, rawvideo, from '/workspace/scratch/6e8064d7788a/living-landscapes/build/living-motion-8lidmzur/rainward-r14-hints-on.rgb':
+  Duration: 00:00:11.49, start: 0.000000, bitrate: 54211 kb/s
+  Stream #0:0: Video: rawvideo (RGB[24] / 0x18424752), rgb24, 320x240, 54211 kb/s, 29.41 tbr, 29.41 tbn
+Stream mapping:
+  Stream #0:0 -> #0:0 (rawvideo (native) -> vp8 (libvpx))
+Press [q] to stop, [?] for help
+[libvpx @ 0x557873dde6c0] v1.15.0
+Output #0, webm, to '/home/agent/cyd003-living-build/final-motion/rainward-r14-hints-on.webm':
+  Metadata:
+    encoder         : Lavf61.7.103
+  Stream #0:0: Video: vp8, yuv420p(tv, progressive), 320x240, q=2-31, 650 kb/s, 29.41 fps, 1k tbn
+      Metadata:
+        encoder         : Lavc61.19.101 libvpx
+      Side data:
+        cpb: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A
+frame=  169 fps=0.0 q=18.0 size=     166KiB time=00:00:05.74 bitrate= 236.4kbits/s speed=11.5x    frame=  276 fps=276 q=19.0 size=     512KiB time=00:00:09.38 bitrate= 447.0kbits/s speed=9.38x    [out#0/webm @ 0x557873ddfb40] video:736KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.380507%
+frame=  338 fps=276 q=10.0 Lsize=     739KiB time=00:00:11.49 bitrate= 526.7kbits/s speed= 9.4x    
+[rawvideo @ 0x559964625440] Estimating duration from bitrate, this may be inaccurate
+Input #0, rawvideo, from '/workspace/scratch/6e8064d7788a/living-landscapes/build/living-motion-8lidmzur/rainward-r15-hints-off.rgb':
+  Duration: 00:00:17.07, start: 0.000000, bitrate: 54211 kb/s
+  Stream #0:0: Video: rawvideo (RGB[24] / 0x18424752), rgb24, 320x240, 54211 kb/s, 29.41 tbr, 29.41 tbn
+Stream mapping:
+  Stream #0:0 -> #0:0 (rawvideo (native) -> vp8 (libvpx))
+Press [q] to stop, [?] for help
+[libvpx @ 0x55996462e6c0] v1.15.0
+Output #0, webm, to '/home/agent/cyd003-living-build/final-motion/rainward-r15-hints-off.webm':
+  Metadata:
+    encoder         : Lavf61.7.103
+  Stream #0:0: Video: vp8, yuv420p(tv, progressive), 320x240, q=2-31, 650 kb/s, 29.41 fps, 1k tbn
+      Metadata:
+        encoder         : Lavc61.19.101 libvpx
+      Side data:
+        cpb: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A
+frame=  170 fps=0.0 q=13.0 size=     144KiB time=00:00:05.78 bitrate= 203.7kbits/s speed=11.5x    frame=  292 fps=292 q=19.0 size=     512KiB time=00:00:09.92 bitrate= 422.5kbits/s speed=9.92x    frame=  418 fps=278 q=14.0 size=     768KiB time=00:00:14.21 bitrate= 442.7kbits/s speed=9.47x    [out#0/webm @ 0x55996462fb40] video:1148KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.345211%
+frame=  502 fps=292 q=10.0 Lsize=    1152KiB time=00:00:17.06 bitrate= 552.9kbits/s speed=9.93x    
+[rawvideo @ 0x55ae1c857440] Estimating duration from bitrate, this may be inaccurate
+Input #0, rawvideo, from '/workspace/scratch/6e8064d7788a/living-landscapes/build/living-motion-8lidmzur/rainward-r15-hints-on.rgb':
+  Duration: 00:00:17.07, start: 0.000000, bitrate: 54211 kb/s
+  Stream #0:0: Video: rawvideo (RGB[24] / 0x18424752), rgb24, 320x240, 54211 kb/s, 29.41 tbr, 29.41 tbn
+Stream mapping:
+  Stream #0:0 -> #0:0 (rawvideo (native) -> vp8 (libvpx))
+Press [q] to stop, [?] for help
+[libvpx @ 0x55ae1c8606c0] v1.15.0
+Output #0, webm, to '/home/agent/cyd003-living-build/final-motion/rainward-r15-hints-on.webm':
+  Metadata:
+    encoder         : Lavf61.7.103
+  Stream #0:0: Video: vp8, yuv420p(tv, progressive), 320x240, q=2-31, 650 kb/s, 29.41 fps, 1k tbn
+      Metadata:
+        encoder         : Lavc61.19.101 libvpx
+      Side data:
+        cpb: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A
+frame=  173 fps=0.0 q=12.0 size=     141KiB time=00:00:05.88 bitrate= 197.0kbits/s speed=11.7x    frame=  278 fps=277 q=19.0 size=     512KiB time=00:00:09.45 bitrate= 443.7kbits/s speed=9.41x    frame=  367 fps=244 q=15.0 size=     512KiB time=00:00:12.47 bitrate= 336.1kbits/s speed= 8.3x    frame=  456 fps=228 q=10.0 size=     768KiB time=00:00:15.50 bitrate= 405.8kbits/s speed=7.74x    [out#0/webm @ 0x55ae1c861b40] video:1140KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.346297%
+frame=  502 fps=233 q=10.0 Lsize=    1144KiB time=00:00:17.06 bitrate= 549.3kbits/s speed=7.94x    

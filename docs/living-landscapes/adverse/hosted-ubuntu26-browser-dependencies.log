@@ -1,0 +1,350 @@
+﻿2026-12-10T19:26:30.2226874Z Current runner version: '2.338.2'
+2026-12-10T19:26:30.2254241Z ##[group]Runner Image Provisioner
+2026-12-10T19:26:30.2255254Z Hosted Compute Agent
+2026-12-10T19:26:30.2255837Z Version: 20261207.648
+2026-12-10T19:26:30.2256769Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-10T19:26:30.2257754Z Build Date: 2026-12-07T12:11:09Z
+2026-12-10T19:26:30.2258471Z Worker ID: {f6cedce1-e28e-403c-b369-43f13417b6e6}
+2026-12-10T19:26:30.2259208Z Region: us-east-1
+2026-12-10T19:26:30.2259743Z Cloud: AWS
+2026-12-10T19:26:30.2260298Z ##[endgroup]
+2026-12-10T19:26:30.2261974Z ##[group]Operating System
+2026-12-10T19:26:30.2262666Z Ubuntu
+2026-12-10T19:26:30.2263198Z 26.04.1
+2026-12-10T19:26:30.2263706Z LTS
+2026-12-10T19:26:30.2264206Z ##[endgroup]
+2026-12-10T19:26:30.2264752Z ##[group]Runner Image
+2026-12-10T19:26:30.2265388Z Image: ubuntu-26.04
+2026-12-10T19:26:30.2265928Z Version: 20261207.23.1
+2026-12-10T19:26:30.2267484Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261207.23/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-10T19:26:30.2269058Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261207.23
+2026-12-10T19:26:30.2270008Z ##[endgroup]
+2026-12-10T19:26:30.2271147Z ##[group]GITHUB_TOKEN Permissions
+2026-12-10T19:26:30.2273676Z Contents: read
+2026-12-10T19:26:30.2274294Z Metadata: read
+2026-12-10T19:26:30.2274846Z ##[endgroup]
+2026-12-10T19:26:30.2277496Z Secret source: Actions
+2026-12-10T19:26:30.2278522Z Cache mode: write
+2026-12-10T19:26:30.2279439Z Prepare workflow directory
+2026-12-10T19:26:30.2632072Z Prepare all required actions
+2026-12-10T19:26:30.2684755Z Getting action download info
+2026-12-10T19:26:30.5556616Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-10T19:26:31.1751877Z Download action repository 'mymindstorm/setup-emsdk@v14' (SHA:6ab9eb1bda2574c4ddb79809fc9247783eaf9021)
+2026-12-10T19:26:31.3098751Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-10T19:26:31.5550310Z Complete job name: browser
+2026-12-10T19:26:31.6251836Z ##[group]Run actions/checkout@v4
+2026-12-10T19:26:31.6252559Z with:
+2026-12-10T19:26:31.6253010Z   ref: 73679ab249cd36517c6f86b8429fa54231b96c3e
+2026-12-10T19:26:31.6253628Z   repository: techrote/CYD-WANDER
+2026-12-10T19:26:31.6257307Z   token: ***
+2026-12-10T19:26:31.6257817Z   ssh-strict: true
+2026-12-10T19:26:31.6258248Z   ssh-user: git
+2026-12-10T19:26:31.6258678Z   persist-credentials: true
+2026-12-10T19:26:31.6259172Z   clean: true
+2026-12-10T19:26:31.6259658Z   sparse-checkout-cone-mode: true
+2026-12-10T19:26:31.6260139Z   fetch-depth: 1
+2026-12-10T19:26:31.6260592Z   fetch-tags: false
+2026-12-10T19:26:31.6261076Z   show-progress: true
+2026-12-10T19:26:31.6261504Z   lfs: false
+2026-12-10T19:26:31.6261956Z   submodules: false
+2026-12-10T19:26:31.6262376Z   set-safe-directory: true
+2026-12-10T19:26:31.6262869Z   allow-unsafe-pr-checkout: false
+2026-12-10T19:26:31.6263562Z ##[endgroup]
+2026-12-10T19:26:34.7566628Z Syncing repository: techrote/CYD-WANDER
+2026-12-10T19:26:34.7569326Z ##[group]Getting Git version info
+2026-12-10T19:26:34.7569995Z Working directory is '/home/runner/work/CYD-WANDER/CYD-WANDER'
+2026-12-10T19:26:34.7571027Z [command]/usr/bin/git version
+2026-12-10T19:26:34.7573883Z git version 2.56.1
+2026-12-10T19:26:34.7588009Z ##[endgroup]
+2026-12-10T19:26:34.7600270Z Temporarily overriding HOME='/home/runner/work/_temp/c2903a3f-b4b6-47b6-ae95-ae754cc43057' before making global git config changes
+2026-12-10T19:26:34.7601474Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T19:26:34.7604131Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/CYD-WANDER/CYD-WANDER
+2026-12-10T19:26:34.8101237Z Deleting the contents of '/home/runner/work/CYD-WANDER/CYD-WANDER'
+2026-12-10T19:26:34.8116057Z ##[group]Initializing the repository
+2026-12-10T19:26:34.8121168Z [command]/usr/bin/git init /home/runner/work/CYD-WANDER/CYD-WANDER
+2026-12-10T19:26:34.8625503Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-10T19:26:34.8626381Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-10T19:26:34.8626912Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-10T19:26:34.8627635Z hint: call:
+2026-12-10T19:26:34.8627939Z hint:
+2026-12-10T19:26:34.8628512Z hint: 	git config --global init.defaultBranch <name>
+2026-12-10T19:26:34.8628910Z hint:
+2026-12-10T19:26:34.8629277Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-10T19:26:34.8629766Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-10T19:26:34.8630234Z hint:
+2026-12-10T19:26:34.8630508Z hint: 	git branch -m <name>
+2026-12-10T19:26:34.8630825Z hint:
+2026-12-10T19:26:34.8631193Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-10T19:26:34.8652216Z Initialized empty Git repository in /home/runner/work/CYD-WANDER/CYD-WANDER/.git/
+2026-12-10T19:26:34.8662559Z [command]/usr/bin/git remote add origin https://github.com/techrote/CYD-WANDER
+2026-12-10T19:26:34.8725277Z ##[endgroup]
+2026-12-10T19:26:34.8725892Z ##[group]Disabling automatic garbage collection
+2026-12-10T19:26:34.8728157Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-10T19:26:34.8751170Z ##[endgroup]
+2026-12-10T19:26:34.8751723Z ##[group]Setting up auth
+2026-12-10T19:26:34.8755774Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T19:26:34.8779748Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T19:26:35.0975760Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T19:26:35.0999888Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T19:26:35.1181346Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T19:26:35.1204298Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T19:26:35.1387665Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-10T19:26:35.1413912Z ##[endgroup]
+2026-12-10T19:26:35.1414465Z ##[group]Fetching the repository
+2026-12-10T19:26:35.1420298Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 73679ab249cd36517c6f86b8429fa54231b96c3e
+2026-12-10T19:26:36.1072735Z From https://github.com/techrote/CYD-WANDER
+2026-12-10T19:26:36.1073462Z  * branch            73679ab249cd36517c6f86b8429fa54231b96c3e -> FETCH_HEAD
+2026-12-10T19:26:36.1075824Z ##[endgroup]
+2026-12-10T19:26:36.1076465Z ##[group]Determining the checkout info
+2026-12-10T19:26:36.1078622Z ##[endgroup]
+2026-12-10T19:26:36.1083998Z [command]/usr/bin/git sparse-checkout disable
+2026-12-10T19:26:36.1134101Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-10T19:26:36.1156424Z ##[group]Checking out the ref
+2026-12-10T19:26:36.1160188Z [command]/usr/bin/git checkout --progress --force 73679ab249cd36517c6f86b8429fa54231b96c3e
+2026-12-10T19:26:36.1579005Z Note: switching to '73679ab249cd36517c6f86b8429fa54231b96c3e'.
+2026-12-10T19:26:36.1579351Z 
+2026-12-10T19:26:36.1579721Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-10T19:26:36.1580161Z changes and commit them, and you can discard any commits you make in this
+2026-12-10T19:26:36.1580585Z state without impacting any branches by switching back to a branch.
+2026-12-10T19:26:36.1581393Z 
+2026-12-10T19:26:36.1581649Z If you want to create a new branch to retain commits you create, you may
+2026-12-10T19:26:36.1582473Z do so (now or later) by using -c with the switch command. Example:
+2026-12-10T19:26:36.1582937Z 
+2026-12-10T19:26:36.1583058Z   git switch -c <new-branch-name>
+2026-12-10T19:26:36.1583322Z 
+2026-12-10T19:26:36.1583476Z Or undo this operation with:
+2026-12-10T19:26:36.1583664Z 
+2026-12-10T19:26:36.1583814Z   git switch -
+2026-12-10T19:26:36.1583990Z 
+2026-12-10T19:26:36.1584342Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-10T19:26:36.1584671Z 
+2026-12-10T19:26:36.1584973Z HEAD is now at 73679ab Preserve Hidden Ways NVS saves and complete four-journey input and navigation
+2026-12-10T19:26:36.1592005Z ##[endgroup]
+2026-12-10T19:26:36.1642274Z [command]/usr/bin/git log -1 --format=%H
+2026-12-10T19:26:36.1662124Z 73679ab249cd36517c6f86b8429fa54231b96c3e
+2026-12-10T19:26:36.1835688Z ##[group]Run mymindstorm/setup-emsdk@v14
+2026-12-10T19:26:36.1835998Z with:
+2026-12-10T19:26:36.1836230Z   version: 3.1.74
+2026-12-10T19:26:36.1836493Z   actions-cache-folder: build/emsdk-cache
+2026-12-10T19:26:36.1836808Z   no-install: false
+2026-12-10T19:26:36.1837040Z   no-cache: false
+2026-12-10T19:26:36.1837458Z   update: false
+2026-12-10T19:26:36.1837721Z   update-tags: false
+2026-12-10T19:26:36.1837965Z ##[endgroup]
+2026-12-10T19:26:36.2765501Z (node:2361) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-10T19:26:36.2766161Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T19:26:36.4431950Z ##[warning]Failed to restore: Cache service responded with 400
+2026-12-10T19:26:36.4444464Z ##[warning]No cached files found at path "/home/runner/work/CYD-WANDER/CYD-WANDER/build/emsdk-cache" - downloading and caching emsdk.
+2026-12-10T19:26:36.6081099Z [command]/usr/bin/unzip -o -q /home/runner/work/_temp/22004d86-6558-415f-89af-877477bf549a
+2026-12-10T19:26:36.6533830Z [command]/home/runner/work/_temp/b084536f-b04d-44f9-8a15-3da19c16317b/emsdk-main/emsdk update
+2026-12-10T19:26:36.9195284Z Downloading: /home/runner/work/_temp/b084536f-b04d-44f9-8a15-3da19c16317b/emsdk-main/downloads/HEAD.zip from https://github.com/emscripten-core/emsdk/archive/HEAD.zip, 228106 Bytes
+2026-12-10T19:26:36.9196682Z  [----------------------------------------------------------------------------]
+2026-12-10T19:26:36.9306259Z Unpacking '/home/runner/work/_temp/b084536f-b04d-44f9-8a15-3da19c16317b/emsdk-main/downloads/HEAD.zip' to '/home/runner/work/_temp/b084536f-b04d-44f9-8a15-3da19c16317b/emsdk-main'
+2026-12-10T19:26:36.9458844Z [command]/home/runner/work/_temp/b084536f-b04d-44f9-8a15-3da19c16317b/emsdk-main/emsdk install 3.1.74
+2026-12-10T19:26:37.1018008Z Resolving SDK version '3.1.74' to 'sdk-releases-c2655005234810c7c42e02a18e4696554abe0352-64bit'
+2026-12-10T19:26:37.1018812Z Installing SDK 'sdk-releases-c2655005234810c7c42e02a18e4696554abe0352-64bit'..
+2026-12-10T19:26:37.1019399Z Installing tool 'node-24.19.0-64bit'..
+2026-12-10T19:26:37.1020679Z Downloading: /home/runner/work/_temp/b084536f-b04d-44f9-8a15-3da19c16317b/emsdk-main/downloads/node-v24.19.0-linux-x64.tar.xz from https://storage.googleapis.com/webassembly/emscripten-releases-builds/deps/node-v24.19.0-linux-x64.tar.xz, 31633904 Bytes
+2026-12-10T19:26:37.1912931Z  [----------------------------------------------------------------------------]
+2026-12-10T19:26:38.5079685Z Unpacking '/home/runner/work/_temp/b084536f-b04d-44f9-8a15-3da19c16317b/emsdk-main/downloads/node-v24.19.0-linux-x64.tar.xz' to '/home/runner/work/_temp/b084536f-b04d-44f9-8a15-3da19c16317b/emsdk-main/node/24.19.0_64bit'
+2026-12-10T19:26:38.5080579Z Done installing tool 'node-24.19.0-64bit'.
+2026-12-10T19:26:38.5081140Z Installing tool 'releases-c2655005234810c7c42e02a18e4696554abe0352-64bit'..
+2026-12-10T19:26:38.5082268Z Downloading: /home/runner/work/_temp/b084536f-b04d-44f9-8a15-3da19c16317b/emsdk-main/downloads/c2655005234810c7c42e02a18e4696554abe0352-wasm-binaries.tar.xz from https://storage.googleapis.com/webassembly/emscripten-releases-builds/linux/c2655005234810c7c42e02a18e4696554abe0352/wasm-binaries.tar.xz, 302391704 Bytes
+2026-12-10T19:26:40.1026420Z  [----------------------------------------------------------------------------]
+2026-12-10T19:26:43.6969650Z Unpacking '/home/runner/work/_temp/b084536f-b04d-44f9-8a15-3da19c16317b/emsdk-main/downloads/c2655005234810c7c42e02a18e4696554abe0352-wasm-binaries.tar.xz' to '/home/runner/work/_temp/b084536f-b04d-44f9-8a15-3da19c16317b/emsdk-main/upstream'
+2026-12-10T19:26:43.6971323Z Done installing tool 'releases-c2655005234810c7c42e02a18e4696554abe0352-64bit'.
+2026-12-10T19:26:43.6972137Z Done installing SDK 'sdk-releases-c2655005234810c7c42e02a18e4696554abe0352-64bit'.
+2026-12-10T19:26:43.7119141Z [command]/home/runner/work/_temp/b084536f-b04d-44f9-8a15-3da19c16317b/emsdk-main/emsdk activate 3.1.74
+2026-12-10T19:26:43.7929330Z Resolving SDK version '3.1.74' to 'sdk-releases-c2655005234810c7c42e02a18e4696554abe0352-64bit'
+2026-12-10T19:26:43.7930897Z Setting the following tools as active:
+2026-12-10T19:26:43.7931644Z    node-24.19.0-64bit
+2026-12-10T19:26:43.7932353Z    releases-c2655005234810c7c42e02a18e4696554abe0352-64bit
+2026-12-10T19:26:43.7932783Z 
+2026-12-10T19:26:43.7932933Z Next steps:
+2026-12-10T19:26:43.7933281Z - To conveniently access emsdk tools from the command line,
+2026-12-10T19:26:43.7933860Z   consider adding the following directories to your PATH:
+2026-12-10T19:26:43.7934429Z     /home/runner/work/_temp/b084536f-b04d-44f9-8a15-3da19c16317b/emsdk-main
+2026-12-10T19:26:43.7935078Z     /home/runner/work/_temp/b084536f-b04d-44f9-8a15-3da19c16317b/emsdk-main/upstream/emscripten
+2026-12-10T19:26:43.7935646Z - This can be done for the current shell by running:
+2026-12-10T19:26:43.7936207Z     source "/home/runner/work/_temp/b084536f-b04d-44f9-8a15-3da19c16317b/emsdk-main/emsdk_env.sh"
+2026-12-10T19:26:43.7936858Z - Configure emsdk in your shell startup scripts by running:
+2026-12-10T19:26:43.7937971Z     echo 'source "/home/runner/work/_temp/b084536f-b04d-44f9-8a15-3da19c16317b/emsdk-main/emsdk_env.sh"' >> $HOME/.bash_profile
+2026-12-10T19:26:43.8054937Z [command]/home/runner/work/_temp/b084536f-b04d-44f9-8a15-3da19c16317b/emsdk-main/emsdk construct_env
+2026-12-10T19:26:43.8834914Z Setting up EMSDK environment (suppress these messages with EMSDK_QUIET=1)
+2026-12-10T19:26:43.8835990Z Adding directories to PATH:
+2026-12-10T19:26:43.8837280Z PATH += /home/runner/work/_temp/b084536f-b04d-44f9-8a15-3da19c16317b/emsdk-main
+2026-12-10T19:26:43.8838806Z PATH += /home/runner/work/_temp/b084536f-b04d-44f9-8a15-3da19c16317b/emsdk-main/upstream/emscripten
+2026-12-10T19:26:43.8839688Z 
+2026-12-10T19:26:43.8839998Z Setting environment variables:
+2026-12-10T19:26:43.8842670Z PATH = /home/runner/work/_temp/b084536f-b04d-44f9-8a15-3da19c16317b/emsdk-main:/home/runner/work/_temp/b084536f-b04d-44f9-8a15-3da19c16317b/emsdk-main/upstream/emscripten:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games
+2026-12-10T19:26:43.8844511Z EMSDK = /home/runner/work/_temp/b084536f-b04d-44f9-8a15-3da19c16317b/emsdk-main
+2026-12-10T19:26:43.8845260Z EMSDK_NODE = /home/runner/work/_temp/b084536f-b04d-44f9-8a15-3da19c16317b/emsdk-main/node/24.19.0_64bit/bin/node
+2026-12-10T19:26:43.8849370Z export PATH="/home/runner/work/_temp/b084536f-b04d-44f9-8a15-3da19c16317b/emsdk-main:/home/runner/work/_temp/b084536f-b04d-44f9-8a15-3da19c16317b/emsdk-main/upstream/emscripten:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games";
+2026-12-10T19:26:43.8851581Z export EMSDK="/home/runner/work/_temp/b084536f-b04d-44f9-8a15-3da19c16317b/emsdk-main";
+2026-12-10T19:26:43.8852325Z export EMSDK_NODE="/home/runner/work/_temp/b084536f-b04d-44f9-8a15-3da19c16317b/emsdk-main/node/24.19.0_64bit/bin/node";
+2026-12-10T19:26:54.9263593Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/CYD-WANDER/CYD-WANDER --files-from manifest.txt --use-compress-program zstdmt
+2026-12-10T19:26:57.5597891Z ##[warning]Failed to save: <h2>Our services aren't available right now</h2><p>We're working to restore all services as soon as possible. Please check back soon.</p>0Af0aawAAAAB6zw/lXmz6QpQPvkAL4PzZUEhMMzBFREdFMDIxMABFZGdl
+2026-12-10T19:26:57.5950684Z ##[group]Run mkdir -p build/browser-checks
+2026-12-10T19:26:57.5951088Z [36;1mmkdir -p build/browser-checks[0m
+2026-12-10T19:26:57.5951460Z [36;1mset -o pipefail[0m
+2026-12-10T19:26:57.5951847Z [36;1mpython3 tools/build.py web 2>&1 | tee build/browser-checks/build.log[0m
+2026-12-10T19:26:57.7961197Z shell: /usr/bin/bash -e {0}
+2026-12-10T19:26:57.7961789Z env:
+2026-12-10T19:26:57.7962988Z   PATH: /home/runner/work/_temp/b084536f-b04d-44f9-8a15-3da19c16317b/emsdk-main:/home/runner/work/_temp/b084536f-b04d-44f9-8a15-3da19c16317b/emsdk-main/upstream/emscripten:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games
+2026-12-10T19:26:57.7964302Z   EMSDK: /home/runner/work/_temp/b084536f-b04d-44f9-8a15-3da19c16317b/emsdk-main
+2026-12-10T19:26:57.7964954Z   EMSDK_NODE: /home/runner/work/_temp/b084536f-b04d-44f9-8a15-3da19c16317b/emsdk-main/node/24.19.0_64bit/bin/node
+2026-12-10T19:26:57.7965379Z ##[endgroup]
+2026-12-10T19:26:57.8440978Z + em++ -std=c++17 -O3 -DNDEBUG -I/home/runner/work/CYD-WANDER/CYD-WANDER/include /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/campaign.cpp /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/content.cpp /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/game.cpp /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/hidden.cpp /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/hidden_content.cpp /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/journal_transfer.cpp /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/living.cpp /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/routes.cpp /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/save_codec.cpp /home/runner/work/CYD-WANDER/CYD-WANDER/src/game/storage.cpp /home/runner/work/CYD-WANDER/CYD-WANDER/src/render/palette.cpp /home/runner/work/CYD-WANDER/CYD-WANDER/src/render/sine.cpp /home/runner/work/CYD-WANDER/CYD-WANDER/src/render/world.cpp /home/runner/work/CYD-WANDER/CYD-WANDER/src/display/byte_order.cpp /home/runner/work/CYD-WANDER/CYD-WANDER/src/display/esp32.cpp /home/runner/work/CYD-WANDER/CYD-WANDER/src/display/pipeline.cpp /home/runner/work/CYD-WANDER/CYD-WANDER/src/ui/ui.cpp /home/runner/work/CYD-WANDER/CYD-WANDER/src/platform/web/bridge.cpp --no-entry -sMODULARIZE=1 -sEXPORT_NAME=createWander -sENVIRONMENT=web -sFILESYSTEM=0 -sSINGLE_FILE=1 -sALLOW_MEMORY_GROWTH=1 -sINITIAL_MEMORY=16777216 '-sEXPORTED_RUNTIME_METHODS=['"'"'ccall'"'"','"'"'cwrap'"'"']' -o /home/runner/work/CYD-WANDER/CYD-WANDER/build/web/wander.js
+2026-12-10T19:26:57.9706558Z shared:INFO: (Emscripten: Running sanity checks)
+2026-12-10T19:27:02.5881429Z cache:INFO: generating system asset: symbol_lists/334fcb10146f7e5342d182c14bcd1d97a813a0ac.json... (this will be cached in "/home/runner/work/_temp/b084536f-b04d-44f9-8a15-3da19c16317b/emsdk-main/upstream/emscripten/cache/symbol_lists/334fcb10146f7e5342d182c14bcd1d97a813a0ac.json" for subsequent builds)
+2026-12-10T19:27:02.7016656Z cache:INFO:  - ok
+2026-12-10T19:27:04.4128892Z Browser build: /home/runner/work/CYD-WANDER/CYD-WANDER/build/web/index.html
+2026-12-10T19:27:04.4129474Z Serve it with: python -m http.server 8000 --directory build/web
+2026-12-10T19:27:04.4249398Z ##[group]Run python3 -m pip install playwright==1.62.0
+2026-12-10T19:27:04.4249783Z [36;1mpython3 -m pip install playwright==1.62.0[0m
+2026-12-10T19:27:04.4250177Z [36;1mpython3 -m playwright install --with-deps chromium firefox[0m
+2026-12-10T19:27:04.4267257Z shell: /usr/bin/bash -e {0}
+2026-12-10T19:27:04.4267653Z env:
+2026-12-10T19:27:04.4268786Z   PATH: /home/runner/work/_temp/b084536f-b04d-44f9-8a15-3da19c16317b/emsdk-main:/home/runner/work/_temp/b084536f-b04d-44f9-8a15-3da19c16317b/emsdk-main/upstream/emscripten:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games
+2026-12-10T19:27:04.4269981Z   EMSDK: /home/runner/work/_temp/b084536f-b04d-44f9-8a15-3da19c16317b/emsdk-main
+2026-12-10T19:27:04.4270560Z   EMSDK_NODE: /home/runner/work/_temp/b084536f-b04d-44f9-8a15-3da19c16317b/emsdk-main/node/24.19.0_64bit/bin/node
+2026-12-10T19:27:04.4270971Z ##[endgroup]
+2026-12-10T19:27:05.6571894Z Defaulting to user installation because normal site-packages is not writeable
+2026-12-10T19:27:06.3038778Z Collecting playwright==1.62.0
+2026-12-10T19:27:06.3212111Z   Downloading playwright-1.62.0-py3-none-manylinux1_x86_64.whl.metadata (3.3 kB)
+2026-12-10T19:27:06.3319561Z Collecting pyee<14,>=13 (from playwright==1.62.0)
+2026-12-10T19:27:06.3358616Z   Downloading pyee-13.0.1-py3-none-any.whl.metadata (3.0 kB)
+2026-12-10T19:27:06.4177368Z Collecting greenlet<4.0.0,>=3.1.1 (from playwright==1.62.0)
+2026-12-10T19:27:06.4216771Z   Downloading greenlet-3.5.6-cp314-cp314-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+2026-12-10T19:27:06.4249749Z Requirement already satisfied: typing-extensions in /usr/lib/python3/dist-packages (from pyee<14,>=13->playwright==1.62.0) (4.15.0)
+2026-12-10T19:27:06.4311234Z Downloading playwright-1.62.0-py3-none-manylinux1_x86_64.whl (47.7 MB)
+2026-12-10T19:27:06.6225943Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 47.7/47.7 MB 257.5 MB/s eta 0:00:00
+2026-12-10T19:27:06.6267417Z Downloading greenlet-3.5.6-cp314-cp314-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (670 kB)
+2026-12-10T19:27:06.6306731Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 670.8/670.8 kB 189.3 MB/s eta 0:00:00
+2026-12-10T19:27:06.6410762Z Downloading pyee-13.0.1-py3-none-any.whl (15 kB)
+2026-12-10T19:27:07.7848123Z Installing collected packages: pyee, greenlet, playwright
+2026-12-10T19:27:08.5170590Z 
+2026-12-10T19:27:08.5179161Z Successfully installed greenlet-3.5.6 playwright-1.62.0 pyee-13.0.1
+2026-12-10T19:27:08.8542047Z Installing dependencies...
+2026-12-10T19:27:08.8594743Z Switching to root user to install dependencies...
+2026-12-10T19:27:08.9388424Z Get:1 https://packages.microsoft.com/ubuntu/26.04/prod resolute InRelease [3964 B]
+2026-12-10T19:27:09.0311010Z Get:2 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main amd64 Packages [206 kB]
+2026-12-10T19:27:09.0473112Z Get:3 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main armhf Packages [1186 B]
+2026-12-10T19:27:09.0506173Z Get:4 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main arm64 Packages [191 kB]
+2026-12-10T19:27:09.9449014Z Fetched 401 kB in 0s (2606 kB/s)
+2026-12-10T19:27:09.9814499Z Reading package lists...
+2026-12-10T19:27:09.9890773Z Reading package lists...
+2026-12-10T19:27:09.9973322Z Building dependency tree...
+2026-12-10T19:27:09.9977403Z Reading state information...
+2026-12-10T19:27:09.9993942Z Package fonts-freefont-ttf is not available, but is referred to by another package.
+2026-12-10T19:27:09.9994644Z This may mean that the package is missing, has been obsoleted, or
+2026-12-10T19:27:09.9995133Z is only available from another source
+2026-12-10T19:27:09.9995360Z 
+2026-12-10T19:27:09.9996863Z E: Unable to locate package fonts-unifont
+2026-12-10T19:27:09.9997519Z E: Unable to locate package xfonts-cyrillic
+2026-12-10T19:27:09.9997885Z E: Unable to locate package xfonts-scalable
+2026-12-10T19:27:09.9998599Z E: Unable to locate package fonts-ipafont-gothic
+2026-12-10T19:27:09.9998966Z E: Unable to locate package fonts-wqy-zenhei
+2026-12-10T19:27:09.9999285Z E: Unable to locate package fonts-tlwg-loma-otf
+2026-12-10T19:27:09.9999661Z E: Package 'fonts-freefont-ttf' has no installation candidate
+2026-12-10T19:27:10.0000140Z E: Unable to locate package libavcodec62
+2026-12-10T19:27:10.0013106Z Failed to install browsers
+2026-12-10T19:27:10.0013531Z Error: Installation process exited with code: 100
+2026-12-10T19:27:10.0146249Z ##[error]Process completed with exit code 1.
+2026-12-10T19:27:10.0182657Z ##[group]Run set -o pipefail
+2026-12-10T19:27:10.0182973Z [36;1mset -o pipefail[0m
+2026-12-10T19:27:10.0183483Z [36;1mpython3 tools/test_browser.py --browser firefox --campaign --output build/browser-checks/firefox 2>&1 | tee build/browser-checks/firefox.log[0m
+2026-12-10T19:27:10.0200653Z shell: /usr/bin/bash -e {0}
+2026-12-10T19:27:10.0200910Z env:
+2026-12-10T19:27:10.0202184Z   PATH: /home/runner/work/_temp/b084536f-b04d-44f9-8a15-3da19c16317b/emsdk-main:/home/runner/work/_temp/b084536f-b04d-44f9-8a15-3da19c16317b/emsdk-main/upstream/emscripten:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games
+2026-12-10T19:27:10.0203396Z   EMSDK: /home/runner/work/_temp/b084536f-b04d-44f9-8a15-3da19c16317b/emsdk-main
+2026-12-10T19:27:10.0203989Z   EMSDK_NODE: /home/runner/work/_temp/b084536f-b04d-44f9-8a15-3da19c16317b/emsdk-main/node/24.19.0_64bit/bin/node
+2026-12-10T19:27:10.0204402Z ##[endgroup]
+2026-12-10T19:27:10.4231368Z Traceback (most recent call last):
+2026-12-10T19:27:10.4236919Z   File "/home/runner/work/CYD-WANDER/CYD-WANDER/tools/test_browser.py", line 298, in <module>
+2026-12-10T19:27:10.4237948Z     raise SystemExit(main())
+2026-12-10T19:27:10.4238374Z                      ~~~~^^
+2026-12-10T19:27:10.4239163Z   File "/home/runner/work/CYD-WANDER/CYD-WANDER/tools/test_browser.py", line 64, in main
+2026-12-10T19:27:10.4240103Z     browser = getattr(playwright, args.browser).launch(**options)
+2026-12-10T19:27:10.4241016Z   File "/home/runner/.local/lib/python3.14/site-packages/playwright/sync_api/_generated.py", line 16702, in launch
+2026-12-10T19:27:10.4241863Z     self._sync(
+2026-12-10T19:27:10.4242192Z     ~~~~~~~~~~^
+2026-12-10T19:27:10.4242602Z         self._impl_obj.launch(
+2026-12-10T19:27:10.4243033Z         ^^^^^^^^^^^^^^^^^^^^^^
+2026-12-10T19:27:10.4243429Z     ...<17 lines>...
+2026-12-10T19:27:10.4243779Z         )
+2026-12-10T19:27:10.4244123Z         ^
+2026-12-10T19:27:10.4244531Z     )
+2026-12-10T19:27:10.4245047Z     ^
+2026-12-10T19:27:10.4246120Z   File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+2026-12-10T19:27:10.4247607Z     return task.result()
+2026-12-10T19:27:10.4248200Z            ~~~~~~~~~~~^^
+2026-12-10T19:27:10.4249480Z   File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/_browser_type.py", line 97, in launch
+2026-12-10T19:27:10.4250879Z     await self._channel.send(
+2026-12-10T19:27:10.4251635Z         "launch", TimeoutSettings.launch_timeout, params
+2026-12-10T19:27:10.4252416Z     )
+2026-12-10T19:27:10.4253434Z   File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/_connection.py", line 76, in send
+2026-12-10T19:27:10.4254897Z     return await self._connection.wrap_api_call(
+2026-12-10T19:27:10.4255663Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-10T19:27:10.4256349Z     ...<3 lines>...
+2026-12-10T19:27:10.4256874Z     )
+2026-12-10T19:27:10.4257496Z     ^
+2026-12-10T19:27:10.4258663Z   File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/_connection.py", line 632, in wrap_api_call
+2026-12-10T19:27:10.4260331Z     raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+2026-12-10T19:27:10.4262247Z playwright._impl._errors.Error: BrowserType.launch: Executable doesn't exist at /home/runner/.cache/ms-playwright/firefox-1538/firefox/firefox
+2026-12-10T19:27:10.4264427Z ╔════════════════════════════════════════════════════════════╗
+2026-12-10T19:27:10.4265521Z ║ Looks like Playwright was just installed or updated.       ║
+2026-12-10T19:27:10.4266648Z ║ Please run the following command to download new browsers: ║
+2026-12-10T19:27:10.4268187Z ║                                                            ║
+2026-12-10T19:27:10.4269123Z ║     playwright install                                     ║
+2026-12-10T19:27:10.4270333Z ║                                                            ║
+2026-12-10T19:27:10.4271306Z ║ <3 Playwright Team                                         ║
+2026-12-10T19:27:10.4272392Z ╚════════════════════════════════════════════════════════════╝
+2026-12-10T19:27:10.4552768Z ##[error]Process completed with exit code 1.
+2026-12-10T19:27:10.4649209Z ##[group]Run actions/upload-artifact@v4
+2026-12-10T19:27:10.4649501Z with:
+2026-12-10T19:27:10.4649804Z   name: browser-checks-73679ab249cd36517c6f86b8429fa54231b96c3e
+2026-12-10T19:27:10.4650247Z   path: build/browser-checks/
+build/archive-inspection/browser/inspection.json
+
+2026-12-10T19:27:10.4650615Z   if-no-files-found: warn
+2026-12-10T19:27:10.4650903Z   compression-level: 6
+2026-12-10T19:27:10.4651158Z   overwrite: false
+2026-12-10T19:27:10.4651412Z   include-hidden-files: false
+2026-12-10T19:27:10.4651662Z env:
+2026-12-10T19:27:10.4652769Z   PATH: /home/runner/work/_temp/b084536f-b04d-44f9-8a15-3da19c16317b/emsdk-main:/home/runner/work/_temp/b084536f-b04d-44f9-8a15-3da19c16317b/emsdk-main/upstream/emscripten:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games
+2026-12-10T19:27:10.4654028Z   EMSDK: /home/runner/work/_temp/b084536f-b04d-44f9-8a15-3da19c16317b/emsdk-main
+2026-12-10T19:27:10.4654532Z   EMSDK_NODE: /home/runner/work/_temp/b084536f-b04d-44f9-8a15-3da19c16317b/emsdk-main/node/24.19.0_64bit/bin/node
+2026-12-10T19:27:10.4654976Z ##[endgroup]
+2026-12-10T19:27:10.5935106Z (node:2670) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-10T19:27:10.5935883Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T19:27:10.5993557Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-10T19:27:10.5995278Z The least common ancestor is /home/runner/work/CYD-WANDER/CYD-WANDER/build. This will be the root directory of the artifact
+2026-12-10T19:27:10.5996126Z With the provided path, there will be 2 files uploaded
+2026-12-10T19:27:10.5997585Z Artifact name is valid!
+2026-12-10T19:27:10.5998438Z Root directory input is valid!
+2026-12-10T19:27:10.8173625Z Beginning upload of artifact content to blob storage
+2026-12-10T19:27:10.8743462Z (node:2670) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-10T19:27:10.9142758Z Uploaded bytes 1688
+2026-12-10T19:27:10.9350060Z Finished uploading artifact content to blob storage!
+2026-12-10T19:27:10.9350778Z SHA256 digest of uploaded artifact zip is 51204ae1778dcae21b3980826451b6b89b7dc34344f40bc1ecd5ae45a4ae3be2
+2026-12-10T19:27:10.9352645Z Finalizing artifact upload
+2026-12-10T19:27:11.2826944Z Artifact browser-checks-73679ab249cd36517c6f86b8429fa54231b96c3e.zip successfully finalized. Artifact ID 16445772881
+2026-12-10T19:27:11.2827922Z Artifact browser-checks-73679ab249cd36517c6f86b8429fa54231b96c3e has been successfully uploaded! Final size is 1688 bytes. Artifact ID is 16445772881
+2026-12-10T19:27:11.2831560Z Artifact download URL: https://github.com/techrote/CYD-WANDER/actions/runs/48628134451/artifacts/16445772881
+2026-12-10T19:27:11.2989627Z Post job cleanup.
+2026-12-10T19:27:11.3664933Z [command]/usr/bin/git version
+2026-12-10T19:27:11.3701981Z git version 2.56.1
+2026-12-10T19:27:11.3728911Z Temporarily overriding HOME='/home/runner/work/_temp/582d4aa8-4925-4d58-8060-7b35bc35bfc1' before making global git config changes
+2026-12-10T19:27:11.3729994Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T19:27:11.3732441Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/CYD-WANDER/CYD-WANDER
+2026-12-10T19:27:11.3763696Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T19:27:11.3787907Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T19:27:11.3995006Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T19:27:11.4012172Z http.https://github.com/.extraheader
+2026-12-10T19:27:11.4019768Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-10T19:27:11.4044710Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T19:27:11.4281849Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T19:27:11.4326255Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T19:27:11.4674344Z Cleaning up orphan processes
+2026-12-10T19:27:11.4929150Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4, mymindstorm/setup-emsdk@v14. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

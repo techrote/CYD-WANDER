@@ -23,6 +23,9 @@ def inputs(kind: str) -> dict[str, str]:
         paths.update((ROOT / "platformio.ini", ROOT / "tools" / "pio_receipt.py"))
     elif kind == "browser":
         paths.add(ROOT / "tools" / "build.py")
+        paths.update((ROOT / "tests" / "fixtures" / "hidden" / name for name in
+                      ("hidden-complete-v3.wander.hex", "manifest.json")))
+        paths.add(ROOT / "docs" / "living-landscapes" / "EVALUATE-RAINWARD.md")
         paths.update(path for path in (ROOT / "web").rglob("*") if path.is_file())
     else:
         raise ValueError("Unknown build kind")

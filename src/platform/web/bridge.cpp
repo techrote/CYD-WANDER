@@ -1,6 +1,6 @@
 #include "wander/game.h"
 #include "wander/storage.h"
-#include "wander/hidden.h"
+#include "wander/living.h"
 #include <emscripten/emscripten.h>
 #include <algorithm>
 #include <cstdint>
@@ -12,6 +12,7 @@ uint16_t row[320];
 uint8_t saveRecord[wander::storage::kRecordSize];
 uint8_t legacyRecord[wander::storage::kLegacyRecordSize];
 uint8_t farRecord[wander::storage::kFarRecordSize];
+uint8_t hiddenRecord[wander::storage::kHiddenRecordSize];
 uint8_t pendingImport[wander::storage::kRecordSize];
 uint32_t pendingSequence=0;
 unsigned pendingSlot=0;
@@ -87,6 +88,17 @@ EMSCRIPTEN_KEEPALIVE const uint8_t* wander_legacy_record() {
   if(wander::storage::encodeLegacyRecord(legacyRecord,sizeof(legacyRecord),payload,sequence+1)!=sizeof(legacyRecord))return nullptr;
   return legacyRecord;
 }
+EMSCRIPTEN_KEEPALIVE int wander_hidden_record_size(){return int(wander::storage::kHiddenRecordSize);}
+EMSCRIPTEN_KEEPALIVE const uint8_t* wander_hidden_record(){
+  uint8_t payload[wander::kHiddenSaveSize];
+  if(game.campaign().serializeHiddenWays(payload,sizeof payload)!=sizeof payload)return nullptr;
+  if(wander::storage::encodeHiddenRecord(hiddenRecord,sizeof hiddenRecord,payload,sequence+1)!=sizeof hiddenRecord)return nullptr;
+  return hiddenRecord;
+}
+EMSCRIPTEN_KEEPALIVE unsigned wander_living_started(){return game.campaign().state().livingStarted;}
+EMSCRIPTEN_KEEPALIVE unsigned wander_living_complete(){return game.campaign().state().livingCompleted;}
+EMSCRIPTEN_KEEPALIVE unsigned wander_living_repairs(){return game.campaign().state().rainRepairs;}
+EMSCRIPTEN_KEEPALIVE unsigned wander_living_setting(unsigned i){return i==0?game.campaign().state().rainIntake:i==1?game.campaign().state().rainBypass:0;}
 EMSCRIPTEN_KEEPALIVE int wander_save_slot(){return int(slot^1u);}
 EMSCRIPTEN_KEEPALIVE void wander_saved(int success) {
   if(success){++sequence;slot^=1u;}
@@ -133,12 +145,12 @@ EMSCRIPTEN_KEEPALIVE unsigned wander_hidden_complete(){return game.campaign().st
 EMSCRIPTEN_KEEPALIVE unsigned wander_hidden_restored(){unsigned n=0;for(unsigned m=game.campaign().state().hiddenSolvedMask;m;m>>=1)n+=m&1u;return n;}
 EMSCRIPTEN_KEEPALIVE unsigned wander_hidden_discoveries(){unsigned n=0;for(unsigned mask:game.campaign().state().hiddenFound)for(;mask;mask>>=1)n+=mask&1u;return n;}
 EMSCRIPTEN_KEEPALIVE unsigned wander_hidden_solved(){return game.campaign().state().hiddenSolvedMask;}
-EMSCRIPTEN_KEEPALIVE unsigned wander_hidden_found(unsigned region){return wander::isHiddenRegion(region)?game.campaign().state().hiddenFound[region-wander::kHiddenFirstRegion]:0;}
-EMSCRIPTEN_KEEPALIVE unsigned wander_hidden_routes(unsigned region){return wander::isHiddenRegion(region)?game.campaign().state().hiddenRoutes[region-wander::kHiddenFirstRegion]:0;}
+EMSCRIPTEN_KEEPALIVE unsigned wander_hidden_found(unsigned region){return wander::explorationFound(game.campaign().state(),region);}
+EMSCRIPTEN_KEEPALIVE unsigned wander_hidden_routes(unsigned region){return wander::explorationRoutes(game.campaign().state(),region);}
 EMSCRIPTEN_KEEPALIVE unsigned wander_route_edge(){return game.campaign().state().routeEdge;}
 EMSCRIPTEN_KEEPALIVE int wander_route_lateral(){return game.campaign().state().routeLateralQ8;}
 EMSCRIPTEN_KEEPALIVE unsigned wander_route_open(unsigned region){return wander::hiddenOpenEdges(game.campaign().state(),region);}
-EMSCRIPTEN_KEEPALIVE unsigned wander_hidden_site_count(unsigned region){return wander::isHiddenRegion(region)?wander::hiddenReach(region).siteCount:0;}
+EMSCRIPTEN_KEEPALIVE unsigned wander_hidden_site_count(unsigned region){return wander::isRoutedRegion(region)?wander::hiddenReach(region).siteCount:0;}
 EMSCRIPTEN_KEEPALIVE int wander_hidden_site_x(unsigned region,unsigned site){const auto* p=wander::hiddenSite(region,site);return p?p->xQ8:-1;}
 EMSCRIPTEN_KEEPALIVE int wander_hidden_site_lateral(unsigned region,unsigned site){const auto* p=wander::hiddenSite(region,site);return p?p->lateralQ8:0;}
 EMSCRIPTEN_KEEPALIVE int wander_hidden_site_edge(unsigned region,unsigned site){const auto* p=wander::hiddenSite(region,site);return p?p->edge:-1;}

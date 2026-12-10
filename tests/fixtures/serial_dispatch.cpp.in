@@ -10,6 +10,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <deque>
+#include <fstream>
 #include <string>
 #include <vector>
 
@@ -61,6 +62,7 @@ unsigned saveSlot=0,exports=0,statuses=0;
 wander::journal_transfer::Parser transferParser;
 void status(){++statuses;}
 void exportJournal(){++exports;}
+void failure(const char*){CHECK(false);}
 // PRODUCTION_RECOVERY_BYTES
 
 // PRODUCTION_TRANSFER_BODIES
@@ -133,5 +135,43 @@ void faultsAndTouch(){
     CHECK(selected==incoming&&sequence==0&&slot==1);
   }
 }
+std::vector<uint8_t> fixture(const char* relative){
+  std::ifstream file(relative);std::string hex;CHECK(bool(file>>hex));CHECK(hex.size()%2==0);
+  std::vector<uint8_t> bytes(hex.size()/2);
+  for(unsigned i=0;i<bytes.size();++i)bytes[i]=uint8_t(std::stoul(hex.substr(2*i,2),nullptr,16));
+  return bytes;
 }
-int main(){deadlineAndBound();faultsAndTouch();std::printf("PASS production serial dispatch review: %u checks; deadline before/between bytes,64-byte drain,discard recovery,NVS fault rollback,held-touch fence,mixed-format sequence wrap; fake I/O only\n",checks);}
+void bootMigrations(){
+  // Genuine predecessor-produced records pass through the extracted ESP32
+  // slot-length filter, production newestRecord and actual Game initialization.
+  // This catches adapter omissions which a codec-only migration cannot see.
+  for(const char* path:{"tests/fixtures/legacy/completed-postgame.wander.hex",
+                        "tests/fixtures/far/far-complete-v2.wander.hex",
+                        "tests/fixtures/hidden/hidden-beginning-v3.wander.hex",
+                        "tests/fixtures/hidden/hidden-complete-v3.wander.hex"}){
+    const auto old=fixture(path);Payload migrated{};uint32_t expectedSequence=0;
+    CHECK(wander::storage::decodeRecord(old.data(),old.size(),migrated.data(),expectedSequence));
+    for(unsigned slot=0;slot<2;++slot){
+      setupCase();preferences.slots={};preferences.slots[slot]=old;
+      const auto unchanged=preferences.slots;loadAtBoot();
+      if(live()!=migrated)std::fprintf(stderr,"Boot migration failed: fixture=%s bytes=%zu slot=%u\n",path,old.size(),slot);
+      CHECK(live()==migrated);CHECK(game->ui().hasSave);CHECK(saveSequence==expectedSequence&&saveSlot==slot);
+      CHECK(preferences.slots==unchanged&&preferences.writes==0);
+    }
+  }
+  const auto old=fixture("tests/fixtures/hidden/hidden-complete-v3.wander.hex");
+  Payload migrated{};uint32_t oldSequence=0;
+  CHECK(wander::storage::decodeRecord(old.data(),old.size(),migrated.data(),oldSequence));
+  const auto next=record(campaign(0x4455),oldSequence+1);
+  for(unsigned length:{0u,95u,143u,175u,191u}){
+    setupCase();preferences.slots[0]=old;preferences.slots[1].assign(next.begin(),next.begin()+length);
+    loadAtBoot();CHECK(live()==migrated&&saveSequence==oldSequence&&saveSlot==0);
+    CHECK(preferences.slots[0]==old&&preferences.writes==0);
+  }
+  setupCase();preferences.slots[0]=old;preferences.slots[1]=next;loadAtBoot();
+  CHECK(live()==campaign(0x4455)&&saveSequence==oldSequence+1&&saveSlot==1);
+  preferences.slots[1].back()^=1;loadAtBoot();
+  CHECK(live()==migrated&&saveSequence==oldSequence&&saveSlot==0);
+}
+}
+int main(){bootMigrations();deadlineAndBound();faultsAndTouch();std::printf("PASS production ESP32 boot/serial review: %u checks; genuine v1/v2/v3 boot migration, mixed-slot recovery, deadline before/between bytes,64-byte drain,discard recovery,NVS fault rollback,held-touch fence,mixed-format sequence wrap; fake I/O only\n",checks);}

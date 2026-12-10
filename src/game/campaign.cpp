@@ -1,5 +1,5 @@
 #include "wander/campaign.h"
-#include "wander/hidden.h"
+#include "wander/living.h"
 
 #include <algorithm>
 #include <cstdio>
@@ -54,7 +54,7 @@ uint32_t Campaign::seedForRegion(unsigned index) const {
   // remain deterministic without repeating all six regions' terrain seeds.
   return regionDefinition(index).seed ^ hash(progress_.seed ^ kDefaultJourneySeed);
 }
-uint16_t Campaign::unlockedMask() const { return uint16_t(unlocks(progress_.beaconMask, progress_.continuationStarted)|hiddenUnlockedMask(progress_)); }
+uint16_t Campaign::unlockedMask() const { return uint16_t(unlocks(progress_.beaconMask, progress_.continuationStarted)|hiddenUnlockedMask(progress_)|(progress_.livingStarted?kAllLivingRegions:0)); }
 bool Campaign::unlocked(unsigned r) const { return r < kRegionCount && (unlockedMask() & bit(r)); }
 bool Campaign::visited(unsigned r) const { return r < kRegionCount && (progress_.visitedMask & bit(r)); }
 bool Campaign::lit(unsigned r) const { return r < kRegionCount && (progress_.beaconMask & bit(r)); }
@@ -94,10 +94,11 @@ bool Campaign::enterRegion(unsigned r) {
   progress_.routeEdge = 0;
   progress_.routeLateralQ8 = 0;
   if(isHiddenRegion(r))progress_.hiddenRoutes[r-kHiddenFirstRegion]|=1u;
+  if(isLivingRegion(r))progress_.livingRoutes[r-kLivingFirstRegion]|=1u;
   return true;
 }
 void Campaign::updateLocation(int x, int lane, uint32_t elapsedMs) {
-  if(isHiddenRegion(currentRegion()))return;
+  if(isRoutedRegion(currentRegion()))return;
   x = std::clamp(x, kRouteStartQ8, kRouteEndQ8);
   lane = std::clamp(lane, -kMaxLaneQ8, kMaxLaneQ8);
   // Manhattan Q8 distance is stable without floating-point or sqrt. Region
@@ -109,7 +110,7 @@ void Campaign::updateLocation(int x, int lane, uint32_t elapsedMs) {
   progress_.laneQ8 = int16_t(lane);
 }
 void Campaign::updateRouteLocation(int x,int lane,int lateral,unsigned edge,uint32_t elapsedMs) {
-  if(!isHiddenRegion(currentRegion())||edge>=kMaxRouteEdges||x<0||x>32767||lateral<-kRouteLateralLimitQ8||lateral>kRouteLateralLimitQ8)return;
+  if(!isRoutedRegion(currentRegion())||edge>=kMaxRouteEdges||x<0||x>32767||lateral<-kRouteLateralLimitQ8||lateral>kRouteLateralLimitQ8)return;
   const RoutePosition position{int16_t(x),int16_t(lateral),uint8_t(edge)};
   if(!routePositionValid(currentRegion(),position,hiddenOpenEdges(currentRegion())))return;
   const auto point=routeSample(currentRegion(),edge,x,lateral);
@@ -117,11 +118,12 @@ void Campaign::updateRouteLocation(int x,int lane,int lateral,unsigned edge,uint
   progress_.distanceQ8=saturatingAdd(progress_.distanceQ8,uint32_t(std::abs(x-progress_.xQ8)+std::abs(lane-progress_.laneQ8)));
   progress_.elapsedMs=saturatingAdd(progress_.elapsedMs,elapsedMs);
   progress_.xQ8=int16_t(x);progress_.laneQ8=int16_t(lane);progress_.routeLateralQ8=int16_t(lateral);progress_.routeEdge=uint8_t(edge);
-  progress_.hiddenRoutes[currentRegion()-kHiddenFirstRegion]|=bit(edge);
+  if(isLivingRegion(currentRegion()))progress_.livingRoutes[currentRegion()-kLivingFirstRegion]|=bit(edge);
+  else progress_.hiddenRoutes[currentRegion()-kHiddenFirstRegion]|=bit(edge);
 }
 uint16_t Campaign::hiddenOpenEdges(unsigned region) const {return wander::hiddenOpenEdges(progress_,region);}
 bool Campaign::hiddenFoundSite(unsigned region,unsigned site) const {
-  return isHiddenRegion(region)&&site<hiddenReach(region).siteCount&&(progress_.hiddenFound[region-kHiddenFirstRegion]&bit(site));
+  return isRoutedRegion(region)&&site<hiddenReach(region).siteCount&&(explorationFound(progress_,region)&bit(site));
 }
 unsigned Campaign::hiddenCompletionPercent() const {
   unsigned total=5,done=countBits(progress_.hiddenSolvedMask)+unsigned(progress_.hiddenCompleted);
@@ -129,7 +131,7 @@ unsigned Campaign::hiddenCompletionPercent() const {
   return done*100u/total;
 }
 Interaction Campaign::nearby() const {
-  if(isHiddenRegion(currentRegion()))return hiddenNearby(progress_);
+  if(isRoutedRegion(currentRegion()))return hiddenNearby(progress_);
   const unsigned r = currentRegion();
   const auto& def = region();
   // Surveys and camp are forgiving along the route. Relics deliberately
@@ -153,7 +155,7 @@ Interaction Campaign::nearby() const {
   return {};
 }
 Event Campaign::interact() {
-  if(isHiddenRegion(currentRegion()))return hiddenInteract(progress_);
+  if(isRoutedRegion(currentRegion()))return hiddenInteract(progress_);
   const auto target = nearby();
   const unsigned r = currentRegion();
   const auto& def = region();
@@ -226,6 +228,17 @@ Event Campaign::beginHidden() {
   return {EventKind::HiddenStarted,"THE HIDDEN WAYS",
     "Beyond the lantern roads lie the paths that kept them alive. Follow a branching survey way, reconnect water and signal, then open the crossing for whoever comes next.",bit(10),true};
 }
+Event Campaign::beginLiving() {
+  if(!progress_.hiddenCompleted||progress_.livingStarted)return {};
+  progress_.livingStarted=true;progress_.interactions=saturatingAdd(progress_.interactions,1);
+  return {EventKind::LivingStarted,"RAINWARD COMMONS",
+    "The high reservoir and willow valley share a water network. Follow its channels, make two lasting repairs in either order, then return along the high road.",uint16_t(kAllLivingRegions),true};
+}
+unsigned Campaign::livingCompletionPercent() const {
+  unsigned total=3,done=countBits(progress_.rainRepairs)+unsigned(progress_.livingCompleted);
+  for(unsigned i=0;i<kLivingRegionCount;++i){total+=kLivingReaches[i].siteCount;done+=countBits(progress_.livingFound[i]);}
+  return done*100u/total;
+}
 unsigned Campaign::mechanismKind(unsigned r) const { return r >= 6 && r < kHiddenFirstRegion ? r - 5 : 0; }
 uint8_t Campaign::mechanismState(unsigned r) const {
   if (r == 6) return progress_.alignmentMask & 1u;
@@ -235,6 +248,7 @@ uint8_t Campaign::mechanismState(unsigned r) const {
   return 0;
 }
 bool Campaign::restorationReady(unsigned r) const {
+  if(isLivingRegion(r))return r==14?progress_.livingCompleted:progress_.rainRepairs==3;
   if(isHiddenRegion(r))return (progress_.hiddenSolvedMask&bit(r-kHiddenFirstRegion))!=0;
   if (r < kOriginalRegionCount) return true;
   if (r == 6) return progress_.alignmentMask & 1u;
@@ -244,7 +258,7 @@ bool Campaign::restorationReady(unsigned r) const {
   return false;
 }
 MechanismView Campaign::mechanism() const {
-  if(isHiddenRegion(currentRegion()))return hiddenMechanism(progress_);
+  if(isRoutedRegion(currentRegion()))return hiddenMechanism(progress_);
   const auto target = nearby();
   if (target.kind != InteractionKind::Instrument) return {};
   const unsigned r = currentRegion(), index = target.index;
@@ -288,7 +302,7 @@ MechanismView Campaign::mechanism() const {
   return view;
 }
 Event Campaign::chooseMechanism(unsigned choice) {
-  if(isHiddenRegion(currentRegion()))return hiddenChoose(progress_,choice);
+  if(isRoutedRegion(currentRegion()))return hiddenChoose(progress_,choice);
   const auto target = nearby();
   const auto view = mechanism();
   if (choice > 2 || !view.active || !(view.enabledMask & bit(choice))) return {};
@@ -333,10 +347,12 @@ Event Campaign::chooseMechanism(unsigned choice) {
   return event;
 }
 unsigned Campaign::objectiveRegion() const {
+  if(progress_.livingStarted&&!progress_.livingCompleted)return livingObjectiveRegion(progress_);
+  if(isLivingRegion(currentRegion()))return currentRegion();
   if(progress_.hiddenStarted&&!progress_.hiddenCompleted) {
     if(progress_.hiddenSolvedMask==15u)return 13;
     if(isHiddenRegion(currentRegion())&&!restorationReady(currentRegion()))return currentRegion();
-    for(unsigned r=kHiddenFirstRegion;r<kRegionCount;++r)if(unlocked(r)&&!restorationReady(r))return r;
+    for(unsigned r=kHiddenFirstRegion;r<kLivingFirstRegion;++r)if(unlocked(r)&&!restorationReady(r))return r;
   }
   if(isHiddenRegion(currentRegion()))return currentRegion();
   if (allBeaconsLit() && !progress_.completed) return 0;
@@ -357,7 +373,7 @@ unsigned Campaign::objectiveRegion() const {
 }
 int Campaign::objectiveXQ8() const {
   const unsigned r = objectiveRegion();
-  if(isHiddenRegion(r))return r==currentRegion()?hiddenSitePoint(r,hiddenObjectiveSite(progress_)).xQ8:kCampQ8;
+  if(isRoutedRegion(r))return r==currentRegion()?hiddenSitePoint(r,hiddenObjectiveSite(progress_)).xQ8:kCampQ8;
   const bool returnHome = allBeaconsLit() && !progress_.completed;
   const bool returnTerrace = progress_.continuationStarted && allContinuationBeaconsLit() && !progress_.continuationCompleted;
   if (r != currentRegion() || returnHome || returnTerrace) return kCampQ8;
@@ -369,7 +385,7 @@ int Campaign::objectiveXQ8() const {
 }
 int Campaign::objectiveLaneQ8() const {
   const unsigned r = objectiveRegion();
-  if(isHiddenRegion(r))return r==currentRegion()?hiddenSitePoint(r,hiddenObjectiveSite(progress_)).yQ8-64*256:0;
+  if(isRoutedRegion(r))return r==currentRegion()?hiddenSitePoint(r,hiddenObjectiveSite(progress_)).yQ8-64*256:0;
   const bool returnHome = allBeaconsLit() && !progress_.completed;
   const bool returnTerrace = progress_.continuationStarted && allContinuationBeaconsLit() && !progress_.continuationCompleted;
   if (r != currentRegion() || returnHome || returnTerrace) return 0;
@@ -381,7 +397,7 @@ int Campaign::objectiveLaneQ8() const {
 }
 const char* Campaign::objective() const {
   const unsigned r = objectiveRegion();
-  if(isHiddenRegion(r)) {
+  if(isRoutedRegion(r)) {
     if(r!=currentRegion())std::snprintf(objectiveText_,sizeof objectiveText_,"Atlas: %s",kRegions[r].name);
     else {
       const auto* site=hiddenSite(r,hiddenObjectiveSite(progress_));

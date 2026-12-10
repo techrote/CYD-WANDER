@@ -24,6 +24,9 @@ void graphTick(Game& game,int direction,int steer) {
   CHECK(p.xQ8==after.xQ8&&p.laneQ8==after.laneQ8&&p.routeEdge==route.edge&&p.routeLateralQ8==route.lateralQ8);
   CHECK(wander::routePositionValid(p.region,route,game.campaign().hiddenOpenEdges(p.region)));
   CHECK(game.ui().screen==Screen::Explore);
+#ifdef WANDER_GRAPH_TICK_OBSERVER
+  WANDER_GRAPH_TICK_OBSERVER(game);
+#endif
   if(captureRoot&&graphTrace)graphTrace<<graphSteps<<','<<game.simulationTicks()<<','<<unsigned(p.region)<<','<<direction<<','<<steer<<','<<unsigned(route.edge)<<','<<p.xQ8<<','<<p.laneQ8<<','<<route.lateralQ8<<','<<after.heading<<','<<game.campaign().hiddenOpenEdges(p.region)<<'\n';
 }
 int centreSteer(const Game& game,int direction,int velocity) {

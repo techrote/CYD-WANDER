@@ -20,20 +20,22 @@ constexpr const char* kNames[] = {
   "CRYSTAL FLOODLANDS", "BASALT CATHEDRAL", "MYCELIAL EXPANSE",
   "CLOUDFALL GORGE", "OBSIDIAN METROPOLIS", "SPECTRAL DUNES",
   "AETHER TERRACES", "SILENT FOUNDRY", "VERDANT MECHANISM", "FAR LANTERN OBSERVATORY",
-  "BROKEN MERIDIAN", "COPPERGLASS DELTA", "ASHEN SIGNAL WORKS", "THE LAST CROSSING"
+  "BROKEN MERIDIAN", "COPPERGLASS DELTA", "ASHEN SIGNAL WORKS", "THE LAST CROSSING", "RAINCATCHER CROWN", "THE WILLOW ENGINE"
 };
-constexpr const char* kShortNames[] = {"CRYSTAL", "BASALT", "MYCELIA", "CLOUDFALL", "OBSIDIAN", "SPECTRAL", "AETHER", "FOUNDRY", "VERDANT", "FAR LANTERN", "MERIDIAN", "DELTA", "SIGNAL WORKS", "CROSSING"};
+constexpr const char* kShortNames[] = {"CRYSTAL", "BASALT", "MYCELIA", "CLOUDFALL", "OBSIDIAN", "SPECTRAL", "AETHER", "FOUNDRY", "VERDANT", "FAR LANTERN", "MERIDIAN", "DELTA", "SIGNAL WORKS", "CROSSING", "RAINCATCHER", "WILLOW ENGINE"};
 constexpr uint16_t kColors[] = {
   rgb(122, 229, 208), rgb(242, 190, 105), rgb(174, 215, 135),
   rgb(132, 203, 242), rgb(238, 158, 140), rgb(204, 168, 237),
   rgb(241, 209, 144), rgb(238, 165, 111), rgb(143, 216, 164), rgb(184, 198, 255),
-  rgb(223, 195, 139), rgb(130, 220, 206), rgb(235, 169, 115), rgb(211, 207, 241)
+  rgb(223, 195, 139), rgb(130, 220, 206), rgb(235, 169, 115), rgb(211, 207, 241), rgb(168,218,207), rgb(203,218,148)
 };
 constexpr int kNodeX[] = {36, 115, 115, 201, 281, 281};
 constexpr int kNodeY[] = {88, 60, 123, 88, 60, 123};
 constexpr int kFarNodeX[] = {42, 128, 128, 266};
 constexpr int kFarNodeY[] = {92, 64, 122, 92};
 constexpr unsigned kUiRegionCount = sizeof(kNames) / sizeof(kNames[0]);
+constexpr const char* kRainSupply[] = {"HOLD", "MILL", "GARDENS"};
+constexpr const char* kRainRoute[] = {"BASIN", "RETURN", "TERRACES"};
 
 // These 5x7 letterforms retain the compact visual language of the VISI0NS
 // overlay. Layout, punctuation, scale support, artwork and game screens are new.
@@ -316,8 +318,16 @@ void pauseScreen(const Canvas& c,const UiModel& m) {
   c.button(12,86,142,36,"ATLAS",kMint);c.button(166,86,142,36,"FIELD JOURNAL",kMint);
   c.button(12,128,142,36,"SETTINGS",kMuted);c.button(166,128,142,36,m.localRoutes?"LOCAL ROUTES":"HOW TO PLAY",kMuted);
   c.button(12,170,142,36,"SAVE JOURNEY",kMuted);c.button(166,170,142,36,"RETURN TO CAMP",kAmber);
-  progress(c,m,219);
+  const bool rainward=m.livingStarted&&m.region>=14;
+  if(rainward){
+    char detail[48];std::snprintf(detail,sizeof detail,"RAINWARD COMMONS / %u OF 2 REPAIRS",bits(m.rainRepairs&3u));
+    c.centered(160,219,detail,kMint,1,308);
+  }else progress(c,m,219);
   if(m.notice&&*m.notice)c.centered(160,232,m.notice,m.saveFailed?kAmber:kMint,1,308);
+  else if(rainward){
+    char water[48];std::snprintf(water,sizeof water,"WATER: %s > %s",kRainSupply[std::min(unsigned(m.rainIntake),2u)],kRainRoute[std::min(unsigned(m.rainBypass),2u)]);
+    c.centered(160,232,water,kMint,1,308);
+  }
   else if(m.hiddenStarted){
     char detail[64];std::snprintf(detail,sizeof(detail),"HIDDEN: %u/4 WAYS  %u FIELD RECORDS",unsigned(m.hiddenRestored),unsigned(m.hiddenDiscoveries));
     c.centered(160,232,detail,kMint,1,308);
@@ -326,7 +336,37 @@ void pauseScreen(const Canvas& c,const UiModel& m) {
     c.centered(160,232,detail,kMint,1,308);
   }
 }
+void livingAtlasScreen(const Canvas& c,const UiModel& m) {
+  backdrop(c);header(c,"RAINWARD COMMONS","ONE WATER NETWORK / IV");
+  c.button(170,5,105,24,"HIDDEN WAYS",kMint);
+  const bool ready=m.livingStarted;
+  const unsigned selectedRegion=std::clamp(unsigned(m.selectedRegion),14u,15u);
+  c.line(85,84,236,110,ready?kMint:kFaint,!ready);
+  c.line(85,91,236,117,ready?kBorder:kFaint,!ready);
+  const int nx[2]={85,236},ny[2]={82,111};
+  for(unsigned i=0;i<2;++i){
+    const unsigned r=14+i;const bool selected=selectedRegion==r;
+    if(selected)c.circle(nx[i],ny[i],21,kText,false);
+    c.circle(nx[i],ny[i],14,kBackground,true);c.circle(nx[i],ny[i],14,ready?kColors[r]:kMuted,false);
+    if((i==0?m.livingCompleted:m.rainRepairs==3))c.diamond(nx[i],ny[i],7,kColors[r],true);
+    else {char n[3];std::snprintf(n,sizeof n,"%u",r+1);c.centered(nx[i],ny[i]-3,n,ready?kColors[r]:kMuted);}
+    c.centered(nx[i],ny[i]-31,kShortNames[r],selected?kText:kMuted,1,120);
+    if(m.region==r)c.rect(nx[i]-3,ny[i]+17,7,2,kMint);
+  }
+  char water[48];std::snprintf(water,sizeof water,"%s > %s",kRainSupply[std::min(unsigned(m.rainIntake),2u)],kRainRoute[std::min(unsigned(m.rainBypass),2u)]);
+  c.centered(156,51,water,kMint,1,290);
+  c.text(12,143,m.rainRepairs&1u?"LIFT: REPAIRED":"LIFT: NEEDS REPAIR",m.rainRepairs&1u?kMint:kMuted);
+  c.text(171,143,m.rainRepairs&2u?"ROOT WALL: HOLDS":"ROOT WALL: UNREPAIRED",m.rainRepairs&2u?kMint:kMuted);
+  c.box(8,158,304,40,kPanel,kBorder);
+  c.text(16,166,uiRegionName(selectedRegion),uiRegionColor(selectedRegion),1,190);
+  c.text(16,182,!ready?"BOTH REACHES OPEN TOGETHER":m.livingCompleted?"ALL FOUR CHARTS OPEN":"RESTORE IN EITHER ORDER",kMuted,1,190);
+  c.button(212,161,92,32,"FIRST ATLAS",kMuted);
+  c.rect(0,203,320,37,kBackground);c.button(8,208,70,27,"BACK",kMuted);
+  if(ready){c.button(86,208,88,27,"LOCAL MAP",kMint);c.button(182,208,130,27,m.region==selectedRegion?"CAMP":"TRAVEL",kMint,true,m.canTravel);}
+  else c.button(86,208,226,27,"BEGIN RAINWARD COMMONS",kMint,true,m.livingAvailable);
+}
 void atlasScreen(const Canvas& c,const UiModel& m) {
+  if(m.atlasPage==3){livingAtlasScreen(c,m);return;}
   backdrop(c);
   const bool hidden=m.atlasPage==2,far=m.atlasPage==1,extended=far||hidden;
   header(c,hidden?"THE HIDDEN WAYS":far?"THE FAR LANTERNS":"THE ORIGINAL SIX",
@@ -373,6 +413,7 @@ void atlasScreen(const Canvas& c,const UiModel& m) {
   c.text(16,182,state,kMuted,1,(thirdTab||hidden)?190:288);
   if(thirdTab)c.button(212,161,92,32,"HIDDEN WAYS",kMint);
   if(hidden)c.button(212,161,92,32,"FIRST ATLAS",kMuted);
+  if(hidden&&(m.livingAvailable||m.livingStarted))c.button(200,130,104,23,"RAINWARD IV",kMint,true);
   c.rect(0,203,320,37,kBackground);c.rect(0,203,320,1,kBorder);
   c.button(8,208,70,27,"BACK",kMuted);
   const bool begin=hidden?!m.hiddenStarted:far&&!m.continuationStarted;
@@ -386,7 +427,7 @@ void routeMapScreen(const Canvas& c,const UiModel& m) {
   backdrop(c);header(c,"THE PATHS THROUGH THIS REACH",m.routeEdge==kNoRoute?"LOCAL ROUTES / CHART OF ANOTHER REACH":"LOCAL ROUTES / YOUR POSITION IS A DIAMOND");
   const RouteGraph* graph=m.localRoutes;
   if(!graph||!graph->nodeCount||!graph->edgeCount){
-    c.wrapped(18,70,284,4,"Local route maps are available while exploring the Hidden Ways. Earlier trails remain on their familiar atlas.",kText,1,5);
+    c.wrapped(18,70,284,4,"Local route maps chart Hidden Ways and Rainward Commons. Earlier trails remain on their familiar atlas.",kText,1,5);
     footer(c,"BACK");return;
   }
   int minX=32767,maxX=-32768,minY=32767,maxY=-32768;
@@ -400,6 +441,10 @@ void routeMapScreen(const Canvas& c,const UiModel& m) {
   }
   const auto sx=[&](int value){return 23+(value-minX)*274/std::max(256,maxX-minX);};
   const auto sy=[&](int value){return 56+(value-minY)*101/std::max(256,maxY-minY);};
+  if(m.mapRegion>=14){
+    char water[48];std::snprintf(water,sizeof water,"WATER: %s > %s",kRainSupply[std::min(unsigned(m.rainIntake),2u)],kRainRoute[std::min(unsigned(m.rainBypass),2u)]);
+    c.centered(160,40,water,kMint,1,306);
+  }
   for(unsigned edge=0;edge<graph->edgeCount;++edge){
     const auto& e=graph->edges[edge];const int first=graph->nodes[e.from].xQ8,last=graph->nodes[e.to].xQ8;
     const bool open=m.routeOpenMask&(1u<<edge),walked=m.routeVisitedMask&(1u<<edge),here=edge==m.routeEdge;
@@ -473,6 +518,16 @@ void dialogueScreen(const Canvas& c,const UiModel& m) {
   c.button(40,205,240,28,"CONTINUE EXPLORING",kMint,true);
 }
 void endingScreen(const Canvas& c,const UiModel& m) {
+  if(m.livingCompleted){
+    backdrop(c,true);c.centered(160,12,"A VALLEY THAT CAN REST",kMint);
+    c.centered(160,36,"RAINWARD",kText,3);c.centered(160,64,"COMMONS",kText,3);
+    c.line(54,103,264,103,kBorder);c.circle(80,103,12,kColors[14],false);
+    c.line(68,103,92,103,kColors[14]);c.line(80,91,80,115,kColors[14]);
+    c.line(238,115,238,91,kColors[15]);c.line(238,108,229,98,kColors[15]);c.line(238,103,247,93,kColors[15]);
+    c.wrapped(18,122,284,5,m.body,kText,1,5);
+    c.centered(160,191,"ALL FOUR JOURNEYS REMAIN OPEN",kMint,1,300);
+    c.button(16,204,288,29,"KEEP WANDERING",kMint,true);return;
+  }
   if(m.hiddenCompleted){
     backdrop(c,true);c.centered(160,12,"A WAY FOR SOMEONE ELSE",kMint);
     c.centered(160,38,"THE HIDDEN",kText,3);c.centered(160,66,"WAYS",kText,3);
@@ -588,6 +643,17 @@ UiAction hitTest(const UiModel& m,int x,int y) {
       if(inside(166,170,142,36))return UiAction::ReturnCamp;
       break;
     case Screen::Atlas: {
+      if(m.atlasPage==3){
+        if(inside(281,4,33,25)||inside(8,208,70,27))return UiAction::Back;
+        if(inside(170,5,105,24))return UiAction::AtlasHidden;
+        if(inside(212,161,92,32))return UiAction::AtlasOriginal;
+        if(inside(63,60,44,44))return UiAction::SelectRegion14;
+        if(inside(214,89,44,44))return UiAction::SelectRegion15;
+        if(!m.livingStarted&&inside(86,208,226,27))return m.livingAvailable?UiAction::BeginLiving:UiAction::None;
+        if(m.livingStarted&&inside(86,208,88,27))return UiAction::LocalMap;
+        if(m.livingStarted&&m.canTravel&&inside(182,208,130,27))return UiAction::Travel;
+        return UiAction::None;
+      }
       const bool hidden=m.atlasPage==2,far=m.atlasPage==1,extended=far||hidden;
       if(inside(281,4,33,25)||inside(8,208,70,27))return UiAction::Back;
       if(inside(170,5,105,24)){
@@ -599,6 +665,7 @@ UiAction hitTest(const UiModel& m,int x,int y) {
         if(hidden)return UiAction::AtlasOriginal;
         if(far&&(m.hiddenAvailable||m.hiddenStarted))return UiAction::AtlasHidden;
       }
+      if(hidden&&(m.livingAvailable||m.livingStarted)&&inside(200,130,104,23))return UiAction::AtlasLiving;
       if(hidden&&!m.hiddenStarted&&inside(86,208,226,27))return m.hiddenAvailable?UiAction::BeginHidden:UiAction::None;
       if(hidden&&m.hiddenStarted){
         if(inside(86,208,88,27)&&m.localRoutes)return UiAction::LocalMap;
@@ -693,6 +760,10 @@ const char* uiActionName(UiAction action) {
     case UiAction::AtlasContinuation:return "far-atlas";
     case UiAction::BeginHidden:return "begin-hidden-ways";
     case UiAction::AtlasHidden:return "hidden-atlas";
+    case UiAction::AtlasLiving:return "rainward-atlas";
+    case UiAction::BeginLiving:return "begin-rainward-commons";
+    case UiAction::SelectRegion14:return "raincatcher-crown";
+    case UiAction::SelectRegion15:return "willow-engine";
     case UiAction::LocalMap:return "local-map";
     case UiAction::Choice0:return "choice-0";case UiAction::Choice1:return "choice-1";case UiAction::Choice2:return "choice-2";
     default:return "select-region";

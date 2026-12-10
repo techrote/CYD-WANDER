@@ -1,0 +1,12 @@
+Production ESP32 source SHA256 cc1de9c9e094282e10d0103c82cbbdfed4a1b86cc7afa85d42b1bc44e41ea51b
+Production CLI source SHA256 9d0291096f1fc3cde1374c29afe69451ad2051b520919a84d2526da45108260d
+Boot migration failed: fixture=tests/fixtures/hidden/hidden-beginning-v3.wander.hex bytes=176 slot=0
+serial-review:247: live()==migrated
+Traceback (most recent call last):
+  File "/workspace/scratch/6e8064d7788a/living-landscapes/tests/serial_dispatch_test.py", line 102, in <module>
+    main()
+  File "/workspace/scratch/6e8064d7788a/living-landscapes/tests/serial_dispatch_test.py", line 98, in main
+    subprocess.run([str(executable)], check=True)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/workspace/scratch/6e8064d7788a/living-landscapes/build/serial-review/cc1de9c9e094-9d0291096f1f/native/serial-dispatch']' returned non-zero exit status 1.

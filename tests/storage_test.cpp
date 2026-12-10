@@ -69,7 +69,7 @@ int main() {
   const Record a = record(first, 8), b = record(second, 9);
   Payload output{};
   uint32_t sequence = 0;
-  CHECK(kRecordSize == 176 && kFarRecordSize == 144 && kLegacyRecordSize == 96);
+  CHECK(kRecordSize == 192 && kHiddenRecordSize == 176 && kFarRecordSize == 144 && kLegacyRecordSize == 96);
   CHECK(decodeRecord(a.data(), a.size(), output.data(), sequence));
   CHECK(sequence == 8 && output == first);
   chosen(a, b, 1, 9, second);
@@ -90,7 +90,7 @@ int main() {
   rejectsUnchanged(nullptr, 0);
 
   Record malformed = a;
-  malformed[4] = 4; repairOuter(malformed); rejectsUnchanged(malformed.data(), malformed.size());
+  malformed[4] = kSaveVersion + 1; repairOuter(malformed); rejectsUnchanged(malformed.data(), malformed.size());
   malformed = a; malformed[6] = 95; repairOuter(malformed); rejectsUnchanged(malformed.data(), malformed.size());
   malformed = a; malformed[0] = 'X'; repairOuter(malformed); rejectsUnchanged(malformed.data(), malformed.size());
   malformed = a; malformed[12 + 28] = 255;

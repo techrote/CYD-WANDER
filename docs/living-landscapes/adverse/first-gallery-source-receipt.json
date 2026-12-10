@@ -1,0 +1,577 @@
+{
+  "schema": 1,
+  "kind": "ordinary-input-four-journey-gameplay",
+  "commit": "6c3a013c1957daa47b718a858ca4d8a9f75ece2d",
+  "tree": "cc00462366b02fe02903b5cac60c943941e16299",
+  "dirty": true,
+  "inputs": {
+    "include/visions/build.h": "b0f6156271988ce8e7cfd9a38225f7aa9b91757de5fd47496e6a95c0038a1ae7",
+    "include/visions/compute.h": "a485ffc5ae6f03558c7a9adefa435094925e86705638c63399cde1ee77e0b711",
+    "include/visions/display/byte_order.h": "816afb81d34c721f9d725d2865821c62b27a3aadae211396cba588d36b4ef9f5",
+    "include/visions/display/esp32.h": "4ac622680245b1f012222f17f9250300c3ac5daa503339c11def814fbb86a458",
+    "include/visions/display/pipeline.h": "b32f31f4ae0960bd40486dd010b039de82737afab52616d49175e808bcea6f27",
+    "include/visions/population/common.h": "0ee8be2fc9472116f3a1095bb3ee0bbcfc61951539a55dc19f9d6f066b6616f5",
+    "include/visions/population/voxel_projection.h": "5c9023592152bda3fcfaf3c27aee73da6e649552ba13b4034d8ee1af3b0ecc3d",
+    "include/visions/population/voxel_route_audit.h": "00f65733b0662c32485918a63103239e8bb7cbd24f6094d404cd005a461992e9",
+    "include/visions/scene.h": "3089f9b47f442132580e6fc3dbc5cbe6bb7a4169c964a957236c09b4df0bf099",
+    "include/wander/campaign.h": "a2fa27de23a7dc0860cec96abddb6a2975fd14eca4297544e7d2e4867a7b31a7",
+    "include/wander/game.h": "3f9f223a2a41d09b0a2d850042f5fa457836ab987aa9cb3426dff9308aedc5bc",
+    "include/wander/hidden.h": "b8aec2921c7e9349ff16d0240d917610ce1e9e4db425fd5d697626dc7fdd38c0",
+    "include/wander/journal_transfer.h": "f566fc3e589918654da9aea8815c057d5f58b3c404ab789b928b45a7795f6a0a",
+    "include/wander/living.h": "047bb2d619d30b637476b9203a8a283245c9d973136f772e80cc78ff8226a315",
+    "include/wander/routes.h": "27f90e687658bf10c0898d9b7425604924d15ff311e34a5bf4c58adb86848e13",
+    "include/wander/storage.h": "5bb30c1518d961366c168ff89c75c5128258520c2e6b8742a403276566b96bcb",
+    "include/wander/ui.h": "9bad4cbd00179bdc182df012426ba952c0b3da6159e83a72c2dd363cb263969d",
+    "include/wander/world.h": "8361b5d1e6e2a1962c1fb8bd6cbb2dbfadff421e6d5fcd7064311886a4edf9eb",
+    "src/display/byte_order.cpp": "bdd712c5c579dbccbec42b26b6bfcd8d7a85684ff60baf2c53ca2d0b20d8e5a9",
+    "src/display/esp32.cpp": "63173641973b67091ffb2d7e8e751dccd0eeb13d5729b5fa4c61195a8ff33888",
+    "src/display/pipeline.cpp": "50ea9bba70a4653b2b54ff2aa7553b878a1a5364decc6f3a898f338e6a6a99bb",
+    "src/game/campaign.cpp": "c8ac6c8a795bc945c5461d2d2ffcb9dbb5c271c8d24710d01c447dbdfd762dd3",
+    "src/game/content.cpp": "d940393d5160dad54951bca4379b0e394173f6f6559e7e2e60f3282006f108c5",
+    "src/game/game.cpp": "31417ff4ef87f8c8b9f1532e89aa8b0fe980b8dbaa21440f3480fbeea3a1d381",
+    "src/game/hidden.cpp": "8404705dcd8a50cfcb68a5438ba42f3fc2695c52281b7592bb1f2fb8f441082e",
+    "src/game/hidden_content.cpp": "8bcce31e084d10607fece69963a12d4ec2d1906d1814a97338008a0f37b95683",
+    "src/game/journal_transfer.cpp": "85e0d7a5a00f103209580b9b358fa86a0cb752a09f56d2b3e31acf83048391d4",
+    "src/game/living.cpp": "c36a98d99d21224716ac188de210697dcd1b1e43abcace62864733c76c7b57ee",
+    "src/game/routes.cpp": "c7fcea31ed42c48aea541e66f73dd55774966b7473bb40c4d0452e624ad9ab29",
+    "src/game/save_codec.cpp": "37b9ffc01ea592b247e06310b85b4ed326c622dc6f4966126f68153022cb6c30",
+    "src/game/storage.cpp": "9cd2850ff6576ebf92775060c7d9afd032f189327b663d1ea5e0c08777a588d9",
+    "src/render/hidden_landscapes.h": "ecae38d38176b6f7344bdfd9a5eeca5cfc8f1ae636d8aee035784ec6fc8591e9",
+    "src/render/palette.cpp": "2e4c811610d8a64e41c92925d5136ce0e2ddf2ecfac8c403bf568ddb432db33e",
+    "src/render/sine.cpp": "829ade9849c7b5165c9ab5b1f96ff212ae75f068caf84ba21da09e9853caeb10",
+    "src/render/world.cpp": "a2e7cd1c6135d54ca30832d782f1b4a425840f4252de870cf2a576ab65a96e32",
+    "src/ui/ui.cpp": "8059cc87d9cbb6c43a28fa888f7535711da171210e3f622a8633694b9bd36132",
+    "tests/continuation_test.cpp": "aeecbad62e95a4324295e4d9b3e484eb78cd2aba94964d536ab23a4f3dfbfd2a",
+    "tests/hidden_game_test.cpp": "c59c7f3599d3ea415fd74be1c167275dbed3fbbecf9befcc8f32545654ee0b2f",
+    "tests/living_game_test.cpp": "541bc933ab49c1fd1aa5a0c15766896dd83f0d2cd05a13517375590e83c1e13a",
+    "tools/build.py": "eb879de7639436756409f03a495a048b43c724fc0f358ddf691aeda67d8e39e2",
+    "tools/build_identity.py": "531edf3af782a2afb0e96ff9b643da6e70ad3eca655239d3f3562bf69d55ab6d",
+    "tools/capture_living_game.py": "8bfcf08cc02fb763df80bce98aefe4867a384ef1cc88df554ea47df3cffb9033",
+    "tools/gallery.py": "efce97bcc8b58b93c4a7de0df81b0da0af586659431617ef9bcc33a2d3185aec"
+  },
+  "compiler": "c++ (Debian 14.2.0-19) 14.2.0",
+  "compile_command": [
+    "c++",
+    "-std=c++17",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-I/workspace/scratch/6e8064d7788a/living-landscapes/include",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/tests/living_game_test.cpp",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/src/game/campaign.cpp",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/src/game/content.cpp",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/src/game/game.cpp",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/src/game/hidden.cpp",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/src/game/hidden_content.cpp",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/src/game/journal_transfer.cpp",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/src/game/living.cpp",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/src/game/routes.cpp",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/src/game/save_codec.cpp",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/src/game/storage.cpp",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/src/render/palette.cpp",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/src/render/sine.cpp",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/src/render/world.cpp",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/src/display/byte_order.cpp",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/src/display/esp32.cpp",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/src/display/pipeline.cpp",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/src/ui/ui.cpp",
+    "-o",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/build/living-input-capture-9sh_0w47/living_game_test"
+  ],
+  "executable_sha256": "c37de56a17aacf569d61332b21aa890b3897993a7e772b345674d3ee5160a990",
+  "frame_count": 114,
+  "rainward_frame_count": 110,
+  "graph_input_steps": 15707,
+  "input_fingerprint": "608ac0c709d918861dd432cc6c957bc666285e24cfafe30469274c55894a8fea",
+  "outputs": {
+    "000-rainward-expedition-preview.png": {
+      "bytes": 3257,
+      "sha256": "5c05109666c23d68c659f7e72ba98356e645e8e0b6c17d6b41f70b77308d280e"
+    },
+    "001-raincatcher-first-arrival.png": {
+      "bytes": 11912,
+      "sha256": "0b0bd690519be0ab83f1ca538d61606b1d2ee4741956009d4b53a3426396442c"
+    },
+    "002-hidden-site-approach.png": {
+      "bytes": 8047,
+      "sha256": "2060113600d8a4170cfc4d6ee106f57e5d0b41effd0e225270dca079145127eb"
+    },
+    "003-hidden-record.png": {
+      "bytes": 5225,
+      "sha256": "80abc0be5bd0c244edb52c2d856295ea958a072e4e97ebcb4d75c9aefe1c8e4b"
+    },
+    "004-restored-save.png": {
+      "bytes": 8058,
+      "sha256": "007b419fd8b9454e759a4ed6f5bb91fc5093c49e932d73d69b48a7591f8476aa"
+    },
+    "005-rainward-reach-entry.png": {
+      "bytes": 11951,
+      "sha256": "6f17c8e857cfedf7052140d65b96e5a1f45a9fab1e1f3436f112581048840a0e"
+    },
+    "006-hidden-site-approach.png": {
+      "bytes": 11867,
+      "sha256": "8abef0bca626dbd852040bcce0dec83a3a33d1573cba232696077cc9fa269f2d"
+    },
+    "007-hidden-mechanism.png": {
+      "bytes": 2710,
+      "sha256": "c7201fb77aa151496d0f0ac4c84c3a0a94252899c8cab592166dbe341d508f6f"
+    },
+    "008-instrument-choice.png": {
+      "bytes": 2708,
+      "sha256": "f20ef0dc2f6b0e0db6e27cc99b612e33b712151c443dfa47ae8ad705470449aa"
+    },
+    "009-rainward-instrument-result.png": {
+      "bytes": 2708,
+      "sha256": "f20ef0dc2f6b0e0db6e27cc99b612e33b712151c443dfa47ae8ad705470449aa"
+    },
+    "010-instrument-result.png": {
+      "bytes": 11869,
+      "sha256": "a8faf4d58a0692e4a2d7dc5ee0cb9ccb113e4c6b242d5c628eccd024538c3ffd"
+    },
+    "011-restored-save.png": {
+      "bytes": 12366,
+      "sha256": "0fed43aa3746d2de3c55b3d267501abb19189c8c65b6133ed119481243b96a67"
+    },
+    "012-rainward-reach-entry.png": {
+      "bytes": 9013,
+      "sha256": "73c2fc3e0e60643ac03e4cb895dce776b6360b250af99790aae3079cf9ae6b94"
+    },
+    "013-hidden-site-approach.png": {
+      "bytes": 8830,
+      "sha256": "33d77d4264f2476a1076da72e35fb135f17a9c63619bfc8eb890044e72f80a4f"
+    },
+    "014-hidden-mechanism.png": {
+      "bytes": 2690,
+      "sha256": "393b2241cb0c1431f2ce781b269ad9e7841c16fb73f1f24a349e27271057e21f"
+    },
+    "015-instrument-choice.png": {
+      "bytes": 2690,
+      "sha256": "393b2241cb0c1431f2ce781b269ad9e7841c16fb73f1f24a349e27271057e21f"
+    },
+    "016-rainward-instrument-result.png": {
+      "bytes": 2690,
+      "sha256": "393b2241cb0c1431f2ce781b269ad9e7841c16fb73f1f24a349e27271057e21f"
+    },
+    "017-instrument-choice.png": {
+      "bytes": 2638,
+      "sha256": "fd3f3f023ca3db8a8826da8ebc51572a944c89e8387ea555222fbc5ef9655e15"
+    },
+    "018-rainward-instrument-result.png": {
+      "bytes": 2638,
+      "sha256": "fd3f3f023ca3db8a8826da8ebc51572a944c89e8387ea555222fbc5ef9655e15"
+    },
+    "019-instrument-result.png": {
+      "bytes": 9053,
+      "sha256": "4d1d8f083e5d7596959f1840e0931cef62f67014478abbd40603cd512b12d0cf"
+    },
+    "020-restored-save.png": {
+      "bytes": 9053,
+      "sha256": "4d1d8f083e5d7596959f1840e0931cef62f67014478abbd40603cd512b12d0cf"
+    },
+    "021-hidden-site-approach.png": {
+      "bytes": 7535,
+      "sha256": "72c0bb29e1be3460ca6bb95f20958a4b8845ea89eef769c68938e5e02eb96a76"
+    },
+    "022-hidden-mechanism.png": {
+      "bytes": 2862,
+      "sha256": "a5180470e3035f0c03be179e3cb111a2d8f430e67c2400b43980fb22a6ea4f83"
+    },
+    "023-instrument-choice.png": {
+      "bytes": 2912,
+      "sha256": "bb0bd9aef179883beb9fae916368a26c4c380a918484e4b9c5a1a59fd93fe27d"
+    },
+    "024-rainward-instrument-result.png": {
+      "bytes": 2912,
+      "sha256": "bb0bd9aef179883beb9fae916368a26c4c380a918484e4b9c5a1a59fd93fe27d"
+    },
+    "025-instrument-result.png": {
+      "bytes": 7535,
+      "sha256": "72c0bb29e1be3460ca6bb95f20958a4b8845ea89eef769c68938e5e02eb96a76"
+    },
+    "026-hidden-site-approach.png": {
+      "bytes": 5982,
+      "sha256": "b4ef11ea4de2ded6280e5e6873db328aa06f9f1bb0fc2b5bf66b0a46dc3b6756"
+    },
+    "027-hidden-record.png": {
+      "bytes": 3270,
+      "sha256": "d4ec668f858c4a88ae0928fa56b5d4b2087b0396c2cb64f6590642429a96bcfc"
+    },
+    "028-hidden-site-approach.png": {
+      "bytes": 7537,
+      "sha256": "bdb21af5b67e9e6644648d1cd045b7ac29787a6c751b06cb2eb65f5d819811a2"
+    },
+    "029-hidden-mechanism.png": {
+      "bytes": 2862,
+      "sha256": "a5180470e3035f0c03be179e3cb111a2d8f430e67c2400b43980fb22a6ea4f83"
+    },
+    "030-instrument-choice.png": {
+      "bytes": 2881,
+      "sha256": "a6c534e0b4afba742bd160eb388e118f00d8295bd15e09b02d8f286be92b25b6"
+    },
+    "031-rainward-instrument-result.png": {
+      "bytes": 2881,
+      "sha256": "a6c534e0b4afba742bd160eb388e118f00d8295bd15e09b02d8f286be92b25b6"
+    },
+    "032-instrument-choice.png": {
+      "bytes": 2859,
+      "sha256": "658debb2f2f0e4e316908f444e040fdb1129afe4e2df03d262e9624b1d4b942a"
+    },
+    "033-rainward-instrument-result.png": {
+      "bytes": 2859,
+      "sha256": "658debb2f2f0e4e316908f444e040fdb1129afe4e2df03d262e9624b1d4b942a"
+    },
+    "034-instrument-choice.png": {
+      "bytes": 2929,
+      "sha256": "84300c5bf563b2c862ec3d17e1bd9afb3f8a98e05c983bfd3050378900b7db73"
+    },
+    "035-rainward-instrument-result.png": {
+      "bytes": 2929,
+      "sha256": "84300c5bf563b2c862ec3d17e1bd9afb3f8a98e05c983bfd3050378900b7db73"
+    },
+    "036-instrument-result.png": {
+      "bytes": 7542,
+      "sha256": "8c2c6c12e00ec449c422a99a9fb31113e8d0db8d8de05224dca9dae1f3c5e11d"
+    },
+    "037-restored-save.png": {
+      "bytes": 7542,
+      "sha256": "8c2c6c12e00ec449c422a99a9fb31113e8d0db8d8de05224dca9dae1f3c5e11d"
+    },
+    "038-mill-crossing-restored.png": {
+      "bytes": 9599,
+      "sha256": "2916f70e412448cd83e402dcf628a5b0549952ee582dc082217f293f1ecc50c2"
+    },
+    "039-restored-save.png": {
+      "bytes": 9599,
+      "sha256": "2916f70e412448cd83e402dcf628a5b0549952ee582dc082217f293f1ecc50c2"
+    },
+    "040-hidden-site-approach.png": {
+      "bytes": 4276,
+      "sha256": "79d4c0ddb2f19cbfbb8f088a3705874bd4e880dc6e260867ef2a8057fe9a9044"
+    },
+    "041-hidden-record.png": {
+      "bytes": 2895,
+      "sha256": "d6175ff7a0d045ce09186a43d77949fd46e288c491b9627be73f477352879dc7"
+    },
+    "042-hidden-site-approach.png": {
+      "bytes": 7790,
+      "sha256": "06acacb65b3af786219ab6505449ef3d55292ecbbe2baf12b60dc3535d4044b0"
+    },
+    "043-hidden-record.png": {
+      "bytes": 4044,
+      "sha256": "102aa7e05a631054f2e9622e6c787efd4bfad354612629ca651a83e6adacd64a"
+    },
+    "044-hidden-site-approach.png": {
+      "bytes": 7443,
+      "sha256": "24db480c6a556ad69ea25489a0c902453228af6c573a945d396a1ed479f8ee31"
+    },
+    "045-hidden-record.png": {
+      "bytes": 3898,
+      "sha256": "e70c5865435847ecebbc403b5f5fc7f4de835f766e10e03ef1a05956b306d77f"
+    },
+    "046-rainward-reach-entry.png": {
+      "bytes": 11973,
+      "sha256": "665693ce3a733d4357316a7989ce2c9d95198b03b1dac33c39a21bedf55a78d4"
+    },
+    "047-hidden-site-approach.png": {
+      "bytes": 11883,
+      "sha256": "d8a308ef40806401fd9f60c408c6993f3618e3343068cea11f4cb70b23c8ec48"
+    },
+    "048-hidden-mechanism.png": {
+      "bytes": 2702,
+      "sha256": "e1d770083b1f186654794f2ce597f36dbaf0a53d391f001b202bdb1ee1b59120"
+    },
+    "049-instrument-choice.png": {
+      "bytes": 2728,
+      "sha256": "6bff9ca84653fd62b651574cd135249f43eee459ec0ec57d11a933e4d1672986"
+    },
+    "050-rainward-instrument-result.png": {
+      "bytes": 2728,
+      "sha256": "6bff9ca84653fd62b651574cd135249f43eee459ec0ec57d11a933e4d1672986"
+    },
+    "051-instrument-result.png": {
+      "bytes": 11806,
+      "sha256": "c905391143a9ad291b0d7d0763002ef96ebc48dfa3a3dbcd859d63a910295db5"
+    },
+    "052-restored-save.png": {
+      "bytes": 12287,
+      "sha256": "a86a14a9f221d2f2db8d89e2663108b8bc4b89a19a9d5126eb51401b030f5fac"
+    },
+    "053-rainward-reach-entry.png": {
+      "bytes": 8394,
+      "sha256": "2c101531d9e5fe2aec457af0ad429c8ac35e9ab8a7d865b7ce2e4f3765096807"
+    },
+    "054-hidden-site-approach.png": {
+      "bytes": 8399,
+      "sha256": "3de2f324d5037ef85ae3d5e890b4b0db3e05530fb91188e49b459b20a8190516"
+    },
+    "055-hidden-mechanism.png": {
+      "bytes": 2690,
+      "sha256": "393b2241cb0c1431f2ce781b269ad9e7841c16fb73f1f24a349e27271057e21f"
+    },
+    "056-instrument-choice.png": {
+      "bytes": 2690,
+      "sha256": "393b2241cb0c1431f2ce781b269ad9e7841c16fb73f1f24a349e27271057e21f"
+    },
+    "057-rainward-instrument-result.png": {
+      "bytes": 2690,
+      "sha256": "393b2241cb0c1431f2ce781b269ad9e7841c16fb73f1f24a349e27271057e21f"
+    },
+    "058-instrument-choice.png": {
+      "bytes": 2668,
+      "sha256": "a8bab3925920fd37c3af4e098b364dcbbdb4a31282c3b37da9a65b7f43c14b10"
+    },
+    "059-rainward-instrument-result.png": {
+      "bytes": 2668,
+      "sha256": "a8bab3925920fd37c3af4e098b364dcbbdb4a31282c3b37da9a65b7f43c14b10"
+    },
+    "060-instrument-result.png": {
+      "bytes": 8693,
+      "sha256": "b1043f80be00eb73a113e6f9dedd3d65dac1da87b341bd8efe858814ce3ce87c"
+    },
+    "061-restored-save.png": {
+      "bytes": 9385,
+      "sha256": "89a04955d37106171160d5c67da032c537c9d9499fd4e9119a0f716154e710b8"
+    },
+    "062-hidden-site-approach.png": {
+      "bytes": 7804,
+      "sha256": "ff0d59fc6fc1ac0c170ef578a3f5d4c6b0e35241df88906f77deada9c7c00d24"
+    },
+    "063-hidden-mechanism.png": {
+      "bytes": 2941,
+      "sha256": "15dde144b60cb5f406101c22e6ac7c4194bad4c7c1b97c515cbce18c66c0c4f9"
+    },
+    "064-instrument-choice.png": {
+      "bytes": 2953,
+      "sha256": "5ac35e0a83e407234c343a3057ce24c721465e8ff143aa6d32e5ab6abd7864ed"
+    },
+    "065-rainward-instrument-result.png": {
+      "bytes": 2953,
+      "sha256": "5ac35e0a83e407234c343a3057ce24c721465e8ff143aa6d32e5ab6abd7864ed"
+    },
+    "066-instrument-result.png": {
+      "bytes": 7804,
+      "sha256": "ff0d59fc6fc1ac0c170ef578a3f5d4c6b0e35241df88906f77deada9c7c00d24"
+    },
+    "067-hidden-site-approach.png": {
+      "bytes": 9687,
+      "sha256": "cdac141ae013749c741881386f4e5c45b27481f34d7eff93dd0a07eb6b6e5083"
+    },
+    "068-hidden-record.png": {
+      "bytes": 4221,
+      "sha256": "1eb64ed011b45baf6f63a1f3674a3438c40ae3ad34d202c8d2e02abd4a92f6af"
+    },
+    "069-hidden-site-approach.png": {
+      "bytes": 7804,
+      "sha256": "ff0d59fc6fc1ac0c170ef578a3f5d4c6b0e35241df88906f77deada9c7c00d24"
+    },
+    "070-hidden-mechanism.png": {
+      "bytes": 2941,
+      "sha256": "15dde144b60cb5f406101c22e6ac7c4194bad4c7c1b97c515cbce18c66c0c4f9"
+    },
+    "071-instrument-choice.png": {
+      "bytes": 2937,
+      "sha256": "4ee43fd554f053eb24d99781749b56194d2b1f86090151da10392ffe46f9daee"
+    },
+    "072-rainward-instrument-result.png": {
+      "bytes": 2937,
+      "sha256": "4ee43fd554f053eb24d99781749b56194d2b1f86090151da10392ffe46f9daee"
+    },
+    "073-instrument-choice.png": {
+      "bytes": 2939,
+      "sha256": "982da5a64999200038d4b41c18d455746819574a1117ec5197408dbd37df68d2"
+    },
+    "074-rainward-instrument-result.png": {
+      "bytes": 2939,
+      "sha256": "982da5a64999200038d4b41c18d455746819574a1117ec5197408dbd37df68d2"
+    },
+    "075-instrument-choice.png": {
+      "bytes": 2983,
+      "sha256": "b21630a48e1c7ac570f086c402e517291714919331dcdb9a1d8907f6092e77b3"
+    },
+    "076-rainward-instrument-result.png": {
+      "bytes": 2983,
+      "sha256": "b21630a48e1c7ac570f086c402e517291714919331dcdb9a1d8907f6092e77b3"
+    },
+    "077-instrument-result.png": {
+      "bytes": 7802,
+      "sha256": "9f6ba3d27975253e39a349289ad20b142e66c345a6a73ea3c252d408ffff13ef"
+    },
+    "078-restored-save.png": {
+      "bytes": 7802,
+      "sha256": "9f6ba3d27975253e39a349289ad20b142e66c345a6a73ea3c252d408ffff13ef"
+    },
+    "079-garden-crossing-restored.png": {
+      "bytes": 8387,
+      "sha256": "e8a2a92e05da1fa12af9b8820442d034b7996f6a9434116a97a18b7f780bea0e"
+    },
+    "080-restored-save.png": {
+      "bytes": 8387,
+      "sha256": "e8a2a92e05da1fa12af9b8820442d034b7996f6a9434116a97a18b7f780bea0e"
+    },
+    "081-hidden-site-approach.png": {
+      "bytes": 4300,
+      "sha256": "4db7ab351e10f596858fed651103141ee2d912a457e163c92f9a447a2a692cf3"
+    },
+    "082-hidden-record.png": {
+      "bytes": 2895,
+      "sha256": "d6175ff7a0d045ce09186a43d77949fd46e288c491b9627be73f477352879dc7"
+    },
+    "083-hidden-site-approach.png": {
+      "bytes": 7867,
+      "sha256": "4956df25e87656dfd18cf14929fcb5a8bfc13fcc4774027e8e320a634b6790dc"
+    },
+    "084-hidden-record.png": {
+      "bytes": 4054,
+      "sha256": "3730aee4e734687e30ec97c787cffe931660301f939d139e25b16774cb0535a4"
+    },
+    "085-hidden-site-approach.png": {
+      "bytes": 7625,
+      "sha256": "8726c126686a542b341e2a3880cb2a486973e8d0826c752004a67377427656bd"
+    },
+    "086-hidden-record.png": {
+      "bytes": 3901,
+      "sha256": "a9697e4f1706a7a9df56c061b492562a9aae4eb574bc0067bab6d950c00c7266"
+    },
+    "087-rainward-reach-entry.png": {
+      "bytes": 11964,
+      "sha256": "51c9ba8146fca3da6ab4787ba865aeb39f99bf939f1d5d1f3791bf934c4e77bc"
+    },
+    "088-hidden-site-approach.png": {
+      "bytes": 11877,
+      "sha256": "d4f3f8566ac5a35604756fe3679fc11d5cd666d2e7d8a9415c72c114378e94f5"
+    },
+    "089-hidden-mechanism.png": {
+      "bytes": 2723,
+      "sha256": "cc1a0bac5c33f3f8dc5ee99891a448b27b6a7cf50621087bf89084e3dee2cdbd"
+    },
+    "090-instrument-choice.png": {
+      "bytes": 2710,
+      "sha256": "c7201fb77aa151496d0f0ac4c84c3a0a94252899c8cab592166dbe341d508f6f"
+    },
+    "091-rainward-instrument-result.png": {
+      "bytes": 2710,
+      "sha256": "c7201fb77aa151496d0f0ac4c84c3a0a94252899c8cab592166dbe341d508f6f"
+    },
+    "092-instrument-result.png": {
+      "bytes": 11939,
+      "sha256": "bad7fd03fe5d8f755b54db2e0f4b790825dbe045de40475af3e0a3a93d7cc339"
+    },
+    "093-restored-save.png": {
+      "bytes": 12579,
+      "sha256": "ecb653755702ee70427ca22b5023379e05968e3fffe2dcba9c123ac1671242ed"
+    },
+    "094-reservoir-after-repairs.png": {
+      "bytes": 12579,
+      "sha256": "ecb653755702ee70427ca22b5023379e05968e3fffe2dcba9c123ac1671242ed"
+    },
+    "095-hidden-site-approach.png": {
+      "bytes": 4364,
+      "sha256": "6d58dbf95c65946b3dd73205f4a2e9b7d031ec3f300fa29db7aa0753421aa494"
+    },
+    "096-hidden-record.png": {
+      "bytes": 4508,
+      "sha256": "0e8e60d40940e00434cf88fb77f3cf70ae4a103696f5f963f9d0fc0205336266"
+    },
+    "097-hidden-site-approach.png": {
+      "bytes": 11917,
+      "sha256": "de818787226b099887d028ae17117e8df79f5bcf48318db6e85bc70ef394c6bc"
+    },
+    "098-hidden-record.png": {
+      "bytes": 4872,
+      "sha256": "8c0d71831832884d55f4f6e3168f3984d3a19d15e9c855361425952a47021e3c"
+    },
+    "099-hidden-site-approach.png": {
+      "bytes": 5407,
+      "sha256": "c9e0910991f0a70923fc733c84cb2e4bb1d0ed58703b4da343436e783abb9619"
+    },
+    "100-hidden-record.png": {
+      "bytes": 3641,
+      "sha256": "32e86aee12cda2e62e4be7a97a35468024a95dba553b1093bf426d20e73a2472"
+    },
+    "101-rainward-local-map.png": {
+      "bytes": 2885,
+      "sha256": "ff4b288a2c8afd3c166d1ff517aaa810110dadcc69791dcc8e17c830f221eefd"
+    },
+    "102-restored-save.png": {
+      "bytes": 12763,
+      "sha256": "a3133c5649e17d07f83ef3b0d48a0d6944a638782885a5ceed2f5b9a7b3af3d3"
+    },
+    "103-rainward-return-road.png": {
+      "bytes": 12763,
+      "sha256": "a3133c5649e17d07f83ef3b0d48a0d6944a638782885a5ceed2f5b9a7b3af3d3"
+    },
+    "104-hidden-site-approach.png": {
+      "bytes": 12776,
+      "sha256": "e8c8572aafd5367b9ddd9f4149a692b782225363b724cb390e6323b3136f8aa7"
+    },
+    "105-rainward-ending.png": {
+      "bytes": 4060,
+      "sha256": "bcd5c62c757f09d5cc64ea773accfc5aade8bd0e348344c6f6e057b2b07b6f20"
+    },
+    "106-restored-save.png": {
+      "bytes": 12777,
+      "sha256": "10faf84b13f1c70e5b76911cdb027e77fa3732c5fc211aa34c4d9062979798f8"
+    },
+    "107-rainward-reach-entry.png": {
+      "bytes": 8623,
+      "sha256": "dcbe7c7d07fc36c79516411417af035c05b21d4d1fb3985bd587a8f75662789e"
+    },
+    "108-dry-mill-crossing-still-safe.png": {
+      "bytes": 9556,
+      "sha256": "c46dfc9168293172c15ab2b47946539a0d769436733e0a3134e205991beaf40d"
+    },
+    "109-rainward-reach-entry.png": {
+      "bytes": 7637,
+      "sha256": "4bfd31a9d602564aaf5a78f36e24ec319ec2cb66cd99d657b56aefb9d716d0d1"
+    },
+    "110-rainward-reach-entry.png": {
+      "bytes": 8313,
+      "sha256": "d33c275a6911c6689bad56ea4a13f950db51f24b844f4a34d0f3b0f52f896b9a"
+    },
+    "111-rainward-reach-entry.png": {
+      "bytes": 8934,
+      "sha256": "7eb6fad467708722b7a26bbcc20e1667b5f4b63ccb14234b588e304dfecf9b3e"
+    },
+    "112-rainward-reach-entry.png": {
+      "bytes": 11980,
+      "sha256": "cdca10cf5fec2f11fa1cc4d8b4892b817ae0314a38bf3a1f5197613d78bdeed1"
+    },
+    "113-rainward-final-journal.png": {
+      "bytes": 2816,
+      "sha256": "deaa52d2168afcb8ac07b40437604d0ae032cc8786acbca5c7f66c6b43a4628a"
+    },
+    "compile.log": {
+      "bytes": 449,
+      "sha256": "23fec81b86ce21b1ef7c58bee7db95057ba84a2a3e1e7a899f130992a05107a1"
+    },
+    "expedition.png": {
+      "bytes": 18265,
+      "sha256": "7b5f7797ee06aace990f0a42a92001b121be216b352ea20580801d3c0d8468cb"
+    },
+    "graph-driver-key-input.csv": {
+      "bytes": 686947,
+      "sha256": "9377609f24179243273235580b83a7235f8555b685b78a2e9bcea16816fe82a2"
+    },
+    "index.html": {
+      "bytes": 70456,
+      "sha256": "af57bb92bdcc9bae05424c5058d795b930139995db1f395bbf5ab905c21fb026"
+    },
+    "input.log": {
+      "bytes": 2164,
+      "sha256": "acf9defb6f98ec9d1c8c2e2223658995652c9b905d8a92428570356f90a12f4d"
+    },
+    "living-states.csv": {
+      "bytes": 1947,
+      "sha256": "0613c84571278154b8a232b7f6820dfee29cd56c5dc76989320a69ff71435cf9"
+    },
+    "manifest.csv": {
+      "bytes": 11966,
+      "sha256": "f5d84e2b0f62ae3813e93a57530f1797119d10adeed247853fbdb0e116cfe701"
+    },
+    "rainward-commons.png": {
+      "bytes": 55926,
+      "sha256": "ff4407f9b0f1f03e1aadb97169626a5628886a77638eba80194af404bde4a139"
+    }
+  }
+}

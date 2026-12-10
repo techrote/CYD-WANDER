@@ -139,6 +139,10 @@ def exercise_campaign(browser, url: str, output: Path, ready, check) -> dict:
     if value("_wander_record_size()")>=176:
         from browser_hidden import exercise_hidden_on_page
         hidden=exercise_hidden_on_page(page,output,check,optional=True,opposite=False,label="campaign-hidden")
-    result={"ordinary_input":True,"accelerated_fixed_ticks":ticks,"progress_mutation":False,"teleportation":False,"original_branch_order":[0,2,1,3,5,4],"continuation_branch_order":[6,8,7,9],"final_state":state(),"captures":captures,"trace":trace,"hidden_journey":hidden}
+    living=None
+    if hidden and value("_wander_record_size()")>=192:
+        from browser_living import exercise_living_on_page
+        living=exercise_living_on_page(page,output,check,optional=True,opposite=False,label="campaign-rainward")
+    result={"ordinary_input":True,"accelerated_fixed_ticks":ticks,"progress_mutation":False,"teleportation":False,"original_branch_order":[0,2,1,3,5,4],"continuation_branch_order":[6,8,7,9],"final_state":state(),"captures":captures,"trace":trace,"hidden_journey":hidden,"living_journey":living}
     (output/"campaign-witness.json").write_text(json.dumps(result,indent=2)+"\n")
     context.close();return result

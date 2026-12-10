@@ -1,4 +1,4 @@
-#include "wander/hidden.h"
+#include "wander/living.h"
 #include <cstring>
 
 namespace wander {
@@ -62,10 +62,10 @@ const HiddenReachDef kHiddenReaches[kHiddenRegionCount] = {
 };
 
 const HiddenReachDef& hiddenReach(unsigned region) {
-  return kHiddenReaches[isHiddenRegion(region) ? region - kHiddenFirstRegion : 0];
+  return region>=kLivingFirstRegion&&region<kLivingFirstRegion+kLivingRegionCount ? kLivingReaches[region-kLivingFirstRegion] : kHiddenReaches[isHiddenRegion(region) ? region - kHiddenFirstRegion : 0];
 }
 const HiddenSiteDef* hiddenSite(unsigned region,unsigned site) {
-  if (!isHiddenRegion(region)) return nullptr;
+  if (!isRoutedRegion(region)) return nullptr;
   const auto& reach=hiddenReach(region);
   return site<reach.siteCount ? &reach.sites[site] : nullptr;
 }

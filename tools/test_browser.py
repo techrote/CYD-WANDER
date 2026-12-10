@@ -8,6 +8,7 @@ import hashlib
 import json
 from pathlib import Path
 import zlib
+from browser_capture import capture_page
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -18,7 +19,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--executable", help="Optional installed Chromium binary")
     parser.add_argument("--browser-arg", action="append", default=[], help="Additional launch argument, recorded in the result")
-    parser.add_argument("--campaign", action="store_true", help="Complete all three expeditions through ordinary input, accelerated simulation ticks")
+    parser.add_argument("--campaign", action="store_true", help="Complete all four expeditions through ordinary input, accelerated simulation ticks")
+    parser.add_argument("--living-only", action="store_true", help="Complete Rainward Commons using a genuine frozen v3 journal")
     parser.add_argument("--hidden-only", action="store_true", help="Exercise Hidden Ways using an immutable qualified completed-Far journal")
     parser.add_argument("--fixtures", type=Path, default=ROOT/"tests"/"fixtures"/"legacy", help="Genuine baseline journal fixtures")
     parser.add_argument("--browser", choices=("chromium", "firefox"), default="chromium")
@@ -42,6 +44,9 @@ def main() -> int:
         page.on("request", lambda request: network.append(request.url) if request.url.startswith(("https:", "http:")) else None)
         page.goto(url)
         page.wait_for_function("document.documentElement.dataset.ready === 'true'", timeout=30000)
+        # The shell's ready flag is set before its first scheduled canvas frame.
+        # Await actual painted output before requesting compositor screenshots.
+        page.wait_for_function("document.getElementById('game').getContext('2d').getImageData(0,0,1,1).data[3] === 255", timeout=30000)
 
     def value(page, expression):
         return page.evaluate("window.wanderTest.module." + expression)
@@ -65,13 +70,14 @@ def main() -> int:
         page = context.new_page()
         ready(page)
         screen(page, 0)
-        page.screenshot(path=str(output / "opening.png"), full_page=True)
+        capture_page(page, output / "opening.png")
         check(not errors and not network, "Offline file URL boots without HTTP requests or page errors")
 
         # Cancellation must never turn a held pointer into a title action.
         x, y = canvas_point(page, 160, 174)
+        page.evaluate("document.getElementById('game').addEventListener('pointerdown',e=>window.titlePointer=e.pointerId,{once:true})")
         page.mouse.move(x, y); page.mouse.down()
-        page.evaluate("document.getElementById('game').dispatchEvent(new PointerEvent('pointercancel', {pointerId: 1}))")
+        page.evaluate("document.getElementById('game').dispatchEvent(new PointerEvent('pointercancel', {pointerId: window.titlePointer}))")
         page.mouse.up()
         screen(page, 0)
         check(value(page, "_wander_screen()") == 0, "Pointer cancellation leaves the title unchanged")
@@ -88,6 +94,10 @@ def main() -> int:
         for expected in (6, 9, 1):
             page.keyboard.press("Enter"); screen(page, expected)
         check(True, "Normal input traverses title, prologue, help and exploration")
+        from browser_shell import exercise_shell_input
+        shell_input = exercise_shell_input(page, check)
+        check(page.title() == 'WANDER — Four Quiet Journeys', 'Browser title identifies the cumulative four-journey game')
+        (output / 'shell-input.json').write_text(json.dumps(shell_input, indent=2) + '\n')
         start = value(page, "_wander_x()")
         page.keyboard.down("w"); page.wait_for_timeout(600); page.keyboard.up("w")
         moved = value(page, "_wander_x()")
@@ -127,7 +137,7 @@ def main() -> int:
         page.reload(); page.wait_for_function("document.documentElement.dataset.ready === 'true'")
         check(value(page, "_wander_x()") == paused, "A fresh WASM instance resumes the persisted exact position")
         page.locator("#game").focus(); page.keyboard.press("Enter"); screen(page, 1)
-        page.screenshot(path=str(output / "exploration.png"), full_page=True)
+        capture_page(page, output / "exploration.png")
 
         if page.evaluate("document.fullscreenEnabled"):
             page.locator("#fullscreen").click()
@@ -139,7 +149,7 @@ def main() -> int:
         page.mouse.click(x, y); screen(page, 2)
         check(page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"),
               "Narrow layout fits the viewport and scaled canvas hit-testing reaches pause")
-        page.screenshot(path=str(output / "mobile.png"), full_page=True)
+        capture_page(page, output / "mobile.png")
 
         # A mouse at scaled coordinates does not exercise the browser's touch
         # event path. Use a separate real touchscreen-enabled offline context;
@@ -163,7 +173,7 @@ def main() -> int:
         tap(300,12);screen(touch_page,2)
         check(touch_page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"),
               "Actual scaled touchscreen coordinates reach pause with no narrow-layout overflow")
-        touch_page.screenshot(path=str(output/"mobile-touch.png"),full_page=True)
+        capture_page(touch_page, output / "mobile-touch.png")
         touch_context.close()
 
         # Install corrupted saves before page startup, after any prior pagehide
@@ -263,6 +273,10 @@ def main() -> int:
         if (args.campaign or args.hidden_only) and record_size>=176:
             from browser_hidden import exercise_hidden_upgrade
             hidden_upgrade=exercise_hidden_upgrade(browser,url,output,ready,check)
+        living_upgrade=None
+        if (args.campaign or args.living_only) and record_size>=192:
+            from browser_living import exercise_living_upgrade
+            living_upgrade=exercise_living_upgrade(browser,url,output,ready,check)
         check(not errors and not network, "All browser flows finish without page errors or network dependencies")
         receipt=args.directory.resolve()/"build-receipt.json"
         source_receipt=json.loads(receipt.read_text()) if receipt.is_file() else {}
@@ -272,10 +286,13 @@ def main() -> int:
                   "actual_browser_touchscreen_context":True,
                   "build_input_fingerprint":source_receipt.get("input_fingerprint"),
                   "test_driver_sha256":hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                  "capture_helper_sha256":hashlib.sha256((ROOT/'tools/browser_capture.py').read_bytes()).hexdigest(),
                   "tested_files":{name:hashlib.sha256((args.directory/name).read_bytes()).hexdigest() for name in ("index.html","app.js","wander.js")},
                   "complete_campaign_witness":bool(campaign),
                   "complete_three_journey_witness":bool(campaign and campaign.get("hidden_journey")),
-                  "opposite_order_optional_free_v2_upgrade":bool(hidden_upgrade)}
+                  "opposite_order_optional_free_v2_upgrade":bool(hidden_upgrade),
+                  "complete_four_journey_witness":bool(campaign and campaign.get("living_journey")),
+                  "opposite_order_optional_free_v3_upgrade":bool(living_upgrade)}
         (output / "report.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
         print(json.dumps(result, indent=2))
         context.close(); browser.close()

@@ -1,0 +1,16 @@
+{
+  "file": "review.png",
+  "full_page": true,
+  "attempts": [
+    {
+      "attempt": 1,
+      "document": {
+        "ready": "complete",
+        "visibility": "visible",
+        "width": 1100,
+        "height": 4297
+      }
+    }
+  ],
+  "captured": true
+}

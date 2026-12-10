@@ -1,0 +1,17 @@
+  save/reload region=14 x=12432 lane=-3982
+  save/reload region=14 x=7568 lane=0
+  save/reload region=15 x=7568 lane=0
+  save/reload region=15 x=24464 lane=-28
+  save/reload region=15 x=18544 lane=-2751
+  save/reload region=14 x=7568 lane=0
+  save/reload region=15 x=7568 lane=0
+  save/reload region=15 x=24720 lane=6110
+  save/reload region=15 x=16272 lane=28
+  save/reload region=14 x=7568 lane=0
+  save/reload region=14 x=25232 lane=0
+  save/reload region=14 x=27024 lane=0
+MOTION region=14 hints=0 speed=gentle frames=338 moving_frames=308 identical_moving_frames=41 sampled_step_ms=34 duration_ms=11509
+MOTION region=15 hints=0 speed=gentle frames=502 moving_frames=472 identical_moving_frames=31 sampled_step_ms=34 duration_ms=17068
+MOTION region=14 hints=1 speed=gentle frames=338 moving_frames=308 identical_moving_frames=36 sampled_step_ms=34 duration_ms=11509
+MOTION region=15 hints=1 speed=gentle frames=502 moving_frames=472 identical_moving_frames=31 sampled_step_ms=34 duration_ms=17068
+PASS actual ordinary-control slow motion; all camera poses derive from production Game input and fixed elapsed time, no physical device timing claim

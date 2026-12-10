@@ -231,7 +231,7 @@ void content() {
     CHECK(std::strlen(def.name) <= 24);
     CHECK(std::strlen(def.beaconName) <= 24);
     CHECK(std::strlen(def.relicName) <= 24);
-    CHECK(def.preset < (r < wander::kOriginalRegionCount ? 3 : 4) && def.palette < 8);
+    CHECK(def.preset < (r < wander::kOriginalRegionCount ? 3 : r < wander::kLivingFirstRegion ? 4 : 6) && def.palette < 8);
     prose(def.introduction); prose(def.beaconText); prose(def.relicText);
     for (const auto& point : def.landmarks) {
       CHECK(std::strlen(point.name) <= 24); prose(point.text);

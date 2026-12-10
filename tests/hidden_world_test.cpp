@@ -14,7 +14,9 @@ unsigned checks=0;
 #define CHECK(expr) do{++checks;if(!(expr)){std::cerr<<"FAIL hidden-world "<<__LINE__<<": "<<#expr<<'\n';std::exit(1);}}while(false)
 using Image=std::array<uint16_t,320*240>;
 class Joined final:public visions::ComputeExecutor {
+ public:unsigned calls=0;
  void forRows(unsigned count,Function fn,void* context)override {
+  ++calls;
   std::thread worker([=]{fn(context,0,count/2);});fn(context,count/2,count);worker.join();
  }
 };
@@ -133,7 +135,9 @@ void rendererContracts() {
  for(unsigned r=10;r<14;++r) {
   auto p=fixture(r,0,false);p.routeEdge=0;p.xQ8=34*256;
   World world;CHECK(world.enter(r,kRegions[r].seed,p.xQ8,0,&p));const auto initial=frame(world);
-  CHECK(frame(world,&joined)==initial);
+  World parallel;CHECK(parallel.enter(r,kRegions[r].seed,p.xQ8,0,&p));
+  const unsigned priorCalls=joined.calls;
+  CHECK(frame(parallel,&joined)==initial);CHECK(joined.calls==priorCalls+1);
   for(int y=0;y<240;++y) {
    std::array<uint16_t,322> split{};split.front()=0x5a5a;split.back()=0xa5a5;
    for(int x=0;x<320;) {const int n=std::min(320-x,1+(x*11+y*7)%53);world.renderSpan(x,y,n,split.data()+1+x);x+=n;}

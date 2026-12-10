@@ -16,8 +16,8 @@ sys.path.insert(0, str(ROOT / "tools"))
 import transfer_journal as transfer
 
 
-def journal(version=3, seed=12345):
-    size = {1: 80, 2: 128, 3: 160}[version]
+def journal(version=4, seed=12345):
+    size = {1: 80, 2: 128, 3: 160, 4: 176}[version]
     payload = bytearray(size)
     struct.pack_into("<4sHHI", payload, 0, b"CYDW", version, size, seed)
     struct.pack_into("<h", payload, 24, 24*256)
@@ -82,7 +82,7 @@ class PendingImportDevice(Stream):
 class TransferTests(unittest.TestCase):
     def test_backup_aborts_completed_import_without_applying_it(self):
         current = journal(2, 12345)
-        for version in (1, 2, 3):
+        for version in (1, 2, 3, 4):
             with self.subTest(pending_version=version):
                 pending = journal(version, 67890)
                 device = PendingImportDevice(current, pending)
@@ -91,7 +91,7 @@ class TransferTests(unittest.TestCase):
                 self.assertEqual(device.current, current)
 
     def test_all_formats_and_every_crc_bit(self):
-        for version in (1, 2, 3):
+        for version in (1, 2, 3, 4):
             data = journal(version)
             info = transfer.validate_journal(data)
             self.assertEqual((info.version, info.size, info.sequence), (version, len(data), 0xffffffff))

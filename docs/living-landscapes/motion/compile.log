@@ -1,0 +1,12 @@
+In file included from /workspace/scratch/6e8064d7788a/living-landscapes/tests/living_game_test.cpp:7,
+                 from /workspace/scratch/6e8064d7788a/living-landscapes/tests/living_motion.cpp:7:
+/workspace/scratch/6e8064d7788a/living-landscapes/tests/hidden_game_test.cpp:164:6: warning: ‘void {anonymous}::hiddenJourney(wander::Game&, bool, bool)’ defined but not used [-Wunused-function]
+  164 | void hiddenJourney(Game& game,bool optional,bool opposite) {
+      |      ^~~~~~~~~~~~~
+In file included from /workspace/scratch/6e8064d7788a/living-landscapes/tests/hidden_game_test.cpp:5:
+/workspace/scratch/6e8064d7788a/living-landscapes/tests/continuation_test.cpp:280:6: warning: ‘void {anonymous}::heldKeysAreFenced()’ defined but not used [-Wunused-function]
+  280 | void heldKeysAreFenced() {
+      |      ^~~~~~~~~~~~~~~~~
+/workspace/scratch/6e8064d7788a/living-landscapes/tests/continuation_test.cpp:232:6: warning: ‘void {anonymous}::completeJourney(wander::Game&, bool, bool)’ defined but not used [-Wunused-function]
+  232 | void completeJourney(Game& game,bool optional,bool oppositeOrder) {
+      |      ^~~~~~~~~~~~~~~

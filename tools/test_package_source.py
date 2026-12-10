@@ -39,6 +39,7 @@ class SourceIdentityTests(unittest.TestCase):
         self.tree = self.git("rev-parse", "HEAD^{tree}").decode().strip()
         self.inputs = {name: hashlib.sha256(data).hexdigest() for name, data in self.sources.items()
                        if name != "README.md"}
+        self.kind = "firmware"
         self.write_metadata()
         self.write_tar(self.sources)
 
@@ -49,7 +50,7 @@ class SourceIdentityTests(unittest.TestCase):
         digest = hashlib.sha256(json.dumps(self.inputs, sort_keys=True).encode()).hexdigest()
         (self.package / "manifest.json").write_text(json.dumps({"source_commit": self.commit,
             "source_tree": self.tree, "source_dirty": False, "build_input_fingerprint": digest}))
-        (self.package / "build-receipt.json").write_text(json.dumps({"kind": "firmware",
+        (self.package / "build-receipt.json").write_text(json.dumps({"kind": self.kind,
             "inputs": self.inputs, "input_fingerprint": digest}))
 
     def write_tar(self, sources, extra=None):
@@ -109,6 +110,48 @@ class SourceIdentityTests(unittest.TestCase):
                 self.write_tar(self.sources, extra)
                 with self.assertRaisesRegex(ValueError, expected):
                     verify(self.package, self.repo)
+
+    def test_browser_receipt_includes_the_actual_evaluation_journal_inputs(self):
+        additions = {"src/platform/web/main.cpp": b"// actual compiled browser adapter\n",
+                     "web/index.html": b"<html>offline game</html>\n",
+                     "tools/build.py": b"# shared browser build\n",
+                     "tests/fixtures/hidden/hidden-complete-v3.wander.hex": b"fixture bytes\n",
+                     "tests/fixtures/hidden/manifest.json": b"{}\n",
+                     "docs/living-landscapes/EVALUATE-RAINWARD.md": b"Explicit optional restore.\n"}
+        self.sources.update(additions)
+        for name, data in additions.items():
+            path = self.repo / name; path.parent.mkdir(parents=True, exist_ok=True); path.write_bytes(data)
+        self.git("add", ".")
+        self.git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", "commit", "-qm", "Browser journal provenance")
+        self.commit = self.git("rev-parse", "HEAD").decode().strip()
+        self.tree = self.git("rev-parse", "HEAD^{tree}").decode().strip()
+        self.kind = "browser"
+        self.inputs = {name: hashlib.sha256(data).hexdigest() for name, data in self.sources.items()
+                       if name not in ("README.md", "src/platform/esp32/main.cpp", "platformio.ini", "tools/pio_receipt.py")}
+        self.write_metadata()
+        result = verify(self.package, self.repo, self.commit)
+        self.assertEqual(result["receipt_inputs_verified_against_git"], 9)
+        self.assertFalse(result["source_archive_required"])
+        del self.inputs["tests/fixtures/hidden/manifest.json"]
+        self.write_metadata()
+        with self.assertRaisesRegex(ValueError, "inventory"):
+            verify(self.package, self.repo)
+
+    def test_retained_media_binds_source_and_output(self):
+        (self.package / "001REVIEW.html").write_text("offline review fixture")
+        for folder in ("gameplay", "world-gallery", "motion"):
+            directory = self.package / "docs/living-landscapes" / folder
+            directory.mkdir(parents=True)
+            data = b"ordinary media fixture\n"
+            (directory / "frame.txt").write_bytes(data)
+            receipt = {"commit": self.commit, "tree": self.tree, "dirty": False, "inputs": self.inputs,
+                       "input_fingerprint": hashlib.sha256(json.dumps(self.inputs, sort_keys=True).encode()).hexdigest(),
+                       "outputs": {"frame.txt": {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}}}
+            (directory / "source-receipt.json").write_text(json.dumps(receipt))
+        self.assertEqual(len(verify(self.package, self.repo)["retained_media"]), 3)
+        (self.package / "docs/living-landscapes/motion/frame.txt").write_bytes(b"substituted")
+        with self.assertRaisesRegex(ValueError, "Retained media differs"):
+            verify(self.package, self.repo)
 
 
 if __name__ == "__main__":

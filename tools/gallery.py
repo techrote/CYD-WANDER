@@ -81,12 +81,21 @@ def main() -> None:
     cards = []
     for item in manifest:
         filename = Path(item["file"]).with_suffix(".png").name
-        label = Path(filename).stem[3:].replace("-", " ").title()
+        label = Path(filename).stem.partition("-")[2].replace("-", " ").title()
         provenance=item.get("provenance",", ".join(f"{key}: {value}" for key,value in item.items() if key!="file"))
-        cards.append(f'<figure><a href="{escape(filename)}"><img src="{escape(filename)}" width="320" height="240" alt="{escape(label)}"></a><figcaption><strong>{escape(label)}</strong><br><small>{escape(provenance)}</small></figcaption></figure>')
+        summary=""
+        if "rain_intake" in item and int(item["region"])>=14:
+            label=label.replace("Hidden", "Rainward")
+            supply=("HOLD","MILL","GARDENS")[int(item["rain_intake"])]
+            route=("BASIN","RETURN","TERRACES")[int(item["rain_bypass"])]
+            repairs=int(item["rain_repairs"]).bit_count()
+            summary=f'<br><small>{supply} → {route} · {repairs}/2 repairs</small>'
+        cards.append(f'<figure><a href="{escape(filename)}"><img src="{escape(filename)}" width="320" height="240" alt="{escape(label)}"></a><figcaption><strong>{escape(label)}</strong>{summary}<details><summary>Frame identity</summary><small>{escape(provenance)}</small></details></figcaption></figure>')
     html = '''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CYD-WANDER native gallery</title><style>body{max-width:1100px;margin:40px auto;padding:0 20px;background:#070f19;color:#e1eee9;font:16px/1.6 system-ui,sans-serif}h1{font-size:36px;letter-spacing:.12em;margin-bottom:0}a{color:#7de6c6}p{max-width:800px;color:#a8bdc5}.gallery{display:flex;flex-wrap:wrap;gap:24px}figure{margin:0;width:320px}img{display:block;max-width:100%;height:auto;border:1px solid #284150;image-rendering:pixelated}figcaption{padding:8px 0}small{font-size:11px;color:#8da8b5}footer{margin:32px 0}</style><h1>WANDER</h1><p>Twenty-four views from the actual portable game. The six terrain regions, campaign overlays, menus and story screens use the same C++ renderer as the CYD firmware and browser evaluator.</p><p>These are native 320 × 240 software captures. They do not claim physical LCD appearance or device performance. Test location fixtures are loaded through the production save format after normal campaign interactions. <a href="manifest.csv">Frame identities and provenance</a>.</p><div class="gallery">'''
     if args.ordinary_input:
         html=html.replace("Twenty-four views",str(len(manifest))+" views").replace("The six terrain regions","The original and continuation terrain regions").replace("Test location fixtures are loaded through the production save format after normal campaign interactions.","Every location and discovery is reached through ordinary held movement, menu and contextual inputs, including a save/reload. No progression flags or player positions are assigned by the witness.")
+    if manifest and "rain_intake" in manifest[0]:
+        html=html.replace("The original and continuation terrain regions","Rainward and the retained journey regions")
     html += "\n".join(cards) + '</div><footer>Regenerate with the native witness and <code>python tools/gallery.py --input build/game-preview --output build/game-gallery --ordinary-input</code>.</footer></html>'
     (args.output / "index.html").write_text(html, encoding="utf-8")
     print(f"Wrote {len(manifest)} native PNG captures and {sheets} contact sheets to {args.output}")

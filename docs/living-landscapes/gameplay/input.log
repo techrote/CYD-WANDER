@@ -1,0 +1,45 @@
+  save/reload region=6 x=22896 lane=-28
+  restored new reach 6 via ordinary movement and contextual choices
+  save/reload region=7 x=18800 lane=28
+  save/reload region=7 x=23152 lane=15
+  restored new reach 7 via ordinary movement and contextual choices
+  save/reload region=8 x=19056 lane=-28
+  save/reload region=8 x=23408 lane=-28
+  restored new reach 8 via ordinary movement and contextual choices
+  save/reload region=9 x=23920 lane=26
+  restored new reach 9 via ordinary movement and contextual choices
+  save/reload region=6 x=6144 lane=0
+  save/reload region=10 x=22928 lane=28
+  save/reload region=11 x=22928 lane=28
+  save/reload region=11 x=13968 lane=0
+  save/reload region=11 x=18576 lane=-7130
+  save/reload region=12 x=24976 lane=28
+  save/reload region=12 x=18576 lane=-9194
+  save/reload region=13 x=24208 lane=28
+  save/reload region=13 x=18576 lane=-6141
+  save/reload region=10 x=12688 lane=-3007
+  save/reload region=14 x=12432 lane=-3982
+  save/reload region=14 x=7568 lane=0
+  save/reload region=15 x=7568 lane=0
+  save/reload region=15 x=24464 lane=-28
+  save/reload region=15 x=18544 lane=-2751
+  save/reload region=14 x=7568 lane=0
+  save/reload region=15 x=7568 lane=0
+  save/reload region=15 x=24720 lane=6110
+  save/reload region=15 x=16272 lane=28
+  save/reload region=14 x=7568 lane=0
+  save/reload region=14 x=25232 lane=-28
+  save/reload region=14 x=27024 lane=-28
+  save/reload region=14 x=12432 lane=-3982
+  save/reload region=14 x=7568 lane=0
+  save/reload region=15 x=7568 lane=0
+  save/reload region=15 x=24720 lane=6110
+  save/reload region=15 x=16272 lane=28
+  save/reload region=14 x=7568 lane=0
+  save/reload region=15 x=7568 lane=0
+  save/reload region=15 x=24464 lane=-28
+  save/reload region=15 x=18544 lane=-2751
+  save/reload region=14 x=7568 lane=0
+  save/reload region=14 x=25232 lane=0
+  save/reload region=14 x=27024 lane=0
+PASS Rainward ordinary input: 272293 assertions; fresh four-journey chain and genuine v3 upgrade, both repair orders, optional-free ending, remote reversible water, persistent crossings, exact partial saves, return/postgame and all four charts. Graph steps=35758 max step=123 max turn=652

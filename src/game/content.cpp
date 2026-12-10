@@ -204,8 +204,27 @@ constexpr RegionDef kRegions[kRegionCount] = {
       {"The Wayhouse Dial", "The crossing asks two questions: is the road safe, and can someone answer from its far end? Water and signal give different halves of one reply.", q8(56), 0},
       {"Crossing Assembly", "Set the assurances together. No new lantern is needed here. Walk across when the marks agree; the path itself is the gift that will remain.", q8(78), 0}
     }, q8(66), 0, q8(94)
+  },
+  {
+    "Raincatcher Crown", "A shared source above the valley", "hidden", 4, 4,
+    0x5241494eu, rgb(168,218,207),
+    "A reservoir crowns the valley. Follow its two carved channels, inspect the pressure scale and visit the willow works below. Every diversion changes both reaches.",
+    "Rainward Lookout", "The valley can keep working after its keeper leaves. Walk the high return road when both repairs hold.",
+    "A Cup for the Rain", "A cup waits below a gutter, beside a willow planted for the next season.",
+    {{"Headgate", "One source serves wheel and garden.",q8(36),0},
+     {"Pressure Scale", "Follow the carved water lines into the valley.",q8(56),0},
+     {"Return Road", "A safe road joins two lasting repairs.",q8(78),0}},q8(66),0,q8(94)
+  },
+  {
+    "The Willow Engine", "Wheel, roots and a useful river", "hidden", 5, 5,
+    0x57494c4cu, rgb(203,218,148),
+    "A waterwheel stands above planted terraces. Its distribution valve shares the reservoir supply. Repair the lift and garden in either order; the dry service cut stays open.",
+    "The Shared Valley", "Water changes its route. Repaired stone and counterweight keep both crossings safe.",
+    "The Willow Spindle", "A child's toy uses the same axle as the mill. Useful things left room for play.",
+    {{"Distribution", "Route the supply arriving from the reservoir.",q8(36),0},
+     {"Wheel Bearings", "The pinned catch holds the crossing without water.",q8(56),0},
+     {"Root Wall", "Water lets the roots seat a lasting wall.",q8(78),0}},q8(66),0,q8(94)
   }
-
 
 };
 
