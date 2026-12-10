@@ -8,6 +8,8 @@ project instead: python -m platformio run -e cyd.
 from __future__ import annotations
 
 import argparse
+import hashlib
+import json
 import os
 from pathlib import Path
 import shlex
@@ -78,6 +80,17 @@ def build_web(args: argparse.Namespace) -> None:
     if not (template / "index.html").is_file():
         raise RuntimeError("web/index.html is missing")
     shutil.copytree(template, output, dirs_exist_ok=True)
+    evaluation = output / "evaluation-journals"
+    evaluation.mkdir(exist_ok=True)
+    frozen = ROOT / "tests" / "fixtures" / "hidden"
+    provenance = json.loads((frozen / "manifest.json").read_text())
+    saved = bytes.fromhex((frozen / "hidden-complete-v3.wander.hex").read_text())
+    expected = next(item for item in provenance["fixtures"] if item["file"] == "hidden-complete-v3.wander.hex")
+    if len(saved) != expected["bytes"] or hashlib.sha256(saved).hexdigest() != expected["sha256"]:
+        raise RuntimeError("Evaluation journal differs from the frozen ordinary-input fixture")
+    (evaluation / "three-journeys-complete-v3.wander").write_bytes(saved)
+    (evaluation / "provenance.json").write_text(json.dumps(provenance, indent=2) + "\n")
+    shutil.copy2(ROOT / "docs" / "living-landscapes" / "EVALUATE-RAINWARD.md", evaluation / "README.md")
     bridge = ROOT / "src" / "platform" / "web" / "bridge.cpp"
     run(emxx + ["-std=c++17", "-O3", "-DNDEBUG", "-I" + str(ROOT / "include"),
                 *core_sources(), str(bridge), "--no-entry", "-sMODULARIZE=1",

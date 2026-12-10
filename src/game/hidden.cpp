@@ -1,4 +1,4 @@
-#include "wander/hidden.h"
+#include "wander/living.h"
 #include <algorithm>
 #include <cstdlib>
 #include <limits>
@@ -38,6 +38,7 @@ uint16_t hiddenUnlockedMask(const Progress& p) {
   return mask;
 }
 uint16_t hiddenOpenEdges(const Progress& p,unsigned region) {
+  if(isLivingRegion(region))return livingOpenEdges(p,region);
   const auto* graph=routeGraph(region);if(!graph)return 0;
   uint16_t mask=0;
   for(unsigned i=0;i<graph->edgeCount;++i) {
@@ -48,12 +49,14 @@ uint16_t hiddenOpenEdges(const Progress& p,unsigned region) {
       case RouteGate::DeltaCauseway:open=p.deltaGate==1||(p.hiddenSolvedMask&2u);break;
       case RouteGate::WorksService:open=p.hiddenSolvedMask&4u;break;
       case RouteGate::LastCrossing:open=p.hiddenSolvedMask&8u;break;
+      default:break;
     }
     if(open)mask|=bit(i);
   }
   return mask;
 }
 Interaction hiddenNearby(const Progress& p) {
+  if(isLivingRegion(p.region))return livingNearby(p);
   if(!isHiddenRegion(p.region)||!p.hiddenStarted)return {};
   const auto& reach=hiddenReach(p.region);
   for(unsigned i=0;i<reach.siteCount;++i) {
@@ -68,6 +71,7 @@ Interaction hiddenNearby(const Progress& p) {
   return {};
 }
 Event hiddenInteract(Progress& p) {
+  if(isLivingRegion(p.region))return livingInteract(p);
   const auto near=hiddenNearby(p);if(near.kind==InteractionKind::None)return {};
   if(near.kind==InteractionKind::Camp)return {EventKind::Rested,near.name,
     "Every route you found stays on the local map. You may return to camp or travel freely; the work roads and their small stories will wait.",0,false};
@@ -84,6 +88,7 @@ Event hiddenInteract(Progress& p) {
   countEvent(p,event);return event;
 }
 MechanismView hiddenMechanism(const Progress& p) {
+  if(isLivingRegion(p.region))return livingMechanism(p);
   const auto near=hiddenNearby(p);if(near.kind!=InteractionKind::Instrument)return {};
   const auto& site=*hiddenSite(p.region,near.index);MechanismView view;
   view.active=true;view.title=site.name;view.body=site.text;
@@ -118,6 +123,7 @@ MechanismView hiddenMechanism(const Progress& p) {
   return view;
 }
 Event hiddenChoose(Progress& p,unsigned choice) {
+  if(isLivingRegion(p.region))return livingChoose(p,choice);
   const auto near=hiddenNearby(p);const auto view=hiddenMechanism(p);
   if(!view.active||choice>2||!(view.enabledMask&bit(choice)))return {};
   const auto& site=*hiddenSite(p.region,near.index);const uint16_t before=hiddenUnlockedMask(p);
@@ -168,6 +174,7 @@ Event hiddenChoose(Progress& p,unsigned choice) {
   event.newlyUnlocked=uint16_t(hiddenUnlockedMask(p)&~before);countEvent(p,event);return event;
 }
 unsigned hiddenObjectiveSite(const Progress& p) {
+  if(isLivingRegion(p.region))return livingObjectiveSite(p);
   if(!isHiddenRegion(p.region))return 0;
   const auto& reach=hiddenReach(p.region);const unsigned local=p.region-10;
   if((p.hiddenSolvedMask&bit(local))&&(local!=3||p.hiddenCompleted)) {
@@ -189,6 +196,7 @@ unsigned hiddenObjectiveSite(const Progress& p) {
   return actionSite(13,p.hiddenSolvedMask&8u?HiddenAction::CrossingEnd:HiddenAction::CrossingDial);
 }
 uint8_t hiddenVisualState(const Progress& p,unsigned region) {
+  if(isLivingRegion(region))return livingVisualState(p);
   if(!isHiddenRegion(region))return 0;
   const unsigned local=region-10;const uint8_t solved=p.hiddenSolvedMask&bit(local)?16:0;
   if(local==0)return uint8_t(p.meridianBearing|solved);
@@ -240,7 +248,7 @@ bool validateHiddenState(const Progress& p) {
     if(!p.hiddenStarted||!routePositionValid(p.region,{p.xQ8,p.routeLateralQ8,p.routeEdge},hiddenOpenEdges(p,p.region))||!(p.hiddenRoutes[p.region-10]&bit(p.routeEdge)))return false;
     const auto point=routeSample(p.region,p.routeEdge,p.xQ8,p.routeLateralQ8);
     if(point.yQ8-64*256!=p.laneQ8)return false;
-  } else if(p.routeEdge||p.routeLateralQ8)return false;
+  } else if(!isLivingRegion(p.region)&&(p.routeEdge||p.routeLateralQ8))return false;
   return true;
 }
 } // namespace wander

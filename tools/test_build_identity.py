@@ -13,7 +13,7 @@ class BuildIdentityTests(unittest.TestCase):
         self.root = Path(self.temporary.name)
         self.previous_root = build_identity.ROOT
         build_identity.ROOT = self.root
-        for relative in ("include/game.h", "src/game/game.cpp", "web/index.html", "tools/build_identity.py", "tools/build.py"):
+        for relative in ("include/game.h", "src/game/game.cpp", "web/index.html", "tools/build_identity.py", "tools/build.py", "tests/fixtures/hidden/hidden-complete-v3.wander.hex", "tests/fixtures/hidden/manifest.json", "docs/living-landscapes/EVALUATE-RAINWARD.md"):
             path = self.root / relative
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text("qualification source\n")

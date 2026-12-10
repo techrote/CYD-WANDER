@@ -34,6 +34,6 @@ class Parser {
 };
 
 const char* errorText(Error error);
-static_assert(sizeof(Parser)<=192,"Serial transfer parser must remain bounded");
+static_assert(sizeof(Parser)<=storage::kRecordSize+8,"Serial transfer parser must remain bounded");
 
 } // namespace wander::journal_transfer

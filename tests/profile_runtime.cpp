@@ -8,6 +8,10 @@
 #include "wander/hidden.h"
 #define WANDER_PROFILE_HIDDEN 1
 #endif
+#if __has_include("wander/living.h")
+#include "wander/living.h"
+#define WANDER_PROFILE_LIVING 1
+#endif
 #include <algorithm>
 #include <array>
 #include <chrono>
@@ -56,7 +60,11 @@ template<class World> auto restoreScene(World& world,unsigned region,int)
 template<class World> bool restoreScene(World&,unsigned,long){return false;}
 bool hiddenScene(unsigned region) {
 #ifdef WANDER_PROFILE_HIDDEN
-  return wander::isHiddenRegion(region);
+  return wander::isHiddenRegion(region)
+#ifdef WANDER_PROFILE_LIVING
+    ||wander::isLivingRegion(region)
+#endif
+    ;
 #else
   (void)region;return false;
 #endif
@@ -68,6 +76,13 @@ bool enterScene(wander::World& world,unsigned region,uint32_t seed,int x,bool re
     // and the same bounded visual/open-edge adapter as the live controller.
     wander::Progress p;p.region=uint8_t(region);p.hiddenStarted=true;
     p.routeEdge=uint8_t(x==24*256?0:3);p.xQ8=int16_t(x);
+#ifdef WANDER_PROFILE_LIVING
+    if(wander::isLivingRegion(region)){
+      p.livingStarted=true;p.routeEdge=uint8_t(x==24*256?0:region==14?3:2);
+      p.rainIntake=uint8_t(restored?2:0);p.rainBypass=uint8_t(restored?2:0);p.rainRepairs=uint8_t(restored?3:0);
+      if(restored)for(unsigned r=14;r<16;++r)p.livingFound[r-14]=uint16_t((1u<<wander::hiddenReach(r).siteCount)-1u);
+    }
+#endif
     p.laneQ8=int16_t(wander::routeSample(region,p.routeEdge,x).yQ8-64*256);
     if(restored) {
       p.hiddenSolvedMask=15;p.meridianBearing=1;p.deltaGate=1;
@@ -126,7 +141,7 @@ int main(int argc,char** argv) {
     // steering, not an elapsed-time argument. Measure real forward movement.
     for(unsigned i=0;i<samples;++i){const uint64_t start=now(nullptr);world.tick(0,1,1,2);tick.push_back(elapsed(start));}
     const auto tickEndPose=world.pose();
-    if(tickEndPose.xQ8<=tickStartPose.xQ8)return 5;
+    if(tickEndPose.xQ8<=tickStartPose.xQ8){std::fprintf(stderr,"Profile moving tick did not advance: region=%u restored=%u x=%d\n",region,restored,tickStartPose.xQ8);return 5;}
     std::printf("%s{\"region\":%u,\"name\":\"%s\",\"seed\":%u,\"x_q8\":%d,\"lane_q8\":%d,\"scene_hash\":\"%016llx\",\"terrain_rgb565_hash\":\"%016llx\",\"terrain_ui_rgb565_hash\":\"%016llx\",\"generation_us\":%.3f,\"arena_used\":%zu,",
       comma?",":"",region,definition.name,unsigned(definition.seed),tickStartPose.xQ8,tickStartPose.laneQ8,(unsigned long long)sceneHash,(unsigned long long)terrainHash,(unsigned long long)compositeHash,generation,world.arenaUsed());comma=true;
     std::printf("\"restored\":%s,\"moving_tick_pose_delta_q8\":%d,",restored?"true":"false",tickEndPose.xQ8-tickStartPose.xQ8);

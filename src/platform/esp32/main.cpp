@@ -203,7 +203,7 @@ void setup(){
   touchReady=touch.begin();ready=true;lastStepMs=millis();
   Serial.println("CYD-WANDER / THE LANTERN ATLAS / classic ESP32");
   Serial.println("? status | w walk/stop | r reverse | e interact | m menu | c continue | j journal | t atlas | s save");
-  Serial.println("Journal backup: EXPORT + newline | restore: IMPORT <96/144/176-byte hex> + newline");
+  Serial.println("Journal backup: EXPORT + newline | restore: IMPORT <96/144/176/192-byte hex> + newline");
   if(!serialTransferReady)Serial.println("ERROR journal transfer unavailable: UART buffer not ready");
   if((aSize||bSize)&&!found)Serial.println("No valid save record: starting a fresh journey.");
   status();

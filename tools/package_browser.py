@@ -45,10 +45,25 @@ def main() -> int:
     shutil.copytree(source, destination)
     shutil.copy2(ROOT / "START-HERE.md", destination / "START-HERE.md")
     for relative in ("docs/hidden-ways/QUALIFICATION.md", "docs/hidden-ways/SAVE-FORMAT.md",
-                     "docs/hidden-ways/PHYSICAL-TESTS.md", "docs/renaissance/PHYSICAL-TESTS.md"):
+                     "docs/hidden-ways/PHYSICAL-TESTS.md", "docs/renaissance/PHYSICAL-TESTS.md",
+                     "docs/living-landscapes/QUALIFICATION.md", "docs/living-landscapes/AUTHORING.md",
+                     "docs/living-landscapes/SAVE-FORMAT.md", "docs/living-landscapes/PHYSICAL-TESTS.md",
+                     "docs/living-landscapes/EVALUATE-RAINWARD.md"):
         target = destination / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT / relative, target)
+    # Retained native evidence is part of the exact committed source. Its own
+    # receipt distinguishes actual input captures from fixed-pose render studies.
+    for folder in ("gameplay", "world-gallery", "motion"):
+        gallery = ROOT / "docs" / "living-landscapes" / folder
+        if gallery.is_dir():
+            shutil.copytree(gallery, destination / "docs" / "living-landscapes" / folder)
+    evaluation = destination / "evaluation-journals"
+    evaluation.mkdir(exist_ok=True)
+    (evaluation / "three-journeys-complete-v3.wander").write_bytes(bytes.fromhex(
+        (ROOT / "tests/fixtures/hidden/hidden-complete-v3.wander.hex").read_text()))
+    shutil.copy2(ROOT / "tests/fixtures/hidden/manifest.json", evaluation / "provenance.json")
+    shutil.copy2(ROOT / "docs/living-landscapes/EVALUATE-RAINWARD.md", evaluation / "README.md")
     (destination / "tools").mkdir(exist_ok=True)
     shutil.copy2(ROOT / "tools" / "transfer_journal.py", destination / "tools" / "transfer_journal.py")
     shutil.copy2(ROOT / "THIRD_PARTY_NOTICES.md", destination / "THIRD_PARTY_NOTICES.md")
@@ -56,7 +71,7 @@ def main() -> int:
     (destination / "000PLAY.bat").write_text(
         '@echo off\r\nstart "" "%~dp0index.html"\r\n', encoding="ascii", newline="")
     (destination / "README-PLAY.md").write_text(
-        "# CYD-WANDER / Three Quiet Journeys\n\n"
+        "# CYD-WANDER / Four Quiet Journeys\n\n"
         "**Experimental / Draft / HOLD for independent qualification and owner evaluation.** "
         "Read `START-HERE.md` for play, journal transfer and device evaluation.\n\n"
         "Extract this ZIP into a folder, then double-click `000PLAY.bat` on Windows "
@@ -73,17 +88,20 @@ def main() -> int:
         "the atlas for a separate four-reach expedition. After its homecoming, "
         "choose HIDDEN WAYS for four reaches with physical forks, optional spurs, "
         "connected mechanisms and opened crossings. A completed Far Lanterns "
-        "journal can begin the third journey immediately. All three endings and "
+        "journal can begin the third journey immediately. Rainward Commons then opens "
+        "two connected reaches sharing reversible water and lasting repairs. All four endings and "
         "atlas pages remain available; optional finds never block completion.\n\n"
-        "Hold left/right to choose a physical path. In Hidden Ways, L opens or "
+        "To evaluate Rainward immediately, follow the bundled evaluation-journals/README.md "
+        "and explicitly restore its genuine completed-v3 starting point after backing up your own save.\n\n"
+        "Hold left/right to choose a physical path. In Hidden Ways and Rainward, L opens or "
         "closes the local map; touch players can choose Local routes in pause. "
         "A double line marks a visited path; a dashed line with X is closed.\n\n"
-        "Back up journal saves all three journeys in a 176-byte v3 record. "
-        "Restore accepts complete 96-byte v1, 144-byte v2 and 176-byte v3 journals. "
-        "Export original only and Export Far Lanterns only deliberately omit "
+        "Back up journal saves all four journeys in a 192-byte v4 record. "
+        "Restore accepts complete 96-byte v1, 144-byte v2, 176-byte v3 and 192-byte v4 journals. "
+        "Export original only, Export Far Lanterns only and Export Hidden Ways only deliberately omit "
         "later-journey progress for older binaries. Keep a full backup too. "
         "The concise qualification, save-format and owner guides are included "
-        "under docs/hidden-ways; full source and evidence are at the link below.\n\n"
+        "under docs/living-landscapes; full source and evidence are at the link below.\n\n"
         f"Source commit: `{commit}`.\n\n"
         f"Source: https://github.com/techrote/CYD-WANDER/tree/{commit}\n\n"
         f"Source tree dirty at packaging: **{dirty}**.\n\n"
@@ -92,6 +110,11 @@ def main() -> int:
         "The browser version is a playable evaluator; its timing does not measure "
         "an ESP32 board or physical LCD.\n", encoding="utf-8")
     shutil.copy2(ROOT / "tools" / "package_verify.py", destination / "verify.py")
+    checksums = []
+    for item in sorted(destination.rglob("*")):
+        if item.is_file() and item.name not in ("SHA256SUMS", "manifest.json"):
+            checksums.append(hashlib.sha256(item.read_bytes()).hexdigest() + "  " + item.relative_to(destination).as_posix())
+    (destination / "SHA256SUMS").write_text("\n".join(checksums) + "\n", encoding="utf-8")
     files = {}
     for path in sorted(destination.rglob("*")):
         if path.is_symlink():

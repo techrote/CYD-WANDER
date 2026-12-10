@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/6e8064d7788a/living-landscapes/tools/profile_runtime.py", line 41, in <module>
+    if __name__=="__main__":raise SystemExit(main())
+                                             ^^^^^^
+  File "/workspace/scratch/6e8064d7788a/living-landscapes/tools/profile_runtime.py", line 32, in main
+    data=json.loads(subprocess.check_output([str(executable),str(args.samples)],text=True))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/home/agent/cyd003-living-build/profiles/profile-build/profile-runtime', '64']' returned non-zero exit status 5.

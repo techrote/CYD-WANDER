@@ -18,7 +18,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--executable", help="Optional installed Chromium binary")
     parser.add_argument("--browser-arg", action="append", default=[], help="Additional launch argument, recorded in the result")
-    parser.add_argument("--campaign", action="store_true", help="Complete all three expeditions through ordinary input, accelerated simulation ticks")
+    parser.add_argument("--campaign", action="store_true", help="Complete all four expeditions through ordinary input, accelerated simulation ticks")
+    parser.add_argument("--living-only", action="store_true", help="Complete Rainward Commons using a genuine frozen v3 journal")
     parser.add_argument("--hidden-only", action="store_true", help="Exercise Hidden Ways using an immutable qualified completed-Far journal")
     parser.add_argument("--fixtures", type=Path, default=ROOT/"tests"/"fixtures"/"legacy", help="Genuine baseline journal fixtures")
     parser.add_argument("--browser", choices=("chromium", "firefox"), default="chromium")
@@ -263,6 +264,10 @@ def main() -> int:
         if (args.campaign or args.hidden_only) and record_size>=176:
             from browser_hidden import exercise_hidden_upgrade
             hidden_upgrade=exercise_hidden_upgrade(browser,url,output,ready,check)
+        living_upgrade=None
+        if (args.campaign or args.living_only) and record_size>=192:
+            from browser_living import exercise_living_upgrade
+            living_upgrade=exercise_living_upgrade(browser,url,output,ready,check)
         check(not errors and not network, "All browser flows finish without page errors or network dependencies")
         receipt=args.directory.resolve()/"build-receipt.json"
         source_receipt=json.loads(receipt.read_text()) if receipt.is_file() else {}
@@ -275,7 +280,9 @@ def main() -> int:
                   "tested_files":{name:hashlib.sha256((args.directory/name).read_bytes()).hexdigest() for name in ("index.html","app.js","wander.js")},
                   "complete_campaign_witness":bool(campaign),
                   "complete_three_journey_witness":bool(campaign and campaign.get("hidden_journey")),
-                  "opposite_order_optional_free_v2_upgrade":bool(hidden_upgrade)}
+                  "opposite_order_optional_free_v2_upgrade":bool(hidden_upgrade),
+                  "complete_four_journey_witness":bool(campaign and campaign.get("living_journey")),
+                  "opposite_order_optional_free_v3_upgrade":bool(living_upgrade)}
         (output / "report.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
         print(json.dumps(result, indent=2))
         context.close(); browser.close()

@@ -1,5 +1,6 @@
 #include "wander/game.h"
 #include "wander/hidden.h"
+#include "wander/living.h"
 #include <array>
 #include <cassert>
 #include <cstring>
@@ -112,7 +113,7 @@ int main(){
       if(wrappedLines(event.text,47)>2){std::cerr<<"Mechanism feedback clips: "<<event.title<<" / "<<event.text<<'\n';assert(false);}
     }
   };
-  for(unsigned region=10;region<kRegionCount;++region){
+  for(unsigned region=10;region<kLivingFirstRegion;++region){
     assert(campaign.enterRegion(region));fit(campaign.region().name,campaign.region().introduction);
     const auto& reach=hiddenReach(region);
     for(unsigned site=0;site<reach.siteCount;++site)fit(reach.sites[site].name,reach.sites[site].text);
@@ -128,5 +129,27 @@ int main(){
   assert(game.initialize(save.data(),save.size()));game.activate(UiAction::Continue);game.activate(UiAction::Journal);
   assert(game.ui().journalPages==77);
   for(unsigned page=0;page<game.ui().journalPages;++page){fit(game.ui().journalTitle,game.ui().journalBody,true);game.activate(UiAction::Next);}
-  std::cout<<"PASS narrative: "<<records<<" live story/event/journal layouts, all 77 journal pages and instrument text, objectives fit without clipping\n";
+  fit(campaign.beginLiving());
+  for(unsigned region=14;region<16;++region){
+    assert(campaign.enterRegion(region));fit(campaign.region().name,campaign.region().introduction);
+    const auto& reach=hiddenReach(region);fit("Conclusion",reach.solvedText);
+    for(unsigned site=0;site<reach.siteCount;++site)fit(reach.sites[site].name,reach.sites[site].text);
+    if(region==14){hiddenAt(0);for(unsigned c=0;c<3;++c)choice(c);hiddenAt(1);fit(campaign.interact());}
+    else{hiddenAt(0);for(unsigned c=0;c<3;++c)choice(c);for(unsigned site=1;site<3;++site){hiddenAt(site);fit(campaign.interact());}
+      for(unsigned site=3;site<5;++site){hiddenAt(site);for(unsigned c=0;c<3;++c)choice(c);}}
+    for(unsigned site=0;site<reach.siteCount;++site)if(reach.sites[site].optional&&(campaign.hiddenOpenEdges(region)&(1u<<reach.sites[site].edge))){hiddenAt(site);fit(campaign.interact());}
+    assert(wrappedLines(campaign.objective(),37)<=2);
+  }
+  for(unsigned route=1;route<3;++route){
+    assert(campaign.enterRegion(14));hiddenAt(0);choice(route);
+    assert(campaign.enterRegion(15));hiddenAt(0);choice(route);hiddenAt(route==1?3:4);choice(0);
+  }
+  assert(campaign.enterRegion(14));hiddenAt(0);choice(0);
+  for(unsigned site=3;site<hiddenReach(14).siteCount;++site){hiddenAt(site);fit(campaign.interact());}
+  hiddenAt(2);fit(campaign.interact());assert(campaign.state().livingCompleted);
+  assert(campaign.serialize(save.data(),save.size())==save.size());
+  assert(game.initialize(save.data(),save.size()));game.activate(UiAction::Continue);game.activate(UiAction::Journal);
+  assert(game.ui().journalPages==93);
+  for(unsigned page=0;page<game.ui().journalPages;++page){fit(game.ui().journalTitle,game.ui().journalBody,true);game.activate(UiAction::Next);}
+  std::cout<<"PASS narrative: "<<records<<" live story/event/journal layouts, all 93 journal pages and instrument text, objectives fit without clipping\n";
 }

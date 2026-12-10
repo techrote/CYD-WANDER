@@ -3,7 +3,7 @@
 #include "wander/world.h"
 #include "wander/campaign.h"
 #include "hidden_landscapes.h"
-#include "wander/hidden.h"
+#include "wander/living.h"
 #include "visions/population/common.h"
 #include <array>
 #include "visions/population/voxel_projection.h"
@@ -655,8 +655,18 @@ class Worlds final : public Scene {
           image_[top*kWidth+x]=uint8_t(std::min(color+1u,255u));
           ceiling=top;last_depth=voxelLastDepth(last_depth,ceiling-horizon,height_budget);continue;
         }
+        if(preset_==18&&material==15u) {
+          const unsigned color=224u+unsigned(std::clamp(12-z/12,2,12));
+          for(int y=ceiling-1;y>top;--y)image_[y*kWidth+x]=uint8_t(color);
+          image_[top*kWidth+x]=uint8_t(color+2u);ceiling=top;
+          last_depth=voxelLastDepth(last_depth,ceiling-horizon,height_budget);continue;
+        }
         const int colorLimit=preset_>=9?239:255;
         int base = materialBase(material);
+        // Rainward masonry uses the cooler low palette band; rooted crowns
+        // retain the green band. Older scenes keep their exact color mapping.
+        if(preset_>=17&&(material==Building||material==BuildingLit))base=78;
+        if(preset_==18&&(material==Stone||material==14u))base=65;
         if constexpr (Enhanced) {
           if (preset_ == 3 && material == River) base = 104;
           if (preset_ == 3 && material == Crystal) base = 218;
@@ -1080,12 +1090,12 @@ class Worlds final : public Scene {
     material_ = arena.array<uint8_t>(8192);
     image_ = arena.array<uint8_t>(kWidth * kHeight);
     if (!height_ || !material_ || !image_) return false;
-    preset_ = family_ == 4 ? 13u + std::min(preset,3u) : family_ == 3 ? 9u + std::min(preset,3u) : preset % 3 + family_ * 3; angle_ = 0; frame_ = 0; horizon_override_ = -1;
+    preset_ = family_ == 4 ? 13u + std::min(preset,5u) : family_ == 3 ? 9u + std::min(preset,3u) : preset % 3 + family_ * 3; angle_ = 0; frame_ = 0; horizon_override_ = -1;
     if (preset_ >= 3) {
       route_phase_ = seed ? seed : info().default_seed;
       horizon_base_ = preset_ == 4 || preset_ == 6 ? 67 : preset_ == 7 ? 83 : 105;
       if(preset_>=13) {
-        constexpr int horizons[4]={85,83,84,84};
+        constexpr int horizons[6]={85,83,84,84,86,82};
         horizon_base_=horizons[preset_-13];
         wander::hidden_landscape::build(preset_-3,route_phase_,height_,material_);
         const auto* graph=wander::routeGraph(preset_-3);
@@ -1320,10 +1330,10 @@ bool World::enter(unsigned region,uint32_t seed,int xQ8,int laneQ8,const Progres
   if(!next)return false;
   visions::Arena arena(arena_,sizeof(arena_));
   if(!next->init(arena,seed,region<6?region%3:region<10?region-6:region-10)){delete next;return false;}
-  if(isHiddenRegion(region)) {
+  if(isRoutedRegion(region)) {
     Progress initial;initial.region=uint8_t(region);
     const auto& state=progress?*progress:initial;
-    next->gameHiddenState(wander::hiddenOpenEdges(state,region),hiddenVisualState(state,region),state.hiddenFound[region-10]);
+    next->gameHiddenState(wander::hiddenOpenEdges(state,region),hiddenVisualState(state,region),explorationFound(state,region));
     next->gameHiddenStart(xQ8,state.routeEdge,state.routeLateralQ8);
   } else next->gameStart(xQ8,laneQ8);
   delete scene_;scene_=next;region_=region;arenaUsed_=arena.used();blocked_=false;
@@ -1346,7 +1356,7 @@ void World::renderSpan(int x,int y,int count,uint16_t* pixels) const {
 WorldPose World::pose() const { return scene_?native(scene_)->gamePose():WorldPose{}; }
 ProjectedPoint World::projectPoint(int x,int lane,int elevation) const {
   if(elevation<0||elevation>200)return {};
-  if(isHiddenRegion(region_)) {if(x<16*256||x>112*256||lane<-48*256||lane>48*256)return {};}
+  if(isRoutedRegion(region_)) {if(x<16*256||x>112*256||lane<-48*256||lane>48*256)return {};}
   else if(x<kRouteStartQ8||x>kRouteEndQ8||lane<-kMaxLaneQ8||lane>kMaxLaneQ8)return {};
   return scene_?native(scene_)->gamePoint(x,lane,elevation):ProjectedPoint{};
 }
@@ -1357,9 +1367,9 @@ void World::setRestoration(uint8_t kind,uint8_t state) {
   if(scene_)native(scene_)->gameRestoration(kind,state);
 }
 void World::setHiddenProgress(uint16_t openEdges,uint8_t visualState,uint16_t foundMask) {
-  if(scene_&&isHiddenRegion(region_))native(scene_)->gameHiddenState(openEdges,visualState,foundMask);
+  if(scene_&&isRoutedRegion(region_))native(scene_)->gameHiddenState(openEdges,visualState,foundMask);
 }
-RoutePosition World::routePosition() const {return scene_&&isHiddenRegion(region_)?native(scene_)->gameRoutePosition():RoutePosition{};}
+RoutePosition World::routePosition() const {return scene_&&isRoutedRegion(region_)?native(scene_)->gameRoutePosition():RoutePosition{};}
 size_t World::sceneObjectBytes() {return sizeof(visions::population::Worlds);}
 #if !defined(ARDUINO)
 bool World::terrainCell(unsigned x,unsigned y,uint8_t& height,uint8_t& material) const {

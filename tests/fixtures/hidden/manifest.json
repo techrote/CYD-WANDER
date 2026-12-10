@@ -1,0 +1,20 @@
+{
+  "producer_commit": "6c3a013c1957daa47b718a858ca4d8a9f75ece2d",
+  "producer_tree": "cc00462366b02fe02903b5cac60c943941e16299",
+  "complete_fixture_method": "Frozen v3 actual C++ Game completeJourney(true,false), hiddenJourney(true,false), encodeRecord(sequence=37). Ordinary key/pointer drivers; no progress/position injection.",
+  "fixtures": [
+    {
+      "file": "hidden-complete-v3.wander.hex",
+      "bytes": 176,
+      "sha256": "23be01f8fa7d6e78f2ff147681a6a71d5a549fda90aa1490d579b4f4eedd4955",
+      "source_path": "frozen-v3-controller/hidden-complete-v3.wander"
+    },
+    {
+      "file": "hidden-beginning-v3.wander.hex",
+      "bytes": 176,
+      "sha256": "dcae0d8341f68691f313d660cf75f85675496543804c694faaa69e081f683ac8",
+      "source_path": "docs/hidden-ways/browser-review-383/hidden-current-v3.wander"
+    }
+  ],
+  "capture_driver_sha256": "a1036c285f420669ac024c1b86d04068c4a66d1054c06fe497cc66857e06ec58"
+}

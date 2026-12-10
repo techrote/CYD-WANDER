@@ -88,12 +88,27 @@ def main() -> int:
     shutil.copy2(ROOT / "platformio.ini", destination / "platformio.ini")
     shutil.copy2(ROOT / "THIRD_PARTY_NOTICES.md", destination / "THIRD_PARTY_NOTICES.md")
     shutil.copy2(ROOT / "START-HERE.md", destination / "START-HERE.md")
-    shutil.copy2(ROOT / "docs" / "hidden-ways" / "PHYSICAL-TESTS.md", destination / "PHYSICAL-TESTS.md")
+    shutil.copy2(ROOT / "docs" / "living-landscapes" / "PHYSICAL-TESTS.md", destination / "PHYSICAL-TESTS.md")
     for relative in ("docs/hidden-ways/QUALIFICATION.md", "docs/hidden-ways/SAVE-FORMAT.md",
-                     "docs/hidden-ways/PHYSICAL-TESTS.md", "docs/renaissance/PHYSICAL-TESTS.md"):
+                     "docs/hidden-ways/PHYSICAL-TESTS.md", "docs/renaissance/PHYSICAL-TESTS.md",
+                     "docs/living-landscapes/QUALIFICATION.md", "docs/living-landscapes/AUTHORING.md",
+                     "docs/living-landscapes/SAVE-FORMAT.md", "docs/living-landscapes/PHYSICAL-TESTS.md",
+                     "docs/living-landscapes/EVALUATE-RAINWARD.md"):
         target = destination / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT / relative, target)
+    # Retained native evidence is part of the exact committed source. Its own
+    # receipt distinguishes actual input captures from fixed-pose render studies.
+    for folder in ("gameplay", "world-gallery", "motion"):
+        gallery = ROOT / "docs" / "living-landscapes" / folder
+        if gallery.is_dir():
+            shutil.copytree(gallery, destination / "docs" / "living-landscapes" / folder)
+    evaluation = destination / "evaluation-journals"
+    evaluation.mkdir(exist_ok=True)
+    (evaluation / "three-journeys-complete-v3.wander").write_bytes(bytes.fromhex(
+        (ROOT / "tests/fixtures/hidden/hidden-complete-v3.wander.hex").read_text()))
+    shutil.copy2(ROOT / "tests/fixtures/hidden/manifest.json", evaluation / "provenance.json")
+    shutil.copy2(ROOT / "docs/living-landscapes/EVALUATE-RAINWARD.md", evaluation / "README.md")
     (destination / "tools").mkdir(exist_ok=True)
     shutil.copy2(ROOT / "tools" / "transfer_journal.py", destination / "tools" / "transfer_journal.py")
     shutil.copytree(ROOT / "third_party", destination / "third_party")
@@ -108,6 +123,8 @@ def main() -> int:
     shutil.copy2(ROOT / "tools" / "package_verify.py", destination / "verify.py")
     source_archive = subprocess.check_output(["git", "archive", "--format=tar", "HEAD"], cwd=ROOT)
     (destination / "source.tar.gz").write_bytes(gzip.compress(source_archive, mtime=0))
+    (destination / "living-landscapes-003.patch").write_bytes(subprocess.check_output(
+        ["git", "diff", "--binary", "6c3a013c1957daa47b718a858ca4d8a9f75ece2d", "HEAD"], cwd=ROOT))
     (destination / "flash.bat").write_text(
         '@echo off\r\nsetlocal\r\ncd /d "%~dp0"\r\n'
         'if "%~1"=="" (\r\n  echo Usage: flash.bat COM_PORT\r\n  echo Example: flash.bat COM7\r\n  exit /b 2\r\n)\r\n'
@@ -133,8 +150,9 @@ def main() -> int:
         "This is not firmware for the S3 or capacitive-touch variants.\n\n"
         "The original six-reach journey remains complete. Its homecoming opens "
         "the four Far Lanterns; that second homecoming opens the four Hidden Ways. "
-        "All three journeys have independent endings and remain accessible. "
-        "A completed Far Lanterns save can begin Hidden Ways without replay.\n\n"
+        "Its ending opens the linked Rainward Commons water network. All four journeys "
+        "have independent endings and remain accessible. "
+        "A completed Hidden Ways save can begin Rainward without replay.\n\n"
         "1. Identify the connected board and its serial port.\n"
         "2. Install Python, then `python -m pip install esptool==4.11.0`.\n"
         "3. Close serial monitors. Run `flash.bat COM7` on Windows, substituting your actual port, "
@@ -142,9 +160,9 @@ def main() -> int:
         "4. If connection fails, hold BOOT, tap RESET, then retry. Release BOOT once connected.\n\n"
         "The scripts write all four required images. They do not erase the entire chip; the NVS save "
         "partition remains intact. To remove a saved expedition, use the game's new-game confirmation.\n\n"
-        "`PHYSICAL-TESTS.md` is the unrun Hidden Ways owner evaluation matrix; "
+        "`PHYSICAL-TESTS.md` is the unrun Rainward owner evaluation matrix; "
         "the retained classic matrix is under `docs/renaissance`. Concise "
-        "qualification and three-era save guides are under `docs/hidden-ways`; "
+        "qualification and four-era save guides are under `docs/living-landscapes`; "
         "the complete source/evidence is in `source.tar.gz`. Optional journal "
         "transfer uses `python tools/transfer_journal.py backup --port YOUR_PORT backup.wander` "
         "or `restore --port YOUR_PORT backup.wander`; install pyserial first and close "
@@ -154,6 +172,9 @@ def main() -> int:
         "The manifest detects corruption, not publisher identity. `firmware.elf` supports debugging. "
         "Compilation and host tests do not establish physical LCD orientation, touch response or frame rate.\n",
         encoding="utf-8")
+    checksums = [sha256(item) + "  " + item.relative_to(destination).as_posix()
+                 for item in sorted(destination.rglob("*")) if item.is_file() and item.name not in ("SHA256SUMS", "manifest.json")]
+    (destination / "SHA256SUMS").write_text("\n".join(checksums) + "\n", encoding="utf-8")
     files = {path.relative_to(destination).as_posix(): {"bytes": path.stat().st_size, "sha256": sha256(path)}
              for path in sorted(destination.rglob("*")) if path.is_file()}
     manifest = {

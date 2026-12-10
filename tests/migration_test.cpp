@@ -94,5 +94,5 @@ int main() {
       }
     }
   }
-  std::printf("PASS migration: %u checks, four genuine v1 input-playthrough fixtures, mixed96/176 journal recovery, wrap, all legacy bit/torn failures, repaired semantics and legacy recovery export\n",checks);
+  std::printf("PASS migration: %u checks, four genuine v1 input-playthrough fixtures, mixed96/current journal recovery, wrap, all legacy bit/torn failures, repaired semantics and legacy recovery export\n",checks);
 }

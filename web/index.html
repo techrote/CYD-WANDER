@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#091c20">
-  <meta name="description" content="Three quiet journeys across fourteen reaches. Restore the Lantern Atlas, answer the Far Lanterns, then choose forgotten crossings and reconnect The Hidden Ways.">
+  <meta name="description" content="Four quiet journeys across sixteen reaches. Restore the Lantern Atlas, answer the Far Lanterns, then choose forgotten crossings and reconnect The Hidden Ways.">
   <title>WANDER — Three Quiet Journeys</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -48,12 +48,16 @@
         <button id="help-button"><span>?</span> HOW TO PLAY <kbd>H</kbd></button>
       </div>
       <div class="control-note"><span>W A S D / ARROWS <b>MOVE</b></span><span>SPACE <b>INTERACT</b></span><span>R <b>REVERSE</b></span><span>L <b>LOCAL MAP</b></span></div>
-      <p class="touch-note">Using touch? Tap the centre to walk or stop. Hold either side to steer and choose a physical path at Hidden Ways junctions. The lower edge holds your context action and atlas.</p>
+      <p class="touch-note">Using touch? Tap the centre to walk or stop. Hold either side to steer and choose a physical path at local-route junctions. The lower edge holds your context action and atlas.</p>
       <p class="touch-note">In the atlas: Left/Right selects a reach, Up/Down changes the chart after homecoming, Enter travels. At an instrument: Left/Right chooses a setting, Enter or Space applies it, Escape returns to the trail.</p>
-      <p class="touch-note">In The Hidden Ways, press L to open or close the local route map, or choose Local routes in pause. Double lines show visited paths; a dashed line with an X marks a closed crossing.</p>
+      <p class="touch-note">In The Hidden Ways and Rainward Commons, press L to open or close the local route map, or choose Local routes in pause. Double lines show visited paths; a dashed line with an X marks a closed crossing.</p>
     </section>
   </main>
 
+  <section class="save-notes" aria-label="Evaluate the new Rainward expedition">
+    <p><strong>NEW: RAINWARD COMMONS.</strong> Two connected landscapes share a reversible water network. Restore a mill crossing and planted terraces in either order, then walk the reopened high road.</p>
+    <p>To try the new expedition immediately, first back up your own journal. Choose Restore journal below and select <a href="evaluation-journals/three-journeys-complete-v3.wander" download>the bundled completed-three-journey evaluation journal</a>. Continue, open the Hidden Ways atlas, then choose RAINWARD IV. This optional save was completed through ordinary controls; your own progress is never replaced automatically. <a href="evaluation-journals/README.md">Evaluation guide</a>.</p>
+  </section>
   <section class="reaches" aria-label="The six reaches">
     <div class="reaches-title"><span>THE SIX REACHES</span><span>A WORLD REMEMBERED, ONE LIGHT AT A TIME</span></div>
     <div class="region-list">
@@ -85,7 +89,13 @@
       <div class="region" data-region="13"><i></i><span>14</span><strong>The Last<br>Crossing</strong></div>
     </div>
   </section>
-  <section class="save-notes"><p>Back up your journal before moving this folder or clearing browser data. Restore accepts complete journals from all three versions.</p><details><summary>Recovery for an older game version</summary><p>Export original only preserves the first six reaches and their ending for the original game. It omits both later journeys and places a traveller from a new reach at Shore Camp.</p><button id="export-legacy">EXPORT ORIGINAL ONLY ↗</button><p>Export Far Lanterns preserves both earlier journeys for the Far Lanterns build. It omits Hidden Ways data and places a traveller from a Hidden Ways reach at Aether camp. Keep a full journal backup as well.</p><button id="export-far">EXPORT FAR LANTERNS ONLY ↗</button></details></section>
+  <section class="reaches far-reaches" id="living-reaches" aria-label="Rainward Commons" hidden>
+    <div class="reaches-title"><span>RAINWARD COMMONS / IV</span><span>ONE SHARED WATER NETWORK</span></div>
+    <p id="living-progress">A FOURTH JOURNEY OPENS AFTER THE COMMON ROAD.</p>
+    <div class="region-list far-list"><div class="region" data-region="14"><i></i><span>15</span><strong>Raincatcher<br>Crown</strong></div><div class="region" data-region="15"><i></i><span>16</span><strong>The Willow<br>Engine</strong></div></div>
+    <p class="touch-note">After The Hidden Ways, open its atlas and choose RAINWARD. Follow the source and downstream channels, repair wheel and garden in either order, then return to the high road.</p>
+  </section>
+  <section class="save-notes"><p>Back up your journal before moving this folder or clearing browser data. Restore accepts complete journals from all four versions.</p><details><summary>Recovery for an older game version</summary><p>Export original only preserves the first six reaches and their ending for the original game. It omits the three later journeys and places a traveller from a new reach at Shore Camp.</p><button id="export-legacy">EXPORT ORIGINAL ONLY ↗</button><p>Export Far Lanterns preserves both earlier journeys for the Far Lanterns build. It omits Hidden Ways and Rainward data and places a traveller from a later reach at Aether camp. Keep a full journal backup as well.</p><button id="export-far">EXPORT FAR LANTERNS ONLY ↗</button><p>Export Hidden Ways retains all three earlier journeys for the v3 build. It omits Rainward Commons and returns a traveller from either new reach to Meridian camp.</p><button id="export-hidden">EXPORT HIDDEN WAYS ONLY ↗</button></details></section>
   <footer><span>A SMALL WORLD. A COMPLETE JOURNEY.</span><div><button id="export-save">BACK UP JOURNAL ↗</button><button id="import-save">RESTORE JOURNAL ↙</button><input id="save-file" type="file" accept=".wander" hidden></div><span>MADE FOR CYD · PLAYABLE HERE</span></footer>
   <div id="announcement" class="sr-only" aria-live="polite"></div>
   <script src="wander.js"></script>

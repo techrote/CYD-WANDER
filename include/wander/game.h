@@ -38,7 +38,7 @@ class Game {
   Screen screen_=Screen::Title,returnScreen_=Screen::Pause,mapReturnScreen_=Screen::Explore;
   bool keys_[static_cast<unsigned>(Key::Count)]{};
   bool blockedKeys_[static_cast<unsigned>(Key::Count)]{};
-  bool hasSave_=false,savePending_=false,saveFailed_=false,endingContinuation_=false,endingHidden_=false;
+  bool hasSave_=false,savePending_=false,saveFailed_=false,endingContinuation_=false,endingHidden_=false,endingLiving_=false;
   bool walking_=false,reverse_=false,pressed_=false,needsRelease_=false,dragged_=false;
   int pressX_=0,pressY_=0,touchSteer_=0;
   UiAction pressedAction_=UiAction::None;

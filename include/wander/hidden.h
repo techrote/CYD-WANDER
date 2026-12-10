@@ -6,7 +6,8 @@ namespace wander {
 constexpr unsigned kMaxHiddenSites = 8;
 enum class HiddenAction : uint8_t {
   Record, Keepsake, MeridianReceiver, DeltaSluice, DeltaWinch,
-  RelayNear, RelayFar, RelayTest, CrossingDial, CrossingEnd
+  RelayNear, RelayFar, RelayTest, CrossingDial, CrossingEnd,
+  RainIntake, RainBypass, MillRepair, GardenRepair, RainwardEnd
 };
 struct HiddenSiteDef {
   const char* name;

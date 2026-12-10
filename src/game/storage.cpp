@@ -28,8 +28,8 @@ uint32_t crc32(const uint8_t* data, size_t size) {
   return ~crc;
 }
 bool inspect(const uint8_t* record, size_t size, uint32_t& sequence) {
-  if (!record || (size != kRecordSize && size != kFarRecordSize && size != kLegacyRecordSize)) return false;
-  const unsigned version = size == kLegacyRecordSize ? 1 : size == kFarRecordSize ? 2 : kSaveVersion;
+  if (!record || (size != kRecordSize && size != kFarRecordSize && size != kHiddenRecordSize && size != kLegacyRecordSize)) return false;
+  const unsigned version = size == kLegacyRecordSize ? 1 : size == kFarRecordSize ? 2 : size==kHiddenRecordSize ? 3 : kSaveVersion;
   if (std::memcmp(record, "WDRJ", 4) != 0 ||
       read16(record + 4) != version || read16(record + 6) != size ||
       read32(record + size - 4) != crc32(record, size - 4)) return false;
@@ -90,6 +90,20 @@ size_t encodeFarRecord(uint8_t* output, size_t capacity,
   std::memcpy(output + 12, copy, sizeof copy);
   write32(output + kFarRecordSize - 4, crc32(output, kFarRecordSize - 4));
   return kFarRecordSize;
+}
+size_t encodeHiddenRecord(uint8_t* output, size_t capacity,
+                      const uint8_t* hiddenPayload, uint32_t sequence) {
+  if (!output || !hiddenPayload || capacity < kHiddenRecordSize) return 0;
+  Campaign candidate;
+  if (!candidate.deserialize(hiddenPayload, kHiddenSaveSize)) return 0;
+  uint8_t copy[kHiddenSaveSize];
+  std::memcpy(copy, hiddenPayload, sizeof copy);
+  std::memcpy(output, "WDRJ", 4);
+  write16(output + 4, 3); write16(output + 6, uint16_t(kHiddenRecordSize));
+  write32(output + 8, sequence);
+  std::memcpy(output + 12, copy, sizeof copy);
+  write32(output + kHiddenRecordSize - 4, crc32(output, kHiddenRecordSize - 4));
+  return kHiddenRecordSize;
 }
 
 bool decodeRecord(const uint8_t* record, size_t size, uint8_t* payloadOutput,

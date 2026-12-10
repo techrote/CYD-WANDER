@@ -49,7 +49,7 @@ Campaign completed(){
   CHECK(c.enterRegion(11));hiddenAt(0);c.chooseMechanism(1);hiddenAt(1);c.interact();hiddenAt(2);c.chooseMechanism(1);
   CHECK(c.enterRegion(12));hiddenAt(0);c.chooseMechanism(0);hiddenAt(1);c.chooseMechanism(1);hiddenAt(2);c.chooseMechanism(0);
   CHECK(c.enterRegion(13));hiddenAt(0);c.interact();hiddenAt(1);c.chooseMechanism(2);hiddenAt(2);c.interact();
-  CHECK(c.state().hiddenCompleted&&c.state().hiddenSolvedMask==15);return c;
+  CHECK(c.state().hiddenCompleted&&c.state().hiddenSolvedMask==15);CHECK(c.beginLiving().changed);return c;
 }
 void initializationIsAtomic(){
   Game game;CHECK(game.initialize());game.activate(UiAction::NewJourney);
@@ -104,7 +104,7 @@ int main(){
   for(unsigned region=0;region<kRegionCount;++region){
     CHECK(c.enterRegion(region));CHECK(c.serialize(bytes.data(),bytes.size())==bytes.size());Game game;CHECK(game.initialize(bytes.data(),bytes.size()));game.activate(UiAction::Continue);
     counting=true;
-    for(unsigned frame=0;frame<(isHiddenRegion(region)?720u:48u);++frame){
+    for(unsigned frame=0;frame<(isRoutedRegion(region)?720u:48u);++frame){
       game.key(Key::Forward,true);game.key(Key::Left,frame%16<4);game.key(Key::Right,frame%16>=12);game.advance(17);game.prepareFrame();
       row.front()=0x1234;row.back()=0x5678;
       for(int y=0;y<kHeight;++y){game.renderSpan(0,y,kWidth,row.data()+1);CHECK(row.front()==0x1234&&row.back()==0x5678);}
@@ -112,5 +112,5 @@ int main(){
     }
     counting=false;CHECK(allocations==0);
   }
-  std::cout<<"PASS hot paths: "<<frames<<" full frames across all fourteen reaches, including physical graph transitions; zero C++ heap allocations during input/tick/projection/overlay/row/save and journal parsing; failed-load atomicity; sizeof(Game)="<<sizeof(Game)<<", sizeof(Campaign)="<<sizeof(Campaign)<<", sizeof(Progress)="<<sizeof(Progress)<<'\n';
+  std::cout<<"PASS hot paths: "<<frames<<" full frames across all sixteen reaches, including physical graph transitions; zero C++ heap allocations during input/tick/projection/overlay/row/save and journal parsing; failed-load atomicity; sizeof(Game)="<<sizeof(Game)<<", sizeof(Campaign)="<<sizeof(Campaign)<<", sizeof(Progress)="<<sizeof(Progress)<<'\n';
 }

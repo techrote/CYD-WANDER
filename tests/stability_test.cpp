@@ -1,7 +1,7 @@
 // Reuse the ordinary keyboard/pointer expedition driver. The soak starts with
 // its completed live Game; no test-only unlock, discovery or pose path exists.
-#define WANDER_HIDDEN_DRIVER_ONLY
-#include "hidden_game_test.cpp"
+#define WANDER_LIVING_DRIVER_ONLY
+#include "living_game_test.cpp"
 #include "wander/storage.h"
 #include <chrono>
 
@@ -24,7 +24,14 @@ void persistent(const Game& game,const wander::Progress& expected,const Save& co
     CHECK(actual.hiddenFound[region]==expected.hiddenFound[region]);
     CHECK((actual.hiddenRoutes[region]&expected.hiddenRoutes[region])==expected.hiddenRoutes[region]);
   }
-  CHECK(wander::validateHiddenState(actual));
+  CHECK(wander::validateHiddenState(actual)&&wander::validateLivingState(actual));
+  CHECK(actual.livingStarted&&actual.livingCompleted&&actual.rainRepairs==expected.rainRepairs);
+  CHECK(actual.rainIntake==expected.rainIntake&&actual.rainBypass==expected.rainBypass);
+  for(unsigned region=0;region<wander::kLivingRegionCount;++region){
+    CHECK(actual.livingFound[region]==expected.livingFound[region]);
+    CHECK((actual.livingRoutes[region]&expected.livingRoutes[region])==expected.livingRoutes[region]);
+  }
+  CHECK(game.campaign().livingCompletionPercent()==100);
   CHECK(actual.interactions==expected.interactions);
   CHECK(game.campaign().completionPercent()==100&&game.campaign().continuationCompletionPercent()==100);
   CHECK(game.campaign().hiddenCompletionPercent()==100);
@@ -68,7 +75,7 @@ uint64_t frame(Game& game,uint64_t hash){
 }
 
 int main(){
-  heldKeysAreFenced();Game game;completeJourney(game,true,false);hiddenJourney(game,true,false);
+  heldKeysAreFenced();Game game;completeJourney(game,true,false);hiddenJourney(game,true,false);livingJourney(game,false,true);
   // Configure every preference through the same visible controls used by the
   // player, then retain this profile through all journal round trips.
   press(game,Key::Menu);click(game,UiAction::Settings);
@@ -85,10 +92,12 @@ int main(){
   const auto start=std::chrono::steady_clock::now();
   for(unsigned cycle=0;cycle<kCycles;++cycle)for(unsigned order=0;order<wander::kRegionCount;++order){
     const unsigned region=cycle%2?wander::kRegionCount-1-order:order;
-    hiddenTravel(game,region);++visits;persistent(game,baseline,configured);int direction=1;unsigned stationary=0;
-    const bool graphRegion=wander::isHiddenRegion(region);
+    livingTravel(game,region);++visits;persistent(game,baseline,configured);int direction=1;unsigned stationary=0;
+    const bool graphRegion=wander::isRoutedRegion(region);
     const int routeStart=graphRegion?wander::kCampQ8:wander::kRouteStartQ8;
-    const int routeEnd=graphRegion?104*256:wander::kRouteEndQ8;
+    int routeEnd=wander::kRouteEndQ8;
+    if(graphRegion){const auto& graph=*wander::routeGraph(region);routeEnd=0;
+      for(unsigned node=0;node<graph.nodeCount;++node)routeEnd=std::max(routeEnd,int(graph.nodes[node].xQ8));}
     for(unsigned step=0;step<kStepsPerVisit;++step){
       const auto pose=game.world().pose();
       if(direction>0&&pose.xQ8>=routeEnd){direction=-1;++boundaryReversals;}
@@ -122,10 +131,10 @@ int main(){
   CHECK(ticks==uint64_t(kExpectedSteps)*kStepMs*60/1000);
   CHECK(elapsed==uint64_t(kExpectedSteps)*kStepMs&&distance>0&&boundaryReversals>0);
   const auto hostMs=std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now()-start).count();
-  std::cout<<"PASS stability: ordinary-input three-journey completed witness; fixed_updates="<<steps
+  std::cout<<"PASS stability: ordinary-input four-journey completed witness; fixed_updates="<<steps
     <<", step_ms="<<kStepMs<<", simulation_ticks="<<ticks<<", simulated_elapsed_ms="<<elapsed
     <<", rendered_frames="<<frames<<", journal_reloads="<<reloads<<", menu_settings_visits="<<menus
     <<", region_visits="<<visits<<", boundary_reversals="<<boundaryReversals<<", distance_q8="<<distance
     <<", frame_rgb565_digest="<<hash<<", host_wall_ms="<<hostMs
-    <<"; canonical saves, graph/legacy route bounds, all three endings, all discoveries, settings and restoration states preserved\n";
+    <<"; canonical saves, graph/legacy route bounds, all four endings, all discoveries, settings and restoration states preserved\n";
 }

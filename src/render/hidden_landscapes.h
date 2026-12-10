@@ -1,14 +1,14 @@
 #pragma once
 // Hidden Ways only. Pure fixed-capacity authoring helpers; the original ten
 // terrain recipes, projection samples and palettes do not enter this path.
-#include "wander/hidden.h"
+#include "wander/living.h"
 #include "visions/population/common.h"
 #include <algorithm>
 #include <cstdint>
 
 namespace wander { namespace hidden_landscape {
 enum Material : unsigned { Air, Sand, Stone, Verdant, Crystal, River, WetBank,
-  Building, Avenue, Spire, BuildingLit, FlowChannel, RootChannel, RouteMark, ClosedGate };
+  Building, Avenue, Spire, BuildingLit, FlowChannel, RootChannel, RouteMark, ClosedGate, MillWheel };
 inline void material(uint8_t* map,unsigned index,unsigned value) {
   auto& packed=map[index>>1];
   packed=uint8_t(index&1u ? (packed&15u)|((value&15u)<<4) : (packed&240u)|(value&15u));
@@ -23,6 +23,8 @@ inline int floor(unsigned region,unsigned x) {
     case 10:return 39+sine(x*512u)/8192;
     case 11:return 38;
     case 12:return 45+sine(x*512u)/16384;
+    case 14:return 43+int(x)/12;
+    case 15:return 39+int(x)/24;
     default:return 48+int(std::min(x,128u-x))/8;
   }
 }
@@ -55,7 +57,7 @@ inline void landform(unsigned region,uint8_t* heights,uint8_t* materials,
     const int shape=rounded?dx*dx*256/(rx*rx)+dy*dy*256/(ry*ry):
       std::max(std::abs(dx)*256/rx,std::abs(dy)*256/ry);
     if(shape>256)continue;
-    int relief=rounded?rise*(320-shape)/320:rise*(384-(shape/64)*40)/384;
+    int relief=rounded?(region>=14?rise*(256-shape)/256:rise*(320-shape)/320):rise*(384-(shape/64)*40)/384;
     // The first mineral fork used to read as a sheer wall beside an otherwise
     // clear lane. Low shoulders reveal the actual split at walking height.
     if(region==10&&near<10)relief=relief*(near-4)/6;
@@ -94,6 +96,23 @@ inline void build(unsigned region,uint32_t seed,uint8_t* heights,uint8_t* materi
         h+=23+int(key&23u);m=Building;
       }
       if((x+2*y)%29==0&&near>9){h+=3;m=WetBank;}
+    } else if(region==14) {
+      // A mountain reservoir: pale striated ridges, an asymmetric dam and a
+      // low spillway. Protected banks reveal the two downstream channels.
+      const int shoulder=std::abs(y-64);
+      h=base+std::max(0,shoulder-20)*2;m=shoulder>38?Stone:Sand;
+      if(y>91&&x>44&&x<109){h=base-3;m=River;}
+      if(y<27){h+=10+(sine(unsigned(x*550))+32768)/2200;m=Stone;}
+      if(y>111&&x<71){h+=21;m=Verdant;}
+      if((x/7+y/11)%9==0&&near>10){h+=5;m=WetBank;}
+    } else if(region==15) {
+      // Broad planted terraces descend around the solid millworks. Crowned
+      // willow banks and low retaining walls remain legible at 320 by 240.
+      const int terrace=std::abs(y-65)/13;
+      h=base+std::min(4,terrace)*6;m=(terrace&1)?Verdant:WetBank;
+      if(y<30&&((x+5)%24)<16){h+=10+int(key&15u);m=Verdant;}
+      if(y>96&&x>75){h=base+7+(y-96)/6*3;m=WetBank;}
+      if(x>96&&y<48){h+=17;m=Building;}
     } else {
       // A quiet high basin. A low rim and a far stepped crossing frame the
       // homeward view; no suspended surface, cave or hidden underpass exists.
@@ -139,6 +158,26 @@ inline void build(unsigned region,uint32_t seed,uint8_t* heights,uint8_t* materi
       const bool wall=x<54||x>73||y<96||y>106;
       cell(heights,materials,x,y,floor(region,x)+(wall?31:5),Building);
     }
+  } else if(region==14) {
+    landform(region,heights,materials,53,15,19,9,58,Stone,true);
+    landform(region,heights,materials,96,108,13,7,51,Stone);
+    landform(region,heights,materials,111,43,9,7,78,Stone,true);
+    // The reservoir has a solid retaining rim. It is never an overhang.
+    for(int y=91;y<=112;++y)for(int x=55;x<=102;++x){
+      if(routeDistance(region,x,y)<=4)continue;
+      const bool rim=x<58||x>99||y<94||y>109;
+      cell(heights,materials,x,y,floor(region,x)+(rim?14:-3),rim?Stone:River);
+    }
+  } else if(region==15) {
+    landform(region,heights,materials,43,19,12,8,49,Verdant,true);
+    landform(region,heights,materials,89,14,16,7,57,Verdant,true);
+    landform(region,heights,materials,112,39,10,8,68,Building);
+    landform(region,heights,materials,96,40,4,7,43,Stone);
+    // Rooted orchard crowns, stepped banks and an open stone mill channel.
+    for(int y=99;y<=118;y+=7)for(int x=82;x<=116;++x)
+      if(routeDistance(region,x,y)>4)cell(heights,materials,x,y,floor(region,x)+12+(y-99)/3,Stone);
+    for(int y=32;y<=47;++y)for(int x=83;x<=91;++x)
+      if(routeDistance(region,x,y)>4)cell(heights,materials,x,y,floor(region,x)+(x==83||x==91?20:3),x==83||x==91?Stone:WetBank);
   } else {
     landform(region,heights,materials,58,17,22,7,36,Stone);
     landform(region,heights,materials,111,105,11,9,50,Stone,true);
@@ -182,7 +221,11 @@ inline void update(unsigned region,uint8_t* heights,uint8_t* materials,
         const bool first=nearConfigured&&(visualState&3u)==0;
         signal=(e==1||e==8)?first:(e==4||e==5)?(first&&farConfigured&&((visualState>>2)&3u)==1):false;
       }
-      else signal=solved&&(e==4||e==5);
+      else if(region==14)signal=(visualState&3u)==1?(e==1||e==3||e==7):(visualState&3u)==2?(e==2||e==4):false;
+      else if(region==15){
+        const unsigned intake=visualState&3u,bypass=(visualState>>2)&3u;
+        signal=intake==1&&bypass==1?(e==1||e==3||e==5):intake==2&&bypass==2?(e==2||e==7||e==8):false;
+      }else signal=solved&&(e==4||e==5);
       for(int side:{-3,3}) {
         const int py=y+side;if(py<0||py>=128||x<0||x>=128)continue;
         const unsigned index=unsigned(py*128+x);
@@ -198,7 +241,9 @@ inline void update(unsigned region,uint8_t* heights,uint8_t* materials,
       }
     }
     if(edge.gate!=RouteGate::Open) {
-      const int at=first+std::max(5,(last-first)/3);
+      // The long spillway diverges slowly from the all-weather bank. Its
+      // barrier belongs beyond that shared shoulder, not across the bank.
+      const int at=first+std::max(5,(last-first)*(edge.gate==RouteGate::DrySpillway?2:1)/3);
       const int y=routeSample(region,e,at*256).yQ8/256;
       const bool opened=(openEdges&(1u<<e))!=0;
       for(int dx=-1;dx<=1;++dx)for(int dy=-3;dy<=3;++dy) {
@@ -226,13 +271,41 @@ inline void update(unsigned region,uint8_t* heights,uint8_t* materials,
     material(materials,unsigned(y*128+x),(visualState&3u)==0?FlowChannel:WetBank);
   if(region==12)for(int y=93;y<=109;++y)for(int x=51;x<=76;++x)
     if(heights[y*128+x]>floor(region,x)+10)material(materials,unsigned(y*128+x),solved?BuildingLit:Building);
+  if(region==14)for(int y=94;y<=109;++y)for(int x=58;x<=99;++x)
+    if(routeDistance(region,x,y)>4)cell(heights,materials,x,y,floor(region,x)-3,(visualState&3u)==0?FlowChannel:WetBank);
+  if(region==15){
+    const bool wheel=(visualState&15u)==5u,water=(visualState&15u)==10u,garden=(visualState&32u)!=0;
+    const bool pooled=(visualState&3u)!=0&&!wheel&&!water;
+    // A wrong or resting downstream route visibly collects the live supply
+    // in a shallow basin. The safe lower walk stays above its retaining rim.
+    for(int y=88;y<=97;++y)for(int x=48;x<=67;++x)if(routeDistance(region,x,y)>4){
+      const bool rim=x==48||x==67||y==88||y==97;
+      cell(heights,materials,x,y,floor(region,x)+(rim?5:-2),rim?Stone:pooled?FlowChannel:WetBank);
+    }
+    for(int y=33;y<=46;++y)for(int x=84;x<=90;++x)
+      if(routeDistance(region,x,y)>4)material(materials,unsigned(y*128+x),wheel?FlowChannel:WetBank);
+    for(int y=101;y<=117;++y)for(int x=82;x<=116;++x)
+      if(routeDistance(region,x,y)>4&&y%7!=1)material(materials,unsigned(y*128+x),water?RootChannel:garden?Verdant:WetBank);
+    // A solid stepped wheel profile stands beside its trough. This terrain
+    // renderer has no suspended spokes or holes; the silhouette and timber
+    // material identify machinery without pretending to volumetric geometry.
+    static constexpr uint8_t rim[]={0,13,20,25,28,30,31,30,28,25,20,13,0};
+    for(int y=40;y<=43;++y)for(int x=92;x<=104;++x)
+      if(routeDistance(region,x,y)>4)cell(heights,materials,x,y,
+        floor(region,x)+10+rim[x-92]+(wheel&&((x+y)&3)==0?3:0),MillWheel);
+    for(int y=33;y<=45;++y)for(int x=105;x<=118;++x)
+      if(routeDistance(region,x,y)>4&&heights[y*128+x]>floor(region,x)+20)
+        material(materials,unsigned(y*128+x),wheel?BuildingLit:Building);
+  }
 }
 inline void palette(unsigned region,visions::Palette& palette) {
-  static constexpr uint8_t colors[4][6][3]={
+  static constexpr uint8_t colors[6][6][3]={
     {{7,17,28},{33,53,66},{82,104,113},{146,153,137},{211,193,135},{251,238,195}},
     {{5,23,31},{15,62,73},{43,111,117},{105,160,146},{196,204,157},{241,244,208}},
     {{15,14,23},{46,42,52},{92,77,80},{143,116,100},{210,164,110},{250,224,181}},
-    {{8,12,31},{34,45,79},{84,96,130},{148,151,177},{212,200,196},{250,239,219}}
+    {{8,12,31},{34,45,79},{84,96,130},{148,151,177},{212,200,196},{250,239,219}},
+    {{8,23,32},{31,66,76},{81,115,123},{141,167,155},{203,214,175},{248,243,214}},
+    {{8,22,27},{43,60,64},{112,117,106},{118,145,86},{189,208,142},{246,238,190}}
   };
   const auto& c=colors[region-kHiddenFirstRegion];
   for(unsigned i=0;i<240;++i) {
@@ -241,17 +314,22 @@ inline void palette(unsigned region,visions::Palette& palette) {
       (c[segment][1]*(48-f)+c[segment+1][1]*f+24)/48,
       (c[segment][2]*(48-f)+c[segment+1][2]*f+24)/48);
   }
+  if(region==15)for(unsigned i=0;i<16;++i)palette.colors[224+i]=visions::rgb565(94+i*8,65+i*6,39+i*4);
   for(unsigned i=0;i<8;++i) {
     palette.colors[240+i]=visions::rgb565(119+i*16,166+i*11,143+i*12);
     palette.colors[248+i]=visions::rgb565(114+i*17,187+i*9,211+i*6);
+    if(region>=14){
+      palette.colors[240+i]=visions::rgb565(72+i*10,115+i*15,64+i*9);
+      palette.colors[248+i]=visions::rgb565(50+i*11,116+i*15,142+i*14);
+    }
   }
 }
 inline uint16_t sky(unsigned region,int x,int y,int horizon,uint16_t angle) {
   using visions::population::mix;
   using visions::population::mix565;
   using visions::population::sine;
-  static constexpr uint8_t top[4][3]={{13,29,46},{6,38,49},{28,20,33},{7,12,35}};
-  static constexpr uint8_t low[4][3]={{123,148,151},{103,159,158},{167,117,92},{116,112,157}};
+  static constexpr uint8_t top[6][3]={{13,29,46},{6,38,49},{28,20,33},{7,12,35},{18,44,56},{24,45,39}};
+  static constexpr uint8_t low[6][3]={{123,148,151},{103,159,158},{167,117,92},{116,112,157},{167,191,180},{181,188,134}};
   const unsigned r=region-kHiddenFirstRegion,f=unsigned(std::min(y,horizon+25))*256u/unsigned(horizon+25);
   uint16_t color=visions::rgb565((top[r][0]*(256-f)+low[r][0]*f)/256,
     (top[r][1]*(256-f)+low[r][1]*f)/256,(top[r][2]*(256-f)+low[r][2]*f)/256);

@@ -1,0 +1,194 @@
++ c++ -std=c++17 -Wall -Wextra -Wpedantic -I/workspace/scratch/6e8064d7788a/living-landscapes/include -O2 -c /workspace/scratch/6e8064d7788a/living-landscapes/src/game/campaign.cpp -o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_campaign.cpp.o
++ c++ -std=c++17 -Wall -Wextra -Wpedantic -I/workspace/scratch/6e8064d7788a/living-landscapes/include -O2 -c /workspace/scratch/6e8064d7788a/living-landscapes/src/game/content.cpp -o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_content.cpp.o
++ c++ -std=c++17 -Wall -Wextra -Wpedantic -I/workspace/scratch/6e8064d7788a/living-landscapes/include -O2 -c /workspace/scratch/6e8064d7788a/living-landscapes/src/game/game.cpp -o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_game.cpp.o
++ c++ -std=c++17 -Wall -Wextra -Wpedantic -I/workspace/scratch/6e8064d7788a/living-landscapes/include -O2 -c /workspace/scratch/6e8064d7788a/living-landscapes/src/game/hidden.cpp -o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_hidden.cpp.o
++ c++ -std=c++17 -Wall -Wextra -Wpedantic -I/workspace/scratch/6e8064d7788a/living-landscapes/include -O2 -c /workspace/scratch/6e8064d7788a/living-landscapes/src/game/hidden_content.cpp -o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_hidden_content.cpp.o
++ c++ -std=c++17 -Wall -Wextra -Wpedantic -I/workspace/scratch/6e8064d7788a/living-landscapes/include -O2 -c /workspace/scratch/6e8064d7788a/living-landscapes/src/game/journal_transfer.cpp -o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_journal_transfer.cpp.o
++ c++ -std=c++17 -Wall -Wextra -Wpedantic -I/workspace/scratch/6e8064d7788a/living-landscapes/include -O2 -c /workspace/scratch/6e8064d7788a/living-landscapes/src/game/living.cpp -o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_living.cpp.o
++ c++ -std=c++17 -Wall -Wextra -Wpedantic -I/workspace/scratch/6e8064d7788a/living-landscapes/include -O2 -c /workspace/scratch/6e8064d7788a/living-landscapes/src/game/routes.cpp -o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_routes.cpp.o
++ c++ -std=c++17 -Wall -Wextra -Wpedantic -I/workspace/scratch/6e8064d7788a/living-landscapes/include -O2 -c /workspace/scratch/6e8064d7788a/living-landscapes/src/game/save_codec.cpp -o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_save_codec.cpp.o
++ c++ -std=c++17 -Wall -Wextra -Wpedantic -I/workspace/scratch/6e8064d7788a/living-landscapes/include -O2 -c /workspace/scratch/6e8064d7788a/living-landscapes/src/game/storage.cpp -o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_storage.cpp.o
++ c++ -std=c++17 -Wall -Wextra -Wpedantic -I/workspace/scratch/6e8064d7788a/living-landscapes/include -O2 -c /workspace/scratch/6e8064d7788a/living-landscapes/src/render/palette.cpp -o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_render_palette.cpp.o
++ c++ -std=c++17 -Wall -Wextra -Wpedantic -I/workspace/scratch/6e8064d7788a/living-landscapes/include -O2 -c /workspace/scratch/6e8064d7788a/living-landscapes/src/render/sine.cpp -o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_render_sine.cpp.o
++ c++ -std=c++17 -Wall -Wextra -Wpedantic -I/workspace/scratch/6e8064d7788a/living-landscapes/include -O2 -c /workspace/scratch/6e8064d7788a/living-landscapes/src/render/world.cpp -o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_render_world.cpp.o
++ c++ -std=c++17 -Wall -Wextra -Wpedantic -I/workspace/scratch/6e8064d7788a/living-landscapes/include -O2 -c /workspace/scratch/6e8064d7788a/living-landscapes/src/display/byte_order.cpp -o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_display_byte_order.cpp.o
++ c++ -std=c++17 -Wall -Wextra -Wpedantic -I/workspace/scratch/6e8064d7788a/living-landscapes/include -O2 -c /workspace/scratch/6e8064d7788a/living-landscapes/src/display/esp32.cpp -o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_display_esp32.cpp.o
++ c++ -std=c++17 -Wall -Wextra -Wpedantic -I/workspace/scratch/6e8064d7788a/living-landscapes/include -O2 -c /workspace/scratch/6e8064d7788a/living-landscapes/src/display/pipeline.cpp -o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_display_pipeline.cpp.o
++ c++ -std=c++17 -Wall -Wextra -Wpedantic -I/workspace/scratch/6e8064d7788a/living-landscapes/include -O2 -c /workspace/scratch/6e8064d7788a/living-landscapes/src/ui/ui.cpp -o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_ui_ui.cpp.o
++ c++ -std=c++17 -Wall -Wextra -Wpedantic -I/workspace/scratch/6e8064d7788a/living-landscapes/include -O2 /workspace/scratch/6e8064d7788a/living-landscapes/tests/campaign_test.cpp /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_campaign.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_content.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_game.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_hidden.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_hidden_content.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_journal_transfer.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_living.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_routes.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_save_codec.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_storage.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_render_palette.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_render_sine.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_render_world.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_display_byte_order.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_display_esp32.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_display_pipeline.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_ui_ui.cpp.o -o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/campaign_test
++ /workspace/scratch/6e8064d7788a/living-landscapes/build/native/campaign_test
+PASS campaign: 25828 checks; both branch orders, optional relics, ending/postgame, atomic save rejection and content reachability
++ c++ -std=c++17 -Wall -Wextra -Wpedantic -I/workspace/scratch/6e8064d7788a/living-landscapes/include -O2 /workspace/scratch/6e8064d7788a/living-landscapes/tests/continuation_test.cpp /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_campaign.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_content.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_game.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_hidden.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_hidden_content.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_journal_transfer.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_living.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_routes.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_save_codec.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_storage.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_render_palette.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_render_sine.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_render_world.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_display_byte_order.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_display_esp32.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_display_pipeline.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_ui_ui.cpp.o -o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/continuation_test
++ /workspace/scratch/6e8064d7788a/living-landscapes/build/native/continuation_test
+  save/reload region=6 x=22896 lane=-28
+  restored new reach 6 via ordinary movement and contextual choices
+  save/reload region=7 x=18800 lane=28
+  save/reload region=7 x=23152 lane=15
+  restored new reach 7 via ordinary movement and contextual choices
+  save/reload region=8 x=19056 lane=-28
+  save/reload region=8 x=23408 lane=-28
+  restored new reach 8 via ordinary movement and contextual choices
+  save/reload region=9 x=23920 lane=26
+  restored new reach 9 via ordinary movement and contextual choices
+  save/reload region=6 x=6144 lane=0
+  save/reload region=6 x=22896 lane=-26
+  restored new reach 6 via ordinary movement and contextual choices
+  save/reload region=8 x=19056 lane=-28
+  save/reload region=8 x=23408 lane=-28
+  restored new reach 8 via ordinary movement and contextual choices
+  save/reload region=7 x=18800 lane=28
+  save/reload region=7 x=23152 lane=-28
+  restored new reach 7 via ordinary movement and contextual choices
+  save/reload region=9 x=23920 lane=-26
+  restored new reach 9 via ordinary movement and contextual choices
+  save/reload region=6 x=6144 lane=0
+PASS continuation: 108904 checks; both original and expanded branch orders, optional-free ending, all keepsakes, three physical mechanisms, interruption/reload, reversible flow and postgame
++ c++ -std=c++17 -Wall -Wextra -Wpedantic -I/workspace/scratch/6e8064d7788a/living-landscapes/include -O2 /workspace/scratch/6e8064d7788a/living-landscapes/tests/game_test.cpp /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_campaign.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_content.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_game.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_hidden.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_hidden_content.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_journal_transfer.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_living.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_routes.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_save_codec.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_storage.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_render_palette.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_render_sine.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_render_world.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_display_byte_order.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_display_esp32.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_display_pipeline.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_ui_ui.cpp.o -o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/game_test
++ /workspace/scratch/6e8064d7788a/living-landscapes/build/native/game_test
+  reached region 0: 3 surveys, side-lane keepsake and beacon via actual controls
+  reached region 2: 3 surveys, side-lane keepsake and beacon via actual controls
+  reached region 1: 3 surveys, side-lane keepsake and beacon via actual controls
+  reached region 3: 3 surveys, side-lane keepsake and beacon via actual controls
+  reached region 5: 3 surveys, side-lane keepsake and beacon via actual controls
+  reached region 4: 3 surveys, side-lane keepsake and beacon via actual controls
+PASS integrated game: 37965 checks; complete six-world journey through real controls, save/resume, input isolation and all menus
++ c++ -std=c++17 -Wall -Wextra -Wpedantic -I/workspace/scratch/6e8064d7788a/living-landscapes/include -O2 /workspace/scratch/6e8064d7788a/living-landscapes/tests/hidden_game_test.cpp /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_campaign.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_content.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_game.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_hidden.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_hidden_content.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_journal_transfer.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_living.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_routes.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_save_codec.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_storage.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_render_palette.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_render_sine.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_render_world.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_display_byte_order.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_display_esp32.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_display_pipeline.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_ui_ui.cpp.o -o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/hidden_game_test
++ /workspace/scratch/6e8064d7788a/living-landscapes/build/native/hidden_game_test
+  save/reload region=6 x=22896 lane=-28
+  restored new reach 6 via ordinary movement and contextual choices
+  save/reload region=7 x=18800 lane=28
+  save/reload region=7 x=23152 lane=15
+  restored new reach 7 via ordinary movement and contextual choices
+  save/reload region=8 x=19056 lane=-28
+  save/reload region=8 x=23408 lane=-28
+  restored new reach 8 via ordinary movement and contextual choices
+  save/reload region=9 x=23920 lane=26
+  restored new reach 9 via ordinary movement and contextual choices
+  save/reload region=6 x=6144 lane=0
+  save/reload region=10 x=22928 lane=28
+  save/reload region=11 x=22928 lane=28
+  save/reload region=11 x=13968 lane=0
+  save/reload region=11 x=18576 lane=-7130
+  save/reload region=12 x=24976 lane=28
+  save/reload region=12 x=18576 lane=-9194
+  save/reload region=13 x=24208 lane=28
+  save/reload region=13 x=18576 lane=-6141
+  save/reload region=10 x=12688 lane=-3007
+  save/reload region=6 x=22896 lane=-26
+  restored new reach 6 via ordinary movement and contextual choices
+  save/reload region=8 x=19056 lane=-28
+  save/reload region=8 x=23408 lane=-28
+  restored new reach 8 via ordinary movement and contextual choices
+  save/reload region=7 x=18800 lane=28
+  save/reload region=7 x=23152 lane=-28
+  restored new reach 7 via ordinary movement and contextual choices
+  save/reload region=9 x=23920 lane=-26
+  restored new reach 9 via ordinary movement and contextual choices
+  save/reload region=6 x=6144 lane=0
+  save/reload region=10 x=22928 lane=28
+  save/reload region=12 x=24976 lane=28
+  save/reload region=12 x=24976 lane=28
+  save/reload region=11 x=22928 lane=28
+  save/reload region=11 x=13968 lane=0
+  save/reload region=11 x=7568 lane=0
+  save/reload region=13 x=24208 lane=28
+  save/reload region=13 x=26000 lane=28
+  save/reload region=10 x=12688 lane=-3007
+PASS hidden ordinary-input campaign: 212509 assertions; two fresh full three-journey chains, both middle orders, optional-free/all-discoveries, wrong settings, physical fork/spur/connector/shortcut, interrupted resume and three endings. Graph ticks=17139 max Manhattan Q8 step=123 max heading units=652
++ c++ -std=c++17 -Wall -Wextra -Wpedantic -I/workspace/scratch/6e8064d7788a/living-landscapes/include -O2 /workspace/scratch/6e8064d7788a/living-landscapes/tests/hidden_state_test.cpp /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_campaign.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_content.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_game.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_hidden.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_hidden_content.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_journal_transfer.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_living.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_routes.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_save_codec.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_storage.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_render_palette.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_render_sine.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_render_world.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_display_byte_order.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_display_esp32.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_display_pipeline.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_ui_ui.cpp.o -o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/hidden_state_test
++ /workspace/scratch/6e8064d7788a/living-landscapes/build/native/hidden_state_test
+PASS hidden state matrices: 8537 checks; 111 complete payload/journal round trips, 25 repaired-CRC semantic rejections, all receiver/water/relay/dial choices, disabled/off-site actions, safe reset and latched-road revisits. These are state fixtures, not input playthroughs.
++ c++ -std=c++17 -Wall -Wextra -Wpedantic -I/workspace/scratch/6e8064d7788a/living-landscapes/include -O2 /workspace/scratch/6e8064d7788a/living-landscapes/tests/hidden_world_test.cpp /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_campaign.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_content.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_game.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_hidden.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_hidden_content.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_journal_transfer.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_living.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_routes.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_save_codec.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_storage.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_render_palette.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_render_sine.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_render_world.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_display_byte_order.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_display_esp32.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_display_pipeline.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_ui_ui.cpp.o -o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/hidden_world_test
++ /workspace/scratch/6e8064d7788a/living-landscapes/build/native/hidden_world_test
+PASS hidden-world: 682573 checks; 32 retained Far RGB565 receipts, every open graph/lane/configuration clearance, gentle forward/reverse edge travel, 4 worker/span/calm/restoration contracts
++ c++ -std=c++17 -Wall -Wextra -Wpedantic -I/workspace/scratch/6e8064d7788a/living-landscapes/include -O2 /workspace/scratch/6e8064d7788a/living-landscapes/tests/hotpath_test.cpp /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_campaign.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_content.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_game.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_hidden.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_hidden_content.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_journal_transfer.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_living.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_routes.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_save_codec.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_storage.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_render_palette.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_render_sine.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_render_world.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_display_byte_order.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_display_esp32.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_display_pipeline.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_ui_ui.cpp.o -o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/hotpath_test
++ /workspace/scratch/6e8064d7788a/living-landscapes/build/native/hotpath_test
+PASS hot paths: 4800 full frames across all sixteen reaches, including physical graph transitions; zero C++ heap allocations during input/tick/projection/overlay/row/save and journal parsing; failed-load atomicity; sizeof(Game)=103472, sizeof(Campaign)=184, sizeof(Progress)=92
++ c++ -std=c++17 -Wall -Wextra -Wpedantic -I/workspace/scratch/6e8064d7788a/living-landscapes/include -O2 /workspace/scratch/6e8064d7788a/living-landscapes/tests/journal_transfer_test.cpp /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_campaign.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_content.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_game.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_hidden.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_hidden_content.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_journal_transfer.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_living.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_routes.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_save_codec.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_storage.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_render_palette.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_render_sine.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_render_world.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_display_byte_order.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_display_esp32.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_display_pipeline.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_ui_ui.cpp.o -o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/journal_transfer_test
++ /workspace/scratch/6e8064d7788a/living-landscapes/build/native/journal_transfer_test
+PASS serial journal parser: 251454 checks; canonical v1/v2/v3 import, LF/CRLF, partial and overlong lines, malformed hex, semantic rejection, reset/recovery; parser bytes=200
++ c++ -std=c++17 -Wall -Wextra -Wpedantic -I/workspace/scratch/6e8064d7788a/living-landscapes/include -O2 /workspace/scratch/6e8064d7788a/living-landscapes/tests/living_game_test.cpp /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_campaign.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_content.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_game.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_hidden.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_hidden_content.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_journal_transfer.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_living.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_routes.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_save_codec.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_storage.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_render_palette.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_render_sine.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_render_world.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_display_byte_order.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_display_esp32.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_display_pipeline.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_ui_ui.cpp.o -o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/living_game_test
+In file included from /workspace/scratch/6e8064d7788a/living-landscapes/tests/hidden_game_test.cpp:5,
+                 from /workspace/scratch/6e8064d7788a/living-landscapes/tests/living_game_test.cpp:4:
+/workspace/scratch/6e8064d7788a/living-landscapes/tests/continuation_test.cpp:276:6: warning: ‘void {anonymous}::heldKeysAreFenced()’ defined but not used [-Wunused-function]
+  276 | void heldKeysAreFenced() {
+      |      ^~~~~~~~~~~~~~~~~
++ /workspace/scratch/6e8064d7788a/living-landscapes/build/native/living_game_test
+  save/reload region=6 x=22896 lane=-28
+  restored new reach 6 via ordinary movement and contextual choices
+  save/reload region=7 x=18800 lane=28
+  save/reload region=7 x=23152 lane=15
+  restored new reach 7 via ordinary movement and contextual choices
+  save/reload region=8 x=19056 lane=-28
+  save/reload region=8 x=23408 lane=-28
+  restored new reach 8 via ordinary movement and contextual choices
+  save/reload region=9 x=23920 lane=26
+  restored new reach 9 via ordinary movement and contextual choices
+  save/reload region=6 x=6144 lane=0
+  save/reload region=10 x=22928 lane=28
+  save/reload region=11 x=22928 lane=28
+  save/reload region=11 x=13968 lane=0
+  save/reload region=11 x=18576 lane=-7130
+  save/reload region=12 x=24976 lane=28
+  save/reload region=12 x=18576 lane=-9194
+  save/reload region=13 x=24208 lane=28
+  save/reload region=13 x=18576 lane=-6141
+  save/reload region=10 x=12688 lane=-3007
+  save/reload region=14 x=12432 lane=-3982
+  save/reload region=14 x=7568 lane=0
+  save/reload region=15 x=7568 lane=0
+  save/reload region=15 x=24464 lane=-28
+  save/reload region=15 x=18544 lane=-2751
+  save/reload region=14 x=7568 lane=0
+  save/reload region=15 x=7568 lane=0
+  save/reload region=15 x=24720 lane=6110
+  save/reload region=15 x=16272 lane=28
+  save/reload region=14 x=7568 lane=0
+  save/reload region=14 x=25232 lane=-28
+  save/reload region=14 x=27024 lane=-28
+  save/reload region=14 x=12432 lane=-3982
+  save/reload region=14 x=7568 lane=0
+  save/reload region=15 x=7568 lane=0
+  save/reload region=15 x=24720 lane=6110
+  save/reload region=15 x=16272 lane=28
+  save/reload region=14 x=7568 lane=0
+  save/reload region=15 x=7568 lane=0
+  save/reload region=15 x=24464 lane=-28
+  save/reload region=15 x=18544 lane=-2751
+  save/reload region=14 x=7568 lane=0
+  save/reload region=14 x=25232 lane=0
+  save/reload region=14 x=27024 lane=0
+PASS Rainward ordinary input: 271904 assertions; fresh four-journey chain and genuine v3 upgrade, both repair orders, optional-free ending, remote reversible water, persistent crossings, exact partial saves, return/postgame and all four charts. Graph steps=35758 max step=123 max turn=652
++ c++ -std=c++17 -Wall -Wextra -Wpedantic -I/workspace/scratch/6e8064d7788a/living-landscapes/include -O2 /workspace/scratch/6e8064d7788a/living-landscapes/tests/living_state_test.cpp /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_campaign.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_content.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_game.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_hidden.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_hidden_content.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_journal_transfer.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_living.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_routes.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_save_codec.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_storage.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_render_palette.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_render_sine.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_render_world.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_display_byte_order.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_display_esp32.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_display_pipeline.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_ui_ui.cpp.o -o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/living_state_test
+/workspace/scratch/6e8064d7788a/living-landscapes/tests/living_state_test.cpp: In function ‘void {anonymous}::stateMatrix()’:
+/workspace/scratch/6e8064d7788a/living-landscapes/tests/living_state_test.cpp:56:20: warning: loop variable ‘field’ creates a copy from type ‘const std::pair<unsigned int, unsigned char>’ [-Wrange-loop-construct]
+   56 |     for(const auto field:std::array<std::pair<unsigned,uint8_t>,12>{{{160,255},{161,3},{162,3},{163,4},{164,128},{165,1},{166,0},{167,1},{168,0},{169,128},{170,0},{171,128}}}){auto bad=finished;bad[field.first]=field.second;reject(bad);}
+      |                    ^~~~~
+/workspace/scratch/6e8064d7788a/living-landscapes/tests/living_state_test.cpp:56:20: note: use reference type to prevent copying
+   56 |     for(const auto field:std::array<std::pair<unsigned,uint8_t>,12>{{{160,255},{161,3},{162,3},{163,4},{164,128},{165,1},{166,0},{167,1},{168,0},{169,128},{170,0},{171,128}}}){auto bad=finished;bad[field.first]=field.second;reject(bad);}
+      |                    ^~~~~
+      |                    &
++ /workspace/scratch/6e8064d7788a/living-landscapes/build/native/living_state_test
+PASS Rainward state/migration: 8170 assertions, 52 exact round trips; shared water truth table, both repair orders, safe service connectivity, reversible states, semantic corruption, genuine v3 migration, torn upgrade recovery and deliberate v3 export
++ c++ -std=c++17 -Wall -Wextra -Wpedantic -I/workspace/scratch/6e8064d7788a/living-landscapes/include -O2 /workspace/scratch/6e8064d7788a/living-landscapes/tests/living_world_test.cpp /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_campaign.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_content.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_game.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_hidden.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_hidden_content.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_journal_transfer.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_living.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_routes.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_save_codec.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_game_storage.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_render_palette.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_render_sine.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_render_world.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_display_byte_order.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_display_esp32.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_display_pipeline.cpp.o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/src_ui_ui.cpp.o -o /workspace/scratch/6e8064d7788a/living-landscapes/build/native/living_world_test
+/workspace/scratch/6e8064d7788a/living-landscapes/tests/living_world_test.cpp: In function ‘void {anonymous}::savePpm(const char*, const std::string&, const Image&)’:
+/workspace/scratch/6e8064d7788a/living-landscapes/tests/living_world_test.cpp:70:3: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   70 |   if(!root)return;std::ofstream file(std::string(root)+"/"+name+".ppm",std::ios::binary);file<<"P6\n320 240\n255\n";
+      |   ^~
+/workspace/scratch/6e8064d7788a/living-landscapes/tests/living_world_test.cpp:70:19: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   70 |   if(!root)return;std::ofstream file(std::string(root)+"/"+name+".ppm",std::ios::binary);file<<"P6\n320 240\n255\n";
+      |                   ^~~
+/workspace/scratch/6e8064d7788a/living-landscapes/tests/living_world_test.cpp: In function ‘void {anonymous}::comparisons(const char*)’:
+/workspace/scratch/6e8064d7788a/living-landscapes/tests/living_world_test.cpp:93:7: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   93 |       for(unsigned n=0;n<120;++n)world.tick(0,0,1,2);CHECK(frame(world)==image);
+      |       ^~~
+/workspace/scratch/6e8064d7788a/living-landscapes/tests/living_world_test.cpp:20:18: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   20 | #define CHECK(e) do{++checks;if(!(e)){std::fprintf(stderr,"living_world:%d: %s\n",__LINE__,#e);std::exit(1);}}while(false)
+      |                  ^~
+/workspace/scratch/6e8064d7788a/living-landscapes/tests/living_world_test.cpp:93:54: note: in expansion of macro ‘CHECK’
+   93 |       for(unsigned n=0;n<120;++n)world.tick(0,0,1,2);CHECK(frame(world)==image);
+      |                                                      ^~~~~
++ /workspace/scratch/6e8064d7788a/living-landscapes/build/native/living_world_test
+blocked r=14 e=8 x=12800 lat=384 a=1 b=0 repairs=0 h=72
+living_world:47: height<=64
+Build failed: Command '['/workspace/scratch/6e8064d7788a/living-landscapes/build/native/living_world_test']' returned non-zero exit status 1.

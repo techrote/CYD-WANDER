@@ -1,10 +1,10 @@
 # CYD WANDER
 
-### The Lantern Atlas · Far Lanterns · The Hidden Ways
+### The Lantern Atlas · Far Lanterns · The Hidden Ways · Rainward Commons
 
-A quiet exploration game for the **classic ESP32-2432S028R CYD**, with an offline browser edition built from the same C++ game. Cross six forgotten reaches and restore the Lantern Atlas. Continue through four Far Lanterns landscapes, then choose a third expedition along forgotten service roads, survey paths and crossings. Fourteen reaches support three separate endings and continued travel afterward. The Hidden Ways adds physical route choices and connected environmental machinery while retaining the earlier journeys.
+A quiet exploration game for the **classic ESP32-2432S028R CYD**, with an offline browser edition built from the same C++ game. Cross six forgotten reaches and restore the Lantern Atlas. Continue through four Far Lanterns landscapes, then choose a third expedition along forgotten service roads, survey paths and crossings. Continue into Rainward Commons, where two connected landscapes share one reversible water network. Sixteen reaches support four separate endings and continued travel afterward. The earlier fourteen reaches, route semantics, journal entries and three endings remain available.
 
-**Experimental / Draft / HOLD.** Begin with [START-HERE](START-HERE.md), then see [Hidden Ways qualification and delivery status](docs/hidden-ways/QUALIFICATION.md). The [qualified predecessor record](docs/renaissance/QUALIFICATION.md) remains separate. No merge, Ready transition, physical-board acceptance or public release is implied.
+**Experimental / Draft / HOLD.** Begin with [START-HERE](START-HERE.md), then see [Living Landscapes qualification and delivery status](docs/living-landscapes/QUALIFICATION.md). The [qualified predecessor record](docs/renaissance/QUALIFICATION.md) remains separate. No merge, Ready transition, physical-board acceptance or public release is implied.
 
 ![The six playable reaches](docs/screenshots/worlds.png)
 
@@ -12,7 +12,7 @@ Built from the current [CYD-WANDERER](https://github.com/techrote/CYD-WANDERER) 
 
 ## Play
 
-The [Actions workflow](https://github.com/techrote/CYD-WANDER/actions/workflows/ci.yml) contains the **offline browser** and **complete CYD firmware** package lanes. Use the exact successful candidate run and artifact identities recorded in [qualification](docs/hidden-ways/QUALIFICATION.md). The preserved [predecessor run](https://github.com/techrote/CYD-WANDER/actions/runs/48148594875) contains the earlier two-journey product; those archives do not contain Hidden Ways.
+The [Actions workflow](https://github.com/techrote/CYD-WANDER/actions/workflows/ci.yml) contains the **offline browser** and **complete CYD firmware** package lanes. Use the exact successful candidate run and artifact identities recorded in [qualification](docs/living-landscapes/QUALIFICATION.md). The preserved [predecessor run](https://github.com/techrote/CYD-WANDER/actions/runs/48148594875) contains the earlier two-journey product; those archives do not contain Hidden Ways.
 
 **Browser:** extract the `CYD-WANDER-Browser-…zip` package, then open `index.html`. On Windows, `000PLAY.bat` opens it in your default browser. The WebAssembly game is embedded in the local script, so no server, installation, account, or network connection is needed during play. The browser edition uses exactly the firmware's game, terrain, campaign, UI and save codecs. Local browser saves and device saves are separate.
 
@@ -77,6 +77,23 @@ The expedition contains 21 sites, including eight optional story/keepsake finds.
 
 The [ordinary-input gameplay gallery](docs/hidden-ways/gameplay/README.md) contains native 320×240 frames, route and mechanism state, input traces, a third ending and exact source receipts. The separate [terrain authoring study](docs/hidden-ways/gallery/README.md) provides maps and matched restoration views; [visual review](docs/hidden-ways/review/README.md) retains an obstructed first-fork composition and its correction. Editable content and route contracts are in [Hidden Ways authoring](docs/hidden-ways/AUTHORING.md).
 
+## Rainward Commons — Living Landscapes 003
+
+The fourth journey follows a shared water system between **Raincatcher Crown** and **The Willow Engine**. The two reaches open together after Hidden Ways. The work changes actual paths and visible terrain: source water can close the dry spillway, power a crossing and maintenance stair, or water the lower garden. The exposed service routes remain available through every setting. Two physical repairs make the lift and garden paths permanent; the final high road opens only when both hold.
+
+| Place | What you can understand from the landscape | Lasting work |
+| --- | --- | --- |
+| Raincatcher Crown | A full reservoir, dry or supplied spillway, high pressure crest and two outgoing channels | The mill catch raises a remote maintenance stair; both repairs open the return road |
+| The Willow Engine | A timber wheel beside cool masonry, receiving basin, planted terraces and upper/lower work routes | Pin the counterweight and seat the root-wall stones, in either order |
+
+**MILL → RETURN** supplies the wheel. **GARDENS → TERRACES** supplies the planted bank. A live source with the wrong downstream setting collects in the basin. Read the local bearings or thirsty-bank record and physically visit the far repair site. Water controls remain reversible after repair: a restored crossing stays usable when supply is diverted. Return to the Crown and walk to **Rainward Lookout** for a conclusion about a valley that no longer needs its keeper to remain useful.
+
+There are fourteen new authored sites, including six optional records/keepsakes. Optional finds never gate the ending. Full collection extends the journal to 93 pages while preserving the first 77. **L** opens the same authoritative local graph used by movement; all four atlas pages remain connected.
+
+To evaluate the new journey immediately, use the explicitly labelled [ordinary-input evaluation journal](docs/living-landscapes/EVALUATE-RAINWARD.md) included in the browser archive. It was produced by completing the unchanged v3 game. Back up your own progress before restoring it; the package never replaces a save automatically.
+
+[Environmental authoring and mechanism contracts](docs/living-landscapes/AUTHORING.md), [four-era save compatibility](docs/living-landscapes/SAVE-FORMAT.md), [owner acceptance](docs/living-landscapes/PHYSICAL-TESTS.md) and [qualification evidence](docs/living-landscapes/QUALIFICATION.md) describe the exact scope and practical limits.
+
 ## Controls
 
 ### On the CYD or a touchscreen
@@ -84,12 +101,12 @@ The [ordinary-input gameplay gallery](docs/hidden-ways/gameplay/README.md) conta
 | Control | Action |
 | --- | --- |
 | Tap the middle of the world view | Start or stop walking |
-| Hold the left / right side of the world view | Steer; choose a physical branch at Hidden Ways junctions |
+| Hold the left / right side of the world view | Steer; choose a physical branch at Hidden Ways/Rainward junctions |
 | Lower left button | Reverse or face forward along the route |
 | Lower centre button | Survey, collect, restore, rest, or walk/stop when nothing is nearby |
 | Lower right button | Open the atlas |
 | Upper right menu icon | Pause |
-| Pause → Local routes, or the Hidden Ways atlas's Local map | Inspect current, visited and closed paths |
+| Pause → Local routes, or a local-route atlas's Local map | Inspect current, visited and closed paths |
 | Physical **BOOT** button after startup | Open or close the pause menu |
 
 Movement stops in menus and discovery cards. A held touch cannot leak into a newly opened screen. Dragging does not count as a tap. The left-handed option exchanges the reverse and atlas buttons. Hold BOOT during reset only when you deliberately want the ESP32 flashing bootloader.
@@ -105,7 +122,7 @@ Movement stops in menus and discovery cards. A held touch cannot leak into a new
 | Space | Context action |
 | R | Reverse the touch/cruise walking direction |
 | M | Atlas |
-| L | Open/close the local route map in Hidden Ways |
+| L | Open/close the local route map in Hidden Ways or Rainward |
 | J | Field journal |
 | H | Help |
 | Escape | Pause/back |

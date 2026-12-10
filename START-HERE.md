@@ -1,16 +1,19 @@
-# Start here — The Lantern Atlas, Far Lanterns and The Hidden Ways
+# Start here — Four quiet journeys
 
 **Experimental / Draft / HOLD.** This is an owner-evaluation build of CYD-WANDER
-for the classic ESP32-2432S028R and an offline browser. Three journeys now span
-fourteen reaches. Finish the original six-reach Lantern Atlas, opt into the four
-Far Lanterns, then rediscover forgotten crossings in The Hidden Ways. Each
-journey has its own ending and remains available afterward. A completed Far
-Lanterns save can begin the third expedition immediately.
+for the classic ESP32-2432S028R and an offline browser. Four journeys span
+sixteen reaches. Finish the original Lantern Atlas, opt into Far Lanterns,
+rediscover The Hidden Ways, then follow the shared water network of Rainward
+Commons. Each has its own ending and remains available afterward.
 
-Check [Hidden Ways qualification](docs/hidden-ways/QUALIFICATION.md) for the
-candidate's exact build and download status. Earlier Lantern Atlas/Far Lanterns
-archives remain separately identified; their passing checks do not qualify a
-new three-journey archive.
+Check [Living Landscapes qualification](docs/living-landscapes/QUALIFICATION.md)
+for this candidate's exact build and download status. Previous qualified releases
+and archives remain independently identified; they do not contain Rainward.
+
+**To try Rainward immediately:** the browser package includes a completed v3
+journal produced by ordinary control playthroughs. [Follow this evaluation
+guide](docs/living-landscapes/EVALUATE-RAINWARD.md). Back up your own journal first;
+restoring this optional starting point replaces only that copy's live journey.
 
 ## Play the offline browser edition
 
@@ -40,7 +43,7 @@ also provides fullscreen, journal, atlas, help and save controls.
 | Continue a story card | Continue button | Enter |
 | Choose an instrument setting | Tap one of three large choices | Left/Right selects; Enter applies |
 | Atlas / journal | Atlas button or pause menu | M / J |
-| Local route map in The Hidden Ways | Pause → Local routes, or Local map in its atlas | L opens/closes |
+| Local route map in Hidden Ways / Rainward | Pause → Local routes, or Local map in its atlas | L opens/closes |
 | Choose a reach in the atlas | Tap a reach, then its travel/start button | Left/Right selects; Up/Down changes atlas page after homecoming; Enter/Space begins or travels |
 | Pause or go back | Upper-right menu / Back | Escape |
 
@@ -152,6 +155,41 @@ spur records and keepsakes can be visited before or after the ending.
 
 </details>
 
+## Begin and finish Rainward Commons
+
+After the Hidden Ways ending, open its atlas and choose **RAINWARD IV**, then
+**BEGIN RAINWARD COMMONS**. A genuine completed v3 journal can start immediately.
+Both Raincatcher Crown and The Willow Engine are open from the outset. Earlier
+endings and every discovery remain intact.
+
+The reservoir's headgate and valley's distribution valve control one network.
+Inspect the pressure crest above, then follow the supplied channel below.
+
+| Source headgate | Valley distribution | Physical result |
+| --- | --- | --- |
+| HOLD | Any | Supply rests; the Crown's spillway is dry and passable |
+| MILL | RETURN | Wheel supplied; the lift crossing and remote maintenance stair open |
+| GARDENS | TERRACES | Terraces watered; the garden steps open |
+| MILL or GARDENS | Other setting | Live water collects in the receiving basin; use safe service paths |
+
+Read the wheel bearings, then visit the far counterweight platform and **PIN
+THE CATCH** while the wheel has supply. Read the thirsty bank, then visit its
+retaining wall and **SEAT THE STONES** while the terraces have water. Either
+repair can come first. The main bank, lower walk and service cut remain open,
+so you cannot strand yourself by choosing a different water route.
+
+Each repair makes its path permanent. Deliberately divert or hold water afterward:
+the restored routes still work. After both repairs, return to the Crown and
+walk the opened high road to **Rainward Lookout**. Its ending remains recorded;
+all four journeys are still accessible. Six optional discoveries add context and
+keepsakes but never block a crossing or conclusion.
+
+The landscape changes with the network: cyan channels show active supply,
+the shallow basin fills when the downstream route does not receive it, the
+solid crossing gate lowers, and restored beds remain planted when dry. The
+local map shows the same open/closed paths. Hints can be disabled without
+changing any of these environmental signals.
+
 ## Save, move and recover a journey
 
 The game saves after discoveries, travel and settings changes, when entering
@@ -167,25 +205,26 @@ moving the folder, changing browsers or clearing browser data: local-file
 storage identity can depend on the browser profile and location. Browser storage
 is separate from ESP32 NVS; a web page does not silently read a connected board.
 
-Current saves contain a **160-byte version-3 campaign inside a 176-byte journal**.
-The core reads original v1 and Far Lanterns v2 saves while retaining their
+Current saves contain a **176-byte version-4 campaign inside a 192-byte journal**.
+The core reads original v1, Far Lanterns v2 and Hidden Ways v3 saves while retaining their
 progress, endings, settings and valid positions. Public Restore and serial import
-accept complete **96-byte v1, 144-byte v2 or 176-byte v3 journals**. Two alternating
+accept complete **96-byte v1, 144-byte v2, 176-byte v3 or 192-byte v4 journals**. Two alternating
 slots recover a previous valid record when the newest is truncated, corrupted or
 semantically impossible, including a mixed-version upgrade. Bare campaign
 payloads are not public backup files.
 
-**Back up journal** preserves all three journeys. The browser's save notes also
-offer two deliberate recovery exports for earlier binaries:
+**Back up journal** preserves all four journeys. The browser's save notes also
+offer three deliberate recovery exports for earlier binaries:
 
 | Export | What it keeps | Position when exported from a later reach |
 | --- | --- | --- |
 | Export original only | First six reaches, original ending and settings, in a 96-byte v1 journal | Crystal Floodlands shore camp |
 | Export Far Lanterns only | Both earlier journeys, their mechanisms/endings and settings, in a 144-byte v2 journal | Aether Terraces camp |
+| Export Hidden Ways only | All three earlier journeys, mechanisms, routes and settings, in a 176-byte v3 journal | Meridian camp |
 
-Original-only export omits both later journeys; Far Lanterns export omits Hidden
-Ways progress. Older binaries cannot read a full v3 record. Keep a full backup
-as well as any recovery export. The [save-format guide](docs/hidden-ways/SAVE-FORMAT.md)
+Each compatibility export deliberately omits progress introduced after its reader.
+Older binaries cannot read a full v4 record. Keep a full backup
+as well as any recovery export. The [save-format guide](docs/living-landscapes/SAVE-FORMAT.md)
 documents the exact layouts and migration rules.
 
 ### Transfer a backup to or from the CYD

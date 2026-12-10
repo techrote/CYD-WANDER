@@ -8,12 +8,13 @@ namespace wander {
 
 constexpr unsigned kOriginalRegionCount = 6;
 constexpr unsigned kContinuationRegionCount = 4;
-constexpr unsigned kRegionCount = kHiddenFirstRegion + kHiddenRegionCount;
+constexpr unsigned kRegionCount = kLivingFirstRegion + kLivingRegionCount;
 constexpr unsigned kLandmarksPerRegion = 3;
 constexpr unsigned kAllRegions = (1u << kRegionCount) - 1u;
 constexpr unsigned kAllOriginalRegions = (1u << kOriginalRegionCount) - 1u;
 constexpr unsigned kAllContinuationRegions = ((1u << kContinuationRegionCount) - 1u) << kOriginalRegionCount;
 constexpr unsigned kAllHiddenRegions = ((1u << kHiddenRegionCount) - 1u) << kHiddenFirstRegion;
+constexpr unsigned kAllLivingRegions = ((1u << kLivingRegionCount) - 1u) << kLivingFirstRegion;
 constexpr int kRouteStartQ8 = 20 * 256;
 constexpr int kCampQ8 = 24 * 256;
 constexpr int kRouteEndQ8 = 98 * 256;
@@ -21,8 +22,9 @@ constexpr int kMaxLaneQ8 = 3 * 256;
 constexpr uint32_t kDefaultJourneySeed = 0x4c414e54u;
 constexpr size_t kLegacySaveSize = 80;
 constexpr size_t kFarSaveSize = 128;
-constexpr size_t kSaveSize = 160;
-constexpr unsigned kSaveVersion = 3;
+constexpr size_t kHiddenSaveSize = 160;
+constexpr size_t kSaveSize = 176;
+constexpr unsigned kSaveVersion = 4;
 
 struct LandmarkDef {
   const char* name;
@@ -97,6 +99,13 @@ struct Progress {
   uint8_t worksRelayA = 0;
   uint8_t worksRelayB = 0;
   uint8_t crossingSetting = 0;
+  bool livingStarted = false;
+  bool livingCompleted = false;
+  uint8_t rainIntake = 0; // 0 hold, 1 mill, 2 gardens; one remote source.
+  uint8_t rainBypass = 0; // 0 basin, 1 return, 2 terraces; one downstream routing valve.
+  uint8_t rainRepairs = 0; // bit0 mill lift, bit1 garden retaining wall.
+  uint16_t livingFound[kLivingRegionCount] = {};
+  uint16_t livingRoutes[kLivingRegionCount] = {};
 };
 
 enum class InteractionKind : uint8_t { None, Landmark, Relic, Beacon, Camp, Instrument };
@@ -111,7 +120,8 @@ struct Interaction {
 enum class EventKind : uint8_t {
   None, Surveyed, Revisited, RelicFound, BeaconLocked, BeaconLit, Rested,
   JourneyComplete, MechanismChanged, MechanismSolved, ContinuationStarted,
-  ContinuationComplete, HiddenStarted, HiddenComplete, HiddenRestored
+  ContinuationComplete, HiddenStarted, HiddenComplete, HiddenRestored,
+  LivingStarted, LivingComplete, LivingRestored
 };
 struct Event {
   EventKind kind = EventKind::None;
@@ -154,6 +164,8 @@ class Campaign {
   Event interact();
   Event beginContinuation();
   Event beginHidden();
+  Event beginLiving();
+  unsigned livingCompletionPercent() const;
   unsigned hiddenCompletionPercent() const;
   bool hiddenFoundSite(unsigned region, unsigned site) const;
   void updateRouteLocation(int xQ8, int worldLaneQ8, int lateralQ8,
@@ -195,6 +207,9 @@ class Campaign {
   // Deliberate Far Lanterns recovery copy. Omits Hidden Ways, maps any hidden
   // position to Aether camp, and preserves every v2 state meaning.
   size_t serializeFarLanterns(uint8_t* output, size_t capacity) const;
+  // Explicit v3 recovery copy: retain all Hidden Ways progress and map a new
+  // position to Meridian camp. Only Rainward Commons state is omitted.
+  size_t serializeHiddenWays(uint8_t* output, size_t capacity) const;
   bool deserialize(const uint8_t* input, size_t size);
 
  private:

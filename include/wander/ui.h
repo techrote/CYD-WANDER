@@ -19,7 +19,7 @@ enum class UiAction : uint8_t {
   SelectRegion6, SelectRegion7, SelectRegion8, SelectRegion9,
   BeginContinuation, AtlasOriginal, AtlasContinuation, Choice0, Choice1, Choice2,
   SelectRegion10, SelectRegion11, SelectRegion12, SelectRegion13,
-  BeginHidden, AtlasHidden, LocalMap
+  BeginHidden, AtlasHidden, LocalMap, SelectRegion14, SelectRegion15, BeginLiving, AtlasLiving
 };
 
 // Immutable presentation snapshot. Strings remain owned by the caller and must
@@ -40,6 +40,7 @@ struct UiModel {
   uint8_t hiddenDiscoveries = 0;
   uint8_t hiddenRestored = 0;
   uint8_t hiddenSolvedMask = 0;
+  uint8_t rainIntake = 0, rainBypass = 0, rainRepairs = 0;
   uint8_t routeEdge = 0;
   uint8_t mapRegion = 0;
   uint16_t routeOpenMask = 0;
@@ -81,6 +82,7 @@ struct UiModel {
   bool hiddenAvailable = false;
   bool hiddenStarted = false;
   bool hiddenCompleted = false;
+  bool livingAvailable = false, livingStarted = false, livingCompleted = false;
   const char* mechanismTitle = "AN OLD INSTRUMENT";
   const char* mechanismBody = "Choose a setting. You can return and try again.";
   const char* mechanismStatus = "";

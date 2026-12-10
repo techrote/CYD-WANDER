@@ -4,12 +4,15 @@
 namespace wander {
 constexpr unsigned kHiddenFirstRegion = 10;
 constexpr unsigned kHiddenRegionCount = 4;
+constexpr unsigned kLivingFirstRegion = 14;
+constexpr unsigned kLivingRegionCount = 2;
 constexpr unsigned kMaxRouteNodes = 8;
 constexpr unsigned kMaxRouteEdges = 10;
 constexpr int kRouteLateralLimitQ8 = 384;
 constexpr uint8_t kNoRoute = 255;
 
-enum class RouteGate : uint8_t { Open, MeridianLink, DeltaCauseway, WorksService, LastCrossing };
+enum class RouteGate : uint8_t { Open, MeridianLink, DeltaCauseway, WorksService, LastCrossing,
+  DrySpillway, MillLift, GardenSteps, RainwardReturn };
 struct RouteNode { int16_t xQ8, yQ8; const char* name; };
 struct RouteEdge {
   uint8_t from, to;
@@ -28,6 +31,8 @@ struct RouteStep { RoutePosition position; bool blocked=false,changedEdge=false;
 
 // All graph queries are immutable and bounded. IDs 0..9 have no graph.
 bool isHiddenRegion(unsigned region);
+bool isLivingRegion(unsigned region);
+bool isRoutedRegion(unsigned region);
 const RouteGraph* routeGraph(unsigned region);
 RoutePoint routeSample(unsigned region,unsigned edge,int xQ8,int lateralQ8=0);
 bool routePositionValid(unsigned region,const RoutePosition& position,uint16_t openEdges);

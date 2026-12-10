@@ -36,7 +36,13 @@ def inspect(archive:Path,output:Path)->dict:
     fingerprint=hashlib.sha256(json.dumps(receipt['inputs'],sort_keys=True).encode()).hexdigest()
     if fingerprint!=receipt['input_fingerprint'] or fingerprint!=manifest['build_input_fingerprint']:raise ValueError('Receipt fingerprint differs from manifest')
     for name,record in receipt['outputs'].items():
-        path=root/Path(name).name
+        relative=PurePosixPath(name)
+        if receipt.get('kind')=='browser':
+            if relative.parts[:2]!=('build','web') or '..' in relative.parts or len(relative.parts)<3:
+                raise ValueError('Unexpected browser build output path: '+name)
+            path=root.joinpath(*relative.parts[2:])
+        else:
+            path=root/relative.name
         if not path.is_file() or len(path.read_bytes())!=record['bytes'] or hashlib.sha256(path.read_bytes()).hexdigest()!=record['sha256']:
             raise ValueError('Compiled output differs from build receipt: '+name)
     browser=(root/'000PLAY.bat').is_file()

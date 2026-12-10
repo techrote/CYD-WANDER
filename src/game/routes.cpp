@@ -55,9 +55,36 @@ constexpr RouteEdge crossingEdges[] = {
   {2,6,-1,RouteGate::Open,"Name-stone spur"},{1,4,0,RouteGate::Open,"Old public road"},
   {2,3,0,RouteGate::Open,"Wayhouse connecting walk"}
 };
+constexpr RouteNode crownNodes[] = {
+  {q8(24),q8(64),"Rainward Camp"},{q8(38),q8(64),"Headgate Fork"},
+  {q8(54),q8(44),"Pressure Crest"},{q8(78),q8(80),"Spillway Bed"},
+  {q8(90),q8(64),"Return Gate"},{q8(110),q8(64),"Rainward Lookout"},
+  {q8(78),q8(24),"Rain Cup Shelf"},{q8(108),q8(24),"Maintenance Stair"}
+};
+constexpr RouteNode willowNodes[] = {
+  {q8(24),q8(64),"Willow Camp"},{q8(38),q8(64),"Distribution Fork"},
+  {q8(54),q8(44),"Wheel Bank"},{q8(78),q8(80),"Garden Bank"},
+  {q8(90),q8(64),"Mill Platform"},{q8(108),q8(64),"Counterweight Catch"},
+  {q8(78),q8(24),"Willow Seat"},{q8(110),q8(91),"Garden Table"}
+};
+constexpr RouteEdge crownEdges[] = {
+  {0,1,0,RouteGate::Open,"Headgate approach"},{1,2,-1,RouteGate::Open,"High pressure crest"},
+  {1,3,1,RouteGate::DrySpillway,"Exposed spillway"},{2,4,-1,RouteGate::Open,"Crest return"},
+  {3,4,1,RouteGate::Open,"Reed-bank return"},{4,5,0,RouteGate::RainwardReturn,"Rainward high road"},
+  {2,6,-1,RouteGate::Open,"Rain cup shelf"},{6,7,0,RouteGate::MillLift,"Maintenance stair"},
+  {1,4,0,RouteGate::Open,"All-weather bank"},{2,3,0,RouteGate::Open,"Crest service cut"}
+};
+constexpr RouteEdge willowEdges[] = {
+  {0,1,0,RouteGate::Open,"Distribution approach"},{1,2,-1,RouteGate::Open,"High wheel bank"},
+  {1,3,1,RouteGate::Open,"Lower garden walk"},{2,4,-1,RouteGate::MillLift,"Counterweight crossing"},
+  {3,4,1,RouteGate::Open,"Dry service return"},{4,5,0,RouteGate::Open,"Mill repair platform"},
+  {2,6,-1,RouteGate::Open,"Willow seat spur"},{1,4,0,RouteGate::GardenSteps,"Restored garden steps"},
+  {3,7,1,RouteGate::Open,"Root-wall garden"},{2,3,0,RouteGate::Open,"Dry service cut"}
+};
 constexpr RouteGraph graphs[] = {
   {meridianNodes,meridianEdges,7,8,0},{deltaNodes,deltaEdges,7,8,0},
-  {worksNodes,worksEdges,7,9,0},{crossingNodes,crossingEdges,7,9,0}
+  {worksNodes,worksEdges,7,9,0},{crossingNodes,crossingEdges,7,9,0},
+  {crownNodes,crownEdges,8,10,0},{willowNodes,willowEdges,8,10,0}
 };
 int centerY(const RouteGraph& graph,unsigned edge,int x) {
   const auto& e=graph.edges[edge];const auto& a=graph.nodes[e.from];const auto& b=graph.nodes[e.to];
@@ -93,7 +120,9 @@ unsigned candidates(const RouteGraph& graph,unsigned node,int direction,uint8_t*
 }
 }
 bool isHiddenRegion(unsigned region){return region>=kHiddenFirstRegion&&region<kHiddenFirstRegion+kHiddenRegionCount;}
-const RouteGraph* routeGraph(unsigned region){return isHiddenRegion(region)?&graphs[region-kHiddenFirstRegion]:nullptr;}
+bool isLivingRegion(unsigned region){return region>=kLivingFirstRegion&&region<kLivingFirstRegion+kLivingRegionCount;}
+bool isRoutedRegion(unsigned region){return isHiddenRegion(region)||isLivingRegion(region);}
+const RouteGraph* routeGraph(unsigned region){return isRoutedRegion(region)?&graphs[region-kHiddenFirstRegion]:nullptr;}
 RoutePoint routeSample(unsigned region,unsigned edge,int x,int lateral) {
   const auto* g=routeGraph(region);if(!g||edge>=g->edgeCount)return {};
   const auto& e=g->edges[edge];const int a=g->nodes[e.from].xQ8,b=g->nodes[e.to].xQ8;
@@ -187,7 +216,7 @@ int routeDistanceQ8(unsigned region,const RoutePosition& p,unsigned target,int t
   return best>=infinity?-1:best;
 }
 bool validateRouteGraphs() {
-  for(unsigned r=kHiddenFirstRegion;r<kHiddenFirstRegion+kHiddenRegionCount;++r) {
+  for(unsigned r=kHiddenFirstRegion;r<kLivingFirstRegion+kLivingRegionCount;++r) {
     const auto& g=*routeGraph(r);if(g.nodeCount>kMaxRouteNodes||g.edgeCount>kMaxRouteEdges||g.campEdge>=g.edgeCount)return false;
     uint16_t reached=1u<<g.edges[g.campEdge].from;
     for(unsigned pass=0;pass<g.nodeCount;++pass)for(unsigned e=0;e<g.edgeCount;++e) {

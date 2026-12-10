@@ -1,0 +1,39 @@
+....EE....E....
+======================================================================
+ERROR: test_export_recovers_old_error_and_fragmented_line (__main__.TransferTests.test_export_recovers_old_error_and_fragmented_line)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/6e8064d7788a/living-landscapes/tests/journal_transfer_cli_test.py", line 121, in test_export_recovers_old_error_and_fragmented_line
+    self.assertEqual(transfer.export_bytes(stream, 1), data)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/6e8064d7788a/living-landscapes/tools/transfer_journal.py", line 106, in export_bytes
+    raise TransferError("Device returned malformed journal hex")
+transfer_journal.TransferError: Device returned malformed journal hex
+
+======================================================================
+ERROR: test_import_synchronizes_then_waits_for_persist_ack (__main__.TransferTests.test_import_synchronizes_then_waits_for_persist_ack)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/6e8064d7788a/living-landscapes/tests/journal_transfer_cli_test.py", line 132, in test_import_synchronizes_then_waits_for_persist_ack
+    transfer.import_bytes(stream, data, 1)
+  File "/workspace/scratch/6e8064d7788a/living-landscapes/tools/transfer_journal.py", line 114, in import_bytes
+    export_bytes(stream, timeout)
+  File "/workspace/scratch/6e8064d7788a/living-landscapes/tools/transfer_journal.py", line 106, in export_bytes
+    raise TransferError("Device returned malformed journal hex")
+transfer_journal.TransferError: Device returned malformed journal hex
+
+======================================================================
+ERROR: test_oversized_telemetry_cannot_supply_protocol_suffix (__main__.TransferTests.test_oversized_telemetry_cannot_supply_protocol_suffix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/6e8064d7788a/living-landscapes/tests/journal_transfer_cli_test.py", line 127, in test_oversized_telemetry_cannot_supply_protocol_suffix
+    self.assertEqual(transfer.export_bytes(stream, 1), data)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/6e8064d7788a/living-landscapes/tools/transfer_journal.py", line 106, in export_bytes
+    raise TransferError("Device returned malformed journal hex")
+transfer_journal.TransferError: Device returned malformed journal hex
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.007s
+
+FAILED (errors=3)

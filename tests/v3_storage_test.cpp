@@ -104,8 +104,8 @@ void allVersionRecovery(){
     CHECK(seq==0xffffffffu&&std::memcmp(overlap.data()+1,expected[previous].data(),kSaveSize)==0);
     CHECK(overlap.front()==0x92&&overlap.back()==0x29);
   }
-  // A full v3 record cannot be relabelled as an older schema by header edits.
-  for(unsigned version:{1u,2u,4u}){auto bad=formats[2];bad[4]=uint8_t(version);put32(bad.data()+bad.size()-4,crc(bad.data(),bad.size()-4));rejects(bad,bad.size());}
+  // A full current record cannot be relabelled as an older schema by header edits.
+  for(unsigned version:{1u,2u,3u}){auto bad=formats[2];bad[4]=uint8_t(version);put32(bad.data()+bad.size()-4,crc(bad.data(),bad.size()-4));rejects(bad,bad.size());}
 }
 }
 int main(){farMigration();allVersionRecovery();std::printf("PASS v3 storage: %u checks; five genuine v2 states, byte-exact reexport, all legacy/current slot pairs, torn upgrades, repaired semantic rejection and deliberate Far Lanterns downgrade\n",checks);}
