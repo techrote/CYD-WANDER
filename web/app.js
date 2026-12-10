@@ -4,9 +4,10 @@
   const $ = id => document.getElementById(id);
   const canvas = $('game'), context = canvas.getContext('2d', { alpha: false });
   const loading = $('loading');
-  const regionNames = ['CRYSTAL FLOODLANDS', 'BASALT CATHEDRAL', 'MYCELIAL EXPANSE', 'CLOUDFALL GORGE', 'OBSIDIAN METROPOLIS', 'SPECTRAL DUNES', 'AETHER TERRACES', 'SILENT FOUNDRY', 'VERDANT MECHANISM', 'FAR LANTERN OBSERVATORY', 'BROKEN MERIDIAN', 'COPPERGLASS DELTA', 'ASHEN SIGNAL WORKS', 'LAST CROSSING'];
+  const regionNames = ['CRYSTAL FLOODLANDS', 'BASALT CATHEDRAL', 'MYCELIAL EXPANSE', 'CLOUDFALL GORGE', 'OBSIDIAN METROPOLIS', 'SPECTRAL DUNES', 'AETHER TERRACES', 'SILENT FOUNDRY', 'VERDANT MECHANISM', 'FAR LANTERN OBSERVATORY', 'BROKEN MERIDIAN', 'COPPERGLASS DELTA', 'ASHEN SIGNAL WORKS', 'LAST CROSSING', 'RAINCATCHER CROWN', 'THE WILLOW ENGINE'];
   const keys = {KeyW:0,ArrowUp:0,KeyS:1,ArrowDown:1,KeyA:2,ArrowLeft:2,KeyD:3,ArrowRight:3,Space:4,Escape:5,KeyM:6,KeyJ:7,KeyH:8,Enter:9,KeyR:10,KeyP:11,KeyL:12};
   const slotKey = i => 'cyd-wander.journal.' + i;
+  const heldCodes = new Set();
   let module, activePointer = null, lastTime = 0, lastFrame = 0, lastUi = 0, lastObjective = '', destroyed = false, fractionalMs = 0;
   let storageUsable = true;
   const decode = value => {
@@ -19,7 +20,15 @@
   function tool(action) { module._wander_tool(action); refreshUi(); canvas.focus({preventScroll:true}); }
   function nativeControl(target) { return target instanceof Element && !!target.closest('input,button,a,select,textarea,[contenteditable="true"]'); }
   function pointerPosition(event) { const rect=canvas.getBoundingClientRect(); return [Math.max(0,Math.min(319,Math.floor((event.clientX-rect.left)*320/rect.width))), Math.max(0,Math.min(239,Math.floor((event.clientY-rect.top)*240/rect.height)))]; }
-  function releasePointer() { activePointer=null; if(module)module._wander_pointer(0,0,0); }
+  function releasePointer() {
+    const previous=activePointer;activePointer=null;
+    if(previous!==null&&canvas.hasPointerCapture(previous))canvas.releasePointerCapture(previous);
+    if(module)module._wander_pointer(0,0,0);
+  }
+  function releaseKeys() {
+    const heldActions=new Set([...heldCodes].map(code=>keys[code]));heldCodes.clear();
+    for(const action of heldActions)module._wander_key(action,0);
+  }
   function saveIfNeeded() {
     if (!module._wander_needs_save()) return;
     try {
@@ -87,22 +96,28 @@
     if(!module.ccall('wander_init','number',['array','number','array','number'],[a,a.length,b,b.length]))throw new Error('The terrain could not be initialized.');
     loading.classList.add('hidden');
     canvas.addEventListener('pointerdown',event=>{
-      if(activePointer!==null)return;
+      if(activePointer!==null||event.isPrimary===false)return;
       if(event.button!==0&&event.pointerType==='mouse')return;
       event.preventDefault();activePointer=event.pointerId;canvas.setPointerCapture(event.pointerId);
       const [x,y]=pointerPosition(event);module._wander_pointer(1,x,y);canvas.focus({preventScroll:true});
     });
     canvas.addEventListener('pointermove',event=>{if(event.pointerId!==activePointer)return;event.preventDefault();const [x,y]=pointerPosition(event);module._wander_pointer(1,x,y);});
     canvas.addEventListener('pointerup',event=>{if(event.pointerId!==activePointer)return;event.preventDefault();const [x,y]=pointerPosition(event);module._wander_pointer(0,x,y);activePointer=null;});
-    canvas.addEventListener('pointercancel',()=>{module._wander_blur();releasePointer();});
-    canvas.addEventListener('lostpointercapture',()=>{if(activePointer!==null){module._wander_blur();releasePointer();}});
+    canvas.addEventListener('pointercancel',event=>{if(event.pointerId!==activePointer)return;module._wander_blur();releaseKeys();releasePointer();});
+    canvas.addEventListener('lostpointercapture',event=>{if(event.pointerId!==activePointer)return;module._wander_blur();releaseKeys();releasePointer();});
     window.addEventListener('keydown',event=>{
       if(event.ctrlKey||event.altKey||event.metaKey||nativeControl(event.target))return;
       const key=keys[event.code];if(key===undefined)return;
-      event.preventDefault();if(!event.repeat)module._wander_key(key,1);
+      event.preventDefault();if(event.repeat||heldCodes.has(event.code))return;
+      const alreadyHeld=[...heldCodes].some(code=>keys[code]===key);heldCodes.add(event.code);
+      if(!alreadyHeld)module._wander_key(key,1);
     });
-    window.addEventListener('keyup',event=>{const key=keys[event.code];if(key!==undefined){if(!nativeControl(event.target))event.preventDefault();module._wander_key(key,0);}});
-    function blur(){module._wander_blur();releasePointer();saveIfNeeded();lastTime=0;fractionalMs=0;}
+    window.addEventListener('keyup',event=>{
+      const key=keys[event.code];if(key===undefined||!heldCodes.delete(event.code))return;
+      if(!nativeControl(event.target))event.preventDefault();
+      if(![...heldCodes].some(code=>keys[code]===key))module._wander_key(key,0);
+    });
+    function blur(){module._wander_blur();releaseKeys();releasePointer();saveIfNeeded();lastTime=0;fractionalMs=0;}
     window.addEventListener('blur',blur);document.addEventListener('visibilitychange',()=>{if(document.hidden)blur();lastTime=0;});
     window.addEventListener('pagehide',()=>{module._wander_key(11,1);module._wander_key(11,0);saveIfNeeded();});
     $('menu-button').addEventListener('click',()=>tool(0));

@@ -54,7 +54,7 @@ def main() -> int:
         shutil.copy2(ROOT / relative, target)
     # Retained native evidence is part of the exact committed source. Its own
     # receipt distinguishes actual input captures from fixed-pose render studies.
-    for folder in ("gameplay", "world-gallery", "motion"):
+    for folder in ("gameplay", "world-gallery", "motion", "adverse"):
         gallery = ROOT / "docs" / "living-landscapes" / folder
         if gallery.is_dir():
             shutil.copytree(gallery, destination / "docs" / "living-landscapes" / folder)

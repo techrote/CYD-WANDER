@@ -52,7 +52,8 @@ size_t readSlot(unsigned slot,uint8_t* bytes) {
   if(!storageReady)return 0;
   const char* name=slot?"save1":"save0";
   const size_t bytesStored=preferences.getBytesLength(name);
-  if(bytesStored!=wander::storage::kRecordSize&&bytesStored!=wander::storage::kFarRecordSize&&bytesStored!=wander::storage::kLegacyRecordSize)return 0;
+  if(bytesStored!=wander::storage::kRecordSize&&bytesStored!=wander::storage::kHiddenRecordSize&&
+     bytesStored!=wander::storage::kFarRecordSize&&bytesStored!=wander::storage::kLegacyRecordSize)return 0;
   return preferences.getBytes(name,bytes,bytesStored);
 }
 void persist() {

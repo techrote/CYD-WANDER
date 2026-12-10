@@ -60,6 +60,8 @@ void livingJourney(Game& game,bool gardenFirst,bool optional){
     hiddenInstrument(game,repairSite);const auto before=save(game);livingChoice(game,0);CHECK(save(game)==before);closeInstrument(game);
     hiddenRead(game,recordSite);hiddenInstrument(game,repairSite);livingChoice(game,1);livingChoice(game,2);livingChoice(game,0);
     CHECK(game.campaign().state().rainRepairs&repair);closeInstrument(game);livingReload(game);
+    press(game,Key::Menu);CHECK(game.ui().screen==Screen::Pause);
+    livingSnapshot(game,"rainward-repair-and-water-overview");click(game,UiAction::Resume);
     routeTo(game,garden?7:3);const auto* graph=wander::routeGraph(15);const auto& edge=graph->edges[garden?7:3];
     walkEdge(game,(graph->nodes[edge.from].xQ8+graph->nodes[edge.to].xQ8)/2);
     livingSnapshot(game,garden?"garden-crossing-restored":"mill-crossing-restored");livingReload(game);

@@ -13,7 +13,7 @@ Identify board, actual port, panel variant, available flash and intended image.
 Retain the current firmware package and export the existing journal before any
 separately authorized update. Verify package inventory/checksums. Record candidate
 commit/tree, app hash, bootloader/partition identities and the exact flash offsets
-used. Stock240MHz CPU and40MHz LCD SPI are the intended configuration; no PSRAM
+used. Stock 240 MHz CPU and 40 MHz LCD SPI are the intended configuration; no PSRAM
 or overclock is needed. Do not use a full package over an unknown partition layout
 without the owner's deliberate plan.
 
@@ -37,19 +37,29 @@ new-expedition starting state, not a replacement for testing real owner progress
 | Ending/return | Physically walk Crown high road to lookout; independently record fourth ending; revisit all four journeys | Ending image, current full journal and atlas access |
 
 Include at least one no-hints traversal. Environmental channels, basin, wheel,
-retaining structures and planted banks should remain readable at320×240. Confirm
+retaining structures and planted banks should remain readable at 320×240. Confirm
 that the changed Crown barrier leaves the adjacent all-weather bank clear even
 at maximum lateral offset.
 
 ## Persistence, resources and display
+
+Before relying on automatic migration, test an ordinary update over a real
+predecessor v3 NVS journal without erasing its slots. The initial implementation
+checkpoint omitted the 176-byte boot-slot length even though browser and serial
+import accepted it; the corrected adapter has a native production-path witness.
+Physical acceptance still needs a separately authorized update, startup and
+readback of the owner's actual earlier position, settings and three endings.
+Also test a mixed v3/v4 pair and fallback to the intact v3 slot when the current
+slot is invalid, using an explicit recovery procedure rather than casual power
+interruption.
 
 Save at headgate HOLD/MILL/GARDENS, all downstream choices, each partial repair,
 each repaired crossing, the high road and completed postgame. A normal controlled
 power cycle should restore the exact route pose, current water settings,
 discoveries and previous endings, standing still. Planned interrupted writes and
 power-loss experiments need an owner-authorized recovery procedure; do not erase
-NVS to make a migration appear to pass. Keep full192-byte v4 and deliberately
-exported176-byte v3 journals distinct.
+NVS to make a migration appear to pass. Keep full 192-byte v4 and deliberately
+exported 176-byte v3 journals distinct.
 
 Record minimum/largest contiguous internal and DMA heap, fragmentation trend,
 worker and loop stack high-water marks, renderer phases, SPI transfer intervals,

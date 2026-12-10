@@ -61,6 +61,10 @@ def main() -> None:
     if not hasattr(stream, "command"):
         raise ValueError("Production export CLI did not emit its handshake")
     parts = [function(source, "size_t readSlot("), function(source, "void importJournal(")]
+    setup = function(source, "void setup()")
+    boot_start = setup.index("  uint8_t a[wander::storage::kRecordSize]")
+    boot_end = setup.index("  visions::display::Config cfg;", boot_start)
+    parts.append("void loadAtBoot() {\n" + setup[boot_start:boot_end] + "\n}")
     if "void expireTransfer()" in source:
         parts.append(function(source, "void expireTransfer()"))
     parts.append(function(source, "void transferByte("))

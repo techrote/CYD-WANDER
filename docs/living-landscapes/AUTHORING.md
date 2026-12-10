@@ -38,8 +38,8 @@ every intermediate point.
 | GARDENS | TERRACES | Garden shortcut opens, beds receive water | Root wall permanently supports the steps |
 | Nonzero supply | Any other route | Receiving basin fills; neither work route is supplied | Existing repairs remain unchanged |
 
-Crown edge2 is the reversible spillway, edge7 the remote mill stair, edge5 the
-final high road. Willow edge3 is the mill crossing and edge7 the garden steps.
+Crown edge 2 is the reversible spillway, edge 7 the remote mill stair, edge 5 the
+final high road. Willow edge 3 is the mill crossing and edge 7 the garden steps.
 The source/main-bank, crest return, lower walk, repair-platform approach and
 service cut remain available. Both repairs require walking to separate work
 sites; neither control configuration automatically completes the task.
@@ -76,7 +76,7 @@ sits farther along the diverging spillway. The failed log remains in evidence.
 The original fourteen region recipes and palettes keep their old mapping. New
 material treatment is limited to new presets. Old frame goldens and matched
 predecessor rendering profiles are retained as the preservation oracle. New
-views use the same320×240 projection, existing101376-byte arena and joined
+views use the same 320×240 projection, existing 101376-byte arena and joined
 worker lifetime; no additional full-frame buffer or hot-path allocation is added.
 
 ## Validation and ordinary-control witnesses
@@ -94,15 +94,15 @@ native witnesses complement those local authoring checks:
   journeys from fresh start, then complete Rainward in the opposite order from
   the genuine v3 journal. Every partial state is reopened, the high road is
   walked, optional-free completion works and old postgame access survives.
-- `living_world_test`: all72 region/control/repair combinations inspect actual
+- `living_world_test`: all 72 region/control/repair combinations inspect actual
   terrain under every open edge at three lateral positions. Every edge is
   walked forward and backward. Fixed-camera pairs test serial/joined equality,
   split spans and guard words, calm stillness and regeneration.
-- `stability_test`: all16 reaches undergo576000 ordinary fixed updates,4800 full
-  frames,192 visits,384 journal reloads and576 menu/settings visits after a real
+- `stability_test`: all 16 reaches undergo 576000 ordinary fixed updates, 4800 full
+  frames, 192 visits, 384 journal reloads and 576 menu/settings visits after a real
   four-journey completion. The state and route contract is checked throughout.
-- `narrative_test`: every live instrument/event and93 journal pages fit their
-  native display bounds. Allocation tests exercise all16 reaches and codecs.
+- `narrative_test`: every live instrument/event and 93 journal pages fit their
+  native display bounds. Allocation tests exercise all 16 reaches and codecs.
 
 `tools/capture_living_game.py` records actual ordinary-input native frames and
 input/state receipts. `capture_living_world.py` separately records no-HUD,
@@ -127,7 +127,7 @@ not only a centreline, after every terrain mutation.
 
 Use stable region/site/edge IDs once a save contract is published. Append a new
 save era only when genuinely new persistent information requires it, and retain
-real old-produced fixtures plus frozen old-reader compilation. All16 region bits
+real old-produced fixtures plus frozen old-reader compilation. All 16 region bits
 are now assigned; do not silently overload one for a seventeenth reach. Check
 linked flash and static DRAM in addition to object sizes and explicit heap
 requests. Application partition space is not runtime RAM.

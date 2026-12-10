@@ -71,8 +71,9 @@ def main() -> int:
 
         # Cancellation must never turn a held pointer into a title action.
         x, y = canvas_point(page, 160, 174)
+        page.evaluate("document.getElementById('game').addEventListener('pointerdown',e=>window.titlePointer=e.pointerId,{once:true})")
         page.mouse.move(x, y); page.mouse.down()
-        page.evaluate("document.getElementById('game').dispatchEvent(new PointerEvent('pointercancel', {pointerId: 1}))")
+        page.evaluate("document.getElementById('game').dispatchEvent(new PointerEvent('pointercancel', {pointerId: window.titlePointer}))")
         page.mouse.up()
         screen(page, 0)
         check(value(page, "_wander_screen()") == 0, "Pointer cancellation leaves the title unchanged")
@@ -89,6 +90,10 @@ def main() -> int:
         for expected in (6, 9, 1):
             page.keyboard.press("Enter"); screen(page, expected)
         check(True, "Normal input traverses title, prologue, help and exploration")
+        from browser_shell import exercise_shell_input
+        shell_input = exercise_shell_input(page, check)
+        check(page.title() == 'WANDER — Four Quiet Journeys', 'Browser title identifies the cumulative four-journey game')
+        (output / 'shell-input.json').write_text(json.dumps(shell_input, indent=2) + '\n')
         start = value(page, "_wander_x()")
         page.keyboard.down("w"); page.wait_for_timeout(600); page.keyboard.up("w")
         moved = value(page, "_wander_x()")

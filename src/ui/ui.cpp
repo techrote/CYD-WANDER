@@ -34,6 +34,8 @@ constexpr int kNodeY[] = {88, 60, 123, 88, 60, 123};
 constexpr int kFarNodeX[] = {42, 128, 128, 266};
 constexpr int kFarNodeY[] = {92, 64, 122, 92};
 constexpr unsigned kUiRegionCount = sizeof(kNames) / sizeof(kNames[0]);
+constexpr const char* kRainSupply[] = {"HOLD", "MILL", "GARDENS"};
+constexpr const char* kRainRoute[] = {"BASIN", "RETURN", "TERRACES"};
 
 // These 5x7 letterforms retain the compact visual language of the VISI0NS
 // overlay. Layout, punctuation, scale support, artwork and game screens are new.
@@ -316,8 +318,16 @@ void pauseScreen(const Canvas& c,const UiModel& m) {
   c.button(12,86,142,36,"ATLAS",kMint);c.button(166,86,142,36,"FIELD JOURNAL",kMint);
   c.button(12,128,142,36,"SETTINGS",kMuted);c.button(166,128,142,36,m.localRoutes?"LOCAL ROUTES":"HOW TO PLAY",kMuted);
   c.button(12,170,142,36,"SAVE JOURNEY",kMuted);c.button(166,170,142,36,"RETURN TO CAMP",kAmber);
-  progress(c,m,219);
+  const bool rainward=m.livingStarted&&m.region>=14;
+  if(rainward){
+    char detail[48];std::snprintf(detail,sizeof detail,"RAINWARD COMMONS / %u OF 2 REPAIRS",bits(m.rainRepairs&3u));
+    c.centered(160,219,detail,kMint,1,308);
+  }else progress(c,m,219);
   if(m.notice&&*m.notice)c.centered(160,232,m.notice,m.saveFailed?kAmber:kMint,1,308);
+  else if(rainward){
+    char water[48];std::snprintf(water,sizeof water,"WATER: %s > %s",kRainSupply[std::min(unsigned(m.rainIntake),2u)],kRainRoute[std::min(unsigned(m.rainBypass),2u)]);
+    c.centered(160,232,water,kMint,1,308);
+  }
   else if(m.hiddenStarted){
     char detail[64];std::snprintf(detail,sizeof(detail),"HIDDEN: %u/4 WAYS  %u FIELD RECORDS",unsigned(m.hiddenRestored),unsigned(m.hiddenDiscoveries));
     c.centered(160,232,detail,kMint,1,308);
@@ -343,15 +353,13 @@ void livingAtlasScreen(const Canvas& c,const UiModel& m) {
     c.centered(nx[i],ny[i]-31,kShortNames[r],selected?kText:kMuted,1,120);
     if(m.region==r)c.rect(nx[i]-3,ny[i]+17,7,2,kMint);
   }
-  static constexpr const char* supply[]={"HOLD","MILL","GARDENS"};
-  static constexpr const char* route[]={"BASIN","RETURN","TERRACES"};
-  char water[48];std::snprintf(water,sizeof water,"%s > %s",supply[std::min(unsigned(m.rainIntake),2u)],route[std::min(unsigned(m.rainBypass),2u)]);
+  char water[48];std::snprintf(water,sizeof water,"%s > %s",kRainSupply[std::min(unsigned(m.rainIntake),2u)],kRainRoute[std::min(unsigned(m.rainBypass),2u)]);
   c.centered(156,51,water,kMint,1,290);
   c.text(12,143,m.rainRepairs&1u?"LIFT: REPAIRED":"LIFT: NEEDS REPAIR",m.rainRepairs&1u?kMint:kMuted);
-  c.text(171,143,m.rainRepairs&2u?"ROOT WALL: HOLDS":"ROOT WALL: DRY",m.rainRepairs&2u?kMint:kMuted);
+  c.text(171,143,m.rainRepairs&2u?"ROOT WALL: HOLDS":"ROOT WALL: UNREPAIRED",m.rainRepairs&2u?kMint:kMuted);
   c.box(8,158,304,40,kPanel,kBorder);
   c.text(16,166,uiRegionName(selectedRegion),uiRegionColor(selectedRegion),1,190);
-  c.text(16,182,!ready?"BOTH REACHES OPEN TOGETHER":m.livingCompleted?"ALL FOUR JOURNEYS REMAIN OPEN":"FOLLOW THE CHANNELS IN EITHER ORDER",kMuted,1,190);
+  c.text(16,182,!ready?"BOTH REACHES OPEN TOGETHER":m.livingCompleted?"ALL FOUR CHARTS OPEN":"RESTORE IN EITHER ORDER",kMuted,1,190);
   c.button(212,161,92,32,"FIRST ATLAS",kMuted);
   c.rect(0,203,320,37,kBackground);c.button(8,208,70,27,"BACK",kMuted);
   if(ready){c.button(86,208,88,27,"LOCAL MAP",kMint);c.button(182,208,130,27,m.region==selectedRegion?"CAMP":"TRAVEL",kMint,true,m.canTravel);}
@@ -419,7 +427,7 @@ void routeMapScreen(const Canvas& c,const UiModel& m) {
   backdrop(c);header(c,"THE PATHS THROUGH THIS REACH",m.routeEdge==kNoRoute?"LOCAL ROUTES / CHART OF ANOTHER REACH":"LOCAL ROUTES / YOUR POSITION IS A DIAMOND");
   const RouteGraph* graph=m.localRoutes;
   if(!graph||!graph->nodeCount||!graph->edgeCount){
-    c.wrapped(18,70,284,4,"Local route maps are available while exploring the Hidden Ways. Earlier trails remain on their familiar atlas.",kText,1,5);
+    c.wrapped(18,70,284,4,"Local route maps chart Hidden Ways and Rainward Commons. Earlier trails remain on their familiar atlas.",kText,1,5);
     footer(c,"BACK");return;
   }
   int minX=32767,maxX=-32768,minY=32767,maxY=-32768;
@@ -433,6 +441,10 @@ void routeMapScreen(const Canvas& c,const UiModel& m) {
   }
   const auto sx=[&](int value){return 23+(value-minX)*274/std::max(256,maxX-minX);};
   const auto sy=[&](int value){return 56+(value-minY)*101/std::max(256,maxY-minY);};
+  if(m.mapRegion>=14){
+    char water[48];std::snprintf(water,sizeof water,"WATER: %s > %s",kRainSupply[std::min(unsigned(m.rainIntake),2u)],kRainRoute[std::min(unsigned(m.rainBypass),2u)]);
+    c.centered(160,40,water,kMint,1,306);
+  }
   for(unsigned edge=0;edge<graph->edgeCount;++edge){
     const auto& e=graph->edges[edge];const int first=graph->nodes[e.from].xQ8,last=graph->nodes[e.to].xQ8;
     const bool open=m.routeOpenMask&(1u<<edge),walked=m.routeVisitedMask&(1u<<edge),here=edge==m.routeEdge;

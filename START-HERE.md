@@ -283,6 +283,9 @@ flash hardware or assume a COM port identity.
 
 The scripts preserve NVS; ordinary application updates can migrate an existing
 save. Do not erase the chip to update the game. The
+[Rainward owner matrix](docs/living-landscapes/PHYSICAL-TESTS.md) covers linked
+water states, both repair orders, permanent return routes and genuine v3 NVS
+migration. The retained
 [Hidden Ways owner matrix](docs/hidden-ways/PHYSICAL-TESTS.md) adds physical
 junction choice, connector return, saved branches and all three journeys to
 the retained [classic CYD matrix](docs/renaissance/PHYSICAL-TESTS.md). Record LCD
@@ -292,6 +295,6 @@ and power-loss recovery against the exact package. Serial
 figures and browser/native timings do not establish physical CYD FPS.
 
 For source builds, authoring and exact qualification evidence, see `README.md`,
-`docs/hidden-ways/AUTHORING.md` and `docs/hidden-ways/QUALIFICATION.md` in the
+`docs/living-landscapes/AUTHORING.md` and `docs/living-landscapes/QUALIFICATION.md` in the
 repository or the firmware package's source archive. The earlier qualification
 and authoring records remain available for their own checkpoints.

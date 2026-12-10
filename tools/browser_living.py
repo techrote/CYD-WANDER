@@ -190,6 +190,11 @@ def exercise_living_on_page(page, output: Path, check, *, optional: bool = True,
         click(230 if desired >= 2 else 190, 220)
         close_story()
         check(value("_wander_region()") == region, label + ": ordinary travel reaches safe camp " + str(region))
+        if region >= 14:
+            page.evaluate('window.wanderTest.refreshUi()')
+            expected = 'RAINCATCHER CROWN' if region == 14 else 'THE WILLOW ENGINE'
+            check(page.locator('#region-name').inner_text() == expected,
+                  label + ': browser frame names the actual new reach ' + expected)
 
     def reload():
         key("p")
