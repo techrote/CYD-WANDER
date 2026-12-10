@@ -8,6 +8,7 @@ import hashlib
 import json
 from pathlib import Path
 import zlib
+from browser_capture import capture_page
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -43,6 +44,9 @@ def main() -> int:
         page.on("request", lambda request: network.append(request.url) if request.url.startswith(("https:", "http:")) else None)
         page.goto(url)
         page.wait_for_function("document.documentElement.dataset.ready === 'true'", timeout=30000)
+        # The shell's ready flag is set before its first scheduled canvas frame.
+        # Await actual painted output before requesting compositor screenshots.
+        page.wait_for_function("document.getElementById('game').getContext('2d').getImageData(0,0,1,1).data[3] === 255", timeout=30000)
 
     def value(page, expression):
         return page.evaluate("window.wanderTest.module." + expression)
@@ -66,7 +70,7 @@ def main() -> int:
         page = context.new_page()
         ready(page)
         screen(page, 0)
-        page.screenshot(path=str(output / "opening.png"), full_page=True)
+        capture_page(page, output / "opening.png")
         check(not errors and not network, "Offline file URL boots without HTTP requests or page errors")
 
         # Cancellation must never turn a held pointer into a title action.
@@ -133,7 +137,7 @@ def main() -> int:
         page.reload(); page.wait_for_function("document.documentElement.dataset.ready === 'true'")
         check(value(page, "_wander_x()") == paused, "A fresh WASM instance resumes the persisted exact position")
         page.locator("#game").focus(); page.keyboard.press("Enter"); screen(page, 1)
-        page.screenshot(path=str(output / "exploration.png"), full_page=True)
+        capture_page(page, output / "exploration.png")
 
         if page.evaluate("document.fullscreenEnabled"):
             page.locator("#fullscreen").click()
@@ -145,7 +149,7 @@ def main() -> int:
         page.mouse.click(x, y); screen(page, 2)
         check(page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"),
               "Narrow layout fits the viewport and scaled canvas hit-testing reaches pause")
-        page.screenshot(path=str(output / "mobile.png"), full_page=True)
+        capture_page(page, output / "mobile.png")
 
         # A mouse at scaled coordinates does not exercise the browser's touch
         # event path. Use a separate real touchscreen-enabled offline context;
@@ -169,7 +173,7 @@ def main() -> int:
         tap(300,12);screen(touch_page,2)
         check(touch_page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"),
               "Actual scaled touchscreen coordinates reach pause with no narrow-layout overflow")
-        touch_page.screenshot(path=str(output/"mobile-touch.png"),full_page=True)
+        capture_page(touch_page, output / "mobile-touch.png")
         touch_context.close()
 
         # Install corrupted saves before page startup, after any prior pagehide
@@ -282,6 +286,7 @@ def main() -> int:
                   "actual_browser_touchscreen_context":True,
                   "build_input_fingerprint":source_receipt.get("input_fingerprint"),
                   "test_driver_sha256":hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                  "capture_helper_sha256":hashlib.sha256((ROOT/'tools/browser_capture.py').read_bytes()).hexdigest(),
                   "tested_files":{name:hashlib.sha256((args.directory/name).read_bytes()).hexdigest() for name in ("index.html","app.js","wander.js")},
                   "complete_campaign_witness":bool(campaign),
                   "complete_three_journey_witness":bool(campaign and campaign.get("hidden_journey")),

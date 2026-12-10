@@ -11,6 +11,7 @@ from pathlib import Path,PurePosixPath
 import shutil
 import zipfile
 from package_verify import verify
+from review_assets import verify_review_assets
 
 def inspect(archive:Path,output:Path)->dict:
     if output.exists():
@@ -52,7 +53,8 @@ def inspect(archive:Path,output:Path)->dict:
         expected=[{'offset':'0x1000','file':'bootloader.bin'},{'offset':'0x8000','file':'partitions.bin'},{'offset':'0xe000','file':'boot_app0.bin'},{'offset':'0x10000','file':'firmware.bin'}]
         if manifest.get('segments')!=expected:raise ValueError('Firmware flash segments differ from classic CYD contract')
         if not all((root/name).is_file() for name in ('firmware.elf','source.tar.gz','flash.bat','flash.sh')):raise ValueError('Firmware recovery/debug/source inventory incomplete')
-    report={'archive':str(archive.resolve()),'archive_sha256':hashlib.sha256(archive.read_bytes()).hexdigest(),'archive_bytes':archive.stat().st_size,'source_commit':manifest['source_commit'],'source_tree':manifest['source_tree'],'source_dirty':False,'package_type':'browser' if browser else 'firmware','package_root':str(root.resolve()),'verified_file_count':count,'exact_inventory':True,'build_receipt_outputs_match':True,'physical_board_tested':False,'inventory':sorted(actual)}
+    review=verify_review_assets(root)
+    report={'archive':str(archive.resolve()),'archive_sha256':hashlib.sha256(archive.read_bytes()).hexdigest(),'archive_bytes':archive.stat().st_size,'source_commit':manifest['source_commit'],'source_tree':manifest['source_tree'],'source_dirty':False,'package_type':'browser' if browser else 'firmware','package_root':str(root.resolve()),'verified_file_count':count,'exact_inventory':True,'build_receipt_outputs_match':True,'offline_review':review,'physical_board_tested':False,'inventory':sorted(actual)}
     (output/'inspection.json').write_text(json.dumps(report,indent=2)+'\n')
     return report
 

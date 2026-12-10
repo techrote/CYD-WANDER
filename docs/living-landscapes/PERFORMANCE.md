@@ -29,7 +29,7 @@ hash and RGB565 image hash. Neither fixture writes campaign progression; these
 are explicit rendering studies. Ordinary-control game captures qualify the
 separate gameplay path.
 
-The initial retained experiment compared **2,112 frames across all 16 reaches
+The clean `ba9f3bbb978238a0b465b70a70b9d5e82625066f` experiment compared **2,112 frames across all 16 reaches
 with zero mismatches**. Its job counters distinguish omitted preparation from
 ordinary rendering work:
 
@@ -78,14 +78,24 @@ tails and maxima. Shared-host scheduling is variable. There is no moving-scene
 speedup claim and no conversion of hosted timing into ESP32 FPS. A stationary
 or wall-blocked player is never counted as faster physical travel.
 
+The clean matched-source profiles and their complete comparison are retained in
+[evidence/ba9f3bbb/profile-comparison.json](evidence/ba9f3bbb/profile-comparison.json).
+All 44 old scene/terrain/UI hashes agree with `6c3a013`, and all 52 agree with
+the uncached `73679ab` source. Median-of-scene moving-projection medians were
+280.813 µs before and 291.694 µs after in this host sample; the higher candidate
+value is retained. Repeated stationary preparation medians were 283.8125 µs
+and 0.03 µs respectively. The latter compares completed-image reuse with actual
+reprojection and must never be presented as a general renderer or FPS gain.
+
 ## Stock target accounting
 
 The exact qualified Hidden Ways predecessor was rebuilt with the same pinned
 classic ESP32 toolchain: application image **558,256 bytes**, static DRAM
 **25,512 bytes**, Game owner **103,344 bytes**, scene object **88 bytes**.
-The first completed reuse link was **571,408 bytes** with static DRAM
-**25,528 bytes**. Final delivery must carry its own clean-commit resource report
-and ELF/image hashes; these development figures do not substitute for it.
+The clean `ba9f3bbb` reuse link was **571,408 bytes** with static DRAM
+**25,528 bytes**. Its linked ELF and target layout report are retained under
+[evidence/ba9f3bbb](evidence/ba9f3bbb/README.md). Final delivery also carries a
+resource report bound to the archive commit and its actual ELF/image hashes.
 
 The candidate target ABI has Game **103,360 bytes**, including its **101,376-byte
 arena**; the scene object is **112 bytes**. The two DMA strips still request

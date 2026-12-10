@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "harness_sha256": "311dba6e653a8a6aaad2a0491504d62ebec74dcdc468e6f5c6890f4726c1704e",
+  "comparisons": [
+    {
+      "reference": "predecessor",
+      "reference_commit": "6c3a013c1957daa47b718a858ca4d8a9f75ece2d",
+      "candidate_commit": "ba9f3bbb978238a0b465b70a70b9d5e82625066f",
+      "matched_scenes": 44,
+      "compared_fields": [
+        "region",
+        "seed",
+        "x_q8",
+        "lane_q8",
+        "restored",
+        "scene_hash",
+        "terrain_rgb565_hash",
+        "terrain_ui_rgb565_hash",
+        "moving_tick_pose_delta_q8"
+      ],
+      "mismatches": [],
+      "host_microseconds": {
+        "projection": {
+          "before_median_of_scene_p50_us": 289.426,
+          "after_median_of_scene_p50_us": 0.03
+        },
+        "moving_world_tick": {
+          "before_median_of_scene_p50_us": 0.12,
+          "after_median_of_scene_p50_us": 0.125
+        },
+        "moving_projection": {
+          "before_median_of_scene_p50_us": 279.14099999999996,
+          "after_median_of_scene_p50_us": 290.6875
+        },
+        "terrain_rows": {
+          "before_median_of_scene_p50_us": 166.125,
+          "after_median_of_scene_p50_us": 159.22
+        },
+        "ui_overlay": {
+          "before_median_of_scene_p50_us": 58.8035,
+          "after_median_of_scene_p50_us": 55.063
+        },
+        "serial_strip_cpu_without_lcd": {
+          "before_median_of_scene_p50_us": 223.422,
+          "after_median_of_scene_p50_us": 221.358
+        }
+      }
+    },
+    {
+      "reference": "uncached",
+      "reference_commit": "73679ab249cd36517c6f86b8429fa54231b96c3e",
+      "candidate_commit": "ba9f3bbb978238a0b465b70a70b9d5e82625066f",
+      "matched_scenes": 52,
+      "compared_fields": [
+        "region",
+        "seed",
+        "x_q8",
+        "lane_q8",
+        "restored",
+        "scene_hash",
+        "terrain_rgb565_hash",
+        "terrain_ui_rgb565_hash",
+        "moving_tick_pose_delta_q8"
+      ],
+      "mismatches": [],
+      "host_microseconds": {
+        "projection": {
+          "before_median_of_scene_p50_us": 283.8125,
+          "after_median_of_scene_p50_us": 0.03
+        },
+        "moving_world_tick": {
+          "before_median_of_scene_p50_us": 0.1205,
+          "after_median_of_scene_p50_us": 0.13
+        },
+        "moving_projection": {
+          "before_median_of_scene_p50_us": 280.813,
+          "after_median_of_scene_p50_us": 291.69399999999996
+        },
+        "terrain_rows": {
+          "before_median_of_scene_p50_us": 154.7285,
+          "after_median_of_scene_p50_us": 153.727
+        },
+        "ui_overlay": {
+          "before_median_of_scene_p50_us": 58.073,
+          "after_median_of_scene_p50_us": 54.8825
+        },
+        "serial_strip_cpu_without_lcd": {
+          "before_median_of_scene_p50_us": 212.1695,
+          "after_median_of_scene_p50_us": 210.7025
+        }
+      }
+    }
+  ],
+  "physical_device_tested": false,
+  "notes": [
+    "Same profile harness, poses, seeds, source-defined quality, and actual moving-tick displacement.",
+    "Timing medians summarize host experimental samples; they are not paired ESP32 trials or a moving-scene speedup claim.",
+    "The candidate moving-projection median is higher in these host runs; it is retained rather than omitted.",
+    "Stationary preparation omits projection after a completed unchanged image. Rendering rows, UI, display work and movement remain separate."
+  ]
+}

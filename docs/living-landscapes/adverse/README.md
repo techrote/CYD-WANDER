@@ -63,3 +63,18 @@ These are development failures, not successful qualification evidence.
 
 The original logs remain intact. Subsequent source-bound qualification is
 recorded separately. Hardware behaviour was not involved in these findings.
+- `windows-chromium-capture-first.log`: Windows Chromium in exact-source run
+  48631304798 failed at the initial full-page screenshot, with
+  `Page.captureScreenshot: Unable to capture screenshot`, before route
+  assertions. Linux Chromium and Windows Firefox passed that source. The shell
+  readiness flag precedes the first scheduled canvas paint; the capture driver
+  now awaits painted output and animation boundaries, then retries only that
+  precise protocol error at most three times with all attempts retained. The
+  full-page image and ordinary gameplay gates remain mandatory. The original
+  compositor failure's cause is not proven and a later successful run is required.
+- `local-review-firefox-page-creation.log`: the first separate review-video check
+  lost Firefox while creating its first page. It never loaded the HTML or video,
+  so it provides no codec or review-page result. Earlier full four-journey Firefox
+  completion remains a distinct successful record. Concurrent linker losses
+  prompted coordination and recovery of reproducible build storage; the failure
+  log alone does not establish memory exhaustion.

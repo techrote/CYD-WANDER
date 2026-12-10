@@ -1,0 +1,272 @@
+{
+  "schema": 1,
+  "kind": "fixed-pose-native-renderer-comparisons",
+  "hud": false,
+  "ordinary_input": false,
+  "physical_device_tested": false,
+  "commit": "ba9f3bbb978238a0b465b70a70b9d5e82625066f",
+  "tree": "4a808310d53069bc293b9a5837d78861ca8f71eb",
+  "dirty": false,
+  "inputs": {
+    "include/visions/build.h": "b0f6156271988ce8e7cfd9a38225f7aa9b91757de5fd47496e6a95c0038a1ae7",
+    "include/visions/compute.h": "a485ffc5ae6f03558c7a9adefa435094925e86705638c63399cde1ee77e0b711",
+    "include/visions/display/byte_order.h": "816afb81d34c721f9d725d2865821c62b27a3aadae211396cba588d36b4ef9f5",
+    "include/visions/display/esp32.h": "4ac622680245b1f012222f17f9250300c3ac5daa503339c11def814fbb86a458",
+    "include/visions/display/pipeline.h": "b32f31f4ae0960bd40486dd010b039de82737afab52616d49175e808bcea6f27",
+    "include/visions/population/common.h": "0ee8be2fc9472116f3a1095bb3ee0bbcfc61951539a55dc19f9d6f066b6616f5",
+    "include/visions/population/voxel_projection.h": "5c9023592152bda3fcfaf3c27aee73da6e649552ba13b4034d8ee1af3b0ecc3d",
+    "include/visions/population/voxel_route_audit.h": "00f65733b0662c32485918a63103239e8bb7cbd24f6094d404cd005a461992e9",
+    "include/visions/scene.h": "3089f9b47f442132580e6fc3dbc5cbe6bb7a4169c964a957236c09b4df0bf099",
+    "include/wander/campaign.h": "a2fa27de23a7dc0860cec96abddb6a2975fd14eca4297544e7d2e4867a7b31a7",
+    "include/wander/game.h": "3f9f223a2a41d09b0a2d850042f5fa457836ab987aa9cb3426dff9308aedc5bc",
+    "include/wander/hidden.h": "b8aec2921c7e9349ff16d0240d917610ce1e9e4db425fd5d697626dc7fdd38c0",
+    "include/wander/journal_transfer.h": "f566fc3e589918654da9aea8815c057d5f58b3c404ab789b928b45a7795f6a0a",
+    "include/wander/living.h": "047bb2d619d30b637476b9203a8a283245c9d973136f772e80cc78ff8226a315",
+    "include/wander/routes.h": "27f90e687658bf10c0898d9b7425604924d15ff311e34a5bf4c58adb86848e13",
+    "include/wander/storage.h": "5bb30c1518d961366c168ff89c75c5128258520c2e6b8742a403276566b96bcb",
+    "include/wander/ui.h": "9bad4cbd00179bdc182df012426ba952c0b3da6159e83a72c2dd363cb263969d",
+    "include/wander/world.h": "8361b5d1e6e2a1962c1fb8bd6cbb2dbfadff421e6d5fcd7064311886a4edf9eb",
+    "src/display/byte_order.cpp": "bdd712c5c579dbccbec42b26b6bfcd8d7a85684ff60baf2c53ca2d0b20d8e5a9",
+    "src/display/esp32.cpp": "63173641973b67091ffb2d7e8e751dccd0eeb13d5729b5fa4c61195a8ff33888",
+    "src/display/pipeline.cpp": "50ea9bba70a4653b2b54ff2aa7553b878a1a5364decc6f3a898f338e6a6a99bb",
+    "src/game/campaign.cpp": "c8ac6c8a795bc945c5461d2d2ffcb9dbb5c271c8d24710d01c447dbdfd762dd3",
+    "src/game/content.cpp": "d940393d5160dad54951bca4379b0e394173f6f6559e7e2e60f3282006f108c5",
+    "src/game/game.cpp": "a6301ac6d1fb8162aaceca70391f7a9781e5ab5e9d203a944695af8612ef08e8",
+    "src/game/hidden.cpp": "8404705dcd8a50cfcb68a5438ba42f3fc2695c52281b7592bb1f2fb8f441082e",
+    "src/game/hidden_content.cpp": "8bcce31e084d10607fece69963a12d4ec2d1906d1814a97338008a0f37b95683",
+    "src/game/journal_transfer.cpp": "85e0d7a5a00f103209580b9b358fa86a0cb752a09f56d2b3e31acf83048391d4",
+    "src/game/living.cpp": "37d56cd69001b75e79106fb3fd23a041ed5f9971d45f901cc6dc39ad9e4931db",
+    "src/game/routes.cpp": "c7fcea31ed42c48aea541e66f73dd55774966b7473bb40c4d0452e624ad9ab29",
+    "src/game/save_codec.cpp": "37b9ffc01ea592b247e06310b85b4ed326c622dc6f4966126f68153022cb6c30",
+    "src/game/storage.cpp": "9cd2850ff6576ebf92775060c7d9afd032f189327b663d1ea5e0c08777a588d9",
+    "src/render/hidden_landscapes.h": "4953409dbc4de7a9163d25134150dff2ce1a90f49781bd1ee5fe0a37765aaa5b",
+    "src/render/palette.cpp": "2e4c811610d8a64e41c92925d5136ce0e2ddf2ecfac8c403bf568ddb432db33e",
+    "src/render/sine.cpp": "829ade9849c7b5165c9ab5b1f96ff212ae75f068caf84ba21da09e9853caeb10",
+    "src/render/world.cpp": "fcd832827e8fb3f859456c6c796274cf2bca74c72e240e90468cbe8f517ed757",
+    "src/ui/ui.cpp": "316cd2c904abf07c5366c4de55bafc2b243959619ef39c89ac47ac189d787fb6",
+    "tests/continuation_test.cpp": "a4ed5019ba622cde094974869ea1e39c1c0718f857c5af21537269ca9b81bec0",
+    "tests/hidden_game_test.cpp": "f539cbb72987624878699d9499ca45bf9c9c2fab5ce40a8a3953dc0383ed68e2",
+    "tests/living_game_test.cpp": "bf75bb85e9ae63a6bb6a69a487a66169a88f46a9626b814ffabcff9b809b679c",
+    "tools/build.py": "5f0417a414e5eddfe55a3f5135a70c43356bb48ed9230aff54977ce72b12734d",
+    "tools/build_identity.py": "5302690799223b8f84a85c727e90bcbc0a5882ce2ffa2d30223baad3ff196e90",
+    "tools/capture_living_game.py": "8bfcf08cc02fb763df80bce98aefe4867a384ef1cc88df554ea47df3cffb9033",
+    "tools/gallery.py": "89f6b007a0c72744dd6285b100c795cfcf52f62979aba6365ac0a29b6695b518",
+    "tools/capture_living_world.py": "11678c6392e76b056beabc33b956e5ca707f93ad8b53ba77707a47a2c92a685b",
+    "tests/living_world_test.cpp": "3ee0c2b2def9477d80168b7fe4aa7194d7911713916267a78cfadbb19ac9ba9e"
+  },
+  "compiler": "c++ (Debian 14.2.0-19) 14.2.0",
+  "compile_command": [
+    "c++",
+    "-std=c++17",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-I/workspace/scratch/6e8064d7788a/living-landscapes/include",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/tests/living_world_test.cpp",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/src/game/campaign.cpp",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/src/game/content.cpp",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/src/game/game.cpp",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/src/game/hidden.cpp",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/src/game/hidden_content.cpp",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/src/game/journal_transfer.cpp",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/src/game/living.cpp",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/src/game/routes.cpp",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/src/game/save_codec.cpp",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/src/game/storage.cpp",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/src/render/palette.cpp",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/src/render/sine.cpp",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/src/render/world.cpp",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/src/display/byte_order.cpp",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/src/display/esp32.cpp",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/src/display/pipeline.cpp",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/src/ui/ui.cpp",
+    "-o",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/build/living-render-6_7jy4zc/living_world_test"
+  ],
+  "executable_sha256": "d47301e4df3c9bbd6e1b9d0f8c26e273babf1e3ad668aba2c09b91e65ea31e5f",
+  "frames": 40,
+  "input_fingerprint": "5c2aa338b9b5922a875b2bc2bcddcefd5b2071081190727df34796100a63da9e",
+  "outputs": {
+    "checks.log": {
+      "bytes": 238,
+      "sha256": "a82243ca152ffddc0b6f884dec7373ed9453c627c63fb040c7b0077ade5a50d5"
+    },
+    "compile.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "rainward-r14-e0-c0.png": {
+      "bytes": 12969,
+      "sha256": "55220d8c59e91c3f4698409c5849fa98b804d28a13ab159f05ac649f9310d6ea"
+    },
+    "rainward-r14-e0-c1.png": {
+      "bytes": 12806,
+      "sha256": "9a48d3e2109aeb1bc222d5c8b21cf4d9474cd0566d74dddd0fe04e45cc9bbd26"
+    },
+    "rainward-r14-e0-c2.png": {
+      "bytes": 12806,
+      "sha256": "9a48d3e2109aeb1bc222d5c8b21cf4d9474cd0566d74dddd0fe04e45cc9bbd26"
+    },
+    "rainward-r14-e0-c3.png": {
+      "bytes": 12744,
+      "sha256": "888379cb3211043efdeab35aca9bb781cec1067302e1f958bcb6b01f5cd86669"
+    },
+    "rainward-r14-e0-c4.png": {
+      "bytes": 13017,
+      "sha256": "55d5457427bb265487950cf3db3f19e05589bd6d650bb7c1b2dcfebaef24247c"
+    },
+    "rainward-r14-e1-c0.png": {
+      "bytes": 9255,
+      "sha256": "391be0f9491ca829c1bed6b70dd5faa9282d6d83befe735f9ce5d34773c0987d"
+    },
+    "rainward-r14-e1-c1.png": {
+      "bytes": 9263,
+      "sha256": "7cbf76031fa70eb14e2985535233d195d87b2c1a95b460c9d28bdccc6cbed206"
+    },
+    "rainward-r14-e1-c2.png": {
+      "bytes": 9257,
+      "sha256": "55c7332832f4f78f672f09be0524e467c13db88cc9aa2f575598edb38367116f"
+    },
+    "rainward-r14-e1-c3.png": {
+      "bytes": 9255,
+      "sha256": "391be0f9491ca829c1bed6b70dd5faa9282d6d83befe735f9ce5d34773c0987d"
+    },
+    "rainward-r14-e1-c4.png": {
+      "bytes": 9251,
+      "sha256": "336845726de091dd2c0be676101c21c6f071eb010d196202ce19adbbf1f0d837"
+    },
+    "rainward-r14-e4-c0.png": {
+      "bytes": 12262,
+      "sha256": "0e2372391376009ce0e5bb791c470e508626f3466fb4c930e5155dfda42a74c8"
+    },
+    "rainward-r14-e4-c1.png": {
+      "bytes": 12262,
+      "sha256": "0e2372391376009ce0e5bb791c470e508626f3466fb4c930e5155dfda42a74c8"
+    },
+    "rainward-r14-e4-c2.png": {
+      "bytes": 12245,
+      "sha256": "7a67a5799a6c5e32cdbe175b5916a32cab2e64ceb2ddbf963a59d6ee0895c3c1"
+    },
+    "rainward-r14-e4-c3.png": {
+      "bytes": 12262,
+      "sha256": "0e2372391376009ce0e5bb791c470e508626f3466fb4c930e5155dfda42a74c8"
+    },
+    "rainward-r14-e4-c4.png": {
+      "bytes": 12442,
+      "sha256": "2545276ac27e730aa5ad1e44e80ab82da890f3036946bfb2154e06940d4cdaa9"
+    },
+    "rainward-r15-e0-c0.png": {
+      "bytes": 8720,
+      "sha256": "4f2d8a014ce4a6a83e2568963e5247d158fdbd7a4d210cf1e1113f29272a043e"
+    },
+    "rainward-r15-e0-c1.png": {
+      "bytes": 8720,
+      "sha256": "4f2d8a014ce4a6a83e2568963e5247d158fdbd7a4d210cf1e1113f29272a043e"
+    },
+    "rainward-r15-e0-c2.png": {
+      "bytes": 8960,
+      "sha256": "c0592c17b32c13d1b448f1622e158a864b4a94386f0237e76f0127d1b2c1c613"
+    },
+    "rainward-r15-e0-c3.png": {
+      "bytes": 9141,
+      "sha256": "1cf0ae63923f9172d9f7d2018ea8c8d174fc68374b8cf8db7e1736a8dfb06b8f"
+    },
+    "rainward-r15-e0-c4.png": {
+      "bytes": 9054,
+      "sha256": "937af4ce7039fa1f84876636333a11515addc9ee958752886971738d4293b67f"
+    },
+    "rainward-r15-e1-c0.png": {
+      "bytes": 5625,
+      "sha256": "260bf941e577db4c769cceb4fdaec054ea24990cfe437a1f0fe46fa3c2569de0"
+    },
+    "rainward-r15-e1-c1.png": {
+      "bytes": 5625,
+      "sha256": "260bf941e577db4c769cceb4fdaec054ea24990cfe437a1f0fe46fa3c2569de0"
+    },
+    "rainward-r15-e1-c2.png": {
+      "bytes": 5619,
+      "sha256": "0837cc0c35078bb2a21ac77223f3a882c565e7011b99050a1e3865e749d26b0d"
+    },
+    "rainward-r15-e1-c3.png": {
+      "bytes": 5625,
+      "sha256": "260bf941e577db4c769cceb4fdaec054ea24990cfe437a1f0fe46fa3c2569de0"
+    },
+    "rainward-r15-e1-c4.png": {
+      "bytes": 5616,
+      "sha256": "639a59217fcc64a9ecaea2a9b6d250eaf9df50401f8c2b447cf3954e57a18988"
+    },
+    "rainward-r15-e2-c0.png": {
+      "bytes": 9467,
+      "sha256": "d20b22ebb84f3bd20befe21528000b6b841ca50eb59aa5e22b529a7786792ce7"
+    },
+    "rainward-r15-e2-c1.png": {
+      "bytes": 9467,
+      "sha256": "d20b22ebb84f3bd20befe21528000b6b841ca50eb59aa5e22b529a7786792ce7"
+    },
+    "rainward-r15-e2-c2.png": {
+      "bytes": 9553,
+      "sha256": "14c829336fd0195ab9dbd65122dac948fa6d178069ecca0d825aeaf96ce3de28"
+    },
+    "rainward-r15-e2-c3.png": {
+      "bytes": 9612,
+      "sha256": "622055c6d2bcca18fd706f74ab4d16f2c2327da380cacefc0d492719ea2bbafa"
+    },
+    "rainward-r15-e2-c4.png": {
+      "bytes": 9532,
+      "sha256": "a298207fb611c7dab67cc11e4f4c482f017fbf4110a5c96861fdcab431668725"
+    },
+    "rainward-r15-e4-c0.png": {
+      "bytes": 6146,
+      "sha256": "b1f582a6c018f9717c4e3b64957c3a16baf86f670a7e700f72bc9da358e625e4"
+    },
+    "rainward-r15-e4-c1.png": {
+      "bytes": 6146,
+      "sha256": "b1f582a6c018f9717c4e3b64957c3a16baf86f670a7e700f72bc9da358e625e4"
+    },
+    "rainward-r15-e4-c2.png": {
+      "bytes": 6174,
+      "sha256": "e90cb19f81e0efe97cca2ded4848c8d511ffb9ad91df9a5817d8c7578518272b"
+    },
+    "rainward-r15-e4-c3.png": {
+      "bytes": 6146,
+      "sha256": "b1f582a6c018f9717c4e3b64957c3a16baf86f670a7e700f72bc9da358e625e4"
+    },
+    "rainward-r15-e4-c4.png": {
+      "bytes": 6146,
+      "sha256": "b1f582a6c018f9717c4e3b64957c3a16baf86f670a7e700f72bc9da358e625e4"
+    },
+    "rainward-r15-e5-c0.png": {
+      "bytes": 7602,
+      "sha256": "958ed790237d816ae7e9440d2392e13c1cdee36b30f8b5e64c036b4e2aeabee0"
+    },
+    "rainward-r15-e5-c1.png": {
+      "bytes": 7604,
+      "sha256": "3ce5281394c7b765ee9520339d8206b4c12d42cbdaccc92c909f094a7e0f8b2b"
+    },
+    "rainward-r15-e5-c2.png": {
+      "bytes": 7674,
+      "sha256": "fbef5b5fd0e2e361e6a187b08d54c83ec19fec366f452b82e2b392e28cd766c0"
+    },
+    "rainward-r15-e5-c3.png": {
+      "bytes": 7723,
+      "sha256": "cf354296cb3025dcaa22e798e816dd39b7af4059398d7544863397f23baca0b3"
+    },
+    "rainward-r15-e5-c4.png": {
+      "bytes": 7722,
+      "sha256": "5d24d9872386c70550bc6d4e24044f5acbdcf0b14a83ae745d03eccce319e63c"
+    },
+    "region-14-comparisons.png": {
+      "bytes": 53759,
+      "sha256": "c6e3a71b2c2baaad3c0828146a397d470a863e6c16f85e39bbc968f9a00f4f1b"
+    },
+    "region-15-comparisons.png": {
+      "bytes": 67611,
+      "sha256": "4fc29e50e4aa0fb662bc35bfa09ab9d36a6afc8f3fabf230c4b2fa6bd2f29289"
+    },
+    "world-manifest.csv": {
+      "bytes": 3185,
+      "sha256": "4ee3b0843de70941b2a491ef0540254f7ecebff55d1d87e5a819b86e4c75e3ed"
+    }
+  }
+}

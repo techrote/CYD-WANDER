@@ -1,0 +1,52 @@
+{
+  "ordinary_dom_input": true,
+  "progress_mutation": false,
+  "elapsed_tick_ms": 100,
+  "aliases": [
+    {
+      "keys": [
+        "w",
+        "ArrowUp"
+      ],
+      "axis": "_wander_x",
+      "before_release": 6240,
+      "one_held": 6336,
+      "final_release": 6352,
+      "both_released": 6352
+    },
+    {
+      "keys": [
+        "s",
+        "ArrowDown"
+      ],
+      "axis": "_wander_x",
+      "before_release": 6256,
+      "one_held": 6128,
+      "final_release": 6128,
+      "both_released": 6128
+    },
+    {
+      "keys": [
+        "a",
+        "ArrowLeft"
+      ],
+      "axis": "_wander_heading",
+      "before_release": 64960,
+      "one_held": 64384,
+      "final_release": 64604,
+      "both_released": 65264
+    },
+    {
+      "keys": [
+        "d",
+        "ArrowRight"
+      ],
+      "axis": "_wander_heading",
+      "before_release": 576,
+      "one_held": 1152,
+      "final_release": 1152,
+      "both_released": 492
+    }
+  ],
+  "pointer_ownership": "PASS"
+}

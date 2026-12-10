@@ -35,7 +35,54 @@ def source_paths(tree: dict[str, tuple[str, str]], kind: str) -> set[str]:
         result.update(("platformio.ini", "tools/pio_receipt.py"))
     else:
         result.add("tools/build.py")
+        result.update(("tests/fixtures/hidden/hidden-complete-v3.wander.hex",
+                       "tests/fixtures/hidden/manifest.json",
+                       "docs/living-landscapes/EVALUATE-RAINWARD.md"))
         result.update(name for name in tree if name.startswith("web/"))
+    return result
+
+
+def verify_media(package: Path, repository: Path, package_commit: str) -> list[dict]:
+    """Authenticate retained captures against their declared clean Git source.
+
+    A later media/documentation commit can carry earlier captures. Every input
+    in each receipt must still match the package commit, so a runtime change
+    cannot silently keep an obsolete gameplay gallery under a new source label.
+    """
+    result = []
+    if not (package / "001REVIEW.html").is_file():
+        return result
+    for folder in ("gameplay", "world-gallery", "motion"):
+        directory = package / "docs/living-landscapes" / folder
+        receipt = json.loads((directory / "source-receipt.json").read_text())
+        commit, tree = receipt["commit"], receipt["tree"]
+        if (receipt.get("dirty") is not False or
+                not all(isinstance(x, str) and re.fullmatch(r"[0-9a-f]{40}", x) for x in (commit, tree))):
+            raise ValueError("Media receipt does not identify a clean Git source: " + folder)
+        if git(repository, "rev-parse", commit + "^{tree}").decode().strip() != tree:
+            raise ValueError("Media tree differs from its Git commit: " + folder)
+        inputs, outputs = receipt["inputs"], receipt["outputs"]
+        fingerprint = hashlib.sha256(json.dumps(inputs, sort_keys=True).encode()).hexdigest()
+        if not inputs or not outputs or fingerprint != receipt["input_fingerprint"]:
+            raise ValueError("Incomplete media receipt: " + folder)
+        for name, digest in inputs.items():
+            path = PurePosixPath(name)
+            if path.is_absolute() or ".." in path.parts or "\\" in name or ":" in name:
+                raise ValueError("Unsafe media input path")
+            for identity in (commit, package_commit):
+                data = git(repository, "show", identity + ":" + name)
+                if hashlib.sha256(data).hexdigest() != digest:
+                    raise ValueError("Media input differs from declared or package source: " + name)
+        for name, record in outputs.items():
+            if PurePosixPath(name).name != name or "\\" in name or ":" in name:
+                raise ValueError("Unsafe media output path")
+            path = directory / name
+            if (not path.is_file() or path.stat().st_size != record["bytes"] or
+                    hashlib.sha256(path.read_bytes()).hexdigest() != record["sha256"]):
+                raise ValueError("Retained media differs from its capture receipt: " + name)
+        result.append({"folder": folder, "capture_commit": commit, "capture_tree": tree,
+                       "inputs_verified_against_capture_and_package_git": len(inputs),
+                       "retained_outputs_verified": len(outputs)})
     return result
 
 
@@ -104,12 +151,14 @@ def verify(package: Path, repository: Path = ROOT, expected_commit: str | None =
                 checked[member.name] = actual_blob
         if set(checked) != set(tree):
             raise ValueError("Source archive omitted committed files")
+    media = verify_media(package, repository, commit)
     return {"schema": 1, "source_commit": commit, "source_tree": actual_tree,
             "expected_commit_matched": expected_commit is not None,
             "build_kind": receipt["kind"], "git_source_files": len(tree),
             "receipt_inputs_verified_against_git": len(inputs),
             "source_archive_files_verified_against_git": len(checked),
             "source_archive_required": receipt["kind"] == "firmware",
+            "retained_media": media,
             "physical_board_tested": False}
 
 

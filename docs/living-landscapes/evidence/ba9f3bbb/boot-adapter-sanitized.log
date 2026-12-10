@@ -1,0 +1,3 @@
+Production ESP32 source SHA256 5127fe07f37c7e2f3e4ba5af95c27fda224892ad6c80aa24f779385dd93ed920
+Production CLI source SHA256 9d0291096f1fc3cde1374c29afe69451ad2051b520919a84d2526da45108260d
+PASS production ESP32 boot/serial review: 3631 checks; genuine v1/v2/v3 boot migration, mixed-slot recovery, deadline before/between bytes,64-byte drain,discard recovery,NVS fault rollback,held-touch fence,mixed-format sequence wrap; fake I/O only

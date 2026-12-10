@@ -13,6 +13,7 @@ import sys
 import zipfile
 
 from build_identity import verify_receipt
+from review_assets import verify_review_assets
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -56,7 +57,7 @@ def main() -> int:
         shutil.copy2(ROOT / relative, target)
     # Retained native evidence is part of the exact committed source. Its own
     # receipt distinguishes actual input captures from fixed-pose render studies.
-    for folder in ("gameplay", "world-gallery", "motion", "adverse"):
+    for folder in ("gameplay", "world-gallery", "motion", "adverse", "evidence"):
         gallery = ROOT / "docs" / "living-landscapes" / folder
         if gallery.is_dir():
             shutil.copytree(gallery, destination / "docs" / "living-landscapes" / folder)
@@ -114,6 +115,7 @@ def main() -> int:
         "The browser version is a playable evaluator; its timing does not measure "
         "an ESP32 board or physical LCD.\n", encoding="utf-8")
     shutil.copy2(ROOT / "tools" / "package_verify.py", destination / "verify.py")
+    verify_review_assets(destination)
     checksums = []
     for item in sorted(destination.rglob("*")):
         if item.is_file() and item.name not in ("SHA256SUMS", "manifest.json"):

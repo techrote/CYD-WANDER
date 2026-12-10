@@ -99,6 +99,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -132,8 +133,11 @@ jobs:
             python3 tools/inspect_archive.py "$archive" --output build/archive-inspection/browser
           done
           for package in build/archive-inspection/browser/CYD-WANDER-Browser-*; do
+            python3 tools/verify_package_source.py "$package" --expected-commit "$(git rev-parse HEAD)" --output build/archive-inspection/browser/source-verification.json
             python3 tools/test_browser.py --campaign --directory "$package" --output build/browser-checks/chromium-extracted
             python3 tools/test_browser.py --browser firefox --campaign --directory "$package" --output build/browser-checks/firefox-extracted
+            python3 tools/test_review_browser.py --browser chromium --directory "$package" --output build/browser-checks/chromium-review
+            python3 tools/test_review_browser.py --browser firefox --directory "$package" --output build/browser-checks/firefox-review
           done
       - uses: actions/upload-artifact@v4
         with:
@@ -198,6 +202,7 @@ jobs:
           $packages = @(Get-ChildItem build/windows-package -Directory -Filter 'CYD-WANDER-Browser-*')
           if ($packages.Count -ne 1) { throw 'Expected exactly one inspected browser folder' }
           python tools/test_browser.py --browser ${{ matrix.browser }} --campaign --directory $packages[0].FullName --output build/windows-checks/${{ matrix.browser }}
+          python tools/test_review_browser.py --browser ${{ matrix.browser }} --directory $packages[0].FullName --output build/windows-checks/review-${{ matrix.browser }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -240,6 +245,9 @@ jobs:
         run: |
           for archive in build/delivery/*.zip; do
             python tools/inspect_archive.py "$archive" --output build/archive-inspection/firmware
+          done
+          for package in build/archive-inspection/firmware/CYD-WANDER-*; do
+            python tools/verify_package_source.py "$package" --expected-commit "$(git rev-parse HEAD)" --output build/archive-inspection/firmware/source-verification.json
           done
       - uses: actions/upload-artifact@v4
         with:

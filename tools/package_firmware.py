@@ -20,6 +20,7 @@ import sys
 import zipfile
 
 from build_identity import verify_receipt
+from review_assets import verify_review_assets
 
 ROOT = Path(__file__).resolve().parents[1]
 SEGMENTS = ((0x1000, "bootloader.bin"), (0x8000, "partitions.bin"),
@@ -101,7 +102,7 @@ def main() -> int:
         shutil.copy2(ROOT / relative, target)
     # Retained native evidence is part of the exact committed source. Its own
     # receipt distinguishes actual input captures from fixed-pose render studies.
-    for folder in ("gameplay", "world-gallery", "motion", "adverse"):
+    for folder in ("gameplay", "world-gallery", "motion", "adverse", "evidence"):
         gallery = ROOT / "docs" / "living-landscapes" / folder
         if gallery.is_dir():
             shutil.copytree(gallery, destination / "docs" / "living-landscapes" / folder)
@@ -176,6 +177,7 @@ def main() -> int:
         "The manifest detects corruption, not publisher identity. `firmware.elf` supports debugging. "
         "Compilation and host tests do not establish physical LCD orientation, touch response or frame rate.\n",
         encoding="utf-8")
+    verify_review_assets(destination)
     checksums = [sha256(item) + "  " + item.relative_to(destination).as_posix()
                  for item in sorted(destination.rglob("*")) if item.is_file() and item.name not in ("SHA256SUMS", "manifest.json")]
     (destination / "SHA256SUMS").write_text("\n".join(checksums) + "\n", encoding="utf-8")

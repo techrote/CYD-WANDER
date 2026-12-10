@@ -1,0 +1,5 @@
+In file included from /workspace/scratch/6e8064d7788a/living-landscapes/tests/hidden_game_test.cpp:5,
+                 from /workspace/scratch/6e8064d7788a/living-landscapes/tests/living_game_test.cpp:7:
+/workspace/scratch/6e8064d7788a/living-landscapes/tests/continuation_test.cpp:280:6: warning: ‘void {anonymous}::heldKeysAreFenced()’ defined but not used [-Wunused-function]
+  280 | void heldKeysAreFenced() {
+      |      ^~~~~~~~~~~~~~~~~
