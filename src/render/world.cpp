@@ -123,6 +123,13 @@ class Worlds final : public Scene {
   uint8_t restoration_kind_=0, restoration_state_=0;
   uint16_t hidden_open_edges_=0, hidden_found_mask_=0;
   uint8_t hidden_visual_state_=255;
+  // Reuse only a completed native indexed image. The key is 24 bytes on the
+  // target; image storage and the World/Game arenas remain unchanged. Terrain
+  // mutations below explicitly invalidate it before changing visible cells.
+  int prepared_x_=0,prepared_y_=0;
+  int16_t prepared_eye_=0,prepared_horizon_=0;
+  uint32_t prepared_angle_=0,prepared_ambient_=0;
+  bool prepared_valid_=false;
 #if !defined(ARDUINO)
   const bool grouped_columns_;
 #endif
@@ -762,6 +769,9 @@ class Worlds final : public Scene {
   }
 
   void project(float altitude, ComputeExecutor* compute = nullptr) {
+    // General scene updates may also replace this buffer. A Game key becomes
+    // valid only after the complete sequential/joined projection returns.
+    prepared_valid_=false;
     std::fill(image_, image_ + kWidth * kHeight, uint8_t(0));
     if (!compute) {
       projectRange(altitude, 0, kWidth, false);
@@ -1008,11 +1018,18 @@ class Worlds final : public Scene {
     // Calm mode freezes ambient shimmer and horizon drift without slowing
     // controls. It deliberately leaves camera translation smooth and unbobbed.
     game_calm_=calm;
+    const uint32_t ambient=calm?0:frame_;
+    if(prepared_valid_&&prepared_x_==camera_x_&&prepared_y_==camera_y_&&
+       prepared_eye_==camera_eye_&&prepared_horizon_==horizon_base_&&
+       prepared_angle_==angle_&&prepared_ambient_==ambient)return;
     const auto saved=frame_;
     if(calm)frame_=0;
     horizon_override_=horizon_base_;
     project(0.5f,compute);
     frame_=saved;
+    prepared_x_=camera_x_;prepared_y_=camera_y_;
+    prepared_eye_=int16_t(camera_eye_);prepared_horizon_=int16_t(horizon_base_);
+    prepared_angle_=angle_;prepared_ambient_=ambient;prepared_valid_=true;
   }
   wander::WorldPose gamePose() const {
     return {camera_x_,preset_>=13?camera_y_-64*256:travel_lane_,camera_eye_,uint16_t(angle_)};
@@ -1042,6 +1059,7 @@ class Worlds final : public Scene {
   }
   void gameProgress(uint8_t surveys,bool beacon,bool relic) {
     if(surveys==game_surveys_&&beacon==game_beacon_&&relic==game_relic_)return;
+    prepared_valid_=false;
     if(preset_>=13) {game_surveys_=surveys;game_beacon_=beacon;game_relic_=relic;return;}
     if(preset_>=9) {
       game_surveys_=surveys;game_beacon_=beacon;game_relic_=relic;
@@ -1069,6 +1087,7 @@ class Worlds final : public Scene {
     if(kind==3&&state>3)return;
     if(kind==2&&((state&0xf0u)||(state&3u)>2||((state>>2)&3u)>2))return;
     if(restoration_kind_==kind&&restoration_state_==state)return;
+    prepared_valid_=false;
     restoration_kind_=kind;restoration_state_=state;continuationProgress();
   }
   void gameHiddenState(uint16_t openEdges,uint8_t visualState,uint16_t foundMask) {
@@ -1076,6 +1095,7 @@ class Worlds final : public Scene {
     const unsigned region=preset_-3;
     openEdges &= wander::allRouteEdges(region);
     if(hidden_open_edges_==openEdges&&hidden_visual_state_==visualState&&hidden_found_mask_==foundMask)return;
+    prepared_valid_=false;
     hidden_open_edges_=openEdges;hidden_visual_state_=visualState;hidden_found_mask_=foundMask;
     wander::hidden_landscape::update(region,height_,material_,openEdges,visualState,foundMask);
     max_height_=*std::max_element(height_,height_+16384);

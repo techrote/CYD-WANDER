@@ -88,11 +88,13 @@ def main() -> int:
     shutil.copy2(ROOT / "platformio.ini", destination / "platformio.ini")
     shutil.copy2(ROOT / "THIRD_PARTY_NOTICES.md", destination / "THIRD_PARTY_NOTICES.md")
     shutil.copy2(ROOT / "START-HERE.md", destination / "START-HERE.md")
+    shutil.copy2(ROOT / "tools" / "evaluation_review.html", destination / "001REVIEW.html")
     shutil.copy2(ROOT / "docs" / "living-landscapes" / "PHYSICAL-TESTS.md", destination / "PHYSICAL-TESTS.md")
     for relative in ("docs/hidden-ways/QUALIFICATION.md", "docs/hidden-ways/SAVE-FORMAT.md",
                      "docs/hidden-ways/PHYSICAL-TESTS.md", "docs/renaissance/PHYSICAL-TESTS.md",
                      "docs/living-landscapes/QUALIFICATION.md", "docs/living-landscapes/AUTHORING.md",
                      "docs/living-landscapes/SAVE-FORMAT.md", "docs/living-landscapes/PHYSICAL-TESTS.md",
+                     "docs/living-landscapes/PERFORMANCE.md",
                      "docs/living-landscapes/EVALUATE-RAINWARD.md"):
         target = destination / relative
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -153,6 +155,8 @@ def main() -> int:
         "Its ending opens the linked Rainward Commons water network. All four journeys "
         "have independent endings and remain accessible. "
         "A completed Hidden Ways save can begin Rainward without replay.\n\n"
+        "Open `001REVIEW.html` for native gameplay clips and visible water-state comparisons "
+        "before considering a separately authorized device evaluation.\n\n"
         "1. Identify the connected board and its serial port.\n"
         "2. Install Python, then `python -m pip install esptool==4.11.0`.\n"
         "3. Close serial monitors. Run `flash.bat COM7` on Windows, substituting your actual port, "

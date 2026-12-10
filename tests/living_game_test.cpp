@@ -1,5 +1,8 @@
 // Both Rainward orders use the actual controller. The first follows a fresh
 // four-journey chain; the second loads a genuine frozen v3 completed journal.
+#define WANDER_CAPTURE_EXTRA(stream,p) \
+  stream<<','<<unsigned(p.rainIntake)<<','<<unsigned(p.rainBypass)<<','<<unsigned(p.rainRepairs)<<','<<p.livingStarted<<','<<p.livingCompleted \
+    <<','<<p.livingFound[0]<<','<<p.livingFound[1]<<','<<p.livingRoutes[0]<<','<<p.livingRoutes[1]
 #define WANDER_HIDDEN_DRIVER_ONLY
 #include "hidden_game_test.cpp"
 #include "wander/living.h"
@@ -103,7 +106,7 @@ void genuineV3(Game& game){
 int main(int argc,char** argv){
   CHECK(wander::validateLivingContent());
   Game game;completeJourney(game,true,false);hiddenJourney(game,true,false);
-  if(argc>1){captureRoot=argv[1];captures=0;std::ofstream f(std::string(captureRoot)+"/manifest.csv");f<<"file,region,x_q8,lane_q8,screen,beacon_mask,alignment_mask,intake,bypass,resonance_step,rgb565_fnv64,route_edge,route_lateral_q8,hidden_solved_mask,hidden_found_mask,hidden_routes_mask,open_edges,visual_state,original_ending,far_ending,hidden_started,hidden_ending\n";
+  if(argc>1){captureRoot=argv[1];captures=0;std::ofstream f(std::string(captureRoot)+"/manifest.csv");f<<"file,region,x_q8,lane_q8,screen,beacon_mask,alignment_mask,far_intake,far_bypass,resonance_step,rgb565_fnv64,route_edge,route_lateral_q8,hidden_solved_mask,hidden_found_mask,hidden_routes_mask,open_edges,visual_state,original_ending,far_ending,hidden_started,hidden_ending,rain_intake,rain_bypass,rain_repairs,rain_started,rain_completed,crown_found,willow_found,crown_routes,willow_routes\n";
     std::ofstream state(std::string(captureRoot)+"/living-states.csv");state<<"frame,label,region,intake,bypass,repairs,started,completed,found_crown,found_willow,routes_crown,routes_willow\n";
     graphTrace.open(std::string(captureRoot)+"/graph-driver-key-input.csv");graphTrace<<"input_step,simulation_tick,region,direction,steer,route_edge,x_q8,world_lane_q8,route_lateral_q8,heading,open_edges\n";}
   livingJourney(game,false,true);captureRoot=nullptr;graphTrace.close();

@@ -79,6 +79,15 @@ predecessor rendering profiles are retained as the preservation oracle. New
 views use the same 320×240 projection, existing 101376-byte arena and joined
 worker lifetime; no additional full-frame buffer or hot-path allocation is added.
 
+The preparation key retains camera x/y, eye height, heading, horizon and effective
+ambient frame. An unchanged calm view can reuse the completed indexed image.
+Every discovery, mechanism or routed-world mutation must invalidate that key
+before changing visible cells. Scene construction and general scene projection
+also invalidate it. The key is committed only after the sequential or joined
+projection completes; row rendering, markers, UI and display transfer remain
+ordinary per-frame work. Add a mutation to the matched invalidation witness if
+you introduce another terrain-writing path.
+
 ## Validation and ordinary-control witnesses
 
 `validateLivingContent` bounds titles, text, site/edge IDs and positions; the
@@ -103,6 +112,11 @@ native witnesses complement those local authoring checks:
   four-journey completion. The state and route contract is checked throughout.
 - `narrative_test`: every live instrument/event and 93 journal pages fit their
   native display bounds. Allocation tests exercise all 16 reaches and codecs.
+- `projection_reuse_test` and `verify_projection_reuse.py`: 2,112 matched render
+  fixtures compare pose, authoritative state and RGB565 output against the
+  frozen uncached implementation. Cold serial/worker comparisons use separate
+  worlds and assert that the joined worker actually ran. Repeated calm views
+  cannot make a skipped worker look like a parallel-rendering witness.
 
 `tools/capture_living_game.py` records actual ordinary-input native frames and
 input/state receipts. `capture_living_world.py` separately records no-HUD,

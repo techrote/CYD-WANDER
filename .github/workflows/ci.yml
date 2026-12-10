@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   native:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
@@ -31,6 +31,7 @@ jobs:
           python tools/verify_legacy_compatibility.py 2>&1 | tee build/qualification/legacy-reader.log
           python tools/verify_far_compatibility.py 2>&1 | tee build/qualification/far-reader.log
           python tools/verify_hidden_compatibility.py 2>&1 | tee build/qualification/hidden-reader.log
+          python tools/verify_projection_reuse.py 2>&1 | tee build/qualification/projection-reuse.log
           python tests/serial_dispatch_test.py 2>&1 | tee build/qualification/serial-dispatch.log
           mkdir -p build/game-preview
           build/native/continuation_test build/game-preview > build/game-preview/witness.log
@@ -43,6 +44,12 @@ jobs:
         run: |
           set -o pipefail
           python tools/capture_living_game.py --output build/living-game-gallery 2>&1 | tee build/qualification/living-game-capture.log
+          python tools/capture_living_world.py --output build/living-world-gallery 2>&1 | tee build/qualification/living-world-capture.log
+      - name: Record actual gentle traversal with hints off and on
+        run: |
+          set -o pipefail
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update; sudo apt-get install -y ffmpeg; fi
+          python tools/record_living_motion.py --output build/living-motion 2>&1 | tee build/qualification/living-motion.log
       - name: Address and undefined-behavior sanitizers
         env:
           ASAN_OPTIONS: detect_leaks=0
@@ -55,7 +62,7 @@ jobs:
           set -o pipefail
           python -m unittest discover -s tools -p 'test_*.py' 2>&1 | tee build/qualification/packaging-tests.log
           python tests/journal_transfer_cli_test.py 2>&1 | tee build/qualification/journal-cli-tests.log
-      - name: Measure matched qualified predecessor scenes and all three journeys
+      - name: Measure matched predecessor scenes and separate stationary from moving projection
         run: |
           git worktree add --detach build/baseline 6c3a013c1957daa47b718a858ca4d8a9f75ece2d
           python tools/profile_runtime.py --source-root build/baseline --output build/profiles/baseline.json --samples 64
@@ -73,6 +80,11 @@ jobs:
             build/game-gallery/
             build/hidden-game-gallery/
             build/living-game-gallery/
+            build/living-world-gallery/
+            build/living-motion/
+            build/projection-reuse/*.json
+            build/projection-reuse/*.csv
+            build/projection-reuse/*.log
             build/legacy-decoder/
             build/far-decoder/
             build/hidden-decoder/
@@ -82,11 +94,14 @@ jobs:
           if-no-files-found: error
 
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - uses: mymindstorm/setup-emsdk@v14
         with:
           version: '3.1.74'
@@ -193,7 +208,7 @@ jobs:
           if-no-files-found: error
 
   firmware:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:

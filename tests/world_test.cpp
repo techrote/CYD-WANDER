@@ -14,7 +14,9 @@ unsigned checks=0;
 using namespace wander;
 using Image=std::array<uint16_t,320*240>;
 class JoinedExecutor final:public visions::ComputeExecutor {
- public:void forRows(unsigned rows,Function function,void* context) override {
+ public:unsigned calls=0;
+ void forRows(unsigned rows,Function function,void* context) override {
+   ++calls;
    std::thread worker([=]{function(context,0,rows/2);});
    function(context,rows/2,rows);worker.join();
  }
@@ -89,7 +91,11 @@ void renderContracts(){
  for(unsigned r=0;r<10;++r){
   World world;CHECK(world.enter(r,kRegions[r].seed,45*256,0));world.setProgress(3,false,false);
   if(r>=6)world.setRestoration(uint8_t(r-5),r==7?6:1);
-  const auto sequential=image(world);CHECK(image(world,&joined)==sequential);
+  const auto sequential=image(world);
+  World parallel;CHECK(parallel.enter(r,kRegions[r].seed,45*256,0));parallel.setProgress(3,false,false);
+  if(r>=6)parallel.setRestoration(uint8_t(r-5),r==7?6:1);
+  const unsigned priorCalls=joined.calls;
+  CHECK(image(parallel,&joined)==sequential);CHECK(joined.calls==priorCalls+1);
   for(int y=0;y<240;++y){
    std::array<uint16_t,322> split{};split.front()=0x5a5a;split.back()=0xa5a5;
    for(int x=0;x<320;){const int n=std::min(320-x,1+(x*7+y*11)%47);world.renderSpan(x,y,n,split.data()+1+x);x+=n;}

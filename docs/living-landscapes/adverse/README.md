@@ -43,6 +43,23 @@ These are development failures, not successful qualification evidence.
   requires outputs beneath the checkout's logical path. Using the normal `.pio`
   path backed by an isolated storage symlink completed the unchanged predecessor
   build and receipt. No target source, flags, clocks or libraries were altered.
+- `hosted-ubuntu26-browser-dependencies.log`: hosted run 48628134451 checked the
+  corrected NVS source at `73679ab`, but its floating `ubuntu-latest` browser
+  runner resolved to Ubuntu 26.04. Playwright 1.62's requested distribution
+  packages were unavailable, so browser installation failed before the ordinary
+  input tests. No shell or game assertion failed in that job. Linux lanes now
+  explicitly select Ubuntu 24.04 and Python 3.12. The subsequent run must pass
+  the unchanged browser assertions; this environment failure is not a waiver.
+- `local-sanitizer-compiler-killed.log`: the first preparation-reuse sanitizer
+  rebuild lost host `cc1plus` while compiling the renderer alongside other
+  native work. No sanitizer test executable ran in that failed rebuild. After
+  removing reproducible stale test executables and retrying without overlapping
+  compilation, the complete native ASan/UBSan suite passed. The log alone does
+  not prove the reason for the kill.
+- `local-firefox-process-third.log`: the next local Firefox attempt closed after
+  the opening screenshot and before the first ordinary pointer action. The new
+  shell-input witness was not reached. This failed local attempt remains
+  separate from later hosted Linux/Windows qualification.
 
 The original logs remain intact. Subsequent source-bound qualification is
 recorded separately. Hardware behaviour was not involved in these findings.

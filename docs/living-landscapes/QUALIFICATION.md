@@ -74,26 +74,32 @@ See [preserved adverse evidence](adverse/README.md).
 
 ## Target resources and timing boundaries
 
-The current linked development image before the final UI normalization was
-570848 bytes; linked application usage 570477 bytes, static DRAM 25528 bytes.
+The latest linked preparation-reuse development image was 571,408 bytes;
+linked application usage 571,041 bytes, static DRAM 25,528 bytes.
 The existing 573440-byte image and 32768-byte static-DRAM gates are retained.
 The configured application partition is 1310720 bytes; that is flash capacity,
 not runtime RAM. Final clean ELF/image identities and exact counts are generated
 by `tools/firmware_resources.py` and included in the package resource report.
 
 The Xtensa ABI probe reports Game 103360 bytes including its 101376-byte arena,
-World 101904, Campaign 184, Progress 92, UiModel 148, scene object 88, two DMA
+World 101904, Campaign 184, Progress 92, UiModel 148, scene object 112, two DMA
 strips 10240, requested worker stack 4096, payload 176, journal 192 and static
 parser 200. Game grows 16 bytes over the retained Hidden Ways target layout; the
-arena, scene object, DMA buffers and task stack are unchanged. Save/load adapter
+scene grows 24 bytes for its completed-image key. The arena, DMA buffers and
+task stack are unchanged. Save/load adapter
 local arrays total 560 bytes before nested codecs/compiler spills. Framework,
 NVS, driver, scheduler and allocator overhead are not inferred from these values.
 
-The 52-scene host profile separates world tick, projection, terrain rows, UI and
+The 52-scene host profile separates world tick, stationary preparation, moving
+projection, terrain rows, UI and
 serial strip CPU without an LCD.44 predecessor scenes match exact pixels; the
 new eight cover both Rainward scenes/states/poses. Host scheduling is noisy and
 no ESP32 FPS or speed improvement is claimed. Moving-tick displacement is
 recorded, and blocked fixtures are rejected before accepting a measurement.
+The retained preparation change compares 2,112 frames against the exact
+uncached source with zero pose, state or RGB565 mismatches. Repeated calm views
+omit projection work; all moving, steering, reverse and animated cases still
+project. See [the work-population and memory assessment](PERFORMANCE.md).
 
 Gentle native recordings sample actual Game output every 34 ms of simulation.
 Crown's hints-off sequence has 41 identical adjacent moving frames among 308

@@ -19,7 +19,9 @@ using Image=std::array<uint16_t,kWidth*kHeight>;
 unsigned checks=0,frames=0;
 #define CHECK(e) do{++checks;if(!(e)){std::fprintf(stderr,"living_world:%d: %s\n",__LINE__,#e);std::exit(1);}}while(false)
 class Joined final:public visions::ComputeExecutor {
- public:void forRows(unsigned n,Function fn,void* c)override{
+ public:unsigned calls=0;
+ void forRows(unsigned n,Function fn,void* c)override{
+   ++calls;
    std::thread worker([=]{fn(c,0,n/2);});fn(c,n/2,n);worker.join();
  }
 };
@@ -82,7 +84,10 @@ void comparisons(const char* root){
     for(unsigned configuration=0;configuration<5;++configuration){const auto& c=configurations[configuration];
       auto p=fixture(r,c[0],c[1],c[2],position[0],int(position[1]));World world;
       CHECK(world.enter(r,kRegions[r].seed,p.xQ8,p.laneQ8,&p));const auto image=frame(world);
-      CHECK(frame(world,&worker)==image);const auto pose=world.pose();
+      World parallel;CHECK(parallel.enter(r,kRegions[r].seed,p.xQ8,p.laneQ8,&p));
+      const unsigned priorCalls=worker.calls;
+      CHECK(frame(parallel,&worker)==image);CHECK(worker.calls==priorCalls+1);
+      const auto pose=world.pose();
       if(!configuration){reference=image;referencePose=pose;}
       CHECK(pose.xQ8==referencePose.xQ8&&pose.laneQ8==referencePose.laneQ8&&pose.eye==referencePose.eye&&pose.heading==referencePose.heading);
       const auto changed=unsigned(std::inner_product(image.begin(),image.end(),reference.begin(),0u,std::plus<unsigned>(),std::not_equal_to<uint16_t>()));

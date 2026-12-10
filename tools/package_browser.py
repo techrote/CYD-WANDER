@@ -44,10 +44,12 @@ def main() -> int:
         shutil.rmtree(destination)
     shutil.copytree(source, destination)
     shutil.copy2(ROOT / "START-HERE.md", destination / "START-HERE.md")
+    shutil.copy2(ROOT / "tools" / "evaluation_review.html", destination / "001REVIEW.html")
     for relative in ("docs/hidden-ways/QUALIFICATION.md", "docs/hidden-ways/SAVE-FORMAT.md",
                      "docs/hidden-ways/PHYSICAL-TESTS.md", "docs/renaissance/PHYSICAL-TESTS.md",
                      "docs/living-landscapes/QUALIFICATION.md", "docs/living-landscapes/AUTHORING.md",
                      "docs/living-landscapes/SAVE-FORMAT.md", "docs/living-landscapes/PHYSICAL-TESTS.md",
+                     "docs/living-landscapes/PERFORMANCE.md",
                      "docs/living-landscapes/EVALUATE-RAINWARD.md"):
         target = destination / relative
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -93,6 +95,8 @@ def main() -> int:
         "atlas pages remain available; optional finds never block completion.\n\n"
         "To evaluate Rainward immediately, follow the bundled evaluation-journals/README.md "
         "and explicitly restore its genuine completed-v3 starting point after backing up your own save.\n\n"
+        "Open `001REVIEW.html` for actual native slow-travel clips, water-state comparisons and "
+        "the ordinary-control gameplay gallery, all available offline.\n\n"
         "Hold left/right to choose a physical path. In Hidden Ways and Rainward, L opens or "
         "closes the local map; touch players can choose Local routes in pause. "
         "A double line marks a visited path; a dashed line with X is closed.\n\n"

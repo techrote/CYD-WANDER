@@ -49,7 +49,11 @@ void capture(Game& game,const char* label){
   const bool hidden=wander::isHiddenRegion(p.region);
   manifest<<name<<','<<unsigned(p.region)<<','<<p.xQ8<<','<<p.laneQ8<<','<<unsigned(game.ui().screen)<<','<<p.beaconMask<<','<<unsigned(p.alignmentMask)<<','<<unsigned(p.flowIntake)<<','<<unsigned(p.flowBypass)<<','<<unsigned(p.resonanceStep)<<','<<hash
     <<','<<unsigned(p.routeEdge)<<','<<p.routeLateralQ8<<','<<unsigned(p.hiddenSolvedMask)<<','<<(hidden?p.hiddenFound[p.region-10]:0)<<','<<(hidden?p.hiddenRoutes[p.region-10]:0)
-    <<','<<game.campaign().hiddenOpenEdges(p.region)<<','<<unsigned(wander::hiddenVisualState(p,p.region))<<','<<p.completed<<','<<p.continuationCompleted<<','<<p.hiddenStarted<<','<<p.hiddenCompleted<<'\n';
+    <<','<<game.campaign().hiddenOpenEdges(p.region)<<','<<unsigned(wander::hiddenVisualState(p,p.region))<<','<<p.completed<<','<<p.continuationCompleted<<','<<p.hiddenStarted<<','<<p.hiddenCompleted;
+#ifdef WANDER_CAPTURE_EXTRA
+  WANDER_CAPTURE_EXTRA(manifest,p);
+#endif
+  manifest<<'\n';
 }
 
 

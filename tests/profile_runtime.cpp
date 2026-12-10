@@ -117,8 +117,8 @@ int main(int argc,char** argv) {
     ui.objective="Follow the path to the next instrument";ui.action="WALK / STOP";ui.actionDetail="Ahead: 12 m";
     CompositeScene composite;composite.world=&world;composite.ui=&ui;
     for(unsigned i=0;i<8;++i)world.prepare(nullptr,true);
-    std::vector<double> projection,raster,overlay,strips,tick;
-    for(auto* values:{&projection,&raster,&overlay,&strips,&tick})values->reserve(samples);
+    std::vector<double> projection,raster,overlay,strips,tick,movingProjection;
+    for(auto* values:{&projection,&raster,&overlay,&strips,&tick,&movingProjection})values->reserve(samples);
     for(unsigned i=0;i<samples;++i){
       uint64_t start=now(nullptr);world.prepare(nullptr,true);projection.push_back(elapsed(start));
       start=now(nullptr);for(int y=0;y<240;++y)world.renderSpan(0,y,320,row.data());raster.push_back(elapsed(start));
@@ -139,13 +139,18 @@ int main(int argc,char** argv) {
     // World::tick takes steering, direction, speed and sensitivity. One call
     // is the same fixed simulation step used by Game; the leading 0 is neutral
     // steering, not an elapsed-time argument. Measure real forward movement.
-    for(unsigned i=0;i<samples;++i){const uint64_t start=now(nullptr);world.tick(0,1,1,2);tick.push_back(elapsed(start));}
+    for(unsigned i=0;i<samples;++i){
+      uint64_t start=now(nullptr);world.tick(0,1,1,2);tick.push_back(elapsed(start));
+      // Do not confuse an unchanged-image preparation with rendering travel.
+      // Each sample above advances the real camera before this projection.
+      start=now(nullptr);world.prepare(nullptr,true);movingProjection.push_back(elapsed(start));
+    }
     const auto tickEndPose=world.pose();
     if(tickEndPose.xQ8<=tickStartPose.xQ8){std::fprintf(stderr,"Profile moving tick did not advance: region=%u restored=%u x=%d\n",region,restored,tickStartPose.xQ8);return 5;}
     std::printf("%s{\"region\":%u,\"name\":\"%s\",\"seed\":%u,\"x_q8\":%d,\"lane_q8\":%d,\"scene_hash\":\"%016llx\",\"terrain_rgb565_hash\":\"%016llx\",\"terrain_ui_rgb565_hash\":\"%016llx\",\"generation_us\":%.3f,\"arena_used\":%zu,",
       comma?",":"",region,definition.name,unsigned(definition.seed),tickStartPose.xQ8,tickStartPose.laneQ8,(unsigned long long)sceneHash,(unsigned long long)terrainHash,(unsigned long long)compositeHash,generation,world.arenaUsed());comma=true;
     std::printf("\"restored\":%s,\"moving_tick_pose_delta_q8\":%d,",restored?"true":"false",tickEndPose.xQ8-tickStartPose.xQ8);
-    metric("projection",projection);std::putchar(',');metric("terrain_rows",raster);std::putchar(',');metric("ui_overlay",overlay);std::putchar(',');metric("serial_strip_cpu_without_lcd",strips);std::putchar(',');metric("moving_world_tick",tick);std::putchar('}');
+    metric("projection",projection);std::putchar(',');metric("terrain_rows",raster);std::putchar(',');metric("ui_overlay",overlay);std::putchar(',');metric("serial_strip_cpu_without_lcd",strips);std::putchar(',');metric("moving_world_tick",tick);std::putchar(',');metric("moving_projection",movingProjection);std::putchar('}');
   }
   std::puts("]}");return 0;
 }
