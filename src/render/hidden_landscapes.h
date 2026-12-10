@@ -42,6 +42,31 @@ inline int routeDistance(unsigned region,int x,int y) {
   }
   return closest;
 }
+// A column uses the same immutable route samples for all 128 terrain cells.
+// Keep the exact Q8 distance/rounding oracle above; this 42-byte local cache
+// avoids re-evaluating curved routes for each y. No persistent arena grows.
+struct RouteColumn {
+  int16_t yQ8[kMaxRouteEdges]{};
+  uint16_t dxQ8[kMaxRouteEdges]{};
+  uint8_t count=0;
+  RouteColumn(unsigned region,int x) {
+    const auto* graph=routeGraph(region);if(!graph)return;
+    for(unsigned e=0;e<graph->edgeCount;++e) {
+      const auto& edge=graph->edges[e];
+      const int clamped=std::clamp(x*256,int(graph->nodes[edge.from].xQ8),int(graph->nodes[edge.to].xQ8));
+      const int dx=std::abs(x*256-clamped);if(dx>5*256)continue;
+      yQ8[count]=int16_t(routeSample(region,e,clamped).yQ8);
+      dxQ8[count++]=uint16_t(dx);
+    }
+  }
+  int distance(int y) const {
+    int closest=128;
+    for(unsigned i=0;i<count;++i)
+      closest=std::min(closest,(std::abs(y*256-yQ8[i])+dxQ8[i]+127)/256);
+    return closest;
+  }
+};
+static_assert(sizeof(RouteColumn)<=42,"Route column cache must stay bounded");
 inline void cell(uint8_t* heights,uint8_t* materials,int x,int y,int h,unsigned m) {
   if(x<0||y<0||x>=128||y>=128)return;
   const unsigned index=unsigned(y*128+x);
@@ -67,8 +92,10 @@ inline void landform(unsigned region,uint8_t* heights,uint8_t* materials,
 inline void build(unsigned region,uint32_t seed,uint8_t* heights,uint8_t* materials) {
   using visions::population::sine;
   using visions::population::mix;
-  for(int y=0;y<128;++y)for(int x=0;x<128;++x) {
-    const int base=floor(region,unsigned(x)),near=routeDistance(region,x,y);
+  for(int x=0;x<128;++x) {
+    const RouteColumn column(region,x);
+    for(int y=0;y<128;++y) {
+    const int base=floor(region,unsigned(x)),near=column.distance(y);
     const unsigned key=mix(seed^unsigned(x/8)*73244475u^unsigned(y/8)*15267329u);
     int h=base;unsigned m=Stone;
     if(region==10) {
@@ -127,6 +154,7 @@ inline void build(unsigned region,uint32_t seed,uint8_t* heights,uint8_t* materi
     if(near<=4) {h=base;m=near<=2?Avenue:Sand;}
     else if(region==10&&near<10)h=base+(h-base)*(near-4)/6;
     cell(heights,materials,x,y,h,m);
+    }
   }
   if(region==10) {
     landform(region,heights,materials,47,26,18,5,55,Stone);
@@ -324,32 +352,47 @@ inline void palette(unsigned region,visions::Palette& palette) {
     }
   }
 }
+// Sky geometry and gradient are invariant within one rendered row. This
+// local value is shared by partial-span and full-row rendering and has no
+// persistent buffer. pixel() preserves the old integer blend order exactly.
+struct SkyRow {
+  unsigned region;
+  int y,heading,celestial,dy2,radius2;
+  uint16_t base;
+  SkyRow(unsigned r,int row,int horizon,uint16_t angle):region(r),y(row),heading(int(int16_t(angle))) {
+    static constexpr uint8_t top[6][3]={{13,29,46},{6,38,49},{28,20,33},{7,12,35},{18,44,56},{24,45,39}};
+    static constexpr uint8_t low[6][3]={{123,148,151},{103,159,158},{167,117,92},{116,112,157},{167,191,180},{181,188,134}};
+    const unsigned variant=region-kHiddenFirstRegion,f=unsigned(std::min(y,horizon+25))*256u/unsigned(horizon+25);
+    base=visions::rgb565((top[variant][0]*(256-f)+low[variant][0]*f)/256,
+      (top[variant][1]*(256-f)+low[variant][1]*f)/256,(top[variant][2]*(256-f)+low[variant][2]*f)/256);
+    celestial=(region==12?237:region==13?77:254)-heading*190/16384;
+    const int cy=region==11?33:region==12?49:28,radius=region==11?11:region==12?21:13;
+    dy2=(y-cy)*(y-cy);radius2=radius*radius;
+  }
+  uint16_t pixel(int x) const {
+    using visions::population::mix;
+    using visions::population::mix565;
+    using visions::population::sine;
+    uint16_t color=base;
+    const int dx=x-celestial,d2=dx*dx+dy2;
+    const uint16_t warm=visions::rgb565(248,225,182),cool=visions::rgb565(224,237,237);
+    if(d2<radius2*3)color=mix565(color,region==12?warm:cool,unsigned(radius2*3-d2)*38u/unsigned(radius2*3));
+    if(d2<radius2)color=mix565(color,region==12?warm:cool,region==12?125:220);
+    if(region==13&&y<83) {
+      const unsigned sx=unsigned(x+heading*190/16384)&511u;
+      if((mix(sx*271u+unsigned(y)*353u)&1023u)==7u)color=visions::rgb565(225,226,242);
+    }
+    // A single stationary cloud band distinguishes the low delta sky. It
+    // carries no required clue or involuntary movement.
+    if(region==11) {
+      const int band=std::abs(y-65-sine(unsigned(x*112))/11000);
+      if(band<4)color=mix565(color,visions::rgb565(161,196,182),unsigned(4-band)*12u);
+    }
+    return color;
+  }
+};
 inline uint16_t sky(unsigned region,int x,int y,int horizon,uint16_t angle) {
-  using visions::population::mix;
-  using visions::population::mix565;
-  using visions::population::sine;
-  static constexpr uint8_t top[6][3]={{13,29,46},{6,38,49},{28,20,33},{7,12,35},{18,44,56},{24,45,39}};
-  static constexpr uint8_t low[6][3]={{123,148,151},{103,159,158},{167,117,92},{116,112,157},{167,191,180},{181,188,134}};
-  const unsigned r=region-kHiddenFirstRegion,f=unsigned(std::min(y,horizon+25))*256u/unsigned(horizon+25);
-  uint16_t color=visions::rgb565((top[r][0]*(256-f)+low[r][0]*f)/256,
-    (top[r][1]*(256-f)+low[r][1]*f)/256,(top[r][2]*(256-f)+low[r][2]*f)/256);
-  const int heading=int(int16_t(angle));
-  const int celestial=(region==12?237:region==13?77:254)-heading*190/16384;
-  const int cy=region==11?33:region==12?49:28,radius=region==11?11:region==12?21:13;
-  const int dx=x-celestial,dy=y-cy,d2=dx*dx+dy*dy;
-  const uint16_t warm=visions::rgb565(248,225,182),cool=visions::rgb565(224,237,237);
-  if(d2<radius*radius*3)color=mix565(color,region==12?warm:cool,unsigned(radius*radius*3-d2)*38u/unsigned(radius*radius*3));
-  if(d2<radius*radius)color=mix565(color,region==12?warm:cool,region==12?125:220);
-  if(region==13&&y<83) {
-    const unsigned sx=unsigned(x+heading*190/16384)&511u;
-    if((mix(sx*271u+unsigned(y)*353u)&1023u)==7u)color=visions::rgb565(225,226,242);
-  }
-  // A single stationary cloud band distinguishes the low delta sky. It carries
-  // no required clue; no hidden landscape introduces involuntary sky movement.
-  if(region==11) {
-    const int band=std::abs(y-65-sine(unsigned(x*112))/11000);
-    if(band<4)color=mix565(color,visions::rgb565(161,196,182),unsigned(4-band)*12u);
-  }
-  return color;
+  return SkyRow(region,y,horizon,angle).pixel(x);
 }
+
 }} // namespace wander::hidden_landscape

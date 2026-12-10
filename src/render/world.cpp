@@ -1225,9 +1225,10 @@ class Worlds final : public Scene {
 
   void renderSpan(int x, int y, int count, uint16_t* dst, const RenderContext& r) const override {
     if(preset_>=13){
+      const wander::hidden_landscape::SkyRow sky(preset_-3,y,horizon_base_,uint16_t(angle_));
       for(int i=0;i<count;++i) {
         const unsigned ground=image_[y*kWidth+x+i];
-        dst[i]=ground?r.palette[ground]:wander::hidden_landscape::sky(preset_-3,x+i,y,horizon_base_,uint16_t(angle_));
+        dst[i]=ground?r.palette[ground]:sky.pixel(x+i);
       }
       return;
     }
