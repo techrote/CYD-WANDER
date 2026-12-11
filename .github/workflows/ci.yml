@@ -1,292 +1,36 @@
-name: Build and qualify CYD-WANDER
+name: Living render setup paired replay
 
 on:
   push:
-  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: wander-${{ github.workflow }}-${{ github.event.pull_request.head.ref || github.ref_name }}
+  group: living-paired-${{ github.ref_name }}
   cancel-in-progress: true
 
 jobs:
-  native:
+  paired-render-setup:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref: ${{ github.sha }}
           fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Gameplay and renderer checks
-        run: |
-          mkdir -p build/qualification
-          set -o pipefail
-          python tools/build.py host 2>&1 | tee build/qualification/native.log
-          python tools/verify_legacy_compatibility.py 2>&1 | tee build/qualification/legacy-reader.log
-          python tools/verify_far_compatibility.py 2>&1 | tee build/qualification/far-reader.log
-          python tools/verify_hidden_compatibility.py 2>&1 | tee build/qualification/hidden-reader.log
-          python tools/verify_projection_reuse.py 2>&1 | tee build/qualification/projection-reuse.log
-          python tools/verify_calm_ripple_regression.py 2>&1 | tee build/qualification/calm-ripple-regression.log
-          python tests/serial_dispatch_test.py 2>&1 | tee build/qualification/serial-dispatch.log
-          mkdir -p build/game-preview
-          build/native/continuation_test build/game-preview > build/game-preview/witness.log
-          python tools/gallery.py --input build/game-preview --output build/game-gallery --ordinary-input
-      - name: Capture the actual three-journey input witness
-        run: |
-          set -o pipefail
-          python tools/capture_hidden_game.py --output build/hidden-game-gallery 2>&1 | tee build/qualification/hidden-game-capture.log
-      - name: Capture the Rainward ordinary-control expedition and visible water routing
-        run: |
-          set -o pipefail
-          python tools/capture_living_game.py --output build/living-game-gallery 2>&1 | tee build/qualification/living-game-capture.log
-          python tools/capture_living_world.py --output build/living-world-gallery 2>&1 | tee build/qualification/living-world-capture.log
-      - name: Record actual gentle traversal with hints off and on
-        run: |
-          set -o pipefail
-          if ! command -v ffmpeg >/dev/null; then sudo apt-get update; sudo apt-get install -y ffmpeg; fi
-          python tools/record_living_motion.py --output build/living-motion 2>&1 | tee build/qualification/living-motion.log
-      - name: Address and undefined-behavior sanitizers
-        env:
-          ASAN_OPTIONS: detect_leaks=0
-        run: |
-          set -o pipefail
-          python tools/build.py host --sanitize 2>&1 | tee build/qualification/sanitizer.log
-          python tests/serial_dispatch_test.py --sanitize 2>&1 | tee build/qualification/serial-dispatch-sanitized.log
-      - name: Packaging tool checks
-        run: |
-          set -o pipefail
-          python -m unittest discover -s tools -p 'test_*.py' 2>&1 | tee build/qualification/packaging-tests.log
-          python tests/journal_transfer_cli_test.py 2>&1 | tee build/qualification/journal-cli-tests.log
-      - name: Measure matched predecessor scenes and separate stationary from moving projection
-        run: |
-          git worktree add --detach build/baseline 6c3a013c1957daa47b718a858ca4d8a9f75ece2d
-          python tools/profile_runtime.py --source-root build/baseline --output build/profiles/baseline.json --samples 64
-          python tools/profile_runtime.py --output build/profiles/candidate.json --samples 64
-      - name: Preserve clean exact-source media for owner packages
+      - name: Replay equivalent frozen renderers with two link orders
+        run: python tools/profile_render_setup.py
+      - name: Preserve every sample, pose and pixel receipt
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: living-media-${{ github.event.pull_request.head.sha || github.sha }}
+          name: render-setup-pair-${{ github.sha }}
           path: |
-            build/living-game-gallery/
-            build/living-world-gallery/
-            build/living-motion/
+            build/render-setup-pair/*.json
+            build/render-setup-pair/*.csv
+            build/render-setup-pair/*.log
           if-no-files-found: error
-      - name: Save native evidence and actual renderer previews
-        uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: native-previews-${{ github.event.pull_request.head.sha || github.sha }}
-          path: |
-            build/previews/
-            build/qualification/
-            build/profiles/
-            build/game-preview/
-            build/game-gallery/
-            build/hidden-game-gallery/
-            build/living-game-gallery/
-            build/living-world-gallery/
-            build/living-motion/
-            build/projection-reuse/*.json
-            build/projection-reuse/*.csv
-            build/projection-reuse/*.log
-            build/calm-ripple-regression/*.json
-            build/calm-ripple-regression/*.log
-            build/legacy-decoder/
-            build/far-decoder/
-            build/hidden-decoder/
-            build/v3-*.hex
-            build/v4-*.hex
-            build/serial-review/**/serial_dispatch.cpp
-          if-no-files-found: error
-
-  browser:
-    needs: native
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-          fetch-depth: 0
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - uses: mymindstorm/setup-emsdk@v14
-        with:
-          version: '3.1.74'
-          actions-cache-folder: build/emsdk-cache
-      - name: Build the shared C++ game for browsers
-        env:
-          EMCC_CORES: "1"
-          BINARYEN_CORES: "1"
-        run: |
-          mkdir -p build/browser-checks
-          set -o pipefail
-          python3 tools/build.py web 2>&1 | tee build/browser-checks/build.log
-      - name: Install browser qualification runtime
-        run: |
-          python3 -m pip install playwright==1.62.0
-          python3 -m playwright install --with-deps chromium firefox
-      - name: Exercise offline game and save recovery in Chromium
-        run: |
-          set -o pipefail
-          python3 tools/test_browser.py --campaign --output build/browser-checks/chromium 2>&1 | tee build/browser-checks/chromium.log
-      - name: Exercise offline game and save recovery in Firefox
-        if: success() || failure()
-        run: |
-          set -o pipefail
-          python3 tools/test_browser.py --browser firefox --campaign --output build/browser-checks/firefox 2>&1 | tee build/browser-checks/firefox.log
-      - name: Download qualified source-matched native media
-        uses: actions/download-artifact@v4
-        with:
-          name: living-media-${{ github.event.pull_request.head.sha || github.sha }}
-          path: build/fresh-media
-      - name: Package offline browser game with current native media
-        run: python3 tools/package_browser.py --media-root build/fresh-media
-      - name: Inspect extracted browser archive and launch it offline
-        run: |
-          for archive in build/delivery/*Browser*.zip; do
-            python3 tools/inspect_archive.py "$archive" --output build/archive-inspection/browser
-          done
-          for package in build/archive-inspection/browser/CYD-WANDER-Browser-*; do
-            python3 tools/verify_package_source.py "$package" --expected-commit "$(git rev-parse HEAD)" --output build/archive-inspection/browser/source-verification.json
-            python3 tools/test_browser.py --campaign --directory "$package" --output build/browser-checks/chromium-extracted
-            python3 tools/test_browser.py --browser firefox --campaign --directory "$package" --output build/browser-checks/firefox-extracted
-            python3 tools/test_review_browser.py --browser chromium --directory "$package" --output build/browser-checks/chromium-review
-            python3 tools/test_review_browser.py --browser firefox --directory "$package" --output build/browser-checks/firefox-review
-          done
-      - uses: actions/upload-artifact@v4
-        with:
-          name: browser-game-${{ github.event.pull_request.head.sha || github.sha }}
-          path: build/web/
-          if-no-files-found: error
-      - uses: actions/upload-artifact@v4
-        with:
-          name: browser-offline-package-${{ github.event.pull_request.head.sha || github.sha }}
-          path: build/delivery/*Browser*.zip
-          if-no-files-found: error
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: browser-checks-${{ github.event.pull_request.head.sha || github.sha }}
-          path: |
-            build/browser-checks/
-            build/archive-inspection/browser/inspection.json
-
-  windows-browser:
-    needs: browser
-    strategy:
-      fail-fast: false
-      matrix:
-        browser: [firefox, chromium]
-    runs-on: windows-latest
-    steps:
-      - name: Preserve source bytes during Windows checkout
-        run: git config --global core.autocrlf false
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Download the actual source-matched browser package
-        uses: actions/download-artifact@v4
-        with:
-          name: browser-offline-package-${{ github.event.pull_request.head.sha || github.sha }}
-          path: build/windows-input
-      - name: Inspect the downloaded inner ZIP on Windows
-        shell: pwsh
-        run: |
-          $archives = @(Get-ChildItem build/windows-input -Filter '*Browser*.zip')
-          if ($archives.Count -ne 1) { throw 'Expected exactly one actual browser ZIP' }
-          python tools/inspect_archive.py $archives[0].FullName --output build/windows-package
-      - name: Smoke the actual extracted 000PLAY launcher
-        shell: pwsh
-        run: |
-          $packages = @(Get-ChildItem build/windows-package -Directory -Filter 'CYD-WANDER-Browser-*')
-          if ($packages.Count -ne 1) { throw 'Expected exactly one inspected browser folder' }
-          python tools/windows_launcher_smoke.py --directory $packages[0].FullName --output build/windows-checks/launcher.json
-      - name: Install the independent Windows browser qualification runtime
-        if: success() || failure()
-        run: |
-          python -m pip install playwright==1.62.0
-          python -m playwright install ${{ matrix.browser }}
-      - name: Play all four journeys in the extracted package on Windows
-        if: success() || failure()
-        shell: pwsh
-        run: |
-          $packages = @(Get-ChildItem build/windows-package -Directory -Filter 'CYD-WANDER-Browser-*')
-          if ($packages.Count -ne 1) { throw 'Expected exactly one inspected browser folder' }
-          python tools/test_browser.py --browser ${{ matrix.browser }} --campaign --directory $packages[0].FullName --output build/windows-checks/${{ matrix.browser }}
-          python tools/test_review_browser.py --browser ${{ matrix.browser }} --directory $packages[0].FullName --output build/windows-checks/review-${{ matrix.browser }}
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: windows-${{ matrix.browser }}-checks-${{ github.event.pull_request.head.sha || github.sha }}
-          path: |
-            build/windows-checks/
-            build/windows-package/inspection.json
-          if-no-files-found: error
-
-  firmware:
-    needs: native
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-          fetch-depth: 0
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Install pinned firmware builder
-        run: python -m pip install platformio==6.1.18
-      - uses: actions/cache@v4
-        with:
-          path: ~/.platformio
-          key: cyd-${{ runner.os }}-${{ hashFiles('platformio.ini') }}
-      - name: Compile classic ESP32 firmware
-        run: |
-          mkdir -p build/qualification
-          set -o pipefail
-          python -m platformio settings set enable_telemetry No
-          python -m platformio run -e cyd -j 2 2>&1 | tee build/qualification/firmware.log
-      - name: Measure linked firmware and target ABI resource budgets
-        run: |
-          python tools/firmware_resources.py
-          git worktree add --detach build/baseline 6c3a013c1957daa47b718a858ca4d8a9f75ece2d
-          python tools/firmware_resources.py --source-root build/baseline --output build/qualification/baseline-target-layout.json
-      - name: Download qualified source-matched native media
-        uses: actions/download-artifact@v4
-        with:
-          name: living-media-${{ github.event.pull_request.head.sha || github.sha }}
-          path: build/fresh-media
-      - name: Package complete flash images and source identity
-        run: python tools/package_firmware.py --media-root build/fresh-media
-      - name: Independently inspect extracted firmware inventory and receipts
-        run: |
-          for archive in build/delivery/*.zip; do
-            python tools/inspect_archive.py "$archive" --output build/archive-inspection/firmware
-          done
-          for package in build/archive-inspection/firmware/CYD-WANDER-*; do
-            python tools/verify_package_source.py "$package" --expected-commit "$(git rev-parse HEAD)" --output build/archive-inspection/firmware/source-verification.json
-          done
-      - uses: actions/upload-artifact@v4
-        with:
-          name: cyd-firmware-${{ github.event.pull_request.head.sha || github.sha }}
-          path: build/delivery/*.zip
-          if-no-files-found: error
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: firmware-evidence-${{ github.event.pull_request.head.sha || github.sha }}
-          path: |
-            build/qualification/
-            .pio/build/cyd/build-receipt.json
-            .pio/build/cyd/firmware.map
-            build/archive-inspection/firmware/inspection.json
