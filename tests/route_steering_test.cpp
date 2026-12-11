@@ -24,6 +24,9 @@ int main() {
  auto stock=std::make_unique<Game>();
  open(*routed,true);open(*stock,false);
  const auto initial=routed->world().pose();
+ routed->pointer(true,50,110);routed->pointer(true,270,110);
+ routed->pointer(true,50,110);routed->pointer(false,50,110);tick(*routed,15);
+ assert(routed->world().pose().heading==initial.heading && !routed->ui().walking);
  for(int repetitions=0;repetitions<4;repetitions++){drag(*routed,58);tick(*routed,12);}
  const auto aimed=routed->world().pose();
  assert(aimed.xQ8==initial.xQ8&&aimed.laneQ8==initial.laneQ8);
@@ -37,11 +40,13 @@ int main() {
  const auto forward=routed->world().pose(),straight=stock->world().pose();
  assert(routed->ui().walking&&forward.xQ8>initial.xQ8&&forward.laneQ8>0);
  assert(straight.xQ8>forward.xQ8&&straight.laneQ8==0);
- tap(*routed,160,100);tick(*routed,20);
- assert(!routed->ui().walking&&routed->world().pose().xQ8==forward.xQ8);
- tap(*routed,15,220);tap(*routed,160,100);tick(*routed,10);
+ tap(*routed,15,220);tick(*routed,10); // live direction toggle; no stop/restart
  const auto back=routed->world().pose();
  assert(routed->ui().walking&&routed->ui().reverse&&back.xQ8<forward.xQ8&&back.laneQ8<forward.laneQ8);
+ // Small centre jitter must remain a STOP rather than a drag.
+ routed->pointer(true,160,100);routed->pointer(true,163,102);
+ routed->pointer(true,158,101);routed->pointer(false,159,100);tick(*routed,20);
+ assert(!routed->ui().walking&&routed->world().pose().xQ8==back.xQ8&&routed->world().pose().heading==back.heading);
  // Menu transition must fence a queued but not yet consumed drag.
  drag(*routed,-75);routed->menu();routed->menu();routed->pointer(false,0,0);
  tick(*routed,25);const auto fenced=routed->world().pose();
@@ -69,7 +74,7 @@ int main() {
  gated->setHiddenProgress(uint16_t(edges&~(1u<<r.edge)),0,0);
  gated->tick(0,0,1,3,true,120);gated->tick(0,1,1,3,true);
  assert(gated->blocked()&&gated->routePosition().edge==p.routeEdge&&gated->pose().xQ8==fork);
- std::printf("PASS: retained yaw=%d, forward delta=(%d,%d), reverse delta=(%d,%d), routed fork left=%u right=%u, gate respected, exact journal restored, 90-degree course unsupported\n",
+ std::printf("PASS: retained yaw=%d, forward delta=(%d,%d), reverse delta=(%d,%d), routed fork left=%u right=%u, gate respected, exact journal restored, net-zero/flip/STOP passed, 90-degree course unsupported\n",
   deltaHeading(initial,aimed),forward.xQ8-initial.xQ8,forward.laneQ8,back.xQ8-forward.xQ8,
   back.laneQ8-forward.laneQ8,unsigned(l.edge),unsigned(r.edge));
 }

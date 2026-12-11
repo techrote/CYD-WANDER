@@ -44,7 +44,7 @@ class Game {
   bool walking_=false,reverse_=false,pressed_=false,needsRelease_=false,dragged_=false;
   int pressX_=0,pressY_=0,touchSteer_=0;
   bool routeSteering_=false;
-  int lastDragX_=0,queuedDragX_=0;
+  int lastDragX_=0,queuedDragX_=0,contactDragX_=0;
   UiAction pressedAction_=UiAction::None;
   uint32_t accumulator_=0,ticks_=0,clockMs_=0,saveClockMs_=0,noticeUntil_=0;
   uint8_t selectedRegion_=0,journalPage_=0,settingsPage_=0,atlasPage_=0,selectedChoice_=0;
