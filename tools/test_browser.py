@@ -96,7 +96,7 @@ def main() -> int:
         check(True, "Normal input traverses title, prologue, help and exploration")
         from browser_shell import exercise_shell_input
         shell_input = exercise_shell_input(page, check)
-        check(page.title() == 'WANDER — Four Quiet Journeys', 'Browser title identifies the cumulative four-journey game')
+        check(page.title() == 'WANDER — Living Landscapes 004', 'Browser title identifies the Living Landscapes 004 four-journey game')
         (output / 'shell-input.json').write_text(json.dumps(shell_input, indent=2) + '\n')
         start = value(page, "_wander_x()")
         page.keyboard.down("w"); page.wait_for_timeout(600); page.keyboard.up("w")

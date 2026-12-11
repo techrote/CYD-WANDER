@@ -1,0 +1,245 @@
+{
+  "schema": 1,
+  "reference_commit": "73679ab249cd36517c6f86b8429fa54231b96c3e",
+  "reference_tree": "09664f7ccede22b0c9ac8791eacd8821df51d6ea",
+  "reference_inputs": {
+    "include/visions/build.h": "b0f6156271988ce8e7cfd9a38225f7aa9b91757de5fd47496e6a95c0038a1ae7",
+    "include/visions/compute.h": "a485ffc5ae6f03558c7a9adefa435094925e86705638c63399cde1ee77e0b711",
+    "include/visions/display/byte_order.h": "816afb81d34c721f9d725d2865821c62b27a3aadae211396cba588d36b4ef9f5",
+    "include/visions/display/esp32.h": "4ac622680245b1f012222f17f9250300c3ac5daa503339c11def814fbb86a458",
+    "include/visions/display/pipeline.h": "b32f31f4ae0960bd40486dd010b039de82737afab52616d49175e808bcea6f27",
+    "include/visions/population/common.h": "0ee8be2fc9472116f3a1095bb3ee0bbcfc61951539a55dc19f9d6f066b6616f5",
+    "include/visions/population/voxel_projection.h": "5c9023592152bda3fcfaf3c27aee73da6e649552ba13b4034d8ee1af3b0ecc3d",
+    "include/visions/population/voxel_route_audit.h": "00f65733b0662c32485918a63103239e8bb7cbd24f6094d404cd005a461992e9",
+    "include/visions/scene.h": "3089f9b47f442132580e6fc3dbc5cbe6bb7a4169c964a957236c09b4df0bf099",
+    "include/wander/campaign.h": "a2fa27de23a7dc0860cec96abddb6a2975fd14eca4297544e7d2e4867a7b31a7",
+    "include/wander/game.h": "3f9f223a2a41d09b0a2d850042f5fa457836ab987aa9cb3426dff9308aedc5bc",
+    "include/wander/hidden.h": "b8aec2921c7e9349ff16d0240d917610ce1e9e4db425fd5d697626dc7fdd38c0",
+    "include/wander/journal_transfer.h": "f566fc3e589918654da9aea8815c057d5f58b3c404ab789b928b45a7795f6a0a",
+    "include/wander/living.h": "047bb2d619d30b637476b9203a8a283245c9d973136f772e80cc78ff8226a315",
+    "include/wander/routes.h": "27f90e687658bf10c0898d9b7425604924d15ff311e34a5bf4c58adb86848e13",
+    "include/wander/storage.h": "5bb30c1518d961366c168ff89c75c5128258520c2e6b8742a403276566b96bcb",
+    "include/wander/ui.h": "9bad4cbd00179bdc182df012426ba952c0b3da6159e83a72c2dd363cb263969d",
+    "include/wander/world.h": "8361b5d1e6e2a1962c1fb8bd6cbb2dbfadff421e6d5fcd7064311886a4edf9eb",
+    "src/display/byte_order.cpp": "bdd712c5c579dbccbec42b26b6bfcd8d7a85684ff60baf2c53ca2d0b20d8e5a9",
+    "src/display/esp32.cpp": "63173641973b67091ffb2d7e8e751dccd0eeb13d5729b5fa4c61195a8ff33888",
+    "src/display/pipeline.cpp": "50ea9bba70a4653b2b54ff2aa7553b878a1a5364decc6f3a898f338e6a6a99bb",
+    "src/game/campaign.cpp": "c8ac6c8a795bc945c5461d2d2ffcb9dbb5c271c8d24710d01c447dbdfd762dd3",
+    "src/game/content.cpp": "d940393d5160dad54951bca4379b0e394173f6f6559e7e2e60f3282006f108c5",
+    "src/game/game.cpp": "a6301ac6d1fb8162aaceca70391f7a9781e5ab5e9d203a944695af8612ef08e8",
+    "src/game/hidden.cpp": "8404705dcd8a50cfcb68a5438ba42f3fc2695c52281b7592bb1f2fb8f441082e",
+    "src/game/hidden_content.cpp": "8bcce31e084d10607fece69963a12d4ec2d1906d1814a97338008a0f37b95683",
+    "src/game/journal_transfer.cpp": "85e0d7a5a00f103209580b9b358fa86a0cb752a09f56d2b3e31acf83048391d4",
+    "src/game/living.cpp": "37d56cd69001b75e79106fb3fd23a041ed5f9971d45f901cc6dc39ad9e4931db",
+    "src/game/routes.cpp": "c7fcea31ed42c48aea541e66f73dd55774966b7473bb40c4d0452e624ad9ab29",
+    "src/game/save_codec.cpp": "37b9ffc01ea592b247e06310b85b4ed326c622dc6f4966126f68153022cb6c30",
+    "src/game/storage.cpp": "9cd2850ff6576ebf92775060c7d9afd032f189327b663d1ea5e0c08777a588d9",
+    "src/render/hidden_landscapes.h": "4953409dbc4de7a9163d25134150dff2ce1a90f49781bd1ee5fe0a37765aaa5b",
+    "src/render/palette.cpp": "2e4c811610d8a64e41c92925d5136ce0e2ddf2ecfac8c403bf568ddb432db33e",
+    "src/render/sine.cpp": "829ade9849c7b5165c9ab5b1f96ff212ae75f068caf84ba21da09e9853caeb10",
+    "src/render/world.cpp": "4959543d56eecbb64ee3fbc069a6287d01969907ba09c87f033ae98a8c5b3231",
+    "src/ui/ui.cpp": "316cd2c904abf07c5366c4de55bafc2b243959619ef39c89ac47ac189d787fb6"
+  },
+  "candidate_commit": "1b17d3523ab399d8ddba6f8fa81ef9f12a02b7c0",
+  "candidate_tree": "7e49b4d9b77df81eb155873e706e280ec4959e14",
+  "candidate_dirty": true,
+  "candidate_inputs": {
+    "docs/living-landscapes/EVALUATE-RAINWARD.md": "53337be33177a705cb55cc1727376056fd0dcffd9de39bfc2dbca31ac592e16f",
+    "include/visions/build.h": "b0f6156271988ce8e7cfd9a38225f7aa9b91757de5fd47496e6a95c0038a1ae7",
+    "include/visions/compute.h": "a485ffc5ae6f03558c7a9adefa435094925e86705638c63399cde1ee77e0b711",
+    "include/visions/display/byte_order.h": "816afb81d34c721f9d725d2865821c62b27a3aadae211396cba588d36b4ef9f5",
+    "include/visions/display/esp32.h": "4ac622680245b1f012222f17f9250300c3ac5daa503339c11def814fbb86a458",
+    "include/visions/display/pipeline.h": "b32f31f4ae0960bd40486dd010b039de82737afab52616d49175e808bcea6f27",
+    "include/visions/population/common.h": "0ee8be2fc9472116f3a1095bb3ee0bbcfc61951539a55dc19f9d6f066b6616f5",
+    "include/visions/population/voxel_projection.h": "5c9023592152bda3fcfaf3c27aee73da6e649552ba13b4034d8ee1af3b0ecc3d",
+    "include/visions/population/voxel_route_audit.h": "00f65733b0662c32485918a63103239e8bb7cbd24f6094d404cd005a461992e9",
+    "include/visions/scene.h": "3089f9b47f442132580e6fc3dbc5cbe6bb7a4169c964a957236c09b4df0bf099",
+    "include/wander/campaign.h": "a2fa27de23a7dc0860cec96abddb6a2975fd14eca4297544e7d2e4867a7b31a7",
+    "include/wander/game.h": "3f9f223a2a41d09b0a2d850042f5fa457836ab987aa9cb3426dff9308aedc5bc",
+    "include/wander/hidden.h": "b8aec2921c7e9349ff16d0240d917610ce1e9e4db425fd5d697626dc7fdd38c0",
+    "include/wander/journal_transfer.h": "f566fc3e589918654da9aea8815c057d5f58b3c404ab789b928b45a7795f6a0a",
+    "include/wander/living.h": "047bb2d619d30b637476b9203a8a283245c9d973136f772e80cc78ff8226a315",
+    "include/wander/routes.h": "27f90e687658bf10c0898d9b7425604924d15ff311e34a5bf4c58adb86848e13",
+    "include/wander/storage.h": "5bb30c1518d961366c168ff89c75c5128258520c2e6b8742a403276566b96bcb",
+    "include/wander/ui.h": "9bad4cbd00179bdc182df012426ba952c0b3da6159e83a72c2dd363cb263969d",
+    "include/wander/world.h": "8361b5d1e6e2a1962c1fb8bd6cbb2dbfadff421e6d5fcd7064311886a4edf9eb",
+    "src/display/byte_order.cpp": "bdd712c5c579dbccbec42b26b6bfcd8d7a85684ff60baf2c53ca2d0b20d8e5a9",
+    "src/display/esp32.cpp": "63173641973b67091ffb2d7e8e751dccd0eeb13d5729b5fa4c61195a8ff33888",
+    "src/display/pipeline.cpp": "50ea9bba70a4653b2b54ff2aa7553b878a1a5364decc6f3a898f338e6a6a99bb",
+    "src/game/campaign.cpp": "c8ac6c8a795bc945c5461d2d2ffcb9dbb5c271c8d24710d01c447dbdfd762dd3",
+    "src/game/content.cpp": "d940393d5160dad54951bca4379b0e394173f6f6559e7e2e60f3282006f108c5",
+    "src/game/game.cpp": "a6301ac6d1fb8162aaceca70391f7a9781e5ab5e9d203a944695af8612ef08e8",
+    "src/game/hidden.cpp": "8404705dcd8a50cfcb68a5438ba42f3fc2695c52281b7592bb1f2fb8f441082e",
+    "src/game/hidden_content.cpp": "8bcce31e084d10607fece69963a12d4ec2d1906d1814a97338008a0f37b95683",
+    "src/game/journal_transfer.cpp": "85e0d7a5a00f103209580b9b358fa86a0cb752a09f56d2b3e31acf83048391d4",
+    "src/game/living.cpp": "37d56cd69001b75e79106fb3fd23a041ed5f9971d45f901cc6dc39ad9e4931db",
+    "src/game/routes.cpp": "c7fcea31ed42c48aea541e66f73dd55774966b7473bb40c4d0452e624ad9ab29",
+    "src/game/save_codec.cpp": "37b9ffc01ea592b247e06310b85b4ed326c622dc6f4966126f68153022cb6c30",
+    "src/game/storage.cpp": "9cd2850ff6576ebf92775060c7d9afd032f189327b663d1ea5e0c08777a588d9",
+    "src/platform/web/bridge.cpp": "92c461aa9c849b829e15f08cc495020b541576f287d25f1993bfd7229e5b871e",
+    "src/render/hidden_landscapes.h": "e54c6e0ce6e16096ee042c3d1c56aeb144c5e181d70cb1654e58a060002e2cc5",
+    "src/render/palette.cpp": "2e4c811610d8a64e41c92925d5136ce0e2ddf2ecfac8c403bf568ddb432db33e",
+    "src/render/sine.cpp": "829ade9849c7b5165c9ab5b1f96ff212ae75f068caf84ba21da09e9853caeb10",
+    "src/render/world.cpp": "c9afb252a978b37415c0db5bd5e97d05719427901aa804bdb7eca3d8d6edafb9",
+    "src/ui/ui.cpp": "316cd2c904abf07c5366c4de55bafc2b243959619ef39c89ac47ac189d787fb6",
+    "tests/fixtures/hidden/hidden-complete-v3.wander.hex": "07e08412124d9f198bc81a49e2a837bd48494ef772f60febc77a8494a54dc914",
+    "tests/fixtures/hidden/manifest.json": "90f5fcf52736ece224582161989134a39a12f4e3e2e0a751e5ea7a90b57e0fac",
+    "tools/build.py": "5f0417a414e5eddfe55a3f5135a70c43356bb48ed9230aff54977ce72b12734d",
+    "tools/build_identity.py": "5302690799223b8f84a85c727e90bcbc0a5882ce2ffa2d30223baad3ff196e90",
+    "web/app.js": "6d6dced2bccd10d89a0667aaa1f8cd6fdd1eac0ee633d37a15243048a4bb46ef",
+    "web/index.html": "5a2f110c80082649d6cf4b8c07b8c38d6fb9b619da31cd390b97a03c3040bef6",
+    "web/style.css": "797e3ac336a7b13c940175770a56656082fdc15cb891fc33d187b4d3c185c6d9"
+  },
+  "harness_sha256": {
+    "projection_reuse_test.cpp": "1fa3ebe2f4e8af8a80db3cfafac71fa254dce6fb7c659f6a283100676d27d2a5",
+    "profile_runtime.cpp": "311dba6e653a8a6aaad2a0491504d62ebec74dcdc468e6f5c6890f4726c1704e"
+  },
+  "compile_commands": {
+    "uncached": [
+      "c++",
+      "-std=c++17",
+      "-O2",
+      "-DNDEBUG",
+      "-DWANDER_EXPECT_PROJECTION_REUSE=0",
+      "-I/tmp/cyd004-living/build/research/exact-parity/uncached-source/include",
+      "/tmp/cyd004-living/tests/projection_reuse_test.cpp",
+      "/tmp/cyd004-living/build/research/exact-parity/uncached-source/src/game/campaign.cpp",
+      "/tmp/cyd004-living/build/research/exact-parity/uncached-source/src/game/content.cpp",
+      "/tmp/cyd004-living/build/research/exact-parity/uncached-source/src/game/game.cpp",
+      "/tmp/cyd004-living/build/research/exact-parity/uncached-source/src/game/hidden.cpp",
+      "/tmp/cyd004-living/build/research/exact-parity/uncached-source/src/game/hidden_content.cpp",
+      "/tmp/cyd004-living/build/research/exact-parity/uncached-source/src/game/journal_transfer.cpp",
+      "/tmp/cyd004-living/build/research/exact-parity/uncached-source/src/game/living.cpp",
+      "/tmp/cyd004-living/build/research/exact-parity/uncached-source/src/game/routes.cpp",
+      "/tmp/cyd004-living/build/research/exact-parity/uncached-source/src/game/save_codec.cpp",
+      "/tmp/cyd004-living/build/research/exact-parity/uncached-source/src/game/storage.cpp",
+      "/tmp/cyd004-living/build/research/exact-parity/uncached-source/src/render/palette.cpp",
+      "/tmp/cyd004-living/build/research/exact-parity/uncached-source/src/render/sine.cpp",
+      "/tmp/cyd004-living/build/research/exact-parity/uncached-source/src/render/world.cpp",
+      "/tmp/cyd004-living/build/research/exact-parity/uncached-source/src/display/byte_order.cpp",
+      "/tmp/cyd004-living/build/research/exact-parity/uncached-source/src/display/esp32.cpp",
+      "/tmp/cyd004-living/build/research/exact-parity/uncached-source/src/display/pipeline.cpp",
+      "/tmp/cyd004-living/build/research/exact-parity/uncached-source/src/ui/ui.cpp",
+      "-o",
+      "/tmp/cyd004-living/build/research/exact-parity/uncached"
+    ],
+    "candidate": [
+      "c++",
+      "-std=c++17",
+      "-O2",
+      "-DNDEBUG",
+      "-DWANDER_EXPECT_PROJECTION_REUSE=1",
+      "-I/tmp/cyd004-living/include",
+      "/tmp/cyd004-living/tests/projection_reuse_test.cpp",
+      "/tmp/cyd004-living/src/game/campaign.cpp",
+      "/tmp/cyd004-living/src/game/content.cpp",
+      "/tmp/cyd004-living/src/game/game.cpp",
+      "/tmp/cyd004-living/src/game/hidden.cpp",
+      "/tmp/cyd004-living/src/game/hidden_content.cpp",
+      "/tmp/cyd004-living/src/game/journal_transfer.cpp",
+      "/tmp/cyd004-living/src/game/living.cpp",
+      "/tmp/cyd004-living/src/game/routes.cpp",
+      "/tmp/cyd004-living/src/game/save_codec.cpp",
+      "/tmp/cyd004-living/src/game/storage.cpp",
+      "/tmp/cyd004-living/src/render/palette.cpp",
+      "/tmp/cyd004-living/src/render/sine.cpp",
+      "/tmp/cyd004-living/src/render/world.cpp",
+      "/tmp/cyd004-living/src/display/byte_order.cpp",
+      "/tmp/cyd004-living/src/display/esp32.cpp",
+      "/tmp/cyd004-living/src/display/pipeline.cpp",
+      "/tmp/cyd004-living/src/ui/ui.cpp",
+      "-o",
+      "/tmp/cyd004-living/build/research/exact-parity/candidate"
+    ]
+  },
+  "frames": 2112,
+  "phases": {
+    "first": {
+      "frames": 16,
+      "uncached_jobs": 16,
+      "candidate_jobs": 16
+    },
+    "unchanged": {
+      "frames": 192,
+      "uncached_jobs": 192,
+      "candidate_jobs": 0
+    },
+    "moving": {
+      "frames": 512,
+      "uncached_jobs": 512,
+      "candidate_jobs": 512
+    },
+    "steering": {
+      "frames": 384,
+      "uncached_jobs": 384,
+      "candidate_jobs": 384
+    },
+    "ambient": {
+      "frames": 192,
+      "uncached_jobs": 192,
+      "candidate_jobs": 192
+    },
+    "calm-restored": {
+      "frames": 16,
+      "uncached_jobs": 16,
+      "candidate_jobs": 16
+    },
+    "calm-repeated": {
+      "frames": 16,
+      "uncached_jobs": 16,
+      "candidate_jobs": 0
+    },
+    "discovery": {
+      "frames": 80,
+      "uncached_jobs": 80,
+      "candidate_jobs": 80
+    },
+    "discovery-held": {
+      "frames": 80,
+      "uncached_jobs": 80,
+      "candidate_jobs": 0
+    },
+    "scene-reentry": {
+      "frames": 16,
+      "uncached_jobs": 16,
+      "candidate_jobs": 16
+    },
+    "scene-reentry-held": {
+      "frames": 16,
+      "uncached_jobs": 16,
+      "candidate_jobs": 0
+    },
+    "reverse": {
+      "frames": 256,
+      "uncached_jobs": 256,
+      "candidate_jobs": 256
+    },
+    "mechanism": {
+      "frames": 48,
+      "uncached_jobs": 48,
+      "candidate_jobs": 17
+    },
+    "mechanism-held": {
+      "frames": 48,
+      "uncached_jobs": 48,
+      "candidate_jobs": 0
+    },
+    "network": {
+      "frames": 120,
+      "uncached_jobs": 120,
+      "candidate_jobs": 120
+    },
+    "network-held": {
+      "frames": 120,
+      "uncached_jobs": 120,
+      "candidate_jobs": 0
+    }
+  },
+  "mismatches": [],
+  "physical_device_tested": false,
+  "notes": [
+    "Every compared pose, authoritative state hash and RGB565 hash must match the uncached reader.",
+    "A completed-image reuse removes projection jobs only; rows, UI, input, simulation and LCD transfer are separate work.",
+    "No moving-scene speedup or physical FPS follows from fewer stationary preparation jobs."
+  ]
+}

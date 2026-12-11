@@ -1,4 +1,4 @@
-# Start here — Four quiet journeys
+# Start here — Living Landscapes 004
 
 **Experimental / Draft / HOLD.** This is an owner-evaluation build of CYD-WANDER
 for the classic ESP32-2432S028R and an offline browser. Four journeys span
@@ -6,9 +6,11 @@ sixteen reaches. Finish the original Lantern Atlas, opt into Far Lanterns,
 rediscover The Hidden Ways, then follow the shared water network of Rainward
 Commons. Each has its own ending and remains available afterward.
 
-Check [Living Landscapes qualification](docs/living-landscapes/QUALIFICATION.md)
-for this candidate's exact build and download status. Previous qualified releases
-and archives remain independently identified; they do not contain Rainward.
+Begin with the [004 owner guide](docs/living-landscapes-004/OWNER-GUIDE.md) and
+[004 qualification record](docs/living-landscapes-004/QUALIFICATION.md).
+The qualified 003 Rainward product remains independently recoverable; this
+successor refines its water feedback and rendering without adding a new journey.
+Earlier qualification documents retain their historical source boundaries.
 
 **To try Rainward immediately:** the browser package includes a completed v3
 journal produced by ordinary control playthroughs. [Follow this evaluation

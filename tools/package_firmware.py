@@ -21,6 +21,7 @@ import zipfile
 
 from build_identity import verify_receipt
 from review_assets import verify_review_assets
+from verify_package_source import verify_media
 
 ROOT = Path(__file__).resolve().parents[1]
 SEGMENTS = ((0x1000, "bootloader.bin"), (0x8000, "partitions.bin"),
@@ -48,6 +49,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--environment", default="cyd")
     parser.add_argument("--allow-dirty", action="store_true")
+    parser.add_argument("--media-root", type=Path, help="Root containing source-matched living-game-gallery, living-world-gallery and living-motion captures")
     parser.add_argument("--output", type=Path, default=ROOT / "build" / "delivery")
     args = parser.parse_args()
     commit = git("rev-parse", "HEAD")
@@ -72,7 +74,7 @@ def main() -> int:
     if sources["firmware.bin"].stat().st_size > app_limit:
         raise RuntimeError("Firmware exceeds the application partition")
     suffix = "-development" if dirty else ""
-    name = f"CYD-WANDER-{commit[:12]}{suffix}"
+    name = f"CYD-WANDER-004-{commit[:12]}{suffix}"
     destination = args.output.resolve() / name
     destination.mkdir(parents=True, exist_ok=True)
     # Existing files cannot silently survive into a package with the same name.
@@ -100,12 +102,23 @@ def main() -> int:
         target = destination / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT / relative, target)
-    # Retained native evidence is part of the exact committed source. Its own
-    # receipt distinguishes actual input captures from fixed-pose render studies.
+    # Fresh captures can come from the separately qualified native job. Their
+    # clean-source receipts remain mandatory and are independently checked
+    # against this exact Git commit below; stale 003 media cannot be relabelled.
+    fresh = {"gameplay": "living-game-gallery", "world-gallery": "living-world-gallery", "motion": "living-motion"}
     for folder in ("gameplay", "world-gallery", "motion", "adverse", "evidence"):
         gallery = ROOT / "docs" / "living-landscapes" / folder
+        if args.media_root is not None and folder in fresh:
+            gallery = args.media_root.resolve() / fresh[folder]
+            if not gallery.is_dir():
+                raise RuntimeError("Missing fresh native review media: " + str(gallery))
         if gallery.is_dir():
             shutil.copytree(gallery, destination / "docs" / "living-landscapes" / folder)
+    continuation = ROOT / "docs/living-landscapes-004"
+    for guide in ("OWNER-GUIDE.md", "QUALIFICATION.md", "RECOVERY.md"):
+        target = destination / "docs/living-landscapes-004" / guide
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(continuation / guide, target)
     evaluation = destination / "evaluation-journals"
     evaluation.mkdir(exist_ok=True)
     (evaluation / "three-journeys-complete-v3.wander").write_bytes(bytes.fromhex(
@@ -126,7 +139,7 @@ def main() -> int:
     shutil.copy2(ROOT / "tools" / "package_verify.py", destination / "verify.py")
     source_archive = subprocess.check_output(["git", "archive", "--format=tar", "HEAD"], cwd=ROOT)
     (destination / "source.tar.gz").write_bytes(gzip.compress(source_archive, mtime=0))
-    (destination / "living-landscapes-003.patch").write_bytes(subprocess.check_output(
+    (destination / "living-landscapes-004.patch").write_bytes(subprocess.check_output(
         ["git", "diff", "--binary", "6c3a013c1957daa47b718a858ca4d8a9f75ece2d", "HEAD"], cwd=ROOT))
     (destination / "flash.bat").write_text(
         '@echo off\r\nsetlocal\r\ncd /d "%~dp0"\r\n'
@@ -145,7 +158,7 @@ def main() -> int:
         '0x1000 bootloader.bin 0x8000 partitions.bin 0xe000 boot_app0.bin 0x10000 firmware.bin\n', encoding="ascii")
     (destination / "flash.sh").chmod(0o755)
     (destination / "README-FLASH.md").write_text(
-        f"# CYD-WANDER firmware\n\nSource commit: `{commit}`.\n\n"
+        f"# CYD-WANDER / Living Landscapes 004 firmware\n\nSource commit: `{commit}`.\n\n"
         "**Experimental / Draft / HOLD for independent qualification and owner evaluation.** "
         "Read `START-HERE.md` before playing, transferring journals or evaluating hardware.\n\n"
         f"Source tree dirty at packaging: **{dirty}**. The source archive contains the committed tree only.\n\n"
@@ -178,6 +191,8 @@ def main() -> int:
         "Compilation and host tests do not establish physical LCD orientation, touch response or frame rate.\n",
         encoding="utf-8")
     verify_review_assets(destination)
+    if not dirty:
+        verify_media(destination, ROOT, commit)
     checksums = [sha256(item) + "  " + item.relative_to(destination).as_posix()
                  for item in sorted(destination.rglob("*")) if item.is_file() and item.name not in ("SHA256SUMS", "manifest.json")]
     (destination / "SHA256SUMS").write_text("\n".join(checksums) + "\n", encoding="utf-8")

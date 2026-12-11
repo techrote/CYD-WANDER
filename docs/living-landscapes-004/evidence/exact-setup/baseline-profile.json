@@ -1,0 +1,2698 @@
+{
+  "schema": 1,
+  "physical_device_tested": false,
+  "timing_unit": "microseconds",
+  "samples": 64,
+  "quality": "reference terrain, stationary calm, 320x240",
+  "game_bytes_including_arena": 103472,
+  "world_bytes_including_arena": 101920,
+  "campaign_bytes": 184,
+  "progress_bytes": 92,
+  "ui_model_bytes": 216,
+  "payload_bytes": 176,
+  "arena_bytes": 101376,
+  "strip_bytes": 10240,
+  "scenes": [
+    {
+      "region": 0,
+      "name": "Crystal Floodlands",
+      "seed": 1380273729,
+      "x_q8": 6144,
+      "lane_q8": 0,
+      "scene_hash": "43aa6c16e370aeb0",
+      "terrain_rgb565_hash": "71d275a0144828af",
+      "terrain_ui_rgb565_hash": "df51f418b6e68b9b",
+      "generation_us": 2823.562,
+      "arena_used": 101376,
+      "restored": false,
+      "moving_tick_pose_delta_q8": 1024,
+      "projection": {
+        "p50_us": 0.05,
+        "p95_us": 0.07,
+        "p99_us": 0.08,
+        "max_us": 0.08
+      },
+      "terrain_rows": {
+        "p50_us": 343.677,
+        "p95_us": 378.18,
+        "p99_us": 385.2,
+        "max_us": 391.019
+      },
+      "ui_overlay": {
+        "p50_us": 109.635,
+        "p95_us": 135.134,
+        "p99_us": 141.073,
+        "max_us": 144.858
+      },
+      "serial_strip_cpu_without_lcd": {
+        "p50_us": 470.779,
+        "p95_us": 502.867,
+        "p99_us": 509.728,
+        "max_us": 524.65
+      },
+      "moving_world_tick": {
+        "p50_us": 0.16,
+        "p95_us": 0.231,
+        "p99_us": 0.641,
+        "max_us": 1.362
+      },
+      "moving_projection": {
+        "p50_us": 227.924,
+        "p95_us": 247.202,
+        "p99_us": 257.187,
+        "max_us": 316.808
+      }
+    },
+    {
+      "region": 0,
+      "name": "Crystal Floodlands",
+      "seed": 1380273729,
+      "x_q8": 15872,
+      "lane_q8": 0,
+      "scene_hash": "9e0e09c9177e33fc",
+      "terrain_rgb565_hash": "e16ba9532d7045a7",
+      "terrain_ui_rgb565_hash": "607ba1e9833023ec",
+      "generation_us": 1831.949,
+      "arena_used": 101376,
+      "restored": false,
+      "moving_tick_pose_delta_q8": 1024,
+      "projection": {
+        "p50_us": 0.03,
+        "p95_us": 0.04,
+        "p99_us": 0.151,
+        "max_us": 0.23
+      },
+      "terrain_rows": {
+        "p50_us": 183.837,
+        "p95_us": 199.28,
+        "p99_us": 263.737,
+        "max_us": 353.222
+      },
+      "ui_overlay": {
+        "p50_us": 54.672,
+        "p95_us": 69.224,
+        "p99_us": 72.659,
+        "max_us": 81.893
+      },
+      "serial_strip_cpu_without_lcd": {
+        "p50_us": 240.332,
+        "p95_us": 258.008,
+        "p99_us": 262.736,
+        "max_us": 336.677
+      },
+      "moving_world_tick": {
+        "p50_us": 0.16,
+        "p95_us": 0.23,
+        "p99_us": 0.33,
+        "max_us": 1.503
+      },
+      "moving_projection": {
+        "p50_us": 239.681,
+        "p95_us": 259.131,
+        "p99_us": 324.479,
+        "max_us": 747.105
+      }
+    },
+    {
+      "region": 1,
+      "name": "Basalt Cathedral",
+      "seed": 1380273729,
+      "x_q8": 6144,
+      "lane_q8": 0,
+      "scene_hash": "6c3afb75c09681ee",
+      "terrain_rgb565_hash": "e9f2e1019f4a01b4",
+      "terrain_ui_rgb565_hash": "cb8c0a0abb8e0252",
+      "generation_us": 1673.551,
+      "arena_used": 101376,
+      "restored": false,
+      "moving_tick_pose_delta_q8": 1024,
+      "projection": {
+        "p50_us": 0.03,
+        "p95_us": 0.04,
+        "p99_us": 0.041,
+        "max_us": 0.05
+      },
+      "terrain_rows": {
+        "p50_us": 93.621,
+        "p95_us": 107.912,
+        "p99_us": 154.783,
+        "max_us": 171.959
+      },
+      "ui_overlay": {
+        "p50_us": 54.532,
+        "p95_us": 68.763,
+        "p99_us": 88.023,
+        "max_us": 101.072
+      },
+      "serial_strip_cpu_without_lcd": {
+        "p50_us": 150.217,
+        "p95_us": 169.496,
+        "p99_us": 219.28,
+        "max_us": 388.435
+      },
+      "moving_world_tick": {
+        "p50_us": 0.16,
+        "p95_us": 0.21,
+        "p99_us": 0.461,
+        "max_us": 0.5
+      },
+      "moving_projection": {
+        "p50_us": 190.216,
+        "p95_us": 205.44,
+        "p99_us": 224.709,
+        "max_us": 291.049
+      }
+    },
+    {
+      "region": 1,
+      "name": "Basalt Cathedral",
+      "seed": 1380273729,
+      "x_q8": 15872,
+      "lane_q8": 0,
+      "scene_hash": "449c0689f9fe4302",
+      "terrain_rgb565_hash": "67e0cba640f4085e",
+      "terrain_ui_rgb565_hash": "aea69876f27aaf56",
+      "generation_us": 1646.74,
+      "arena_used": 101376,
+      "restored": false,
+      "moving_tick_pose_delta_q8": 1024,
+      "projection": {
+        "p50_us": 0.03,
+        "p95_us": 0.05,
+        "p99_us": 0.14,
+        "max_us": 0.19
+      },
+      "terrain_rows": {
+        "p50_us": 92.729,
+        "p95_us": 124.027,
+        "p99_us": 199.621,
+        "max_us": 209.295
+      },
+      "ui_overlay": {
+        "p50_us": 54.432,
+        "p95_us": 66.73,
+        "p99_us": 70.846,
+        "max_us": 121.984
+      },
+      "serial_strip_cpu_without_lcd": {
+        "p50_us": 149.265,
+        "p95_us": 186.15,
+        "p99_us": 217.437,
+        "max_us": 315.815
+      },
+      "moving_world_tick": {
+        "p50_us": 0.16,
+        "p95_us": 0.21,
+        "p99_us": 0.28,
+        "max_us": 1.241
+      },
+      "moving_projection": {
+        "p50_us": 175.304,
+        "p95_us": 190.046,
+        "p99_us": 207.042,
+        "max_us": 218.879
+      }
+    },
+    {
+      "region": 2,
+      "name": "Mycelial Expanse",
+      "seed": 1380273729,
+      "x_q8": 6144,
+      "lane_q8": 0,
+      "scene_hash": "381cec7c30b6b2ba",
+      "terrain_rgb565_hash": "b3b48a1125d7dbb3",
+      "terrain_ui_rgb565_hash": "a742f928a34e2e67",
+      "generation_us": 1862.735,
+      "arena_used": 101376,
+      "restored": false,
+      "moving_tick_pose_delta_q8": 1024,
+      "projection": {
+        "p50_us": 0.03,
+        "p95_us": 0.041,
+        "p99_us": 0.05,
+        "max_us": 0.05
+      },
+      "terrain_rows": {
+        "p50_us": 236.086,
+        "p95_us": 308.335,
+        "p99_us": 344.78,
+        "max_us": 387.784
+      },
+      "ui_overlay": {
+        "p50_us": 54.793,
+        "p95_us": 79.11,
+        "p99_us": 91.307,
+        "max_us": 108.834
+      },
+      "serial_strip_cpu_without_lcd": {
+        "p50_us": 292.611,
+        "p95_us": 362.856,
+        "p99_us": 458.671,
+        "max_us": 476.969
+      },
+      "moving_world_tick": {
+        "p50_us": 0.16,
+        "p95_us": 0.221,
+        "p99_us": 0.481,
+        "max_us": 1.612
+      },
+      "moving_projection": {
+        "p50_us": 202.395,
+        "p95_us": 228.965,
+        "p99_us": 240.842,
+        "max_us": 245.65
+      }
+    },
+    {
+      "region": 2,
+      "name": "Mycelial Expanse",
+      "seed": 1380273729,
+      "x_q8": 15872,
+      "lane_q8": 0,
+      "scene_hash": "2fddfb802716cfe2",
+      "terrain_rgb565_hash": "b40cf9c20b727b41",
+      "terrain_ui_rgb565_hash": "e23d9f0f8ca82e74",
+      "generation_us": 1833.682,
+      "arena_used": 101376,
+      "restored": false,
+      "moving_tick_pose_delta_q8": 1024,
+      "projection": {
+        "p50_us": 0.03,
+        "p95_us": 0.06,
+        "p99_us": 0.131,
+        "max_us": 0.211
+      },
+      "terrain_rows": {
+        "p50_us": 219.601,
+        "p95_us": 258.82,
+        "p99_us": 5287.624,
+        "max_us": 7974.961
+      },
+      "ui_overlay": {
+        "p50_us": 55.573,
+        "p95_us": 68.614,
+        "p99_us": 76.195,
+        "max_us": 6115.36
+      },
+      "serial_strip_cpu_without_lcd": {
+        "p50_us": 277.188,
+        "p95_us": 310.237,
+        "p99_us": 3051.416,
+        "max_us": 6341.32
+      },
+      "moving_world_tick": {
+        "p50_us": 0.161,
+        "p95_us": 0.271,
+        "p99_us": 0.471,
+        "max_us": 1.472
+      },
+      "moving_projection": {
+        "p50_us": 197.117,
+        "p95_us": 233.091,
+        "p99_us": 284.969,
+        "max_us": 362.816
+      }
+    },
+    {
+      "region": 3,
+      "name": "Cloudfall Gorge",
+      "seed": 1163415621,
+      "x_q8": 6144,
+      "lane_q8": 0,
+      "scene_hash": "1fabbee07e95dbda",
+      "terrain_rgb565_hash": "7a0238dab5ab357f",
+      "terrain_ui_rgb565_hash": "b4a5d8f60a3da32f",
+      "generation_us": 1878.849,
+      "arena_used": 101376,
+      "restored": false,
+      "moving_tick_pose_delta_q8": 1024,
+      "projection": {
+        "p50_us": 0.03,
+        "p95_us": 0.04,
+        "p99_us": 0.041,
+        "max_us": 0.21
+      },
+      "terrain_rows": {
+        "p50_us": 100.681,
+        "p95_us": 113.601,
+        "p99_us": 116.606,
+        "max_us": 117.397
+      },
+      "ui_overlay": {
+        "p50_us": 54.371,
+        "p95_us": 68.383,
+        "p99_us": 69.645,
+        "max_us": 86.66
+      },
+      "serial_strip_cpu_without_lcd": {
+        "p50_us": 156.476,
+        "p95_us": 172.86,
+        "p99_us": 176.075,
+        "max_us": 176.395
+      },
+      "moving_world_tick": {
+        "p50_us": 0.161,
+        "p95_us": 0.24,
+        "p99_us": 1.111,
+        "max_us": 14.582
+      },
+      "moving_projection": {
+        "p50_us": 246.171,
+        "p95_us": 298.57,
+        "p99_us": 462.456,
+        "max_us": 503.087
+      }
+    },
+    {
+      "region": 3,
+      "name": "Cloudfall Gorge",
+      "seed": 1163415621,
+      "x_q8": 15872,
+      "lane_q8": 0,
+      "scene_hash": "42c4fb61e6680471",
+      "terrain_rgb565_hash": "2092375939aff993",
+      "terrain_ui_rgb565_hash": "8a16d68c80000b57",
+      "generation_us": 1800.842,
+      "arena_used": 101376,
+      "restored": false,
+      "moving_tick_pose_delta_q8": 1024,
+      "projection": {
+        "p50_us": 0.03,
+        "p95_us": 0.05,
+        "p99_us": 0.05,
+        "max_us": 0.05
+      },
+      "terrain_rows": {
+        "p50_us": 94.843,
+        "p95_us": 113.1,
+        "p99_us": 124.578,
+        "max_us": 150.517
+      },
+      "ui_overlay": {
+        "p50_us": 54.922,
+        "p95_us": 70.266,
+        "p99_us": 87.832,
+        "max_us": 262.395
+      },
+      "serial_strip_cpu_without_lcd": {
+        "p50_us": 151.418,
+        "p95_us": 173.972,
+        "p99_us": 228.334,
+        "max_us": 394.515
+      },
+      "moving_world_tick": {
+        "p50_us": 0.161,
+        "p95_us": 0.221,
+        "p99_us": 0.421,
+        "max_us": 1.002
+      },
+      "moving_projection": {
+        "p50_us": 206.681,
+        "p95_us": 239.33,
+        "p99_us": 263.447,
+        "max_us": 301.414
+      }
+    },
+    {
+      "region": 4,
+      "name": "Obsidian Metropolis",
+      "seed": 1163415621,
+      "x_q8": 6144,
+      "lane_q8": 0,
+      "scene_hash": "f4cc0e30e940172a",
+      "terrain_rgb565_hash": "2a7121ee703a284f",
+      "terrain_ui_rgb565_hash": "97ce4787672b9c59",
+      "generation_us": 1813.171,
+      "arena_used": 101376,
+      "restored": false,
+      "moving_tick_pose_delta_q8": 1024,
+      "projection": {
+        "p50_us": 0.03,
+        "p95_us": 0.04,
+        "p99_us": 0.12,
+        "max_us": 0.161
+      },
+      "terrain_rows": {
+        "p50_us": 163.306,
+        "p95_us": 178.9,
+        "p99_us": 181.213,
+        "max_us": 265.891
+      },
+      "ui_overlay": {
+        "p50_us": 54.271,
+        "p95_us": 67.793,
+        "p99_us": 71.738,
+        "max_us": 74.002
+      },
+      "serial_strip_cpu_without_lcd": {
+        "p50_us": 219.981,
+        "p95_us": 235.314,
+        "p99_us": 244.358,
+        "max_us": 247.583
+      },
+      "moving_world_tick": {
+        "p50_us": 0.16,
+        "p95_us": 0.23,
+        "p99_us": 0.361,
+        "max_us": 1.222
+      },
+      "moving_projection": {
+        "p50_us": 210.898,
+        "p95_us": 236.316,
+        "p99_us": 295.946,
+        "max_us": 306.902
+      }
+    },
+    {
+      "region": 4,
+      "name": "Obsidian Metropolis",
+      "seed": 1163415621,
+      "x_q8": 15872,
+      "lane_q8": 0,
+      "scene_hash": "0b8ae975ea9a2e01",
+      "terrain_rgb565_hash": "309896e5ac17a708",
+      "terrain_ui_rgb565_hash": "8329c0159cb56ab7",
+      "generation_us": 1709.354,
+      "arena_used": 101376,
+      "restored": false,
+      "moving_tick_pose_delta_q8": 1024,
+      "projection": {
+        "p50_us": 0.03,
+        "p95_us": 0.05,
+        "p99_us": 0.05,
+        "max_us": 0.06
+      },
+      "terrain_rows": {
+        "p50_us": 165.7,
+        "p95_us": 230.687,
+        "p99_us": 257.888,
+        "max_us": 401.415
+      },
+      "ui_overlay": {
+        "p50_us": 54.832,
+        "p95_us": 69.134,
+        "p99_us": 79.9,
+        "max_us": 82.714
+      },
+      "serial_strip_cpu_without_lcd": {
+        "p50_us": 222.465,
+        "p95_us": 272.3,
+        "p99_us": 305.831,
+        "max_us": 311.839
+      },
+      "moving_world_tick": {
+        "p50_us": 0.16,
+        "p95_us": 0.231,
+        "p99_us": 0.441,
+        "max_us": 1.192
+      },
+      "moving_projection": {
+        "p50_us": 206.711,
+        "p95_us": 224.237,
+        "p99_us": 227.683,
+        "max_us": 230.327
+      }
+    },
+    {
+      "region": 5,
+      "name": "Spectral Dunes",
+      "seed": 1163415621,
+      "x_q8": 6144,
+      "lane_q8": 0,
+      "scene_hash": "d7cf9bb31d6f3468",
+      "terrain_rgb565_hash": "031cf08b433cbb68",
+      "terrain_ui_rgb565_hash": "358717071333e812",
+      "generation_us": 1947.012,
+      "arena_used": 101376,
+      "restored": false,
+      "moving_tick_pose_delta_q8": 1024,
+      "projection": {
+        "p50_us": 0.03,
+        "p95_us": 0.04,
+        "p99_us": 0.16,
+        "max_us": 0.3
+      },
+      "terrain_rows": {
+        "p50_us": 250.127,
+        "p95_us": 273.712,
+        "p99_us": 367.654,
+        "max_us": 417.228
+      },
+      "ui_overlay": {
+        "p50_us": 54.933,
+        "p95_us": 68.022,
+        "p99_us": 104.467,
+        "max_us": 142.815
+      },
+      "serial_strip_cpu_without_lcd": {
+        "p50_us": 307.303,
+        "p95_us": 332.561,
+        "p99_us": 378.92,
+        "max_us": 417.749
+      },
+      "moving_world_tick": {
+        "p50_us": 0.161,
+        "p95_us": 0.231,
+        "p99_us": 0.611,
+        "max_us": 1.152
+      },
+      "moving_projection": {
+        "p50_us": 290.428,
+        "p95_us": 316.467,
+        "p99_us": 331.128,
+        "max_us": 370.668
+      }
+    },
+    {
+      "region": 5,
+      "name": "Spectral Dunes",
+      "seed": 1163415621,
+      "x_q8": 15872,
+      "lane_q8": 0,
+      "scene_hash": "c0486737bc8171d2",
+      "terrain_rgb565_hash": "5636fee319556963",
+      "terrain_ui_rgb565_hash": "2cbae5fb48ae3ffc",
+      "generation_us": 2042.346,
+      "arena_used": 101376,
+      "restored": false,
+      "moving_tick_pose_delta_q8": 1024,
+      "projection": {
+        "p50_us": 0.03,
+        "p95_us": 0.05,
+        "p99_us": 0.261,
+        "max_us": 0.371
+      },
+      "terrain_rows": {
+        "p50_us": 246.171,
+        "p95_us": 269.836,
+        "p99_us": 333.712,
+        "max_us": 375.365
+      },
+      "ui_overlay": {
+        "p50_us": 55.153,
+        "p95_us": 69.354,
+        "p99_us": 81.943,
+        "max_us": 101.613
+      },
+      "serial_strip_cpu_without_lcd": {
+        "p50_us": 303.567,
+        "p95_us": 353.642,
+        "p99_us": 463.978,
+        "max_us": 506.252
+      },
+      "moving_world_tick": {
+        "p50_us": 0.161,
+        "p95_us": 0.241,
+        "p99_us": 0.29,
+        "max_us": 1.282
+      },
+      "moving_projection": {
+        "p50_us": 273.843,
+        "p95_us": 323.127,
+        "p99_us": 458.641,
+        "max_us": 505.911
+      }
+    },
+    {
+      "region": 6,
+      "name": "Aether Terraces",
+      "seed": 1095062600,
+      "x_q8": 6144,
+      "lane_q8": 0,
+      "scene_hash": "c24d1f5a8bd79212",
+      "terrain_rgb565_hash": "627bab7dda558c5e",
+      "terrain_ui_rgb565_hash": "658f6e25940a41c3",
+      "generation_us": 1103.321,
+      "arena_used": 101376,
+      "restored": false,
+      "moving_tick_pose_delta_q8": 1024,
+      "projection": {
+        "p50_us": 0.03,
+        "p95_us": 0.04,
+        "p99_us": 0.05,
+        "max_us": 0.051
+      },
+      "terrain_rows": {
+        "p50_us": 110.857,
+        "p95_us": 124.808,
+        "p99_us": 130.396,
+        "max_us": 141.503
+      },
+      "ui_overlay": {
+        "p50_us": 54.712,
+        "p95_us": 72.98,
+        "p99_us": 139.811,
+        "max_us": 269.226
+      },
+      "serial_strip_cpu_without_lcd": {
+        "p50_us": 167.723,
+        "p95_us": 195.104,
+        "p99_us": 201.444,
+        "max_us": 715.397
+      },
+      "moving_world_tick": {
+        "p50_us": 0.06,
+        "p95_us": 0.15,
+        "p99_us": 0.44,
+        "max_us": 0.741
+      },
+      "moving_projection": {
+        "p50_us": 287.403,
+        "p95_us": 306.562,
+        "p99_us": 345.741,
+        "max_us": 380.062
+      }
+    },
+    {
+      "region": 6,
+      "name": "Aether Terraces",
+      "seed": 1095062600,
+      "x_q8": 15872,
+      "lane_q8": 0,
+      "scene_hash": "344f2e09747c1c69",
+      "terrain_rgb565_hash": "23a1e4076f754ebc",
+      "terrain_ui_rgb565_hash": "dedc28e4bb69f4d5",
+      "generation_us": 1089.742,
+      "arena_used": 101376,
+      "restored": false,
+      "moving_tick_pose_delta_q8": 1024,
+      "projection": {
+        "p50_us": 0.03,
+        "p95_us": 0.04,
+        "p99_us": 0.06,
+        "max_us": 0.141
+      },
+      "terrain_rows": {
+        "p50_us": 111.538,
+        "p95_us": 144.137,
+        "p99_us": 196.145,
+        "max_us": 265.2
+      },
+      "ui_overlay": {
+        "p50_us": 54.662,
+        "p95_us": 66.37,
+        "p99_us": 68.773,
+        "max_us": 70.286
+      },
+      "serial_strip_cpu_without_lcd": {
+        "p50_us": 168.444,
+        "p95_us": 196.566,
+        "p99_us": 266.071,
+        "max_us": 299.121
+      },
+      "moving_world_tick": {
+        "p50_us": 0.06,
+        "p95_us": 0.15,
+        "p99_us": 0.2,
+        "max_us": 0.53
+      },
+      "moving_projection": {
+        "p50_us": 288.635,
+        "p95_us": 306.682,
+        "p99_us": 366.792,
+        "max_us": 432.071
+      }
+    },
+    {
+      "region": 6,
+      "name": "Aether Terraces",
+      "seed": 1095062600,
+      "x_q8": 6144,
+      "lane_q8": 0,
+      "scene_hash": "d9cb75466d13fca1",
+      "terrain_rgb565_hash": "31518302935fb06b",
+      "terrain_ui_rgb565_hash": "a9630ba6eec4052c",
+      "generation_us": 1105.605,
+      "arena_used": 101376,
+      "restored": true,
+      "moving_tick_pose_delta_q8": 1024,
+      "projection": {
+        "p50_us": 0.03,
+        "p95_us": 0.04,
+        "p99_us": 0.05,
+        "max_us": 0.05
+      },
+      "terrain_rows": {
+        "p50_us": 110.877,
+        "p95_us": 125.779,
+        "p99_us": 156.886,
+        "max_us": 161.053
+      },
+      "ui_overlay": {
+        "p50_us": 54.692,
+        "p95_us": 79.49,
+        "p99_us": 119.11,
+        "max_us": 241.304
+      },
+      "serial_strip_cpu_without_lcd": {
+        "p50_us": 167.632,
+        "p95_us": 189.685,
+        "p99_us": 246.301,
+        "max_us": 422.306
+      },
+      "moving_world_tick": {
+        "p50_us": 0.06,
+        "p95_us": 0.171,
+        "p99_us": 0.401,
+        "max_us": 0.511
+      },
+      "moving_projection": {
+        "p50_us": 280.673,
+        "p95_us": 299.711,
+        "p99_us": 312.11,
+        "max_us": 349.356
+      }
+    },
+    {
+      "region": 6,
+      "name": "Aether Terraces",
+      "seed": 1095062600,
+      "x_q8": 15872,
+      "lane_q8": 0,
+      "scene_hash": "3ae193f56a54bc11",
+      "terrain_rgb565_hash": "39e378707a3b1210",
+      "terrain_ui_rgb565_hash": "008f7efd766d40d7",
+      "generation_us": 1193.568,
+      "arena_used": 101376,
+      "restored": true,
+      "moving_tick_pose_delta_q8": 1024,
+      "projection": {
+        "p50_us": 0.03,
+        "p95_us": 0.04,
+        "p99_us": 0.05,
+        "max_us": 0.25
+      },
+      "terrain_rows": {
+        "p50_us": 111.438,
+        "p95_us": 141.313,
+        "p99_us": 160.722,
+        "max_us": 374.855
+      },
+      "ui_overlay": {
+        "p50_us": 54.963,
+        "p95_us": 67.622,
+        "p99_us": 73.01,
+        "max_us": 100.321
+      },
+      "serial_strip_cpu_without_lcd": {
+        "p50_us": 169.164,
+        "p95_us": 187.953,
+        "p99_us": 223.577,
+        "max_us": 301.224
+      },
+      "moving_world_tick": {
+        "p50_us": 0.06,
+        "p95_us": 0.16,
+        "p99_us": 0.22,
+        "max_us": 0.591
+      },
+      "moving_projection": {
+        "p50_us": 277.958,
+        "p95_us": 306.371,
+        "p99_us": 350.488,
+        "max_us": 364.559
+      }
+    },
+    {
+      "region": 7,
+      "name": "Silent Foundry",
+      "seed": 1179604302,
+      "x_q8": 6144,
+      "lane_q8": 0,
+      "scene_hash": "ac40b7b848d3d432",
+      "terrain_rgb565_hash": "f0035851f756befe",
+      "terrain_ui_rgb565_hash": "3cfe1eedbb897ba3",
+      "generation_us": 1125.295,
+      "arena_used": 101376,
+      "restored": false,
+      "moving_tick_pose_delta_q8": 1024,
+      "projection": {
+        "p50_us": 0.03,
+        "p95_us": 0.04,
+        "p99_us": 0.041,
+        "max_us": 0.05
+      },
+      "terrain_rows": {
+        "p50_us": 74.312,
+        "p95_us": 90.807,
+        "p99_us": 104.637,
+        "max_us": 161.103
+      },
+      "ui_overlay": {
+        "p50_us": 54.482,
+        "p95_us": 65.428,
+        "p99_us": 70.506,
+        "max_us": 73.26
+      },
+      "serial_strip_cpu_without_lcd": {
+        "p50_us": 131.107,
+        "p95_us": 152.88,
+        "p99_us": 181.143,
+        "max_us": 284.429
+      },
+      "moving_world_tick": {
+        "p50_us": 0.06,
+        "p95_us": 0.15,
+        "p99_us": 0.21,
+        "max_us": 0.681
+      },
+      "moving_projection": {
+        "p50_us": 242.024,
+        "p95_us": 273.833,
+        "p99_us": 308.415,
+        "max_us": 565.582
+      }
+    },
+    {
+      "region": 7,
+      "name": "Silent Foundry",
+      "seed": 1179604302,
+      "x_q8": 15872,
+      "lane_q8": 0,
+      "scene_hash": "7abb89c360cc6ac8",
+      "terrain_rgb565_hash": "46256810c69aaf1a",
+      "terrain_ui_rgb565_hash": "df6ce719476ad611",
+      "generation_us": 1117.814,
+      "arena_used": 101376,
+      "restored": false,
+      "moving_tick_pose_delta_q8": 1024,
+      "projection": {
+        "p50_us": 0.03,
+        "p95_us": 0.04,
+        "p99_us": 0.13,
+        "max_us": 0.14
+      },
+      "terrain_rows": {
+        "p50_us": 81.152,
+        "p95_us": 96.976,
+        "p99_us": 98.218,
+        "max_us": 98.478
+      },
+      "ui_overlay": {
+        "p50_us": 54.112,
+        "p95_us": 69.014,
+        "p99_us": 84.968,
+        "max_us": 118.438
+      },
+      "serial_strip_cpu_without_lcd": {
+        "p50_us": 137.457,
+        "p95_us": 154.783,
+        "p99_us": 159.831,
+        "max_us": 169.896
+      },
+      "moving_world_tick": {
+        "p50_us": 0.06,
+        "p95_us": 0.141,
+        "p99_us": 0.22,
+        "max_us": 0.871
+      },
+      "moving_projection": {
+        "p50_us": 244.568,
+        "p95_us": 277.297,
+        "p99_us": 323.327,
+        "max_us": 547.595
+      }
+    },
+    {
+      "region": 7,
+      "name": "Silent Foundry",
+      "seed": 1179604302,
+      "x_q8": 6144,
+      "lane_q8": 0,
+      "scene_hash": "6c345d3661118f2f",
+      "terrain_rgb565_hash": "6a3beebade33c115",
+      "terrain_ui_rgb565_hash": "6c27a2595bf280d6",
+      "generation_us": 1114.319,
+      "arena_used": 101376,
+      "restored": true,
+      "moving_tick_pose_delta_q8": 1024,
+      "projection": {
+        "p50_us": 0.03,
+        "p95_us": 0.05,
+        "p99_us": 0.05,
+        "max_us": 0.05
+      },
+      "terrain_rows": {
+        "p50_us": 74.402,
+        "p95_us": 93.24,
+        "p99_us": 120.922,
+        "max_us": 247.583
+      },
+      "ui_overlay": {
+        "p50_us": 54.833,
+        "p95_us": 71.587,
+        "p99_us": 82.033,
+        "max_us": 175.044
+      },
+      "serial_strip_cpu_without_lcd": {
+        "p50_us": 132.159,
+        "p95_us": 211.418,
+        "p99_us": 342.115,
+        "max_us": 359.502
+      },
+      "moving_world_tick": {
+        "p50_us": 0.06,
+        "p95_us": 0.27,
+        "p99_us": 0.34,
+        "max_us": 0.701
+      },
+      "moving_projection": {
+        "p50_us": 220.542,
+        "p95_us": 259.821,
+        "p99_us": 313.713,
+        "max_us": 413.834
+      }
+    },
+    {
+      "region": 7,
+      "name": "Silent Foundry",
+      "seed": 1179604302,
+      "x_q8": 15872,
+      "lane_q8": 0,
+      "scene_hash": "df3bbd76880e1c17",
+      "terrain_rgb565_hash": "6768e82a76d792d7",
+      "terrain_ui_rgb565_hash": "d4a6e4744f1d2056",
+      "generation_us": 1338.696,
+      "arena_used": 101376,
+      "restored": true,
+      "moving_tick_pose_delta_q8": 1024,
+      "projection": {
+        "p50_us": 0.03,
+        "p95_us": 0.04,
+        "p99_us": 0.06,
+        "max_us": 0.11
+      },
+      "terrain_rows": {
+        "p50_us": 81.212,
+        "p95_us": 92.92,
+        "p99_us": 97.206,
+        "max_us": 108.664
+      },
+      "ui_overlay": {
+        "p50_us": 53.851,
+        "p95_us": 66.46,
+        "p99_us": 71.288,
+        "max_us": 71.768
+      },
+      "serial_strip_cpu_without_lcd": {
+        "p50_us": 137.006,
+        "p95_us": 156.716,
+        "p99_us": 190.577,
+        "max_us": 202.545
+      },
+      "moving_world_tick": {
+        "p50_us": 0.06,
+        "p95_us": 0.16,
+        "p99_us": 0.661,
+        "max_us": 0.731
+      },
+      "moving_projection": {
+        "p50_us": 221.964,
+        "p95_us": 247.573,
+        "p99_us": 272.08,
+        "max_us": 273.763
+      }
+    },
+    {
+      "region": 8,
+      "name": "Verdant Mechanism",
+      "seed": 1447383620,
+      "x_q8": 6144,
+      "lane_q8": 0,
+      "scene_hash": "216ee5a0f0369f68",
+      "terrain_rgb565_hash": "80d1adf59a487bd2",
+      "terrain_ui_rgb565_hash": "9982656aa487007f",
+      "generation_us": 1440.459,
+      "arena_used": 101376,
+      "restored": false,
+      "moving_tick_pose_delta_q8": 1024,
+      "projection": {
+        "p50_us": 0.03,
+        "p95_us": 0.04,
+        "p99_us": 0.041,
+        "max_us": 0.05
+      },
+      "terrain_rows": {
+        "p50_us": 92.95,
+        "p95_us": 107.512,
+        "p99_us": 130.386,
+        "max_us": 160.872
+      },
+      "ui_overlay": {
+        "p50_us": 55.023,
+        "p95_us": 70.756,
+        "p99_us": 71.648,
+        "max_us": 102.585
+      },
+      "serial_strip_cpu_without_lcd": {
+        "p50_us": 149.936,
+        "p95_us": 178.549,
+        "p99_us": 206.0,
+        "max_us": 251.609
+      },
+      "moving_world_tick": {
+        "p50_us": 0.06,
+        "p95_us": 0.15,
+        "p99_us": 0.381,
+        "max_us": 0.501
+      },
+      "moving_projection": {
+        "p50_us": 265.86,
+        "p95_us": 294.483,
+        "p99_us": 346.412,
+        "max_us": 440.413
+      }
+    },
+    {
+      "region": 8,
+      "name": "Verdant Mechanism",
+      "seed": 1447383620,
+      "x_q8": 15872,
+      "lane_q8": 0,
+      "scene_hash": "b19c36234fe2861c",
+      "terrain_rgb565_hash": "2081f428783e1272",
+      "terrain_ui_rgb565_hash": "09c0e5eddb4d9266",
+      "generation_us": 1310.423,
+      "arena_used": 101376,
+      "restored": false,
+      "moving_tick_pose_delta_q8": 1024,
+      "projection": {
+        "p50_us": 0.03,
+        "p95_us": 0.04,
+        "p99_us": 0.04,
+        "max_us": 0.05
+      },
+      "terrain_rows": {
+        "p50_us": 87.662,
+        "p95_us": 108.584,
+        "p99_us": 130.847,
+        "max_us": 888.398
+      },
+      "ui_overlay": {
+        "p50_us": 54.522,
+        "p95_us": 60.17,
+        "p99_us": 67.302,
+        "max_us": 70.075
+      },
+      "serial_strip_cpu_without_lcd": {
+        "p50_us": 144.267,
+        "p95_us": 181.723,
+        "p99_us": 219.441,
+        "max_us": 401.374
+      },
+      "moving_world_tick": {
+        "p50_us": 0.06,
+        "p95_us": 0.29,
+        "p99_us": 0.371,
+        "max_us": 0.411
+      },
+      "moving_projection": {
+        "p50_us": 270.888,
+        "p95_us": 335.966,
+        "p99_us": 375.195,
+        "max_us": 439.002
+      }
+    },
+    {
+      "region": 8,
+      "name": "Verdant Mechanism",
+      "seed": 1447383620,
+      "x_q8": 6144,
+      "lane_q8": 0,
+      "scene_hash": "84cf069528201e54",
+      "terrain_rgb565_hash": "4d8c06e8dbd366e9",
+      "terrain_ui_rgb565_hash": "92f15d80c759c4cc",
+      "generation_us": 1386.418,
+      "arena_used": 101376,
+      "restored": true,
+      "moving_tick_pose_delta_q8": 1024,
+      "projection": {
+        "p50_us": 0.03,
+        "p95_us": 0.04,
+        "p99_us": 0.041,
+        "max_us": 0.05
+      },
+      "terrain_rows": {
+        "p50_us": 92.95,
+        "p95_us": 107.401,
+        "p99_us": 113.371,
+        "max_us": 153.591
+      },
+      "ui_overlay": {
+        "p50_us": 54.653,
+        "p95_us": 83.165,
+        "p99_us": 100.21,
+        "max_us": 105.549
+      },
+      "serial_strip_cpu_without_lcd": {
+        "p50_us": 149.915,
+        "p95_us": 204.638,
+        "p99_us": 346.261,
+        "max_us": 493.934
+      },
+      "moving_world_tick": {
+        "p50_us": 0.06,
+        "p95_us": 0.16,
+        "p99_us": 0.29,
+        "max_us": 0.37
+      },
+      "moving_projection": {
+        "p50_us": 261.544,
+        "p95_us": 284.589,
+        "p99_us": 306.782,
+        "max_us": 331.92
+      }
+    },
+    {
+      "region": 8,
+      "name": "Verdant Mechanism",
+      "seed": 1447383620,
+      "x_q8": 15872,
+      "lane_q8": 0,
+      "scene_hash": "35eaa22f487801aa",
+      "terrain_rgb565_hash": "9b4399c2b538b307",
+      "terrain_ui_rgb565_hash": "fdd7761267aa09be",
+      "generation_us": 1318.656,
+      "arena_used": 101376,
+      "restored": true,
+      "moving_tick_pose_delta_q8": 1024,
+      "projection": {
+        "p50_us": 0.021,
+        "p95_us": 0.05,
+        "p99_us": 0.06,
+        "max_us": 0.141
+      },
+      "terrain_rows": {
+        "p50_us": 87.602,
+        "p95_us": 105.028,
+        "p99_us": 120.392,
+        "max_us": 165.809
+      },
+      "ui_overlay": {
+        "p50_us": 54.152,
+        "p95_us": 70.566,
+        "p99_us": 112.79,
+        "max_us": 121.563
+      },
+      "serial_strip_cpu_without_lcd": {
+        "p50_us": 143.856,
+        "p95_us": 173.801,
+        "p99_us": 206.961,
+        "max_us": 251.779
+      },
+      "moving_world_tick": {
+        "p50_us": 0.06,
+        "p95_us": 0.19,
+        "p99_us": 0.391,
+        "max_us": 0.731
+      },
+      "moving_projection": {
+        "p50_us": 253.091,
+        "p95_us": 300.733,
+        "p99_us": 312.921,
+        "max_us": 339.872
+      }
+    },
+    {
+      "region": 9,
+      "name": "Far Lantern Observatory",
+      "seed": 1178686028,
+      "x_q8": 6144,
+      "lane_q8": 0,
+      "scene_hash": "03ee72433b2ec725",
+      "terrain_rgb565_hash": "b70b537792eebe27",
+      "terrain_ui_rgb565_hash": "6b31462bc05d6c9a",
+      "generation_us": 1638.147,
+      "arena_used": 101376,
+      "restored": false,
+      "moving_tick_pose_delta_q8": 1024,
+      "projection": {
+        "p50_us": 0.03,
+        "p95_us": 0.05,
+        "p99_us": 0.051,
+        "max_us": 0.4
+      },
+      "terrain_rows": {
+        "p50_us": 165.199,
+        "p95_us": 217.859,
+        "p99_us": 259.06,
+        "max_us": 291.629
+      },
+      "ui_overlay": {
+        "p50_us": 55.063,
+        "p95_us": 68.343,
+        "p99_us": 175.875,
+        "max_us": 228.665
+      },
+      "serial_strip_cpu_without_lcd": {
+        "p50_us": 222.926,
+        "p95_us": 314.643,
+        "p99_us": 430.038,
+        "max_us": 449.847
+      },
+      "moving_world_tick": {
+        "p50_us": 0.06,
+        "p95_us": 0.15,
+        "p99_us": 0.411,
+        "max_us": 1.152
+      },
+      "moving_projection": {
+        "p50_us": 277.308,
+        "p95_us": 305.289,
+        "p99_us": 379.181,
+        "max_us": 515.566
+      }
+    },
+    {
+      "region": 9,
+      "name": "Far Lantern Observatory",
+      "seed": 1178686028,
+      "x_q8": 15872,
+      "lane_q8": 0,
+      "scene_hash": "d1d026445ddfd72a",
+      "terrain_rgb565_hash": "0177d3fa058b123b",
+      "terrain_ui_rgb565_hash": "fbe9870a0354d040",
+      "generation_us": 1710.086,
+      "arena_used": 101376,
+      "restored": false,
+      "moving_tick_pose_delta_q8": 1024,
+      "projection": {
+        "p50_us": 0.03,
+        "p95_us": 0.051,
+        "p99_us": 0.061,
+        "max_us": 0.12
+      },
+      "terrain_rows": {
+        "p50_us": 166.03,
+        "p95_us": 180.401,
+        "p99_us": 183.577,
+        "max_us": 218.659
+      },
+      "ui_overlay": {
+        "p50_us": 54.762,
+        "p95_us": 58.278,
+        "p99_us": 70.867,
+        "max_us": 103.375
+      },
+      "serial_strip_cpu_without_lcd": {
+        "p50_us": 223.547,
+        "p95_us": 306.953,
+        "p99_us": 343.928,
+        "max_us": 420.684
+      },
+      "moving_world_tick": {
+        "p50_us": 0.06,
+        "p95_us": 0.24,
+        "p99_us": 0.521,
+        "max_us": 0.902
+      },
+      "moving_projection": {
+        "p50_us": 257.838,
+        "p95_us": 325.069,
+        "p99_us": 737.461,
+        "max_us": 1326.778
+      }
+    },
+    {
+      "region": 9,
+      "name": "Far Lantern Observatory",
+      "seed": 1178686028,
+      "x_q8": 6144,
+      "lane_q8": 0,
+      "scene_hash": "6e0401ab13f0f364",
+      "terrain_rgb565_hash": "78ac1b1050e939e8",
+      "terrain_ui_rgb565_hash": "315d93d5547856af",
+      "generation_us": 1667.642,
+      "arena_used": 101376,
+      "restored": true,
+      "moving_tick_pose_delta_q8": 1024,
+      "projection": {
+        "p50_us": 0.03,
+        "p95_us": 0.04,
+        "p99_us": 0.05,
+        "max_us": 0.05
+      },
+      "terrain_rows": {
+        "p50_us": 165.249,
+        "p95_us": 208.995,
+        "p99_us": 244.378,
+        "max_us": 295.225
+      },
+      "ui_overlay": {
+        "p50_us": 55.053,
+        "p95_us": 68.604,
+        "p99_us": 83.867,
+        "max_us": 104.568
+      },
+      "serial_strip_cpu_without_lcd": {
+        "p50_us": 222.935,
+        "p95_us": 286.812,
+        "p99_us": 420.413,
+        "max_us": 468.095
+      },
+      "moving_world_tick": {
+        "p50_us": 0.08,
+        "p95_us": 0.17,
+        "p99_us": 0.491,
+        "max_us": 0.981
+      },
+      "moving_projection": {
+        "p50_us": 280.563,
+        "p95_us": 332.211,
+        "p99_us": 368.976,
+        "max_us": 500.864
+      }
+    },
+    {
+      "region": 9,
+      "name": "Far Lantern Observatory",
+      "seed": 1178686028,
+      "x_q8": 15872,
+      "lane_q8": 0,
+      "scene_hash": "da10afc3eb0569e4",
+      "terrain_rgb565_hash": "118baf22fbdb91f1",
+      "terrain_ui_rgb565_hash": "4aa9a02c76259401",
+      "generation_us": 1635.002,
+      "arena_used": 101376,
+      "restored": true,
+      "moving_tick_pose_delta_q8": 1024,
+      "projection": {
+        "p50_us": 0.03,
+        "p95_us": 0.06,
+        "p99_us": 0.151,
+        "max_us": 0.291
+      },
+      "terrain_rows": {
+        "p50_us": 166.071,
+        "p95_us": 195.635,
+        "p99_us": 245.45,
+        "max_us": 293.211
+      },
+      "ui_overlay": {
+        "p50_us": 55.133,
+        "p95_us": 67.712,
+        "p99_us": 84.608,
+        "max_us": 107.873
+      },
+      "serial_strip_cpu_without_lcd": {
+        "p50_us": 223.206,
+        "p95_us": 246.311,
+        "p99_us": 294.383,
+        "max_us": 392.631
+      },
+      "moving_world_tick": {
+        "p50_us": 0.06,
+        "p95_us": 0.12,
+        "p99_us": 0.15,
+        "max_us": 1.121
+      },
+      "moving_projection": {
+        "p50_us": 241.153,
+        "p95_us": 260.342,
+        "p99_us": 329.456,
+        "max_us": 345.941
+      }
+    },
+    {
+      "region": 10,
+      "name": "Broken Meridian",
+      "seed": 1296388681,
+      "x_q8": 6144,
+      "lane_q8": 0,
+      "scene_hash": "572dd75d6a2b57e6",
+      "terrain_rgb565_hash": "0933e3599aeb60fa",
+      "terrain_ui_rgb565_hash": "d7dcf29af8d14770",
+      "generation_us": 1714.352,
+      "arena_used": 101376,
+      "restored": false,
+      "moving_tick_pose_delta_q8": 1024,
+      "projection": {
+        "p50_us": 0.03,
+        "p95_us": 0.05,
+        "p99_us": 0.05,
+        "max_us": 0.07
+      },
+      "terrain_rows": {
+        "p50_us": 149.245,
+        "p95_us": 178.388,
+        "p99_us": 216.536,
+        "max_us": 248.554
+      },
+      "ui_overlay": {
+        "p50_us": 54.533,
+        "p95_us": 70.325,
+        "p99_us": 115.815,
+        "max_us": 118.989
+      },
+      "serial_strip_cpu_without_lcd": {
+        "p50_us": 206.551,
+        "p95_us": 338.44,
+        "p99_us": 415.926,
+        "max_us": 422.446
+      },
+      "moving_world_tick": {
+        "p50_us": 0.08,
+        "p95_us": 0.27,
+        "p99_us": 0.972,
+        "max_us": 1.843
+      },
+      "moving_projection": {
+        "p50_us": 250.297,
+        "p95_us": 322.666,
+        "p99_us": 370.538,
+        "max_us": 384.6
+      }
+    },
+    {
+      "region": 10,
+      "name": "Broken Meridian",
+      "seed": 1296388681,
+      "x_q8": 15872,
+      "lane_q8": -3830,
+      "scene_hash": "66c23fd0be8e61a3",
+      "terrain_rgb565_hash": "79e7abe6033d1dca",
+      "terrain_ui_rgb565_hash": "11ba6158d6faef41",
+      "generation_us": 1666.941,
+      "arena_used": 101376,
+      "restored": false,
+      "moving_tick_pose_delta_q8": 1024,
+      "projection": {
+        "p50_us": 0.03,
+        "p95_us": 0.05,
+        "p99_us": 0.15,
+        "max_us": 0.29
+      },
+      "terrain_rows": {
+        "p50_us": 150.366,
+        "p95_us": 182.965,
+        "p99_us": 336.297,
+        "max_us": 375.285
+      },
+      "ui_overlay": {
+        "p50_us": 53.751,
+        "p95_us": 60.632,
+        "p99_us": 85.879,
+        "max_us": 186.952
+      },
+      "serial_strip_cpu_without_lcd": {
+        "p50_us": 206.641,
+        "p95_us": 245.149,
+        "p99_us": 282.105,
+        "max_us": 303.907
+      },
+      "moving_world_tick": {
+        "p50_us": 0.081,
+        "p95_us": 0.261,
+        "p99_us": 0.58,
+        "max_us": 2.133
+      },
+      "moving_projection": {
+        "p50_us": 280.443,
+        "p95_us": 365.721,
+        "p99_us": 494.545,
+        "max_us": 566.693
+      }
+    },
+    {
+      "region": 10,
+      "name": "Broken Meridian",
+      "seed": 1296388681,
+      "x_q8": 6144,
+      "lane_q8": 0,
+      "scene_hash": "8f02bbe12f103a2e",
+      "terrain_rgb565_hash": "5767f2c84e46998e",
+      "terrain_ui_rgb565_hash": "2fd907b4568c7207",
+      "generation_us": 1701.062,
+      "arena_used": 101376,
+      "restored": true,
+      "moving_tick_pose_delta_q8": 1024,
+      "projection": {
+        "p50_us": 0.03,
+        "p95_us": 0.05,
+        "p99_us": 0.05,
+        "max_us": 0.28
+      },
+      "terrain_rows": {
+        "p50_us": 149.345,
+        "p95_us": 178.338,
+        "p99_us": 233.031,
+        "max_us": 258.039
+      },
+      "ui_overlay": {
+        "p50_us": 54.112,
+        "p95_us": 71.017,
+        "p99_us": 97.977,
+        "max_us": 108.674
+      },
+      "serial_strip_cpu_without_lcd": {
+        "p50_us": 206.03,
+        "p95_us": 277.688,
+        "p99_us": 310.317,
+        "max_us": 360.673
+      },
+      "moving_world_tick": {
+        "p50_us": 0.08,
+        "p95_us": 0.3,
+        "p99_us": 0.451,
+        "max_us": 1.903
+      },
+      "moving_projection": {
+        "p50_us": 259.842,
+        "p95_us": 329.366,
+        "p99_us": 409.817,
+        "max_us": 423.268
+      }
+    },
+    {
+      "region": 10,
+      "name": "Broken Meridian",
+      "seed": 1296388681,
+      "x_q8": 15872,
+      "lane_q8": -3830,
+      "scene_hash": "aca07f6021a2f737",
+      "terrain_rgb565_hash": "fc6849ae0be7af62",
+      "terrain_ui_rgb565_hash": "3d4c3929473fa225",
+      "generation_us": 1771.468,
+      "arena_used": 101376,
+      "restored": true,
+      "moving_tick_pose_delta_q8": 1024,
+      "projection": {
+        "p50_us": 0.03,
+        "p95_us": 0.04,
+        "p99_us": 0.05,
+        "max_us": 0.051
+      },
+      "terrain_rows": {
+        "p50_us": 150.337,
+        "p95_us": 165.86,
+        "p99_us": 195.915,
+        "max_us": 272.771
+      },
+      "ui_overlay": {
+        "p50_us": 53.891,
+        "p95_us": 56.606,
+        "p99_us": 83.376,
+        "max_us": 95.664
+      },
+      "serial_strip_cpu_without_lcd": {
+        "p50_us": 206.391,
+        "p95_us": 238.479,
+        "p99_us": 264.318,
+        "max_us": 267.172
+      },
+      "moving_world_tick": {
+        "p50_us": 0.081,
+        "p95_us": 0.331,
+        "p99_us": 0.681,
+        "max_us": 1.292
+      },
+      "moving_projection": {
+        "p50_us": 277.187,
+        "p95_us": 361.855,
+        "p99_us": 487.164,
+        "max_us": 599.333
+      }
+    },
+    {
+      "region": 11,
+      "name": "Copperglass Delta",
+      "seed": 1145392212,
+      "x_q8": 6144,
+      "lane_q8": 0,
+      "scene_hash": "60263f31ff267bfa",
+      "terrain_rgb565_hash": "ec2e2dd891b0a90b",
+      "terrain_ui_rgb565_hash": "2f41ec4ac4bb1446",
+      "generation_us": 1762.123,
+      "arena_used": 101376,
+      "restored": false,
+      "moving_tick_pose_delta_q8": 1024,
+      "projection": {
+        "p50_us": 0.03,
+        "p95_us": 0.12,
+        "p99_us": 0.17,
+        "max_us": 0.341
+      },
+      "terrain_rows": {
+        "p50_us": 232.921,
+        "p95_us": 263.397,
+        "p99_us": 448.355,
+        "max_us": 497.289
+      },
+      "ui_overlay": {
+        "p50_us": 54.132,
+        "p95_us": 68.984,
+        "p99_us": 108.663,
+        "max_us": 149.595
+      },
+      "serial_strip_cpu_without_lcd": {
+        "p50_us": 290.988,
+        "p95_us": 353.061,
+        "p99_us": 437.839,
+        "max_us": 538.19
+      },
+      "moving_world_tick": {
+        "p50_us": 0.08,
+        "p95_us": 0.241,
+        "p99_us": 0.431,
+        "max_us": 2.023
+      },
+      "moving_projection": {
+        "p50_us": 278.499,
+        "p95_us": 331.739,
+        "p99_us": 387.383,
+        "max_us": 418.22
+      }
+    },
+    {
+      "region": 11,
+      "name": "Copperglass Delta",
+      "seed": 1145392212,
+      "x_q8": 15872,
+      "lane_q8": -2895,
+      "scene_hash": "c5a03c4de09a0d6f",
+      "terrain_rgb565_hash": "50ad0c2d72c9f851",
+      "terrain_ui_rgb565_hash": "60c28eeaf97dd4e8",
+      "generation_us": 1786.841,
+      "arena_used": 101376,
+      "restored": false,
+      "moving_tick_pose_delta_q8": 1024,
+      "projection": {
+        "p50_us": 0.03,
+        "p95_us": 0.05,
+        "p99_us": 0.06,
+        "max_us": 0.11
+      },
+      "terrain_rows": {
+        "p50_us": 220.342,
+        "p95_us": 295.245,
+        "p99_us": 447.644,
+        "max_us": 456.938
+      },
+      "ui_overlay": {
+        "p50_us": 55.013,
+        "p95_us": 66.04,
+        "p99_us": 72.52,
+        "max_us": 81.983
+      },
+      "serial_strip_cpu_without_lcd": {
+        "p50_us": 277.538,
+        "p95_us": 310.938,
+        "p99_us": 349.596,
+        "max_us": 356.416
+      },
+      "moving_world_tick": {
+        "p50_us": 0.12,
+        "p95_us": 0.34,
+        "p99_us": 0.732,
+        "max_us": 2.114
+      },
+      "moving_projection": {
+        "p50_us": 304.008,
+        "p95_us": 365.971,
+        "p99_us": 464.329,
+        "max_us": 488.296
+      }
+    },
+    {
+      "region": 11,
+      "name": "Copperglass Delta",
+      "seed": 1145392212,
+      "x_q8": 6144,
+      "lane_q8": 0,
+      "scene_hash": "3d0bfc2a034b3bd8",
+      "terrain_rgb565_hash": "ffeb0775f68ca594",
+      "terrain_ui_rgb565_hash": "090134c9a77bddf0",
+      "generation_us": 1782.244,
+      "arena_used": 101376,
+      "restored": true,
+      "moving_tick_pose_delta_q8": 1024,
+      "projection": {
+        "p50_us": 0.03,
+        "p95_us": 0.04,
+        "p99_us": 0.05,
+        "max_us": 0.401
+      },
+      "terrain_rows": {
+        "p50_us": 233.932,
+        "p95_us": 320.102,
+        "p99_us": 341.094,
+        "max_us": 372.181
+      },
+      "ui_overlay": {
+        "p50_us": 54.692,
+        "p95_us": 72.77,
+        "p99_us": 81.543,
+        "max_us": 82.955
+      },
+      "serial_strip_cpu_without_lcd": {
+        "p50_us": 290.687,
+        "p95_us": 355.065,
+        "p99_us": 509.207,
+        "max_us": 537.419
+      },
+      "moving_world_tick": {
+        "p50_us": 0.08,
+        "p95_us": 0.22,
+        "p99_us": 0.39,
+        "max_us": 1.963
+      },
+      "moving_projection": {
+        "p50_us": 290.968,
+        "p95_us": 347.944,
+        "p99_us": 409.237,
+        "max_us": 417.9
+      }
+    },
+    {
+      "region": 11,
+      "name": "Copperglass Delta",
+      "seed": 1145392212,
+      "x_q8": 15872,
+      "lane_q8": -2895,
+      "scene_hash": "0f5877618b5e7def",
+      "terrain_rgb565_hash": "50ee51d1c0d0f726",
+      "terrain_ui_rgb565_hash": "7d607935f5e8b69e",
+      "generation_us": 1852.209,
+      "arena_used": 101376,
+      "restored": true,
+      "moving_tick_pose_delta_q8": 1024,
+      "projection": {
+        "p50_us": 0.03,
+        "p95_us": 0.05,
+        "p99_us": 0.14,
+        "max_us": 0.17
+      },
+      "terrain_rows": {
+        "p50_us": 220.782,
+        "p95_us": 257.558,
+        "p99_us": 340.743,
+        "max_us": 387.584
+      },
+      "ui_overlay": {
+        "p50_us": 54.753,
+        "p95_us": 79.95,
+        "p99_us": 92.62,
+        "max_us": 220.813
+      },
+      "serial_strip_cpu_without_lcd": {
+        "p50_us": 277.888,
+        "p95_us": 335.766,
+        "p99_us": 482.106,
+        "max_us": 573.654
+      },
+      "moving_world_tick": {
+        "p50_us": 0.081,
+        "p95_us": 0.23,
+        "p99_us": 0.36,
+        "max_us": 1.622
+      },
+      "moving_projection": {
+        "p50_us": 302.886,
+        "p95_us": 359.362,
+        "p99_us": 372.291,
+        "max_us": 486.633
+      }
+    },
+    {
+      "region": 12,
+      "name": "Ashen Signal Works",
+      "seed": 1095977038,
+      "x_q8": 6144,
+      "lane_q8": 0,
+      "scene_hash": "a6267e021d0e5cce",
+      "terrain_rgb565_hash": "9495bc706e7e65d3",
+      "terrain_ui_rgb565_hash": "e56cb2b64364ed44",
+      "generation_us": 2004.078,
+      "arena_used": 101376,
+      "restored": false,
+      "moving_tick_pose_delta_q8": 1024,
+      "projection": {
+        "p50_us": 0.03,
+        "p95_us": 0.04,
+        "p99_us": 0.05,
+        "max_us": 0.13
+      },
+      "terrain_rows": {
+        "p50_us": 168.353,
+        "p95_us": 195.224,
+        "p99_us": 201.243,
+        "max_us": 367.133
+      },
+      "ui_overlay": {
+        "p50_us": 54.892,
+        "p95_us": 66.54,
+        "p99_us": 71.377,
+        "max_us": 103.656
+      },
+      "serial_strip_cpu_without_lcd": {
+        "p50_us": 225.199,
+        "p95_us": 251.979,
+        "p99_us": 284.569,
+        "max_us": 365.421
+      },
+      "moving_world_tick": {
+        "p50_us": 0.08,
+        "p95_us": 0.33,
+        "p99_us": 0.601,
+        "max_us": 1.422
+      },
+      "moving_projection": {
+        "p50_us": 285.14,
+        "p95_us": 332.491,
+        "p99_us": 364.349,
+        "max_us": 496.858
+      }
+    },
+    {
+      "region": 12,
+      "name": "Ashen Signal Works",
+      "seed": 1095977038,
+      "x_q8": 15872,
+      "lane_q8": -4096,
+      "scene_hash": "da23b5d2ada23a44",
+      "terrain_rgb565_hash": "3006e961801d71ca",
+      "terrain_ui_rgb565_hash": "316405d9446494ca",
+      "generation_us": 2171.16,
+      "arena_used": 101376,
+      "restored": false,
+      "moving_tick_pose_delta_q8": 1024,
+      "projection": {
+        "p50_us": 0.03,
+        "p95_us": 0.04,
+        "p99_us": 0.05,
+        "max_us": 0.051
+      },
+      "terrain_rows": {
+        "p50_us": 156.746,
+        "p95_us": 190.517,
+        "p99_us": 249.286,
+        "max_us": 276.155
+      },
+      "ui_overlay": {
+        "p50_us": 56.926,
+        "p95_us": 81.362,
+        "p99_us": 122.685,
+        "max_us": 239.521
+      },
+      "serial_strip_cpu_without_lcd": {
+        "p50_us": 219.03,
+        "p95_us": 287.934,
+        "p99_us": 417.058,
+        "max_us": 470.068
+      },
+      "moving_world_tick": {
+        "p50_us": 0.14,
+        "p95_us": 0.27,
+        "p99_us": 0.431,
+        "max_us": 2.344
+      },
+      "moving_projection": {
+        "p50_us": 331.088,
+        "p95_us": 455.826,
+        "p99_us": 568.866,
+        "max_us": 621.145
+      }
+    },
+    {
+      "region": 12,
+      "name": "Ashen Signal Works",
+      "seed": 1095977038,
+      "x_q8": 6144,
+      "lane_q8": 0,
+      "scene_hash": "3a16c02e8d01f043",
+      "terrain_rgb565_hash": "e89cfc8ac6dcdcdd",
+      "terrain_ui_rgb565_hash": "9b6a29599a9e4f4e",
+      "generation_us": 2055.115,
+      "arena_used": 101376,
+      "restored": true,
+      "moving_tick_pose_delta_q8": 1024,
+      "projection": {
+        "p50_us": 0.03,
+        "p95_us": 0.04,
+        "p99_us": 0.05,
+        "max_us": 0.151
+      },
+      "terrain_rows": {
+        "p50_us": 168.744,
+        "p95_us": 184.338,
+        "p99_us": 185.99,
+        "max_us": 194.904
+      },
+      "ui_overlay": {
+        "p50_us": 54.322,
+        "p95_us": 67.742,
+        "p99_us": 71.938,
+        "max_us": 115.975
+      },
+      "serial_strip_cpu_without_lcd": {
+        "p50_us": 226.732,
+        "p95_us": 292.44,
+        "p99_us": 386.562,
+        "max_us": 514.215
+      },
+      "moving_world_tick": {
+        "p50_us": 0.08,
+        "p95_us": 0.29,
+        "p99_us": 0.46,
+        "max_us": 1.622
+      },
+      "moving_projection": {
+        "p50_us": 305.029,
+        "p95_us": 428.105,
+        "p99_us": 644.27,
+        "max_us": 657.39
+      }
+    },
+    {
+      "region": 12,
+      "name": "Ashen Signal Works",
+      "seed": 1095977038,
+      "x_q8": 15872,
+      "lane_q8": -4096,
+      "scene_hash": "6c32da2cbaf73593",
+      "terrain_rgb565_hash": "b875a800dc2f49b6",
+      "terrain_ui_rgb565_hash": "b4d562ab357ea73c",
+      "generation_us": 2028.545,
+      "arena_used": 101376,
+      "restored": true,
+      "moving_tick_pose_delta_q8": 1024,
+      "projection": {
+        "p50_us": 0.03,
+        "p95_us": 0.05,
+        "p99_us": 0.05,
+        "max_us": 0.05
+      },
+      "terrain_rows": {
+        "p50_us": 154.113,
+        "p95_us": 178.779,
+        "p99_us": 240.822,
+        "max_us": 277.498
+      },
+      "ui_overlay": {
+        "p50_us": 54.212,
+        "p95_us": 88.724,
+        "p99_us": 114.903,
+        "max_us": 120.582
+      },
+      "serial_strip_cpu_without_lcd": {
+        "p50_us": 211.218,
+        "p95_us": 261.694,
+        "p99_us": 310.408,
+        "max_us": 433.683
+      },
+      "moving_world_tick": {
+        "p50_us": 0.09,
+        "p95_us": 0.37,
+        "p99_us": 0.772,
+        "max_us": 1.743
+      },
+      "moving_projection": {
+        "p50_us": 317.798,
+        "p95_us": 369.908,
+        "p99_us": 402.046,
+        "max_us": 609.047
+      }
+    },
+    {
+      "region": 13,
+      "name": "The Last Crossing",
+      "seed": 1129467731,
+      "x_q8": 6144,
+      "lane_q8": 0,
+      "scene_hash": "b1b80977155444d6",
+      "terrain_rgb565_hash": "e5d7f616db1a841c",
+      "terrain_ui_rgb565_hash": "f6efa71797e7d656",
+      "generation_us": 1980.954,
+      "arena_used": 101376,
+      "restored": false,
+      "moving_tick_pose_delta_q8": 1024,
+      "projection": {
+        "p50_us": 0.03,
+        "p95_us": 0.04,
+        "p99_us": 0.05,
+        "max_us": 0.12
+      },
+      "terrain_rows": {
+        "p50_us": 228.064,
+        "p95_us": 265.64,
+        "p99_us": 272.741,
+        "max_us": 345.86
+      },
+      "ui_overlay": {
+        "p50_us": 55.183,
+        "p95_us": 69.956,
+        "p99_us": 90.646,
+        "max_us": 111.058
+      },
+      "serial_strip_cpu_without_lcd": {
+        "p50_us": 287.333,
+        "p95_us": 323.317,
+        "p99_us": 385.881,
+        "max_us": 540.144
+      },
+      "moving_world_tick": {
+        "p50_us": 0.081,
+        "p95_us": 0.251,
+        "p99_us": 0.43,
+        "max_us": 1.302
+      },
+      "moving_projection": {
+        "p50_us": 297.708,
+        "p95_us": 345.14,
+        "p99_us": 379.161,
+        "max_us": 563.219
+      }
+    },
+    {
+      "region": 13,
+      "name": "The Last Crossing",
+      "seed": 1129467731,
+      "x_q8": 15872,
+      "lane_q8": -2555,
+      "scene_hash": "a4fdebc001a4a402",
+      "terrain_rgb565_hash": "eb8875dc5782216a",
+      "terrain_ui_rgb565_hash": "024dc8fc5d4a35d7",
+      "generation_us": 1964.308,
+      "arena_used": 101376,
+      "restored": false,
+      "moving_tick_pose_delta_q8": 1024,
+      "projection": {
+        "p50_us": 0.03,
+        "p95_us": 0.05,
+        "p99_us": 0.151,
+        "max_us": 0.16
+      },
+      "terrain_rows": {
+        "p50_us": 227.503,
+        "p95_us": 252.51,
+        "p99_us": 283.177,
+        "max_us": 408.616
+      },
+      "ui_overlay": {
+        "p50_us": 54.572,
+        "p95_us": 66.44,
+        "p99_us": 94.713,
+        "max_us": 177.627
+      },
+      "serial_strip_cpu_without_lcd": {
+        "p50_us": 286.692,
+        "p95_us": 337.178,
+        "p99_us": 382.226,
+        "max_us": 479.783
+      },
+      "moving_world_tick": {
+        "p50_us": 0.12,
+        "p95_us": 0.23,
+        "p99_us": 0.341,
+        "max_us": 2.053
+      },
+      "moving_projection": {
+        "p50_us": 311.389,
+        "p95_us": 359.351,
+        "p99_us": 427.844,
+        "max_us": 465.952
+      }
+    },
+    {
+      "region": 13,
+      "name": "The Last Crossing",
+      "seed": 1129467731,
+      "x_q8": 6144,
+      "lane_q8": 0,
+      "scene_hash": "ed9c7eb9bce128da",
+      "terrain_rgb565_hash": "fa2eac312759e5a0",
+      "terrain_ui_rgb565_hash": "b8c58245a939b3b2",
+      "generation_us": 3750.038,
+      "arena_used": 101376,
+      "restored": true,
+      "moving_tick_pose_delta_q8": 1024,
+      "projection": {
+        "p50_us": 0.03,
+        "p95_us": 0.05,
+        "p99_us": 0.061,
+        "max_us": 0.17
+      },
+      "terrain_rows": {
+        "p50_us": 228.414,
+        "p95_us": 300.963,
+        "p99_us": 336.857,
+        "max_us": 404.73
+      },
+      "ui_overlay": {
+        "p50_us": 54.923,
+        "p95_us": 92.139,
+        "p99_us": 121.142,
+        "max_us": 213.982
+      },
+      "serial_strip_cpu_without_lcd": {
+        "p50_us": 286.852,
+        "p95_us": 377.439,
+        "p99_us": 497.819,
+        "max_us": 655.136
+      },
+      "moving_world_tick": {
+        "p50_us": 0.15,
+        "p95_us": 0.36,
+        "p99_us": 0.651,
+        "max_us": 1.983
+      },
+      "moving_projection": {
+        "p50_us": 318.62,
+        "p95_us": 515.196,
+        "p99_us": 812.364,
+        "max_us": 1799.37
+      }
+    },
+    {
+      "region": 13,
+      "name": "The Last Crossing",
+      "seed": 1129467731,
+      "x_q8": 15872,
+      "lane_q8": -2555,
+      "scene_hash": "c075d7f7cf2f9769",
+      "terrain_rgb565_hash": "92c46aadcfd46a74",
+      "terrain_ui_rgb565_hash": "5fd89c4bff5a48af",
+      "generation_us": 2445.764,
+      "arena_used": 101376,
+      "restored": true,
+      "moving_tick_pose_delta_q8": 1024,
+      "projection": {
+        "p50_us": 0.04,
+        "p95_us": 0.051,
+        "p99_us": 0.061,
+        "max_us": 0.111
+      },
+      "terrain_rows": {
+        "p50_us": 228.074,
+        "p95_us": 323.617,
+        "p99_us": 376.176,
+        "max_us": 519.302
+      },
+      "ui_overlay": {
+        "p50_us": 55.143,
+        "p95_us": 78.769,
+        "p99_us": 165.289,
+        "max_us": 173.111
+      },
+      "serial_strip_cpu_without_lcd": {
+        "p50_us": 301.764,
+        "p95_us": 368.134,
+        "p99_us": 416.848,
+        "max_us": 459.262
+      },
+      "moving_world_tick": {
+        "p50_us": 0.17,
+        "p95_us": 0.441,
+        "p99_us": 0.581,
+        "max_us": 2.084
+      },
+      "moving_projection": {
+        "p50_us": 325.901,
+        "p95_us": 472.452,
+        "p99_us": 563.338,
+        "max_us": 624.761
+      }
+    },
+    {
+      "region": 14,
+      "name": "Raincatcher Crown",
+      "seed": 1380010318,
+      "x_q8": 6144,
+      "lane_q8": 0,
+      "scene_hash": "901774fc80d8fbb6",
+      "terrain_rgb565_hash": "73a4ea2bba92e686",
+      "terrain_ui_rgb565_hash": "6a4518fc7f8a752a",
+      "generation_us": 2991.275,
+      "arena_used": 101376,
+      "restored": false,
+      "moving_tick_pose_delta_q8": 1024,
+      "projection": {
+        "p50_us": 0.03,
+        "p95_us": 0.05,
+        "p99_us": 0.07,
+        "max_us": 0.111
+      },
+      "terrain_rows": {
+        "p50_us": 130.346,
+        "p95_us": 279.42,
+        "p99_us": 380.933,
+        "max_us": 583.279
+      },
+      "ui_overlay": {
+        "p50_us": 54.953,
+        "p95_us": 94.161,
+        "p99_us": 138.268,
+        "max_us": 177.577
+      },
+      "serial_strip_cpu_without_lcd": {
+        "p50_us": 187.082,
+        "p95_us": 278.159,
+        "p99_us": 304.94,
+        "max_us": 394.083
+      },
+      "moving_world_tick": {
+        "p50_us": 0.15,
+        "p95_us": 0.34,
+        "p99_us": 0.501,
+        "max_us": 1.422
+      },
+      "moving_projection": {
+        "p50_us": 375.516,
+        "p95_us": 482.487,
+        "p99_us": 509.157,
+        "max_us": 514.906
+      }
+    },
+    {
+      "region": 14,
+      "name": "Raincatcher Crown",
+      "seed": 1380010318,
+      "x_q8": 15872,
+      "lane_q8": -4597,
+      "scene_hash": "26ee954677154763",
+      "terrain_rgb565_hash": "0f4b1de7aa689f64",
+      "terrain_ui_rgb565_hash": "557c0851e4d09be6",
+      "generation_us": 2687.868,
+      "arena_used": 101376,
+      "restored": false,
+      "moving_tick_pose_delta_q8": 1024,
+      "projection": {
+        "p50_us": 0.03,
+        "p95_us": 0.06,
+        "p99_us": 0.061,
+        "max_us": 0.191
+      },
+      "terrain_rows": {
+        "p50_us": 127.422,
+        "p95_us": 219.12,
+        "p99_us": 278.63,
+        "max_us": 407.754
+      },
+      "ui_overlay": {
+        "p50_us": 55.193,
+        "p95_us": 103.396,
+        "p99_us": 137.697,
+        "max_us": 150.867
+      },
+      "serial_strip_cpu_without_lcd": {
+        "p50_us": 183.876,
+        "p95_us": 284.318,
+        "p99_us": 356.717,
+        "max_us": 419.291
+      },
+      "moving_world_tick": {
+        "p50_us": 0.17,
+        "p95_us": 0.411,
+        "p99_us": 0.591,
+        "max_us": 1.542
+      },
+      "moving_projection": {
+        "p50_us": 361.324,
+        "p95_us": 432.852,
+        "p99_us": 592.663,
+        "max_us": 634.486
+      }
+    },
+    {
+      "region": 14,
+      "name": "Raincatcher Crown",
+      "seed": 1380010318,
+      "x_q8": 6144,
+      "lane_q8": 0,
+      "scene_hash": "9f8ee69c5835b77e",
+      "terrain_rgb565_hash": "d74c4dabc5fc2c9a",
+      "terrain_ui_rgb565_hash": "afca2a32fa28a79d",
+      "generation_us": 2733.456,
+      "arena_used": 101376,
+      "restored": true,
+      "moving_tick_pose_delta_q8": 1024,
+      "projection": {
+        "p50_us": 0.03,
+        "p95_us": 0.041,
+        "p99_us": 0.05,
+        "max_us": 0.05
+      },
+      "terrain_rows": {
+        "p50_us": 130.106,
+        "p95_us": 155.194,
+        "p99_us": 176.776,
+        "max_us": 222.575
+      },
+      "ui_overlay": {
+        "p50_us": 54.553,
+        "p95_us": 101.483,
+        "p99_us": 138.859,
+        "max_us": 172.93
+      },
+      "serial_strip_cpu_without_lcd": {
+        "p50_us": 186.501,
+        "p95_us": 255.375,
+        "p99_us": 280.512,
+        "max_us": 314.093
+      },
+      "moving_world_tick": {
+        "p50_us": 0.17,
+        "p95_us": 0.401,
+        "p99_us": 0.601,
+        "max_us": 0.942
+      },
+      "moving_projection": {
+        "p50_us": 363.687,
+        "p95_us": 439.792,
+        "p99_us": 504.991,
+        "max_us": 512.582
+      }
+    },
+    {
+      "region": 14,
+      "name": "Raincatcher Crown",
+      "seed": 1380010318,
+      "x_q8": 15872,
+      "lane_q8": -4597,
+      "scene_hash": "b4b3a46ef4275ac4",
+      "terrain_rgb565_hash": "423dd0c08befae1f",
+      "terrain_ui_rgb565_hash": "c431356545b7e3b9",
+      "generation_us": 2546.836,
+      "arena_used": 101376,
+      "restored": true,
+      "moving_tick_pose_delta_q8": 1024,
+      "projection": {
+        "p50_us": 0.03,
+        "p95_us": 0.06,
+        "p99_us": 0.061,
+        "max_us": 0.07
+      },
+      "terrain_rows": {
+        "p50_us": 127.933,
+        "p95_us": 204.488,
+        "p99_us": 343.928,
+        "max_us": 368.555
+      },
+      "ui_overlay": {
+        "p50_us": 54.963,
+        "p95_us": 92.91,
+        "p99_us": 135.714,
+        "max_us": 250.167
+      },
+      "serial_strip_cpu_without_lcd": {
+        "p50_us": 184.838,
+        "p95_us": 278.61,
+        "p99_us": 431.33,
+        "max_us": 933.916
+      },
+      "moving_world_tick": {
+        "p50_us": 0.17,
+        "p95_us": 0.451,
+        "p99_us": 0.561,
+        "max_us": 1.352
+      },
+      "moving_projection": {
+        "p50_us": 371.209,
+        "p95_us": 493.173,
+        "p99_us": 589.168,
+        "max_us": 647.335
+      }
+    },
+    {
+      "region": 15,
+      "name": "The Willow Engine",
+      "seed": 1464421452,
+      "x_q8": 6144,
+      "lane_q8": 0,
+      "scene_hash": "69b5a9e0f6d8055d",
+      "terrain_rgb565_hash": "11d98930bb0a4cc3",
+      "terrain_ui_rgb565_hash": "062f2fe8e75ac824",
+      "generation_us": 2427.766,
+      "arena_used": 101376,
+      "restored": false,
+      "moving_tick_pose_delta_q8": 1024,
+      "projection": {
+        "p50_us": 0.03,
+        "p95_us": 0.05,
+        "p99_us": 0.12,
+        "max_us": 0.14
+      },
+      "terrain_rows": {
+        "p50_us": 154.843,
+        "p95_us": 222.486,
+        "p99_us": 236.256,
+        "max_us": 326.852
+      },
+      "ui_overlay": {
+        "p50_us": 55.183,
+        "p95_us": 102.725,
+        "p99_us": 136.866,
+        "max_us": 142.935
+      },
+      "serial_strip_cpu_without_lcd": {
+        "p50_us": 213.251,
+        "p95_us": 297.688,
+        "p99_us": 333.692,
+        "max_us": 424.119
+      },
+      "moving_world_tick": {
+        "p50_us": 0.16,
+        "p95_us": 0.311,
+        "p99_us": 0.411,
+        "max_us": 2.063
+      },
+      "moving_projection": {
+        "p50_us": 306.151,
+        "p95_us": 421.044,
+        "p99_us": 543.288,
+        "max_us": 651.812
+      }
+    },
+    {
+      "region": 15,
+      "name": "The Willow Engine",
+      "seed": 1464421452,
+      "x_q8": 15872,
+      "lane_q8": 2890,
+      "scene_hash": "a5e1a6f37e22b8b1",
+      "terrain_rgb565_hash": "6838931bb84ef62e",
+      "terrain_ui_rgb565_hash": "b7f99ebf446c5165",
+      "generation_us": 2617.102,
+      "arena_used": 101376,
+      "restored": false,
+      "moving_tick_pose_delta_q8": 1024,
+      "projection": {
+        "p50_us": 0.03,
+        "p95_us": 0.05,
+        "p99_us": 0.06,
+        "max_us": 0.06
+      },
+      "terrain_rows": {
+        "p50_us": 154.262,
+        "p95_us": 232.73,
+        "p99_us": 534.385,
+        "max_us": 680.785
+      },
+      "ui_overlay": {
+        "p50_us": 54.602,
+        "p95_us": 70.667,
+        "p99_us": 80.581,
+        "max_us": 94.472
+      },
+      "serial_strip_cpu_without_lcd": {
+        "p50_us": 211.869,
+        "p95_us": 289.766,
+        "p99_us": 329.045,
+        "max_us": 410.258
+      },
+      "moving_world_tick": {
+        "p50_us": 0.16,
+        "p95_us": 0.381,
+        "p99_us": 0.671,
+        "max_us": 0.862
+      },
+      "moving_projection": {
+        "p50_us": 337.258,
+        "p95_us": 484.36,
+        "p99_us": 565.672,
+        "max_us": 586.063
+      }
+    },
+    {
+      "region": 15,
+      "name": "The Willow Engine",
+      "seed": 1464421452,
+      "x_q8": 6144,
+      "lane_q8": 0,
+      "scene_hash": "1b7422cd5b3b033a",
+      "terrain_rgb565_hash": "965f9c7c0436db1c",
+      "terrain_ui_rgb565_hash": "71cb33dde537c0c1",
+      "generation_us": 2465.193,
+      "arena_used": 101376,
+      "restored": true,
+      "moving_tick_pose_delta_q8": 1024,
+      "projection": {
+        "p50_us": 0.03,
+        "p95_us": 0.05,
+        "p99_us": 0.06,
+        "max_us": 0.12
+      },
+      "terrain_rows": {
+        "p50_us": 154.353,
+        "p95_us": 226.631,
+        "p99_us": 248.384,
+        "max_us": 264.568
+      },
+      "ui_overlay": {
+        "p50_us": 54.752,
+        "p95_us": 101.393,
+        "p99_us": 142.955,
+        "max_us": 158.068
+      },
+      "serial_strip_cpu_without_lcd": {
+        "p50_us": 211.899,
+        "p95_us": 320.062,
+        "p99_us": 365.37,
+        "max_us": 400.533
+      },
+      "moving_world_tick": {
+        "p50_us": 0.12,
+        "p95_us": 0.32,
+        "p99_us": 0.43,
+        "max_us": 1.733
+      },
+      "moving_projection": {
+        "p50_us": 298.85,
+        "p95_us": 388.255,
+        "p99_us": 516.048,
+        "max_us": 545.261
+      }
+    },
+    {
+      "region": 15,
+      "name": "The Willow Engine",
+      "seed": 1464421452,
+      "x_q8": 15872,
+      "lane_q8": 2890,
+      "scene_hash": "d6396d8a72199d09",
+      "terrain_rgb565_hash": "a760177fadb239a6",
+      "terrain_ui_rgb565_hash": "1597ebb1f388cc01",
+      "generation_us": 2633.677,
+      "arena_used": 101376,
+      "restored": true,
+      "moving_tick_pose_delta_q8": 1024,
+      "projection": {
+        "p50_us": 0.03,
+        "p95_us": 0.06,
+        "p99_us": 0.171,
+        "max_us": 0.19
+      },
+      "terrain_rows": {
+        "p50_us": 154.913,
+        "p95_us": 228.204,
+        "p99_us": 303.948,
+        "max_us": 422.246
+      },
+      "ui_overlay": {
+        "p50_us": 54.813,
+        "p95_us": 89.605,
+        "p99_us": 153.331,
+        "max_us": 178.83
+      },
+      "serial_strip_cpu_without_lcd": {
+        "p50_us": 211.419,
+        "p95_us": 350.358,
+        "p99_us": 394.835,
+        "max_us": 628.667
+      },
+      "moving_world_tick": {
+        "p50_us": 0.161,
+        "p95_us": 0.301,
+        "p99_us": 0.371,
+        "max_us": 1.953
+      },
+      "moving_projection": {
+        "p50_us": 326.692,
+        "p95_us": 443.718,
+        "p99_us": 566.614,
+        "max_us": 758.011
+      }
+    }
+  ],
+  "source_input_sha256": {
+    "include/visions/build.h": "b0f6156271988ce8e7cfd9a38225f7aa9b91757de5fd47496e6a95c0038a1ae7",
+    "include/visions/compute.h": "a485ffc5ae6f03558c7a9adefa435094925e86705638c63399cde1ee77e0b711",
+    "include/visions/display/byte_order.h": "816afb81d34c721f9d725d2865821c62b27a3aadae211396cba588d36b4ef9f5",
+    "include/visions/display/esp32.h": "4ac622680245b1f012222f17f9250300c3ac5daa503339c11def814fbb86a458",
+    "include/visions/display/pipeline.h": "b32f31f4ae0960bd40486dd010b039de82737afab52616d49175e808bcea6f27",
+    "include/visions/population/common.h": "0ee8be2fc9472116f3a1095bb3ee0bbcfc61951539a55dc19f9d6f066b6616f5",
+    "include/visions/population/voxel_projection.h": "5c9023592152bda3fcfaf3c27aee73da6e649552ba13b4034d8ee1af3b0ecc3d",
+    "include/visions/population/voxel_route_audit.h": "00f65733b0662c32485918a63103239e8bb7cbd24f6094d404cd005a461992e9",
+    "include/visions/scene.h": "3089f9b47f442132580e6fc3dbc5cbe6bb7a4169c964a957236c09b4df0bf099",
+    "include/wander/campaign.h": "a2fa27de23a7dc0860cec96abddb6a2975fd14eca4297544e7d2e4867a7b31a7",
+    "include/wander/game.h": "3f9f223a2a41d09b0a2d850042f5fa457836ab987aa9cb3426dff9308aedc5bc",
+    "include/wander/hidden.h": "b8aec2921c7e9349ff16d0240d917610ce1e9e4db425fd5d697626dc7fdd38c0",
+    "include/wander/journal_transfer.h": "f566fc3e589918654da9aea8815c057d5f58b3c404ab789b928b45a7795f6a0a",
+    "include/wander/living.h": "047bb2d619d30b637476b9203a8a283245c9d973136f772e80cc78ff8226a315",
+    "include/wander/routes.h": "27f90e687658bf10c0898d9b7425604924d15ff311e34a5bf4c58adb86848e13",
+    "include/wander/storage.h": "5bb30c1518d961366c168ff89c75c5128258520c2e6b8742a403276566b96bcb",
+    "include/wander/ui.h": "9bad4cbd00179bdc182df012426ba952c0b3da6159e83a72c2dd363cb263969d",
+    "include/wander/world.h": "8361b5d1e6e2a1962c1fb8bd6cbb2dbfadff421e6d5fcd7064311886a4edf9eb",
+    "src/display/byte_order.cpp": "bdd712c5c579dbccbec42b26b6bfcd8d7a85684ff60baf2c53ca2d0b20d8e5a9",
+    "src/display/esp32.cpp": "63173641973b67091ffb2d7e8e751dccd0eeb13d5729b5fa4c61195a8ff33888",
+    "src/display/pipeline.cpp": "50ea9bba70a4653b2b54ff2aa7553b878a1a5364decc6f3a898f338e6a6a99bb",
+    "src/game/campaign.cpp": "c8ac6c8a795bc945c5461d2d2ffcb9dbb5c271c8d24710d01c447dbdfd762dd3",
+    "src/game/content.cpp": "d940393d5160dad54951bca4379b0e394173f6f6559e7e2e60f3282006f108c5",
+    "src/game/game.cpp": "a6301ac6d1fb8162aaceca70391f7a9781e5ab5e9d203a944695af8612ef08e8",
+    "src/game/hidden.cpp": "8404705dcd8a50cfcb68a5438ba42f3fc2695c52281b7592bb1f2fb8f441082e",
+    "src/game/hidden_content.cpp": "8bcce31e084d10607fece69963a12d4ec2d1906d1814a97338008a0f37b95683",
+    "src/game/journal_transfer.cpp": "85e0d7a5a00f103209580b9b358fa86a0cb752a09f56d2b3e31acf83048391d4",
+    "src/game/living.cpp": "37d56cd69001b75e79106fb3fd23a041ed5f9971d45f901cc6dc39ad9e4931db",
+    "src/game/routes.cpp": "c7fcea31ed42c48aea541e66f73dd55774966b7473bb40c4d0452e624ad9ab29",
+    "src/game/save_codec.cpp": "37b9ffc01ea592b247e06310b85b4ed326c622dc6f4966126f68153022cb6c30",
+    "src/game/storage.cpp": "9cd2850ff6576ebf92775060c7d9afd032f189327b663d1ea5e0c08777a588d9",
+    "src/render/hidden_landscapes.h": "4953409dbc4de7a9163d25134150dff2ce1a90f49781bd1ee5fe0a37765aaa5b",
+    "src/render/palette.cpp": "2e4c811610d8a64e41c92925d5136ce0e2ddf2ecfac8c403bf568ddb432db33e",
+    "src/render/sine.cpp": "829ade9849c7b5165c9ab5b1f96ff212ae75f068caf84ba21da09e9853caeb10",
+    "src/render/world.cpp": "fcd832827e8fb3f859456c6c796274cf2bca74c72e240e90468cbe8f517ed757",
+    "src/ui/ui.cpp": "316cd2c904abf07c5366c4de55bafc2b243959619ef39c89ac47ac189d787fb6"
+  },
+  "source_input_fingerprint": "bd09795832c9643a191905697abdcfbb896591b5e5b060daf2ca642c6ac85076",
+  "source_commit": "1b17d3523ab399d8ddba6f8fa81ef9f12a02b7c0",
+  "source_tree": "7e49b4d9b77df81eb155873e706e280ec4959e14",
+  "source_dirty": false,
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "compiler": "c++ (Debian 14.2.0-19) 14.2.0",
+  "build_command": [
+    "c++",
+    "-std=c++17",
+    "-O2",
+    "-DNDEBUG",
+    "-I/workspace/scratch/6e8064d7788a/living-landscapes/include",
+    "/tmp/cyd004-living/tests/profile_runtime.cpp",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/src/game/campaign.cpp",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/src/game/content.cpp",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/src/game/game.cpp",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/src/game/hidden.cpp",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/src/game/hidden_content.cpp",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/src/game/journal_transfer.cpp",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/src/game/living.cpp",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/src/game/routes.cpp",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/src/game/save_codec.cpp",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/src/game/storage.cpp",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/src/render/palette.cpp",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/src/render/sine.cpp",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/src/render/world.cpp",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/src/display/byte_order.cpp",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/src/display/esp32.cpp",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/src/display/pipeline.cpp",
+    "/workspace/scratch/6e8064d7788a/living-landscapes/src/ui/ui.cpp",
+    "-o",
+    "/tmp/cyd004-living/build/research/profile-build/profile-runtime"
+  ],
+  "harness_sha256": "311dba6e653a8a6aaad2a0491504d62ebec74dcdc468e6f5c6890f4726c1704e",
+  "notes": [
+    "Host timing is not physical CYD or LCD timing.",
+    "Terrain rows and UI overlay are measured separately; strip CPU measures the shared bounded pipeline with a discard sink, no display transfer.",
+    "The fixed scene uses an identical pose, source-defined seed and reference quality with calm motion; RGB565 hashes bind the compared images.",
+    "Scene fixtures explicitly label unrestored or fully restored terrain; these are rendering profiles, not a gameplay progression witness.",
+    "RGB565 hashes use a custom word-wise XOR/multiply rolling hash, not standard byte-wise FNV-1a.",
+    "Game markers and platform input acquisition are not included in these host scene timings; device telemetry reports their combined frame phase and input/service spans.",
+    "The projection metric is repeated stationary preparation and includes completed-image reuse when supported. moving_projection measures preparation after each actual forward tick; it is distinct from moving_world_tick and neither includes an LCD transfer."
+  ]
+}

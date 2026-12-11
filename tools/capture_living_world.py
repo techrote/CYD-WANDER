@@ -53,6 +53,8 @@ def main():
         for region, edges in ((14, (0, 1, 4)), (15, (0, 1, 2, 4, 5))):
             names = [f"rainward-r{region}-e{edge}-c{state}" for edge in edges for state in (0, 2, 3, 4)]
             contact(native, output / f"region-{region}-comparisons.png", names, 4)
+        names = [f"rainward-r{r}-e0-c{state}-look-right" for r in (14,15) for state in (0,1,2,3)]
+        contact(native, output / "waterline-studies.png", names, 4)
     if inputs() != initial:
         raise RuntimeError("Source changed while capturing; repeat a stable snapshot")
     rows = list(csv.DictReader((output / "world-manifest.csv").open()))

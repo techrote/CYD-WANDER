@@ -75,7 +75,7 @@ void savePpm(const char* root,const std::string& name,const Image& image){
 }
 void comparisons(const char* root){
   Joined worker;std::ofstream manifest;if(root){manifest.open(std::string(root)+"/world-manifest.csv");manifest<<"file,region,edge,x_q8,lane_q8,heading,intake,bypass,repairs,rgb565_fnv64,changed_pixels_from_hold,no_hud\n";}
-  constexpr unsigned positions[][2]={{0,34},{1,49},{2,62},{4,84},{5,101}};
+  constexpr unsigned positions[][3]={{0,34,0},{1,49,0},{2,62,0},{4,84,0},{5,101,0},{0,34,50}};
   constexpr unsigned configurations[][3]={{0,0,0},{1,0,0},{1,1,0},{2,2,0},{0,0,3}};
   unsigned changingPairs=0;
   for(unsigned r=14;r<16;++r)for(const auto& position:positions){
@@ -83,8 +83,11 @@ void comparisons(const char* root){
     Image reference{};WorldPose referencePose{};
     for(unsigned configuration=0;configuration<5;++configuration){const auto& c=configurations[configuration];
       auto p=fixture(r,c[0],c[1],c[2],position[0],int(position[1]));World world;
-      CHECK(world.enter(r,kRegions[r].seed,p.xQ8,p.laneQ8,&p));const auto image=frame(world);
+      CHECK(world.enter(r,kRegions[r].seed,p.xQ8,p.laneQ8,&p));
+      for(unsigned n=0;n<position[2];++n)world.tick(1,0,1,2);
+      const auto image=frame(world);
       World parallel;CHECK(parallel.enter(r,kRegions[r].seed,p.xQ8,p.laneQ8,&p));
+      for(unsigned n=0;n<position[2];++n)parallel.tick(1,0,1,2);
       const unsigned priorCalls=worker.calls;
       CHECK(frame(parallel,&worker)==image);CHECK(worker.calls==priorCalls+1);
       const auto pose=world.pose();
@@ -96,12 +99,12 @@ void comparisons(const char* root){
         for(int x=0;x<kWidth;){const int n=std::min(kWidth-x,1+(x*11+y*7)%53);world.renderSpan(x,y,n,row.data()+x+1);x+=n;}
         CHECK(row.front()==0x1234&&row.back()==0xabcd&&std::equal(row.begin()+1,row.end()-1,image.begin()+y*kWidth));
       }
-      for(unsigned n=0;n<120;++n)world.tick(0,0,1,2);
+      for(unsigned n=0;n<120;++n)world.tick(position[2]?1:0,0,1,2);
       CHECK(frame(world)==image);
       // Regeneration after all other routes has exactly the same visible state.
       auto other=fixture(r,2,1,0);world.setHiddenProgress(livingOpenEdges(other,r),livingVisualState(other),0);
       world.setHiddenProgress(livingOpenEdges(p,r),livingVisualState(p),0);CHECK(frame(world)==image);
-      const auto name="rainward-r"+std::to_string(r)+"-e"+std::to_string(position[0])+"-c"+std::to_string(configuration);
+      const auto name="rainward-r"+std::to_string(r)+"-e"+std::to_string(position[0])+"-c"+std::to_string(configuration)+(position[2]?"-look-right":"");
       savePpm(root,name,image);if(root)manifest<<name<<".ppm,"<<r<<','<<position[0]<<','<<pose.xQ8<<','<<pose.laneQ8<<','<<pose.heading<<','<<c[0]<<','<<c[1]<<','<<c[2]<<','<<hash(image)<<','<<changed<<",true\n";
     }
   }

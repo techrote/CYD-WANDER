@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: wander-${{ github.workflow }}-${{ github.ref }}
+  group: wander-${{ github.workflow }}-${{ github.event.pull_request.head.ref || github.ref_name }}
   cancel-in-progress: true
 
 jobs:
@@ -32,6 +32,7 @@ jobs:
           python tools/verify_far_compatibility.py 2>&1 | tee build/qualification/far-reader.log
           python tools/verify_hidden_compatibility.py 2>&1 | tee build/qualification/hidden-reader.log
           python tools/verify_projection_reuse.py 2>&1 | tee build/qualification/projection-reuse.log
+          python tools/verify_calm_ripple_regression.py 2>&1 | tee build/qualification/calm-ripple-regression.log
           python tests/serial_dispatch_test.py 2>&1 | tee build/qualification/serial-dispatch.log
           mkdir -p build/game-preview
           build/native/continuation_test build/game-preview > build/game-preview/witness.log
@@ -67,6 +68,15 @@ jobs:
           git worktree add --detach build/baseline 6c3a013c1957daa47b718a858ca4d8a9f75ece2d
           python tools/profile_runtime.py --source-root build/baseline --output build/profiles/baseline.json --samples 64
           python tools/profile_runtime.py --output build/profiles/candidate.json --samples 64
+      - name: Preserve clean exact-source media for owner packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: living-media-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            build/living-game-gallery/
+            build/living-world-gallery/
+            build/living-motion/
+          if-no-files-found: error
       - name: Save native evidence and actual renderer previews
         uses: actions/upload-artifact@v4
         if: always()
@@ -85,6 +95,8 @@ jobs:
             build/projection-reuse/*.json
             build/projection-reuse/*.csv
             build/projection-reuse/*.log
+            build/calm-ripple-regression/*.json
+            build/calm-ripple-regression/*.log
             build/legacy-decoder/
             build/far-decoder/
             build/hidden-decoder/
@@ -94,6 +106,7 @@ jobs:
           if-no-files-found: error
 
   browser:
+    needs: native
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -108,6 +121,9 @@ jobs:
           version: '3.1.74'
           actions-cache-folder: build/emsdk-cache
       - name: Build the shared C++ game for browsers
+        env:
+          EMCC_CORES: "1"
+          BINARYEN_CORES: "1"
         run: |
           mkdir -p build/browser-checks
           set -o pipefail
@@ -125,8 +141,13 @@ jobs:
         run: |
           set -o pipefail
           python3 tools/test_browser.py --browser firefox --campaign --output build/browser-checks/firefox 2>&1 | tee build/browser-checks/firefox.log
-      - name: Package offline browser game
-        run: python3 tools/package_browser.py
+      - name: Download qualified source-matched native media
+        uses: actions/download-artifact@v4
+        with:
+          name: living-media-${{ github.event.pull_request.head.sha || github.sha }}
+          path: build/fresh-media
+      - name: Package offline browser game with current native media
+        run: python3 tools/package_browser.py --media-root build/fresh-media
       - name: Inspect extracted browser archive and launch it offline
         run: |
           for archive in build/delivery/*Browser*.zip; do
@@ -213,6 +234,7 @@ jobs:
           if-no-files-found: error
 
   firmware:
+    needs: native
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -239,8 +261,13 @@ jobs:
           python tools/firmware_resources.py
           git worktree add --detach build/baseline 6c3a013c1957daa47b718a858ca4d8a9f75ece2d
           python tools/firmware_resources.py --source-root build/baseline --output build/qualification/baseline-target-layout.json
+      - name: Download qualified source-matched native media
+        uses: actions/download-artifact@v4
+        with:
+          name: living-media-${{ github.event.pull_request.head.sha || github.sha }}
+          path: build/fresh-media
       - name: Package complete flash images and source identity
-        run: python tools/package_firmware.py
+        run: python tools/package_firmware.py --media-root build/fresh-media
       - name: Independently inspect extracted firmware inventory and receipts
         run: |
           for archive in build/delivery/*.zip; do
