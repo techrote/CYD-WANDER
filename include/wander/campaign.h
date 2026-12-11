@@ -19,6 +19,11 @@ constexpr int kRouteStartQ8 = 20 * 256;
 constexpr int kCampQ8 = 24 * 256;
 constexpr int kRouteEndQ8 = 98 * 256;
 constexpr int kMaxLaneQ8 = 3 * 256;
+// Experimental wide roaming is limited to the original terrain reaches.
+// A v4 roaming pose is understood by the opt-in firmware; older firmware
+// can be restored together with the exported pre-test journal.
+constexpr int kFreeLaneQ8 = 12 * 256;
+constexpr bool supportsFreeWalk(unsigned region){return region<kOriginalRegionCount;}
 constexpr uint32_t kDefaultJourneySeed = 0x4c414e54u;
 constexpr size_t kLegacySaveSize = 80;
 constexpr size_t kFarSaveSize = 128;
@@ -159,6 +164,7 @@ class Campaign {
   bool enterRegion(unsigned region);
   // Coordinates come from the real terrain camera. No timer or frame count
   // can discover a landmark. Paused menus should pass elapsedMs=0.
+  void setFreeWalk(bool enabled){freeWalk_=enabled;}
   void updateLocation(int xQ8, int laneQ8, uint32_t elapsedMs);
   Interaction nearby() const;
   Event interact();
@@ -213,6 +219,7 @@ class Campaign {
   bool deserialize(const uint8_t* input, size_t size);
 
  private:
+  bool freeWalk_=false;
   Progress progress_{};
   Settings settings_{};
   mutable char objectiveText_[80]{};

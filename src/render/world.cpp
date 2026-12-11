@@ -918,9 +918,10 @@ class Worlds final : public Scene {
     out = {camera_x_, camera_y_, camera_eye_, angle_, frame_};
   }
 #endif
-  void gameStart(int x,int lane) {
+  void gameStart(int x,int lane,bool freeWalk) {
     camera_x_=std::clamp(x,wander::kRouteStartQ8,wander::kRouteEndQ8);
-    travel_lane_=std::clamp(lane,-wander::kMaxLaneQ8,wander::kMaxLaneQ8);
+    const int limit=freeWalk?wander::kFreeLaneQ8:wander::kMaxLaneQ8;
+    travel_lane_=std::clamp(lane,-limit,limit);
     camera_y_=routeCenterQ8(camera_x_)+travel_lane_;
     camera_eye_=expeditionEye(camera_x_,0.5f);
     if(blocksCamera(camera_x_,camera_y_,camera_eye_)) {
@@ -1011,6 +1012,45 @@ class Worlds final : public Scene {
     } else blocked=direction!=0;
     turnToward(uint32_t(point.heading)+uint32_t(travel_yaw_));
     ++frame_;return blocked;
+  }
+  bool gameFreeStep(int turn,int throttle,unsigned pace,unsigned sensitivity,int& velocity,int& remainder) {
+    // Roofed Atlas deflection model: hold a horizontal offset to rotate.
+    // Angle is world-relative and wraps naturally; terrain never recentres it.
+    constexpr int TurnAtDefault=287; // 1.65 rad/s at 60 Hz
+    const int gain=TurnAtDefault+(int(std::clamp(sensitivity,1u,5u))-2)*49;
+    angle_+=uint32_t(std::clamp(turn,-64,64)*gain/64);
+    const int target=(pace==0?10:pace==2?23:16)*8*std::clamp(throttle,-100,100)/100;
+    velocity+=std::clamp(target-velocity,-16,16);
+    const int pulse=velocity+remainder;
+    const int stride=pulse/8;
+    remainder=pulse-stride*8;
+    if(!stride){++frame_;return false;}
+    const int dx=courseComponent(stride,int((angle_+16384u)&65535u));
+    const int dy=courseComponent(stride,int(angle_&65535u));
+    const auto clear=[this](int x,int y,int eye) {
+      constexpr int r=48; // Q8 body radius; never cross the periodic map seam.
+      if(x<wander::kRouteStartQ8||x>wander::kRouteEndQ8||y<r||y>32767-r||
+         std::abs(y-routeCenterQ8(x))>wander::kFreeLaneQ8)return false;
+      return !blocksCamera(x,y,eye)&&!blocksCamera(x+r,y,eye)&&!blocksCamera(x-r,y,eye)&&
+             !blocksCamera(x,y+r,eye)&&!blocksCamera(x,y-r,eye);
+    };
+    const int oldX=camera_x_,oldY=camera_y_;
+    const int x=oldX+dx,y=oldY+dy;
+    const int eye=std::clamp(expeditionEye(x,0.5f),camera_eye_-2,camera_eye_+2);
+    if(clear(x,y,eye)){camera_x_=x;camera_y_=y;camera_eye_=eye;}
+    else if(dx&&clear(x,oldY,eye)){camera_x_=x;camera_eye_=eye;}
+    else if(dy&&clear(oldX,y,camera_eye_)){camera_y_=y;}
+    const bool blocked=oldX==camera_x_&&oldY==camera_y_;
+    if(blocked)velocity=remainder=0;
+    travel_lane_=camera_y_-routeCenterQ8(camera_x_);
+    ++frame_;return blocked;
+  }
+  int gameObjectiveBearing(int x,int lane) const{
+    const int dx=x-camera_x_,dy=routeCenterQ8(x)+lane-camera_y_;
+    const int h=int(angle_&65535u);
+    const int f=dx*sine(h+16384)+dy*sine(h),r=dy*sine(h+16384)-dx*sine(h);
+    if(f>0&&std::abs(r)<=f/3)return 0;
+    return r<0?-1:1;
   }
   bool gameTick(int steer,int direction,unsigned speed,unsigned sensitivity,bool retain,int drag) {
     if(preset_>=13)return gameHiddenTick(steer,direction,speed,sensitivity,retain,drag);
@@ -1365,7 +1405,7 @@ void continuationPalette(unsigned region,visions::Palette& palette) {
 
 }
 World::~World(){ delete scene_; }
-bool World::enter(unsigned region,uint32_t seed,int xQ8,int laneQ8,const Progress* progress) {
+bool World::enter(unsigned region,uint32_t seed,int xQ8,int laneQ8,const Progress* progress,bool freeWalk) {
   if(region>=kRegionCount)return false;
   auto* next=new(std::nothrow) visions::population::Worlds(region<3?1:region<6?2:region<10?3:4);
   if(!next)return false;
@@ -1376,8 +1416,8 @@ bool World::enter(unsigned region,uint32_t seed,int xQ8,int laneQ8,const Progres
     const auto& state=progress?*progress:initial;
     next->gameHiddenState(wander::hiddenOpenEdges(state,region),hiddenVisualState(state,region),explorationFound(state,region));
     next->gameHiddenStart(xQ8,state.routeEdge,state.routeLateralQ8);
-  } else next->gameStart(xQ8,laneQ8);
-  delete scene_;scene_=next;region_=region;arenaUsed_=arena.used();blocked_=false;
+  } else next->gameStart(xQ8,laneQ8,freeWalk&&supportsFreeWalk(region));
+  delete scene_;scene_=next;region_=region;arenaUsed_=arena.used();blocked_=false;stopFreeWalk();
   if(region<6)visions::population::makePalette(kRegions[region].palette,palette_);
   else if(region<10)continuationPalette(region,palette_);
   else hidden_landscape::palette(region,palette_);
@@ -1386,6 +1426,11 @@ bool World::enter(unsigned region,uint32_t seed,int xQ8,int laneQ8,const Progres
 void World::tick(int steer,int direction,unsigned speed,unsigned sensitivity,bool retainCourse,int dragX) {
   if(scene_)blocked_=native(scene_)->gameTick(steer,direction,speed,sensitivity,retainCourse,dragX);
 }
+void World::freeStep(int turn,int throttle,unsigned pace,unsigned sensitivity) {
+  if(scene_&&supportsFreeWalk(region_))blocked_=native(scene_)->gameFreeStep(turn,throttle,pace,sensitivity,freeVelocity_,freeRemainder_);
+}
+void World::stopFreeWalk(){freeVelocity_=freeRemainder_=0;}
+int World::objectiveBearing(int x,int lane) const {return scene_?native(scene_)->gameObjectiveBearing(x,lane):0;}
 void World::prepare(visions::ComputeExecutor* compute,bool calm) {
   if(scene_)native(scene_)->gameProject(compute,calm);
 }

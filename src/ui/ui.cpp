@@ -299,14 +299,17 @@ void exploreScreen(const Canvas& c,const UiModel& m) {
     c.text(15,186,m.walking?(m.reverse?"BACKTRACKING":"WALKING"):"STANDING",m.walking?accent:muted);
     if(m.hints){
       c.box(103,181,209,17,surface,border);
-      c.centered(207,186,"TAP CENTRE TO WALK / STOP",textColor,1,198);
+      c.centered(207,186,m.freeWalk?"DRAG TO TURN / DRIVE":"TAP CENTRE TO WALK / STOP",textColor,1,198);
     }
   }
   c.rect(0,203,320,37,surface);c.rect(0,203,320,1,accent);
   c.rect(64,204,1,36,border);c.rect(255,204,1,36,border);
   const int reverseX=m.leftHanded?288:32, atlasX=m.leftHanded?32:288;
-  c.centered(reverseX,213,m.reverse?"FORWARD":"REVERSE",muted,1,62);
-  c.centered(reverseX,226,m.reverse?">>":"<<",accent);
+  if(m.freeWalk)c.centered(reverseX,219,m.walking?"STOP":"WALK",accent,1,62);
+  else {
+    c.centered(reverseX,213,m.reverse?"FORWARD":"REVERSE",muted,1,62);
+    c.centered(reverseX,226,m.reverse?">>":"<<",accent);
+  }
   c.centered(atlasX,219,"ATLAS",accent,1,62);
   c.centered(160,211,m.action&&*m.action?m.action:"LOOK CLOSER",accent,1,181);
   c.centered(160,226,m.actionDetail,muted,1,180);
@@ -571,7 +574,7 @@ void helpScreen(const Canvas& c,const UiModel& m) {
   if(m.localRoutes){
     c.text(14,43,"CHOOSE THE PHYSICAL PATH",kMint);
     c.text(14,58,"AT JUNCTIONS: HOLD LEFT OR RIGHT",kText);
-    c.text(14,71,"MIDDLE: TAP TO WALK OR STOP",kText);
+    c.text(14,71,m.freeWalk?"DRAG UP/DOWN TO WALK/BACK UP":"MIDDLE: TAP TO WALK OR STOP",kText);
     c.text(14,84,"REVERSE: WALK BACK TOWARD CAMP",kText);
     c.text(14,106,"LOOK, CONNECT, THEN TRY",kAmber);
     c.text(14,121,"READ RECORDS ALONG DIFFERENT ROUTES",kText);
@@ -583,9 +586,9 @@ void helpScreen(const Canvas& c,const UiModel& m) {
     footer(c,"BACK");return;
   }
   c.text(14,43,"TOUCH THE WORLD",kMint);
-  c.text(14,58,"LEFT / RIGHT: HOLD TO STEER",kText);
-  c.text(14,71,"MIDDLE: TAP TO WALK OR STOP",kText);
-  c.text(14,84,"REVERSE: CHANGE TRAVEL DIRECTION",kText);
+  c.text(14,58,m.freeWalk?"HOLD AND DRAG LEFT/RIGHT TO TURN":"LEFT / RIGHT: HOLD TO STEER",kText);
+  c.text(14,71,m.freeWalk?"DRAG UP/DOWN TO WALK/BACK UP":"MIDDLE: TAP TO WALK OR STOP",kText);
+  c.text(14,84,m.freeWalk?"WALK / STOP TOGGLE IN THE FOOTER":"REVERSE: CHANGE TRAVEL DIRECTION",kText);
   c.text(14,106,m.continuationStarted?"QUIET INSTRUMENTS":"LOOK CLOSER",kAmber);
   c.text(14,121,"APPROACH MARKERS; TAP THE ACTION",kText);
   c.text(14,134,m.continuationStarted?"READ CLUES, TRY SETTINGS, THEN RESTORE":"SURVEY 3 SITES, THEN LIGHT THE BEACON",kText);
@@ -628,8 +631,9 @@ UiAction hitTest(const UiModel& m,int x,int y) {
     case Screen::Explore:
       if(x>=276&&y<25)return UiAction::Pause;
       if(y>=204){
-        if(x<64)return m.leftHanded?UiAction::Atlas:UiAction::Reverse;
-        if(x>=256)return m.leftHanded?UiAction::Reverse:UiAction::Atlas;
+        const auto walk=m.freeWalk?UiAction::ToggleWalk:UiAction::Reverse;
+        if(x<64)return m.leftHanded?UiAction::Atlas:walk;
+        if(x>=256)return m.leftHanded?walk:UiAction::Atlas;
         return UiAction::Interact;
       }
       break;
@@ -747,7 +751,7 @@ const char* uiActionName(UiAction action) {
     case UiAction::Pause:return "pause";case UiAction::Atlas:return "atlas";
     case UiAction::Journal:return "journal";case UiAction::Settings:return "settings";
     case UiAction::Help:return "help";case UiAction::Back:return "back";
-    case UiAction::Reverse:return "reverse";case UiAction::Interact:return "interact";
+    case UiAction::ToggleWalk:return "walk-stop";case UiAction::Reverse:return "reverse";case UiAction::Interact:return "interact";
     case UiAction::Travel:return "travel";case UiAction::ReturnCamp:return "camp";
     case UiAction::Save:return "save";case UiAction::Previous:return "previous";case UiAction::Next:return "next";
     case UiAction::ToggleCompass:return "compass";case UiAction::ToggleHints:return "hints";

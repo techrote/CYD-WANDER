@@ -42,7 +42,9 @@ void encodeOriginalFields(uint8_t* out, const Progress& p, const Settings& s, un
   const bool relocate = p.region >= regionLimit;
   const unsigned safeRegion = regionLimit == kOriginalRegionCount ? 0 : regionLimit==kLivingFirstRegion ? kHiddenFirstRegion : kOriginalRegionCount;
   put16(out + 24, unsigned(relocate ? kCampQ8 : p.xQ8));
-  put16(out + 26, uint16_t(relocate ? 0 : p.laneQ8));
+  const int lane=regionLimit==kRegionCount||!supportsFreeWalk(p.region)?int(p.laneQ8):
+                 std::clamp(int(p.laneQ8),-kMaxLaneQ8,kMaxLaneQ8);
+  put16(out + 26, uint16_t(relocate ? 0 : lane));
   out[28] = uint8_t(relocate ? safeRegion : p.region);
   out[29] = uint8_t(p.visitedMask & kAllOriginalRegions);
   out[30] = uint8_t(p.beaconMask & kAllOriginalRegions);
@@ -186,8 +188,12 @@ bool Campaign::deserialize(const uint8_t* input, size_t size) {
     for(unsigned i=0;i<2;++i){candidate.livingFound[i]=uint16_t(get16(input+164+2*i));candidate.livingRoutes[i]=uint16_t(get16(input+168+2*i));}
   }
   if (candidate.region >= (legacy ? kOriginalRegionCount : far ? kHiddenFirstRegion : hidden ? kLivingFirstRegion : kRegionCount)) return false;
+  int laneLimit=kMaxLaneQ8;
+#ifdef WANDER_FREE_WALK
+  if(living&&supportsFreeWalk(candidate.region))laneLimit=kFreeLaneQ8;
+#endif
   if (candidate.region < kHiddenFirstRegion &&
-      (x < kRouteStartQ8 || x > kRouteEndQ8 || lane < -kMaxLaneQ8 || lane > kMaxLaneQ8)) return false;
+      (x < kRouteStartQ8 || x > kRouteEndQ8 || lane < -laneLimit || lane > laneLimit)) return false;
   if (!validateHiddenState(candidate) || !validateLivingState(candidate)) return false;
   Campaign inspected; inspected.progress_ = candidate;
   const auto available = inspected.unlockedMask();

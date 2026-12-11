@@ -19,13 +19,14 @@ enum class UiAction : uint8_t {
   SelectRegion6, SelectRegion7, SelectRegion8, SelectRegion9,
   BeginContinuation, AtlasOriginal, AtlasContinuation, Choice0, Choice1, Choice2,
   SelectRegion10, SelectRegion11, SelectRegion12, SelectRegion13,
-  BeginHidden, AtlasHidden, LocalMap, SelectRegion14, SelectRegion15, BeginLiving, AtlasLiving
+  BeginHidden, AtlasHidden, LocalMap, SelectRegion14, SelectRegion15, BeginLiving, AtlasLiving, ToggleWalk
 };
 
 // Immutable presentation snapshot. Strings remain owned by the caller and must
 // stay alive for one complete frame. No allocation or state changes in drawing.
 struct UiModel {
   Screen screen = Screen::Title;
+  bool freeWalk = false;
   uint8_t region = 0;
   uint8_t selectedRegion = 0;
   uint16_t unlockedMask = 1;

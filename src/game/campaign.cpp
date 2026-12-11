@@ -100,7 +100,8 @@ bool Campaign::enterRegion(unsigned r) {
 void Campaign::updateLocation(int x, int lane, uint32_t elapsedMs) {
   if(isRoutedRegion(currentRegion()))return;
   x = std::clamp(x, kRouteStartQ8, kRouteEndQ8);
-  lane = std::clamp(lane, -kMaxLaneQ8, kMaxLaneQ8);
+  const auto limit=freeWalk_&&supportsFreeWalk(currentRegion())?kFreeLaneQ8:kMaxLaneQ8;
+  lane = std::clamp(lane, -limit, limit);
   // Manhattan Q8 distance is stable without floating-point or sqrt. Region
   // landings are handled by enterRegion and do not inflate travel statistics.
   const uint32_t distance = uint32_t(std::abs(x - progress_.xQ8) + std::abs(lane - progress_.laneQ8));
@@ -138,8 +139,10 @@ Interaction Campaign::nearby() const {
   // require choosing a side lane, but remain within the safe +/-3 corridor.
   for (unsigned i = 0; i < kLandmarksPerRegion; ++i) {
     const auto& point = def.landmarks[i];
-    if (std::abs(int(progress_.xQ8) - point.xQ8) <= q8(2) &&
-        std::abs(int(progress_.laneQ8) - point.laneQ8) <= q8(r < kOriginalRegionCount ? 2 : 1)) {
+    const int dx=int(progress_.xQ8)-point.xQ8,dy=int(progress_.laneQ8)-point.laneQ8;
+    const bool within=freeWalk_&&supportsFreeWalk(r)?
+      dx*dx+dy*dy<=q8(4)*q8(4):std::abs(dx)<=q8(2)&&std::abs(dy)<=q8(r<kOriginalRegionCount?2:1);
+    if (within) {
       const bool instrument = r >= kOriginalRegionCount && (r == 7 || i == 2);
       return {instrument ? InteractionKind::Instrument : InteractionKind::Landmark,
         uint8_t(i), true, discovered(r, i), point.name};

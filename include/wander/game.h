@@ -18,6 +18,7 @@ class Game {
   void advance(uint32_t elapsedMs);
   // Experimental control; normal builds leave this off. Not journal state.
   void setRouteSteering(bool enabled);
+  void setFreeWalk(bool enabled);
   void pointer(bool down,int x,int y,bool valid=true);
   void key(Key key,bool down);
   void cancelInput();
@@ -43,7 +44,9 @@ class Game {
   bool hasSave_=false,savePending_=false,saveFailed_=false,endingContinuation_=false,endingHidden_=false,endingLiving_=false;
   bool walking_=false,reverse_=false,pressed_=false,needsRelease_=false,dragged_=false;
   int pressX_=0,pressY_=0,touchSteer_=0;
-  bool routeSteering_=false;
+  bool routeSteering_=false, freeWalk_=false;
+  int freeTurn_=0,freeDrive_=0;
+  bool activeFreeWalk() const {return freeWalk_&&supportsFreeWalk(campaign_.currentRegion());}
   int lastDragX_=0,queuedDragX_=0,contactDragX_=0;
   UiAction pressedAction_=UiAction::None;
   uint32_t accumulator_=0,ticks_=0,clockMs_=0,saveClockMs_=0,noticeUntil_=0;

@@ -26,7 +26,7 @@ bool Game::initialize(const uint8_t* saveData,size_t size) {
   const bool importing=saveData||size;
   if(importing&&(!saveData||!size||!candidate.deserialize(saveData,size)))return false;
   const auto& candidatePose=candidate.state();
-  if(!world_.enter(candidatePose.region,candidate.seedForRegion(candidatePose.region),candidatePose.xQ8,candidatePose.laneQ8,&candidatePose))return false;
+  if(!world_.enter(candidatePose.region,candidate.seedForRegion(candidatePose.region),candidatePose.xQ8,candidatePose.laneQ8,&candidatePose,freeWalk_))return false;
   campaign_=candidate;
   walking_=reverse_=false;pressed_=needsRelease_=dragged_=false;touchSteer_=0;
   lastDragX_=queuedDragX_=contactDragX_=0;
@@ -43,7 +43,12 @@ void Game::setRouteSteering(bool enabled) {
   if(routeSteering_==enabled)return;
   routeSteering_=enabled;walking_=reverse_=false;cancelInput();syncUi();
 }
+void Game::setFreeWalk(bool enabled){
+  freeWalk_=enabled;campaign_.setFreeWalk(enabled);
+  walking_=reverse_=false;cancelInput();syncUi();
+}
 void Game::cancelInput() {
+  freeTurn_=freeDrive_=0;world_.stopFreeWalk();
   for(unsigned i=0;i<static_cast<unsigned>(Key::Count);++i){blockedKeys_[i]=blockedKeys_[i]||keys_[i];keys_[i]=false;}
   touchSteer_=0;queuedDragX_=contactDragX_=0;pressed_=false;pressedAction_=UiAction::None;
   needsRelease_=true;dragged_=false;accumulator_=0;
@@ -63,7 +68,7 @@ void Game::newJourney() {
 void Game::travel(unsigned region) {
   if(!campaign_.unlocked(region)){showNotice("Restore the linked beacons to open this route.");syncUi();return;}
   Campaign candidate=campaign_;candidate.enterRegion(region);
-  if(!world_.enter(region,candidate.seedForRegion(region),candidate.state().xQ8,candidate.state().laneQ8,&candidate.state())) {showNotice("Unable to open this reach.");return;}
+  if(!world_.enter(region,candidate.seedForRegion(region),candidate.state().xQ8,candidate.state().laneQ8,&candidate.state(),freeWalk_)) {showNotice("Unable to open this reach.");return;}
   const bool first=!campaign_.visited(region);
   campaign_=candidate;selectedRegion_=uint8_t(region);reverse_=false;
   savePending_=true;
@@ -74,6 +79,7 @@ void Game::interact() {
   if(campaign_.nearby().kind==InteractionKind::Instrument){selectedChoice_=0;mechanismFeedback_="";changeScreen(Screen::Mechanism);return;}
   const auto event=campaign_.interact();
   if(event.kind==EventKind::None){
+    if(activeFreeWalk()){showNotice("Move toward the named site, then tap SURVEY.",2000);syncUi();return;}
     walking_=!walking_;
     showNotice(walking_?(routeSteering_?"Walking latched. Drag to steer; center tap stops.":"Walking. Hold the sides to steer."):"Stopped. Take a look around.",2200);
     syncUi();return;
@@ -122,6 +128,12 @@ void Game::activate(UiAction action) {
     case UiAction::Journal: returnScreen_=screen_==Screen::Title?Screen::Title:screen_==Screen::Pause?Screen::Pause:Screen::Explore;journalPage_=0;changeScreen(Screen::Journal);break;
     case UiAction::Settings: returnScreen_=screen_;settingsPage_=0;changeScreen(Screen::Settings);break;
     case UiAction::Help: returnScreen_=screen_;changeScreen(Screen::Help);break;
+    case UiAction::ToggleWalk:
+      if(screen_==Screen::Explore&&activeFreeWalk()){
+        walking_=!walking_;reverse_=false;
+        if(!walking_)world_.stopFreeWalk();
+      }
+      break;
     case UiAction::Reverse: if(screen_==Screen::Explore){reverse_=!reverse_;showNotice(reverse_?"Returning along the trail":"Heading deeper into the reach");}break;
     case UiAction::Interact: if(screen_==Screen::Explore)interact();break;
     case UiAction::Travel: if(screen_==Screen::Atlas)travel(selectedRegion_);break;
@@ -176,6 +188,13 @@ void Game::pointer(bool down,int x,int y,bool valid) {
   syncUi();
   if(down) {
     if(!pressed_){pressed_=true;pressX_=x;pressY_=y;lastDragX_=x;contactDragX_=0;dragged_=false;pressedAction_=hitTest(ui_,x,y);}
+    if(activeFreeWalk()&&screen_==Screen::Explore&&pressedAction_==UiAction::None) {
+      const int dx=x-pressX_,dy=pressY_-y;
+      const auto dead=[](int delta,int zone){return delta>zone?delta-zone:delta<-zone?delta+zone:0;};
+      freeTurn_=std::clamp(dead(dx,7),-64,64);
+      freeDrive_=std::clamp(dead(dy,15)*100/51,-100,100);
+      return; // World contact never owns a button, including a short swipe.
+    }
     if(routeSteering_&&screen_==Screen::Explore&&pressedAction_==UiAction::None) {
       if(!dragged_&&std::abs(x-pressX_)+std::abs(y-pressY_)>9)dragged_=true;
       // Anchor to the last consumed sample. Clipping each segment of a
@@ -187,13 +206,13 @@ void Game::pointer(bool down,int x,int y,bool valid) {
     touchSteer_=screen_==Screen::Explore&&pressedAction_==UiAction::None?(x<106?-1:x>=214?1:0):0;
     return;
   }
-  touchSteer_=0;
+  touchSteer_=0;freeTurn_=freeDrive_=0;
   if(!pressed_)return;
   pressed_=false;
   queuedDragX_=std::clamp(queuedDragX_+contactDragX_,-1280,1280);contactDragX_=0;
   const auto action=pressedAction_;pressedAction_=UiAction::None;
   if(action!=UiAction::None&&action==hitTest(ui_,x,y)&&!dragged_)activate(action);
-  else if(screen_==Screen::Explore&&action==UiAction::None&&!dragged_&&pressX_>=106&&pressX_<214) {
+  else if(!activeFreeWalk()&&screen_==Screen::Explore&&action==UiAction::None&&!dragged_&&pressX_>=106&&pressX_<214) {
     walking_=!walking_;showNotice(walking_?(routeSteering_?"Walking latched. Drag to steer; center tap stops.":"Walking. Hold the sides to steer."):"Stopped. Take a look around.",2200);syncUi();
   }
 }
@@ -229,7 +248,7 @@ void Game::key(Key key,bool down) {
   }
   if(key==Key::Enter) {
     if(screen_==Screen::Title)activate(hasSave_?UiAction::Continue:UiAction::NewJourney);
-    else if(screen_==Screen::Explore){walking_=!walking_;syncUi();}
+    else if(screen_==Screen::Explore){if(activeFreeWalk())activate(UiAction::ToggleWalk);else{walking_=!walking_;syncUi();}}
     else if(screen_==Screen::Dialogue||screen_==Screen::Help||screen_==Screen::Ending)activate(UiAction::Back);
     return;
   }
@@ -263,13 +282,23 @@ void Game::advance(uint32_t elapsedMs) {
     const int netDrag=std::clamp(queuedDragX_+contactDragX_,-160,160);
     const int drag=routeSteering_?(settings.invertSteering?-netDrag:netDrag):0;
     lastDragX_+=contactDragX_;queuedDragX_=contactDragX_=0;
-    world_.tick(steer,direction,settings.speed,settings.sensitivity,routeSteering_,drag);
+    if(activeFreeWalk()){
+      const int turn=steer?steer*64:settings.invertSteering?-freeTurn_:freeTurn_;
+      int drive=freeDrive_?freeDrive_:100*direction;
+      // Slow only a latched cruise entering the active, unread survey window.
+      // Manual throttle remains available for the player to cross it.
+      if(walking_&&!freeDrive_&&drive){
+        const auto at=campaign_.nearby();
+        if(at.kind==InteractionKind::Landmark&&!at.completed)drive=drive*35/100;
+      }
+      world_.freeStep(turn,drive,settings.speed,settings.sensitivity);
+    }else world_.tick(steer,direction,settings.speed,settings.sensitivity,routeSteering_,drag);
     const auto p=world_.pose();
     if(isRoutedRegion(campaign_.currentRegion())) {
       const auto route=world_.routePosition();
       campaign_.updateRouteLocation(p.xQ8,p.laneQ8,route.lateralQ8,route.edge,ticks_%3==0?16u:17u);
     } else campaign_.updateLocation(p.xQ8,p.laneQ8,ticks_%3==0?16u:17u);
-    if(world_.blocked()&&direction){walking_=false;showNotice(isRoutedRegion(campaign_.currentRegion())?"Path boundary. Reverse, choose a fork, or inspect the gate.":"End of the trail. Reverse or open the atlas.");}
+    if(!activeFreeWalk()&&world_.blocked()&&direction){walking_=false;showNotice(isRoutedRegion(campaign_.currentRegion())?"Path boundary. Reverse, choose a fork, or inspect the gate.":"End of the trail. Reverse or open the atlas.");}
   }
   saveClockMs_+=elapsedMs;
   if(saveClockMs_>=30000){saveClockMs_=0;savePending_=true;}
@@ -311,7 +340,7 @@ void Game::buildJournal() {
 }
 void Game::syncUi() {
   const auto& p=campaign_.state();const auto& s=campaign_.settings();
-  ui_.screen=screen_;ui_.region=p.region;ui_.selectedRegion=selectedRegion_;ui_.atlasPage=atlasPage_;
+  ui_.screen=screen_;ui_.freeWalk=activeFreeWalk();ui_.region=p.region;ui_.selectedRegion=selectedRegion_;ui_.atlasPage=atlasPage_;
   ui_.continuationAvailable=p.completed&&!p.continuationStarted;ui_.continuationStarted=p.continuationStarted;ui_.continuationCompleted=p.continuationCompleted;
   ui_.hiddenAvailable=p.continuationCompleted&&!p.hiddenStarted;ui_.hiddenStarted=p.hiddenStarted;ui_.hiddenCompleted=p.hiddenCompleted;
   ui_.livingAvailable=p.hiddenCompleted&&!p.livingStarted;ui_.livingStarted=p.livingStarted;ui_.livingCompleted=p.livingCompleted;
@@ -355,7 +384,7 @@ void Game::syncUi() {
   ui_.navigationSign=isRoutedRegion(p.region)?routeSign(p.region,world_.routePosition(),routeDirection,campaign_.hiddenOpenEdges(p.region)):"";
   ui_.selectedDescription=kRegions[selectedRegion_].introduction;
   const auto nearby=campaign_.nearby();
-  const char* action="WALK / STOP";
+  const char* action=activeFreeWalk()?"NO SITE IN REACH":"WALK / STOP";
   if(nearby.kind==InteractionKind::Landmark)action=nearby.completed?"READ AGAIN":"SURVEY";
   if(nearby.kind==InteractionKind::Relic)action=nearby.completed?"KEEP THIS MEMORY":"COLLECT KEEPSAKE";
   if(nearby.kind==InteractionKind::Beacon)action=nearby.completed?"BEACON RESTORED":nearby.available?"LIGHT THE BEACON":p.region<6?"BEACON: NEED 3 SURVEYS":"RESTORE THE INSTRUMENT";
@@ -374,7 +403,10 @@ void Game::syncUi() {
     if(*sign)std::snprintf(detailText_,sizeof(detailText_),"%s",sign);
     else std::snprintf(detailText_,sizeof(detailText_),"%s",routeGraph(p.region)->edges[p.routeEdge].name);
   }
-  else std::snprintf(detailText_,sizeof(detailText_),"%s: %u m",campaign_.objectiveXQ8()<p.xQ8?"Behind":"Ahead",unsigned(ui_.distance));
+  else if(activeFreeWalk()){
+    const int bearing=world_.objectiveBearing(campaign_.objectiveXQ8(),campaign_.objectiveLaneQ8());
+    std::snprintf(detailText_,sizeof(detailText_),"%s",bearing<0?"Turn left for next site":bearing>0?"Turn right for next site":"Next site ahead");
+  }else std::snprintf(detailText_,sizeof(detailText_),"%s: %u m",campaign_.objectiveXQ8()<p.xQ8?"Behind":"Ahead",unsigned(ui_.distance));
   ui_.actionDetail=detailText_;
   if(screen_==Screen::Ending){ui_.title=endingLiving_?"A VALLEY THAT CAN REST":endingHidden_?"THE COMMON ROAD":endingContinuation_?"ROOM FOR THE NEXT LIGHT":"THE LIGHTS ANSWER";ui_.body=endingLiving_?livingEnding:endingHidden_?hiddenEnding:endingContinuation_?continuationEnding:storyEnding;}
   if(screen_==Screen::Mechanism){

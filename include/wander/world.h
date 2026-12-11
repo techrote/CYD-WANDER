@@ -18,9 +18,12 @@ class World {
   ~World();
   World(const World&)=delete;
   World& operator=(const World&)=delete;
-  bool enter(unsigned region,uint32_t seed,int xQ8=24*256,int laneQ8=0,const Progress* progress=nullptr);
+  bool enter(unsigned region,uint32_t seed,int xQ8=24*256,int laneQ8=0,const Progress* progress=nullptr,bool freeWalk=false);
   void tick(int steer,int direction,unsigned speed,unsigned sensitivity,
             bool retainCourse=false,int dragX=0);
+  void freeStep(int turnPixels,int throttlePercent,unsigned pace,unsigned sensitivity);
+  void stopFreeWalk();
+  int objectiveBearing(int xQ8,int laneQ8) const;
   void prepare(visions::ComputeExecutor* compute=nullptr,bool calm=false);
   void renderSpan(int x,int y,int count,uint16_t* pixels) const;
   WorldPose pose() const;
@@ -48,5 +51,6 @@ class World {
   size_t arenaUsed_=0;
   unsigned region_=0;
   bool blocked_=false;
+  int freeVelocity_=0,freeRemainder_=0;
 };
 } // namespace wander
