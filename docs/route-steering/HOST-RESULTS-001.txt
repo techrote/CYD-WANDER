@@ -1,0 +1,27 @@
+PASS campaign: 25828 checks; both branch orders, optional relics, ending/postgame, atomic save rejection and content reachability
+PASS continuation: 108904 checks; both original and expanded branch orders, optional-free ending, all keepsakes, three physical mechanisms, interruption/reload, reversible flow and postgame
+PASS integrated game: 37965 checks; complete six-world journey through real controls, save/resume, input isolation and all menus
+PASS hidden ordinary-input campaign: 212509 assertions; two fresh full three-journey chains, both middle orders, optional-free/all-discoveries, wrong settings, physical fork/spur/connector/shortcut, interrupted resume and three endings. Graph ticks=17139 max Manhattan Q8 step=123 max heading units=652
+PASS hidden state matrices: 8537 checks; 111 complete payload/journal round trips, 25 repaired-CRC semantic rejections, all receiver/water/relay/dial choices, disabled/off-site actions, safe reset and latched-road revisits. These are state fixtures, not input playthroughs.
+PASS hidden-world: 682581 checks; 32 retained Far RGB565 receipts, every open graph/lane/configuration clearance, gentle forward/reverse edge travel, 4 worker/span/calm/restoration contracts
+PASS hot paths: 4800 full frames across all sixteen reaches, including physical graph transitions; zero C++ heap allocations during input/tick/projection/overlay/row/save and journal parsing; failed-load atomicity; sizeof(Game)=103472, sizeof(Campaign)=184, sizeof(Progress)=92
+PASS serial journal parser: 253281 checks; canonical v1/v2/v3/v4 import, LF/CRLF, partial and overlong lines, malformed hex, semantic rejection, reset/recovery; parser bytes=200
+PASS Rainward feedback: 669 checks; three reservoir levels, dry/through/pooled receiver, inlet truth table, permanent repair caps, frame-zero calm/live cache equivalence and calm hold
+PASS Rainward ordinary input: 271908 assertions; fresh four-journey chain and genuine v3 upgrade, both repair orders, optional-free ending, remote reversible water, persistent crossings, exact partial saves, return/postgame and all four charts. Graph steps=35758 max step=123 max turn=652
+PASS Rainward post-ending ordinary input: all9 water settings, 174 open-route visits, 196 exact192-byte journal round trips, all4 endings retained
+PASS Rainward state/migration: 8170 assertions, 52 exact round trips; shared water truth table, both repair orders, safe service connectivity, reversible states, semantic corruption, genuine v3 migration, torn upgrade recovery and deliberate v3 export
+PASS Rainward world: 635443 assertions, 200 frames; all72 water/repair/region clearances, every edge forward/reverse, identical-pose HUD-free water comparisons, serial/joined worker equality, split-span guards, calm hold and regeneration
+PASS migration: 10279 checks, four genuine v1 input-playthrough fixtures, mixed96/current journal recovery, wrap, all legacy bit/torn failures, repaired semantics and legacy recovery export
+PASS narrative: 488 live story/event/journal layouts, all 93 journal pages and instrument text, objectives fit without clipping
+PASS projection preparation: 5818 checks, 2112 samples; completed-image reuse=1, fresh joined work on movement/steering/reverse/ambient/discovery/network/scene transitions; no LCD timing
+PASS renderer setup: 9775872 exact scalar-reference comparisons; six routed reaches, all map cells, full native skies, seven headings, three horizons; local route cache 42 bytes
+PASS restoration states: 6220 checks, 211 instrument layouts; all nine flow settings in both orders, forgiving note prefixes, locked controls, atomic round trips
+PASS: retained yaw=6400, forward delta=(325,225), reverse delta=(-130,-90), routed fork left=1 right=2, gate respected, exact journal restored, 90-degree course unsupported
+PASS route contracts: 831793 checks; analytic continuous joins, bounded1Q8 motion, forward/reverse, closed/open gates, physical forks and retained lateral offset
+PASS stability: ordinary-input four-journey completed witness; fixed_updates=576000, step_ms=17, simulation_ticks=587520, simulated_elapsed_ms=9792000, rendered_frames=4800, journal_reloads=384, menu_settings_visits=576, region_visits=192, boundary_reversals=576, distance_q8=16287445, frame_rgb565_digest=12782441931808463459, host_wall_ms=4592; canonical saves, graph/legacy route bounds, all four endings, all discoveries, settings and restoration states preserved
+PASS independent storage review: 2192 checks; mixed versions in both slot orders, wrap/ties/half-range, all full-size upgrade overwrite cuts, aliasing and atomic rejection
+PASS: 12961 storage checks; all 1536 single-bit corruptions, every torn-write boundary, CRC/semantic rejection and sequence wrap
+PASS UI: 24,480 full/segmented rows, guarded clipping, four atlases and authoritative local maps, explicit expeditions, three-choice instruments, handedness, settings pages, original ending golden and three distinct authored later endings
+PASS v3 storage: 23282 checks; five genuine v2 states, byte-exact reexport, all legacy/current slot pairs, torn upgrades, repaired semantic rejection and deliberate Far Lanterns downgrade
+PASS world: 44640 checks; 24 original RGB565 goldens, 4 authored routes, joined-worker pixel parity, guarded split spans, calm invariants and isolated reversible mechanisms
+PASS previews: 24 actual renderer screens in build/previews

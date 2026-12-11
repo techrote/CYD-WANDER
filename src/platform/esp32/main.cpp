@@ -198,11 +198,18 @@ void setup(){
   const size_t aSize=readSlot(0,a),bSize=readSlot(1,b);
   const bool found=wander::storage::newestRecord(a,aSize,b,bSize,payload,saveSequence,saveSlot);
   if(!game->initialize(found?payload:nullptr,found?sizeof(payload):0)){failure("Terrain could not be initialized");return;}
+#ifdef WANDER_ROUTE_STEERING
+  game->setRouteSteering(true);
+#endif
   visions::display::Config cfg;cfg.strip_rows=kStripRows;
   if(!pipeline.configure(cfg,strips[0],strips[1],320*kStripRows)){failure("Display pipeline could not start");return;}
   compute.begin(4096,1,0); // Sequential fallback is valid if a worker cannot start.
   touchReady=touch.begin();ready=true;lastStepMs=millis();
+#ifdef WANDER_ROUTE_STEERING
+  Serial.println("CYD-WANDER / ROUTE STEERING RESEARCH / drag, center walk-stop, reverse selector");
+#else
   Serial.println("CYD-WANDER / LIVING LANDSCAPES 004 / classic ESP32");
+#endif
   Serial.println("? status | w walk/stop | r reverse | e interact | m menu | c continue | j journal | t atlas | s save");
   Serial.println("Journal backup: EXPORT + newline | restore: IMPORT <96/144/176/192-byte hex> + newline");
   if(!serialTransferReady)Serial.println("ERROR journal transfer unavailable: UART buffer not ready");

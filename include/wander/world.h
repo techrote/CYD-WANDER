@@ -19,7 +19,8 @@ class World {
   World(const World&)=delete;
   World& operator=(const World&)=delete;
   bool enter(unsigned region,uint32_t seed,int xQ8=24*256,int laneQ8=0,const Progress* progress=nullptr);
-  void tick(int steer,int direction,unsigned speed,unsigned sensitivity);
+  void tick(int steer,int direction,unsigned speed,unsigned sensitivity,
+            bool retainCourse=false,int dragX=0);
   void prepare(visions::ComputeExecutor* compute=nullptr,bool calm=false);
   void renderSpan(int x,int y,int count,uint16_t* pixels) const;
   WorldPose pose() const;

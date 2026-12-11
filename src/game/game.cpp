@@ -29,6 +29,7 @@ bool Game::initialize(const uint8_t* saveData,size_t size) {
   if(!world_.enter(candidatePose.region,candidate.seedForRegion(candidatePose.region),candidatePose.xQ8,candidatePose.laneQ8,&candidatePose))return false;
   campaign_=candidate;
   walking_=reverse_=false;pressed_=needsRelease_=dragged_=false;touchSteer_=0;
+  lastDragX_=queuedDragX_=0;
   accumulator_=ticks_=clockMs_=saveClockMs_=0;savePending_=saveFailed_=false;notice_="";noticeUntil_=0;
   std::fill_n(keys_,static_cast<unsigned>(Key::Count),false);
   std::fill_n(blockedKeys_,static_cast<unsigned>(Key::Count),false);
@@ -38,9 +39,13 @@ bool Game::initialize(const uint8_t* saveData,size_t size) {
   selectedRegion_=p.region;atlasPage_=isLivingRegion(p.region)?3:isHiddenRegion(p.region)?2:p.region>=kOriginalRegionCount?1:0;screen_=Screen::Title;syncUi();return true;
 }
 void Game::showNotice(const char* text,uint32_t duration){notice_=text;noticeUntil_=clockMs_+duration;}
+void Game::setRouteSteering(bool enabled) {
+  if(routeSteering_==enabled)return;
+  routeSteering_=enabled;walking_=reverse_=false;cancelInput();syncUi();
+}
 void Game::cancelInput() {
   for(unsigned i=0;i<static_cast<unsigned>(Key::Count);++i){blockedKeys_[i]=blockedKeys_[i]||keys_[i];keys_[i]=false;}
-  touchSteer_=0;pressed_=false;pressedAction_=UiAction::None;
+  touchSteer_=0;queuedDragX_=0;pressed_=false;pressedAction_=UiAction::None;
   needsRelease_=true;dragged_=false;accumulator_=0;
 }
 void Game::changeScreen(Screen screen) {
@@ -170,7 +175,12 @@ void Game::pointer(bool down,int x,int y,bool valid) {
   x=std::clamp(x,0,319);y=std::clamp(y,0,239);
   syncUi();
   if(down) {
-    if(!pressed_){pressed_=true;pressX_=x;pressY_=y;dragged_=false;pressedAction_=hitTest(ui_,x,y);}
+    if(!pressed_){pressed_=true;pressX_=x;pressY_=y;lastDragX_=x;dragged_=false;pressedAction_=hitTest(ui_,x,y);}
+    if(routeSteering_&&screen_==Screen::Explore&&pressedAction_==UiAction::None) {
+      if(!dragged_&&std::abs(x-pressX_)+std::abs(y-pressY_)>9)dragged_=true;
+      if(dragged_){queuedDragX_=std::clamp(queuedDragX_+x-lastDragX_,-160,160);lastDragX_=x;}
+      return;
+    }
     if(std::abs(x-pressX_)+std::abs(y-pressY_)>18)dragged_=true;
     touchSteer_=screen_==Screen::Explore&&pressedAction_==UiAction::None?(x<106?-1:x>=214?1:0):0;
     return;
@@ -181,7 +191,7 @@ void Game::pointer(bool down,int x,int y,bool valid) {
   const auto action=pressedAction_;pressedAction_=UiAction::None;
   if(action!=UiAction::None&&action==hitTest(ui_,x,y)&&!dragged_)activate(action);
   else if(screen_==Screen::Explore&&action==UiAction::None&&!dragged_&&pressX_>=106&&pressX_<214) {
-    walking_=!walking_;showNotice(walking_?"Walking. Hold the sides to steer.":"Stopped. Take a look around.",2200);syncUi();
+    walking_=!walking_;showNotice(walking_?(routeSteering_?"Walking latched. Drag to steer; center tap stops.":"Walking. Hold the sides to steer."):"Stopped. Take a look around.",2200);syncUi();
   }
 }
 void Game::key(Key key,bool down) {
@@ -247,7 +257,9 @@ void Game::advance(uint32_t elapsedMs) {
     if(isDown(keys_,Key::Left))steer=-1;
     if(isDown(keys_,Key::Right))steer=1;
     if(settings.invertSteering)steer=-steer;
-    world_.tick(steer,direction,settings.speed,settings.sensitivity);
+    const int drag=routeSteering_?(settings.invertSteering?-queuedDragX_:queuedDragX_):0;
+    queuedDragX_=0;
+    world_.tick(steer,direction,settings.speed,settings.sensitivity,routeSteering_,drag);
     const auto p=world_.pose();
     if(isRoutedRegion(campaign_.currentRegion())) {
       const auto route=world_.routePosition();

@@ -976,18 +976,32 @@ class Worlds final : public Scene {
   wander::RoutePosition gameRoutePosition() const {
     return {int16_t(camera_x_),int16_t(travel_lane_),route_edge_};
   }
-  bool gameHiddenTick(int steer,int direction,unsigned speed,unsigned sensitivity) {
+  void gameYaw(int steer,unsigned sensitivity,int drag,bool retain,int limit) {
+    const int turn=48+int(sensitivity)*24;
+    if(retain) {
+      const int gain=32+int(sensitivity)*12;
+      travel_yaw_=std::clamp(travel_yaw_+std::clamp(steer,-1,1)*turn+
+                            std::clamp(drag,-160,160)*gain,-limit,limit);
+    } else if(steer)travel_yaw_=std::clamp(travel_yaw_+std::clamp(steer,-1,1)*turn,-limit,limit);
+    else travel_yaw_+=std::clamp(-travel_yaw_,-110,110);
+  }
+  static int courseComponent(int stride,int phase) {
+    const int q=stride*sine(uint32_t(phase));
+    return (q+(q<0?-16384:16384))/32768;
+  }
+  bool gameHiddenTick(int steer,int direction,unsigned speed,unsigned sensitivity,bool retain,int drag) {
     const unsigned region=preset_-3;
     sensitivity=std::clamp(sensitivity,1u,5u);
-    const int turn=48+int(sensitivity)*24;
-    if(steer)travel_yaw_=std::clamp(travel_yaw_+std::clamp(steer,-1,1)*turn,-4800,4800);
-    else travel_yaw_+=std::clamp(-travel_yaw_,-110,110);
+    gameYaw(steer,sensitivity,drag,retain,4800);
     const int stride=speed==0?10:speed==2?23:16;
-    const int delta=std::clamp(direction,-1,1)*stride;
+    const int strideSigned=std::clamp(direction,-1,1)*stride;
+    const int delta=retain?courseComponent(strideSigned,travel_yaw_+16384):strideSigned;
+    const int lateral=retain?courseComponent(strideSigned,travel_yaw_):strideSigned*sine(uint32_t(travel_yaw_))/32768;
     auto position=gameRoutePosition();
-    position.lateralQ8=int16_t(std::clamp(int(position.lateralQ8)+delta*sine(uint32_t(travel_yaw_))/32768,
+    position.lateralQ8=int16_t(std::clamp(int(position.lateralQ8)+lateral,
       -wander::kRouteLateralLimitQ8,wander::kRouteLateralLimitQ8));
-    const auto step=wander::stepRoute(region,position,delta,steer,hidden_open_edges_);
+    const int branch=retain&&steer==0?(travel_yaw_>2048?1:travel_yaw_<-2048?-1:0):steer;
+    const auto step=wander::stepRoute(region,position,delta,branch,hidden_open_edges_);
     const auto point=wander::routeSample(region,step.position.edge,step.position.xQ8,step.position.lateralQ8);
     const int eye=std::clamp(expeditionEye(point.xQ8,0.5f),camera_eye_-2,camera_eye_+2);
     bool blocked=step.blocked;
@@ -998,16 +1012,16 @@ class Worlds final : public Scene {
     turnToward(uint32_t(point.heading)+uint32_t(travel_yaw_));
     ++frame_;return blocked;
   }
-  bool gameTick(int steer,int direction,unsigned speed,unsigned sensitivity) {
-    if(preset_>=13)return gameHiddenTick(steer,direction,speed,sensitivity);
+  bool gameTick(int steer,int direction,unsigned speed,unsigned sensitivity,bool retain,int drag) {
+    if(preset_>=13)return gameHiddenTick(steer,direction,speed,sensitivity,retain,drag);
     sensitivity=std::clamp(sensitivity,1u,5u);
-    const int turn=48+int(sensitivity)*24;
-    if(steer)travel_yaw_=std::clamp(travel_yaw_+std::clamp(steer,-1,1)*turn,-6400,6400);
-    else travel_yaw_+=std::clamp(-travel_yaw_,-110,110);
+    gameYaw(steer,sensitivity,drag,retain,6400);
     const int stride=speed==0?10:speed==2?23:16;
-    const int delta=std::clamp(direction,-1,1)*stride;
+    const int strideSigned=std::clamp(direction,-1,1)*stride;
+    const int delta=retain?courseComponent(strideSigned,travel_yaw_+16384):strideSigned;
     const int x=std::clamp(camera_x_+delta,wander::kRouteStartQ8,wander::kRouteEndQ8);
-    const int lane=std::clamp(travel_lane_+delta*sine(uint32_t(travel_yaw_))/32768,
+    const int lateral=retain?courseComponent(strideSigned,travel_yaw_):strideSigned*sine(uint32_t(travel_yaw_))/32768;
+    const int lane=std::clamp(travel_lane_+lateral,
                               -wander::kMaxLaneQ8,wander::kMaxLaneQ8);
     const int y=routeCenterQ8(x)+lane;
     const int eye=std::clamp(expeditionEye(x,0.5f),camera_eye_-2,camera_eye_+2);
@@ -1369,8 +1383,8 @@ bool World::enter(unsigned region,uint32_t seed,int xQ8,int laneQ8,const Progres
   else hidden_landscape::palette(region,palette_);
   return true;
 }
-void World::tick(int steer,int direction,unsigned speed,unsigned sensitivity) {
-  if(scene_)blocked_=native(scene_)->gameTick(steer,direction,speed,sensitivity);
+void World::tick(int steer,int direction,unsigned speed,unsigned sensitivity,bool retainCourse,int dragX) {
+  if(scene_)blocked_=native(scene_)->gameTick(steer,direction,speed,sensitivity,retainCourse,dragX);
 }
 void World::prepare(visions::ComputeExecutor* compute,bool calm) {
   if(scene_)native(scene_)->gameProject(compute,calm);
