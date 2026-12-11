@@ -47,3 +47,22 @@ packages before selecting a successor for owner evaluation.
 
 Physical touch, live internal/DMA heap, stack high-water marks and LCD intervals
 remain NOT RUN. Historical COM assignments never authorize a write.
+
+## Offline executor recovery milestone
+
+The exact optimization above is durably published at
+ae2712371cec9da7b94a7db99d0b79461e40933e, tree
+82b58da58f398cbe8d3eaa8d20a19424c9d766ed. Local full native and ASan/UBSan
+subsequently passed; paired equivalent-work results are summarized in
+QUALIFICATION.md with adverse tails and the raw-file availability limitation.
+
+The executor then disconnected. Current water source is reconstructed through
+authenticated repository interfaces from that published tree and recorded
+edits, with the effective-frame cache correction. The former unpublished local
+tree and binary are not asserted to be this commit.
+
+Responsibility: Specialist C owns this successor branch, runtime, tests, media
+pipeline and Draft PR. The parent owns the separate consolidated handoff branch.
+Next action: complete exact-source hosted native/target/browser/Windows gates;
+inspect actual artifacts and source/media receipts, then select a candidate.
+The qualified003 remains the fallback until those gates pass.

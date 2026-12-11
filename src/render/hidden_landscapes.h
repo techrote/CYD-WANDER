@@ -252,7 +252,8 @@ inline void update(unsigned region,uint8_t* heights,uint8_t* materials,
       else if(region==14)signal=(visualState&3u)==1?(e==1||e==3||e==7):(visualState&3u)==2?(e==2||e==4):false;
       else if(region==15){
         const unsigned intake=visualState&3u,bypass=(visualState>>2)&3u;
-        signal=intake==1&&bypass==1?(e==1||e==3||e==5):intake==2&&bypass==2?(e==2||e==7||e==8):false;
+        // Live inflow reaches this fork even when a wrong bypass pools it.
+        signal=e==0?intake!=0:intake==1&&bypass==1?(e==1||e==3||e==5):intake==2&&bypass==2?(e==2||e==7||e==8):false;
       }else signal=solved&&(e==4||e==5);
       for(int side:{-3,3}) {
         const int py=y+side;if(py<0||py>=128||x<0||x>=128)continue;
@@ -278,9 +279,12 @@ inline void update(unsigned region,uint8_t* heights,uint8_t* materials,
         const int x=at+dx,py=y+dy;
         cell(heights,materials,x,py,floor(region,x)+(opened?0:25),opened?RouteMark:ClosedGate);
       }
-      // Gate indicators sit on solid side posts, away from the usable lane.
+      // Capped green posts distinguish lasting repairs from live cyan supply.
+      const bool repaired=region>=14&&((edge.gate==RouteGate::MillLift&&(visualState&16u))||
+        (edge.gate==RouteGate::GardenSteps&&(visualState&32u))||
+        (edge.gate==RouteGate::RainwardReturn&&(visualState&48u)==48u));
       for(int side:{-5,5})for(int dy=-1;dy<=1;++dy)
-        cell(heights,materials,at,y+side+dy,floor(region,at)+13,opened?FlowChannel:Stone);
+        cell(heights,materials,at,y+side+dy,floor(region,at)+(repaired?16:13),opened?(repaired?RootChannel:FlowChannel):Stone);
     }
   }
   // Optional finds never become barriers. Their low in-world lamp changes
@@ -300,7 +304,15 @@ inline void update(unsigned region,uint8_t* heights,uint8_t* materials,
   if(region==12)for(int y=93;y<=109;++y)for(int x=51;x<=76;++x)
     if(heights[y*128+x]>floor(region,x)+10)material(materials,unsigned(y*128+x),solved?BuildingLit:Building);
   if(region==14)for(int y=94;y<=109;++y)for(int x=58;x<=99;++x)
-    if(routeDistance(region,x,y)>4)cell(heights,materials,x,y,floor(region,x)-3,(visualState&3u)==0?FlowChannel:WetBank);
+    if(routeDistance(region,x,y)>4){
+      // Three actual levels expose successively broader wet-bank shelves.
+      // HOLD retains the crown; MILL/GARDENS draw the middle/low outlets.
+      // This is an authored discrete supply model, not a fluid simulation.
+      const unsigned intake=visualState&3u;
+      const int shore=std::min(std::min(x-58,99-x),std::min(y-94,109-y));
+      const bool water=shore>=int(intake);
+      cell(heights,materials,x,y,floor(region,x)+(water?5-int(intake)*4:5-shore*4),water?FlowChannel:WetBank);
+    }
   if(region==15){
     const bool wheel=(visualState&15u)==5u,water=(visualState&15u)==10u,garden=(visualState&32u)!=0;
     const bool pooled=(visualState&3u)!=0&&!wheel&&!water;
@@ -308,7 +320,10 @@ inline void update(unsigned region,uint8_t* heights,uint8_t* materials,
     // in a shallow basin. The safe lower walk stays above its retaining rim.
     for(int y=88;y<=97;++y)for(int x=48;x<=67;++x)if(routeDistance(region,x,y)>4){
       const bool rim=x==48||x==67||y==88||y==97;
-      cell(heights,materials,x,y,floor(region,x)+(rim?5:-2),rim?Stone:pooled?FlowChannel:WetBank);
+      const bool supplied=(visualState&3u)!=0;
+      // Unrouted inflow raises the receiver; correct routing keeps a shallow
+      // through-flow. HOLD exposes its dry bed without blocking the service way.
+      cell(heights,materials,x,y,floor(region,x)+(rim?5:pooled?3:supplied?0:-3),rim?Stone:supplied?FlowChannel:WetBank);
     }
     for(int y=33;y<=46;++y)for(int x=84;x<=90;++x)
       if(routeDistance(region,x,y)>4)material(materials,unsigned(y*128+x),wheel?FlowChannel:WetBank);

@@ -14,6 +14,7 @@ import zipfile
 
 from build_identity import verify_receipt
 from review_assets import verify_review_assets
+from verify_package_source import verify_media
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -25,6 +26,7 @@ def git(*args: str) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--allow-dirty", action="store_true")
+    parser.add_argument("--media-root", type=Path, help="Root containing source-matched living-game-gallery, living-world-gallery and living-motion captures")
     parser.add_argument("--output", type=Path, default=ROOT / "build" / "delivery")
     args = parser.parse_args()
     source = ROOT / "build" / "web"
@@ -39,7 +41,7 @@ def main() -> int:
     if dirty and not args.allow_dirty:
         raise RuntimeError("Commit source changes before packaging, or explicitly use --allow-dirty")
     suffix = "-development" if dirty else ""
-    name = f"CYD-WANDER-Browser-{commit[:12]}{suffix}"
+    name = f"CYD-WANDER-Browser-004-{commit[:12]}{suffix}"
     destination = args.output.resolve() / name
     if destination.exists():
         shutil.rmtree(destination)
@@ -55,12 +57,23 @@ def main() -> int:
         target = destination / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT / relative, target)
-    # Retained native evidence is part of the exact committed source. Its own
-    # receipt distinguishes actual input captures from fixed-pose render studies.
+    # Fresh captures can come from the separately qualified native job. Their
+    # clean-source receipts remain mandatory and are independently checked
+    # against this exact Git commit below; stale 003 media cannot be relabelled.
+    fresh = {"gameplay": "living-game-gallery", "world-gallery": "living-world-gallery", "motion": "living-motion"}
     for folder in ("gameplay", "world-gallery", "motion", "adverse", "evidence"):
         gallery = ROOT / "docs" / "living-landscapes" / folder
+        if args.media_root is not None and folder in fresh:
+            gallery = args.media_root.resolve() / fresh[folder]
+            if not gallery.is_dir():
+                raise RuntimeError("Missing fresh native review media: " + str(gallery))
         if gallery.is_dir():
             shutil.copytree(gallery, destination / "docs" / "living-landscapes" / folder)
+    continuation = ROOT / "docs/living-landscapes-004"
+    for guide in ("OWNER-GUIDE.md", "QUALIFICATION.md", "RECOVERY.md"):
+        target = destination / "docs/living-landscapes-004" / guide
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(continuation / guide, target)
     evaluation = destination / "evaluation-journals"
     evaluation.mkdir(exist_ok=True)
     (evaluation / "three-journeys-complete-v3.wander").write_bytes(bytes.fromhex(
@@ -74,7 +87,7 @@ def main() -> int:
     (destination / "000PLAY.bat").write_text(
         '@echo off\r\nstart "" "%~dp0index.html"\r\n', encoding="ascii", newline="")
     (destination / "README-PLAY.md").write_text(
-        "# CYD-WANDER / Four Quiet Journeys\n\n"
+        "# CYD-WANDER / Living Landscapes 004\n\n"
         "**Experimental / Draft / HOLD for independent qualification and owner evaluation.** "
         "Read `START-HERE.md` for play, journal transfer and device evaluation.\n\n"
         "Extract this ZIP into a folder, then double-click `000PLAY.bat` on Windows "
@@ -116,6 +129,8 @@ def main() -> int:
         "an ESP32 board or physical LCD.\n", encoding="utf-8")
     shutil.copy2(ROOT / "tools" / "package_verify.py", destination / "verify.py")
     verify_review_assets(destination)
+    if not dirty:
+        verify_media(destination, ROOT, commit)
     checksums = []
     for item in sorted(destination.rglob("*")):
         if item.is_file() and item.name not in ("SHA256SUMS", "manifest.json"):

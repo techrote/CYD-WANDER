@@ -656,7 +656,13 @@ class Worlds final : public Scene {
         if (top >= ceiling) continue;
         const int fog_mix = std::min(224, std::max(0, z - 52) * 3);
         if(preset_>=9&&(material==FlowChannel||material==RootChannel)) {
-          const unsigned color=(material==RootChannel?240u:248u)+unsigned(std::clamp(7-z/16,1,6));
+          // Low-amplitude supply ripples use the effective ambient frame.
+          // Calm and a live frame zero must share identical pixels because
+          // the completed-image key uses that same effective frame value.
+          // Raised gate indicators retain a steady, legible material.
+          const int ripple=preset_>=17&&material==FlowChannel&&frame_!=0&&h<=expeditionFloorCell(unsigned(wx))+5
+            ? sine(frame_*96u+unsigned(wx*1024+wy*2048))/24576 : 0;
+          const unsigned color=(material==RootChannel?240u:248u)+unsigned(std::clamp(7-z/16+ripple,1,6));
           const bool raisedRim=preset_==12&&h>expeditionFloorCell(unsigned(wx))+4;
           for(int y=ceiling-1;y>top;--y)image_[y*kWidth+x]=uint8_t(raisedRim?129:color);
           image_[top*kWidth+x]=uint8_t(std::min(color+1u,255u));
