@@ -3,11 +3,11 @@
 #include <SPI.h>
 #include <LovyanGFX.hpp>
 #include <XPT2046_Touchscreen.h>
+#include "touch_contact.h"
 
 namespace wander::board {
 // Classic CYD hardware mapping from the current WANDERER/VISI0NS lineage.
 // This is the ESP32-2432S028R ILI9341 board, without a PSRAM requirement.
-struct TouchSample {int x=0,y=0;bool down=false,valid=false;};
 class Display final:public lgfx::LGFX_Device {
  public:
   Display(){
@@ -31,10 +31,10 @@ class Touch {
     if(s.down){const TS_Point p=touch_.getPoint();
       if(p.x<0||p.y<0||p.x>4095||p.y>4095||p.z<0){s.valid=false;return s;}
       s.x=scale(p.y,320);s.y=scale(4100-p.x,240);
-    }return s;
+    }return contact_.locate(s);
   }
  private:
   static int scale(int raw,int extent){return constrain(raw-200,0,3700)*(extent-1)/3700;}
-  SPIClass spi_;XPT2046_Touchscreen touch_;bool ready_=false;
+  SPIClass spi_;XPT2046_Touchscreen touch_;TouchContact contact_;bool ready_=false;
 };
 } // namespace wander::board
