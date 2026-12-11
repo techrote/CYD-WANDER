@@ -1019,7 +1019,7 @@ class Worlds final : public Scene {
     constexpr int TurnAtDefault=287; // 1.65 rad/s at 60 Hz
     const int gain=TurnAtDefault+(int(std::clamp(sensitivity,1u,5u))-2)*49;
     angle_+=uint32_t(std::clamp(turn,-64,64)*gain/64);
-    const int target=(pace==0?10:pace==2?23:16)*8*std::clamp(throttle,-100,100)/100;
+    const int target=(pace==0?16:pace==2?34:24)*8*std::clamp(throttle,-100,100)/100;
     velocity+=std::clamp(target-velocity,-16,16);
     const int pulse=velocity+remainder;
     const int stride=pulse/8;
@@ -1048,9 +1048,26 @@ class Worlds final : public Scene {
   int gameObjectiveBearing(int x,int lane) const{
     const int dx=x-camera_x_,dy=routeCenterQ8(x)+lane-camera_y_;
     const int h=int(angle_&65535u);
-    const int f=dx*sine(h+16384)+dy*sine(h),r=dy*sine(h+16384)-dx*sine(h);
-    if(f>0&&std::abs(r)<=f/3)return 0;
+    // Same camera-space basis as gamePoint. An explicit rear cone keeps
+    // the arrow from swapping sides with one noisy sample near straight back.
+    const int64_t f=int64_t(dx)*sine(h+16384)+int64_t(dy)*sine(h);
+    const int64_t r=int64_t(dy)*sine(h+16384)-int64_t(dx)*sine(h);
+    const int64_t side=r<0?-r:r;
+    if(dx*dx+dy*dy<=256*256|| (f>0&&side*2<=f))return 0;
+    if(f<0&&side*2<=-f)return 2;
     return r<0?-1:1;
+  }
+  int gameObjectiveRange(int x,int lane) const{
+    const int a=std::abs(x-camera_x_);
+    const int b=std::abs(routeCenterQ8(x)+lane-camera_y_);
+    return (std::max(a,b)+3*std::min(a,b)/8+128)/256;
+  }
+  int gameViewEye(bool low) const{
+    if(!low)return camera_eye_;
+    const unsigned index=unsigned(((camera_y_>>8)&127)*128+((camera_x_>>8)&127));
+    // Lower only the view, not the collision/step-height authority.
+    // Never raise it above the old eye even when brushing a tall cell.
+    return std::min(camera_eye_,std::max(camera_eye_-14,int(height_[index])+6));
   }
   bool gameTick(int steer,int direction,unsigned speed,unsigned sensitivity,bool retain,int drag) {
     if(preset_>=13)return gameHiddenTick(steer,direction,speed,sensitivity,retain,drag);
@@ -1074,27 +1091,30 @@ class Worlds final : public Scene {
     turnToward(routeTangent(camera_x_)+uint32_t(travel_yaw_));
     ++frame_;return blocked;
   }
-  void gameProject(ComputeExecutor* compute,bool calm) {
+  void gameProject(ComputeExecutor* compute,bool calm,bool low) {
+    const int viewEye=gameViewEye(low);
     // Calm mode freezes ambient shimmer and horizon drift without slowing
     // controls. It deliberately leaves camera translation smooth and unbobbed.
     game_calm_=calm;
     const uint32_t ambient=calm?0:frame_;
     if(prepared_valid_&&prepared_x_==camera_x_&&prepared_y_==camera_y_&&
-       prepared_eye_==camera_eye_&&prepared_horizon_==horizon_base_&&
+       prepared_eye_==viewEye&&prepared_horizon_==horizon_base_&&
        prepared_angle_==angle_&&prepared_ambient_==ambient)return;
     const auto saved=frame_;
+    const int collisionEye=camera_eye_;camera_eye_=viewEye;
     if(calm)frame_=0;
     horizon_override_=horizon_base_;
     project(0.5f,compute);
-    frame_=saved;
+    frame_=saved;camera_eye_=collisionEye;
     prepared_x_=camera_x_;prepared_y_=camera_y_;
-    prepared_eye_=int16_t(camera_eye_);prepared_horizon_=int16_t(horizon_base_);
+    prepared_eye_=int16_t(viewEye);prepared_horizon_=int16_t(horizon_base_);
     prepared_angle_=angle_;prepared_ambient_=ambient;prepared_valid_=true;
   }
   wander::WorldPose gamePose() const {
     return {camera_x_,preset_>=13?camera_y_-64*256:travel_lane_,camera_eye_,uint16_t(angle_)};
   }
-  wander::ProjectedPoint gamePoint(int x,int lane,int elevation) const {
+  wander::ProjectedPoint gamePoint(int x,int lane,int elevation,bool low) const {
+    const int viewEye=gameViewEye(low);
     const int y=(preset_>=13?64*256:routeCenterQ8(x))+lane;
     const int dx=x-camera_x_,dy=y-camera_y_;
     const int co=sine(angle_+16384u),si=sine(angle_);
@@ -1110,11 +1130,11 @@ class Worlds final : public Scene {
     const int targetHeight=ground+elevation;
     for(int step=1;step<depth;++step) {
       const int sx=camera_x_+dx*step/depth,sy=camera_y_+dy*step/depth;
-      const int sight=camera_eye_+(targetHeight-camera_eye_)*step/depth;
+      const int sight=viewEye+(targetHeight-viewEye)*step/depth;
       if(height_[((sy>>8)&127)*128+((sx>>8)&127)]>=sight)return {};
     }
     const int screenx=160+side*190/forward;
-    const int screeny=horizon_base_+(camera_eye_-ground-elevation)*focal/depth;
+    const int screeny=horizon_base_+(viewEye-ground-elevation)*focal/depth;
     return {screenx,screeny,depth,screenx>-30&&screenx<350&&screeny>-40&&screeny<230&&depth<100};
   }
   void gameProgress(uint8_t surveys,bool beacon,bool relic) {
@@ -1417,7 +1437,7 @@ bool World::enter(unsigned region,uint32_t seed,int xQ8,int laneQ8,const Progres
     next->gameHiddenState(wander::hiddenOpenEdges(state,region),hiddenVisualState(state,region),explorationFound(state,region));
     next->gameHiddenStart(xQ8,state.routeEdge,state.routeLateralQ8);
   } else next->gameStart(xQ8,laneQ8,freeWalk&&supportsFreeWalk(region));
-  delete scene_;scene_=next;region_=region;arenaUsed_=arena.used();blocked_=false;stopFreeWalk();
+  delete scene_;scene_=next;region_=region;arenaUsed_=arena.used();blocked_=false;lowView_=freeWalk&&supportsFreeWalk(region);stopFreeWalk();
   if(region<6)visions::population::makePalette(kRegions[region].palette,palette_);
   else if(region<10)continuationPalette(region,palette_);
   else hidden_landscape::palette(region,palette_);
@@ -1431,8 +1451,10 @@ void World::freeStep(int turn,int throttle,unsigned pace,unsigned sensitivity) {
 }
 void World::stopFreeWalk(){freeVelocity_=freeRemainder_=0;}
 int World::objectiveBearing(int x,int lane) const {return scene_?native(scene_)->gameObjectiveBearing(x,lane):0;}
+int World::objectiveRange(int x,int lane) const {return scene_?native(scene_)->gameObjectiveRange(x,lane):0;}
+int World::viewEye() const {return scene_?native(scene_)->gameViewEye(lowView_):0;}
 void World::prepare(visions::ComputeExecutor* compute,bool calm) {
-  if(scene_)native(scene_)->gameProject(compute,calm);
+  if(scene_)native(scene_)->gameProject(compute,calm,lowView_);
 }
 void World::renderSpan(int x,int y,int count,uint16_t* pixels) const {
   if(!pixels||count<=0||y<0||y>=kHeight||x<0||x>=kWidth||count>kWidth-x)return;
@@ -1444,7 +1466,7 @@ ProjectedPoint World::projectPoint(int x,int lane,int elevation) const {
   if(elevation<0||elevation>200)return {};
   if(isRoutedRegion(region_)) {if(x<16*256||x>112*256||lane<-48*256||lane>48*256)return {};}
   else if(x<kRouteStartQ8||x>kRouteEndQ8||lane<-kMaxLaneQ8||lane>kMaxLaneQ8)return {};
-  return scene_?native(scene_)->gamePoint(x,lane,elevation):ProjectedPoint{};
+  return scene_?native(scene_)->gamePoint(x,lane,elevation,lowView_):ProjectedPoint{};
 }
 void World::setProgress(uint8_t surveys,bool beacon,bool relic) {
   if(scene_)native(scene_)->gameProgress(surveys,beacon,relic);

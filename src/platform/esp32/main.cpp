@@ -209,7 +209,7 @@ void setup(){
   compute.begin(4096,1,0); // Sequential fallback is valid if a worker cannot start.
   touchReady=touch.begin();ready=true;lastStepMs=millis();
 #if defined(WANDER_FREE_WALK)
-  Serial.println("CYD-WANDER / FREE WALK 004 / drag to turn and drive, walk-stop footer");
+  Serial.println("CYD-WANDER / FREE WALK 005 / BOOT toggles clean view");
 #elif defined(WANDER_ROUTE_STEERING)
   Serial.println("CYD-WANDER / ROUTE STEERING RESEARCH / drag, center walk-stop, reverse selector");
 #else
@@ -228,7 +228,7 @@ void loop(){
   static bool bootRaw=false,bootStable=false;static uint32_t bootChanged=0;
   const uint32_t now=millis();const bool boot=digitalRead(0)==LOW;
   if(boot!=bootRaw){bootRaw=boot;bootChanged=now;}
-  if(bootStable!=bootRaw&&now-bootChanged>=30){bootStable=bootRaw;if(bootStable)game->menu();}
+  if(bootStable!=bootRaw&&now-bootChanged>=30){bootStable=bootRaw;if(bootStable)game->physicalBoot();}
   expireTransfer();
   for(unsigned serialBytes=0;serialBytes<64&&Serial.available();++serialBytes){
     const char c=char(Serial.read());

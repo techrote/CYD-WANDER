@@ -38,7 +38,17 @@ bool Game::initialize(const uint8_t* saveData,size_t size) {
   const auto& p=campaign_.state();
   selectedRegion_=p.region;atlasPage_=isLivingRegion(p.region)?3:isHiddenRegion(p.region)?2:p.region>=kOriginalRegionCount?1:0;screen_=Screen::Title;syncUi();return true;
 }
-void Game::showNotice(const char* text,uint32_t duration){notice_=text;noticeUntil_=clockMs_+duration;}
+void Game::showNotice(const char* text,uint32_t duration){
+  notice_=text;noticeUntil_=clockMs_+(cleanView_?std::min(duration,2300u):duration);
+}
+void Game::physicalBoot(){
+  if(freeWalk_&&screen_==Screen::Explore){
+    cleanView_=!cleanView_;
+    // No lingering prompt and no invisible controls captured by a held finger.
+    notice_="";noticeUntil_=0;
+    cancelInput();syncUi();
+  }else menu();
+}
 void Game::setRouteSteering(bool enabled) {
   if(routeSteering_==enabled)return;
   routeSteering_=enabled;walking_=reverse_=false;cancelInput();syncUi();
@@ -58,7 +68,7 @@ void Game::changeScreen(Screen screen) {
 }
 void Game::newJourney() {
   Campaign candidate=campaign_;candidate.newJourney();
-  if(!world_.enter(0,candidate.seedForRegion(0))) {showNotice("Unable to open this reach.");return;}
+  if(!world_.enter(0,candidate.seedForRegion(0),kCampQ8,0,nullptr,freeWalk_)) {showNotice("Unable to open this reach.");return;}
   campaign_=candidate;
   selectedRegion_=0;journalPage_=settingsPage_=atlasPage_=selectedChoice_=0;reverse_=false;endingContinuation_=endingHidden_=endingLiving_=false;
   messageTitle_="THE LANTERN ATLAS";messageBody_=storyPrologue;
@@ -76,22 +86,33 @@ void Game::travel(unsigned region) {
   else {changeScreen(Screen::Explore);showNotice("Camp reached. Your journal is safe.");}
 }
 void Game::interact() {
+  if(campaign_.nearby().kind==InteractionKind::Instrument&&cleanView_){showNotice("Tap BOOT to show instrument controls.");syncUi();return;}
   if(campaign_.nearby().kind==InteractionKind::Instrument){selectedChoice_=0;mechanismFeedback_="";changeScreen(Screen::Mechanism);return;}
   const auto event=campaign_.interact();
   if(event.kind==EventKind::None){
+    if(cleanView_)return;
     if(activeFreeWalk()){showNotice("Move toward the named site, then tap SURVEY.",2000);syncUi();return;}
     walking_=!walking_;
     showNotice(walking_?(routeSteering_?"Walking latched. Drag to steer; center tap stops.":"Walking. Hold the sides to steer."):"Stopped. Take a look around.",2200);
     syncUi();return;
   }
   if(event.changed)savePending_=true;
+  if(cleanView_){
+    walking_=false;world_.stopFreeWalk();
+    if(event.kind==EventKind::BeaconLocked)showNotice("Survey three sites before lighting the beacon.");
+    else if(event.kind==EventKind::Surveyed){
+      std::snprintf(cleanNotice_,sizeof cleanNotice_,"Surveyed: %s (%u/3)",event.title,campaign_.surveyCount(campaign_.currentRegion()));
+      showNotice(cleanNotice_);
+    }else showNotice(event.title);
+    syncUi();return;
+  }
   if(event.kind==EventKind::JourneyComplete||event.kind==EventKind::ContinuationComplete||event.kind==EventKind::HiddenComplete||event.kind==EventKind::LivingComplete){endingContinuation_=event.kind==EventKind::ContinuationComplete;endingHidden_=event.kind==EventKind::HiddenComplete;endingLiving_=event.kind==EventKind::LivingComplete;changeScreen(Screen::Ending);return;}
   messageTitle_=event.title;messageBody_=event.text;returnScreen_=Screen::Explore;
   changeScreen(Screen::Dialogue);
 }
 void Game::saved(bool success) {
   savePending_=false;saveFailed_=!success;
-  if(success){hasSave_=true;showNotice("Journey saved.",1800);}
+  if(success){hasSave_=true;if(!cleanView_)showNotice("Journey saved.",1800);}
   else showNotice("Save failed. Keep playing; retry SAVE in the menu.",10000);
   syncUi();
 }
@@ -191,6 +212,7 @@ void Game::pointer(bool down,int x,int y,bool valid) {
     if(activeFreeWalk()&&screen_==Screen::Explore&&pressedAction_==UiAction::None) {
       const int dx=x-pressX_,dy=pressY_-y;
       const auto dead=[](int delta,int zone){return delta>zone?delta-zone:delta<-zone?delta+zone:0;};
+      if(std::abs(dx)+std::abs(dy)>9)dragged_=true;
       freeTurn_=std::clamp(dead(dx,7),-64,64);
       freeDrive_=std::clamp(dead(dy,15)*100/51,-100,100);
       return; // World contact never owns a button, including a short swipe.
@@ -212,6 +234,8 @@ void Game::pointer(bool down,int x,int y,bool valid) {
   queuedDragX_=std::clamp(queuedDragX_+contactDragX_,-1280,1280);contactDragX_=0;
   const auto action=pressedAction_;pressedAction_=UiAction::None;
   if(action!=UiAction::None&&action==hitTest(ui_,x,y)&&!dragged_)activate(action);
+  else if(cleanView_&&activeFreeWalk()&&screen_==Screen::Explore&&action==UiAction::None&&!dragged_&&
+      std::abs(x-pressX_)+std::abs(y-pressY_)<=9&&campaign_.nearby().kind!=InteractionKind::None)interact();
   else if(!activeFreeWalk()&&screen_==Screen::Explore&&action==UiAction::None&&!dragged_&&pressX_>=106&&pressX_<214) {
     walking_=!walking_;showNotice(walking_?(routeSteering_?"Walking latched. Drag to steer; center tap stops.":"Walking. Hold the sides to steer."):"Stopped. Take a look around.",2200);syncUi();
   }
@@ -340,7 +364,7 @@ void Game::buildJournal() {
 }
 void Game::syncUi() {
   const auto& p=campaign_.state();const auto& s=campaign_.settings();
-  ui_.screen=screen_;ui_.freeWalk=activeFreeWalk();ui_.region=p.region;ui_.selectedRegion=selectedRegion_;ui_.atlasPage=atlasPage_;
+  ui_.screen=screen_;ui_.freeWalk=activeFreeWalk();ui_.cleanView=cleanView_;ui_.region=p.region;ui_.selectedRegion=selectedRegion_;ui_.atlasPage=atlasPage_;
   ui_.continuationAvailable=p.completed&&!p.continuationStarted;ui_.continuationStarted=p.continuationStarted;ui_.continuationCompleted=p.continuationCompleted;
   ui_.hiddenAvailable=p.continuationCompleted&&!p.hiddenStarted;ui_.hiddenStarted=p.hiddenStarted;ui_.hiddenCompleted=p.hiddenCompleted;
   ui_.livingAvailable=p.hiddenCompleted&&!p.livingStarted;ui_.livingStarted=p.livingStarted;ui_.livingCompleted=p.livingCompleted;
@@ -368,6 +392,8 @@ void Game::syncUi() {
     for(unsigned i=0;i<hiddenReach(p.region).siteCount;++i)ui_.regionSurveys=uint8_t(ui_.regionSurveys+unsigned(campaign_.hiddenFoundSite(p.region,i)));
   }
   ui_.heading=world_.pose().heading;ui_.distance=uint16_t(std::abs(campaign_.objectiveXQ8()-p.xQ8)/256);
+  if(activeFreeWalk()&&campaign_.objectiveRegion()==p.region)
+    ui_.distance=uint16_t(world_.objectiveRange(campaign_.objectiveXQ8(),campaign_.objectiveLaneQ8()));
   if(isRoutedRegion(p.region)&&campaign_.objectiveRegion()==p.region) {
     const auto* site=hiddenSite(p.region,hiddenObjectiveSite(p));
     const int distance=site?routeDistanceQ8(p.region,world_.routePosition(),site->edge,site->xQ8,campaign_.hiddenOpenEdges(p.region)):-1;
@@ -405,7 +431,7 @@ void Game::syncUi() {
   }
   else if(activeFreeWalk()){
     const int bearing=world_.objectiveBearing(campaign_.objectiveXQ8(),campaign_.objectiveLaneQ8());
-    std::snprintf(detailText_,sizeof(detailText_),"%s",bearing<0?"Turn left for next site":bearing>0?"Turn right for next site":"Next site ahead");
+    std::snprintf(detailText_,sizeof(detailText_),"%s",bearing==2?"SITE BEHIND":bearing<0?"SITE LEFT":bearing>0?"SITE RIGHT":"SITE AHEAD");
   }else std::snprintf(detailText_,sizeof(detailText_),"%s: %u m",campaign_.objectiveXQ8()<p.xQ8?"Behind":"Ahead",unsigned(ui_.distance));
   ui_.actionDetail=detailText_;
   if(screen_==Screen::Ending){ui_.title=endingLiving_?"A VALLEY THAT CAN REST":endingHidden_?"THE COMMON ROAD":endingContinuation_?"ROOM FOR THE NEXT LIGHT":"THE LIGHTS ANSWER";ui_.body=endingLiving_?livingEnding:endingHidden_?hiddenEnding:endingContinuation_?continuationEnding:storyEnding;}
@@ -428,7 +454,7 @@ void Game::prepareFrame(visions::ComputeExecutor* compute) {
 }
 void Game::prepareMarkers() {
   lightCount_=0;objectivePoint_={};
-  if(screen_!=Screen::Explore)return;
+  if(screen_!=Screen::Explore||cleanView_)return;
   const auto& p=campaign_.state();
   const auto& region=campaign_.region();
   const auto add=[&](int route,int lane,int elevation,int maxDepth,uint8_t kind,bool lit) {
@@ -510,7 +536,7 @@ void Game::markers(int x,int y,int count,uint16_t* out) const {
 }
 void Game::renderSpan(int x,int y,int count,uint16_t* out) const {
   if(!out||y<0||y>=kHeight||x<0||x>=kWidth||count<0||count>kWidth-x)return;
-  if(screen_==Screen::Explore||screen_==Screen::Dialogue){world_.renderSpan(x,y,count,out);markers(x,y,count,out);}
+  if(screen_==Screen::Explore||screen_==Screen::Dialogue){world_.renderSpan(x,y,count,out);if(!cleanView_)markers(x,y,count,out);}
   drawSpan(ui_,x,y,count,out);
 }
 } // namespace wander

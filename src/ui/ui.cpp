@@ -256,6 +256,34 @@ void titleScreen(const Canvas& c,const UiModel& m) {
   if(m.saveFailed)c.centered(160,232,"SAVE UNAVAILABLE - JOURNEY STILL PLAYABLE",kAmber,1,310);
 }
 void exploreScreen(const Canvas& c,const UiModel& m) {
+  if(m.cleanView){
+    if(m.notice&&*m.notice){
+      const int width=std::min(294,std::max(76,textWidth(m.notice)+18));
+      const bool wrap=textWidth(m.notice)>276;
+      c.box((320-width)/2,7,width,wrap?26:16,kBackground,kBorder);
+      if(wrap)c.wrapped(20,12,280,2,m.notice,kText,1,3);
+      else c.centered(160,12,m.notice,kText,1,width-12);
+    }
+    return;
+  }
+  if(m.freeWalk){
+    c.rect(0,0,320,16,kBackground);
+    c.rect(275,0,45,17,kPanel);c.centered(297,5,"MENU",kMint);
+    const char* objective=m.hints&&m.objective&&*m.objective?m.objective:kNames[m.region];
+    c.text(7,5,objective,kText,1,220);
+    if(m.hints){
+      char tally[12];std::snprintf(tally,sizeof tally,"%u/%u",unsigned(m.regionSurveys),unsigned(m.regionSurveyTotal));
+      c.centered(247,5,tally,kMint,1,45);
+    }
+    if(m.notice&&*m.notice){c.box(33,193,254,17,kBackground,kBorder);c.centered(160,198,m.notice,kText,1,238);}
+    c.rect(0,215,320,25,kBackground);c.rect(0,215,320,1,kMint);
+    c.rect(64,216,1,24,kBorder);c.rect(255,216,1,24,kBorder);
+    c.centered(m.leftHanded?288:32,223,m.walking?"STOP":"WALK",kMint,1,62);
+    c.centered(m.leftHanded?32:288,223,"ATLAS",kMint,1,62);
+    c.centered(160,219,m.action&&*m.action?m.action:"INSPECT",kMint,1,182);
+    if(m.hints)c.centered(160,230,m.actionDetail,kMuted,1,182);
+    return;
+  }
   const unsigned region=std::min(kUiRegionCount-1,unsigned(m.region));
   const uint16_t accent=m.highContrast?rgb(255,255,255):kColors[region];
   const uint16_t surface=m.highContrast?rgb(0,0,0):kBackground;
@@ -629,8 +657,9 @@ UiAction hitTest(const UiModel& m,int x,int y) {
       }
       break;
     case Screen::Explore:
-      if(x>=276&&y<25)return UiAction::Pause;
-      if(y>=204){
+      if(m.cleanView)return UiAction::None;
+      if(x>=(m.freeWalk?275:276)&&y<(m.freeWalk?17:25))return UiAction::Pause;
+      if(y>=(m.freeWalk?216:204)){
         const auto walk=m.freeWalk?UiAction::ToggleWalk:UiAction::Reverse;
         if(x<64)return m.leftHanded?UiAction::Atlas:walk;
         if(x>=256)return m.leftHanded?walk:UiAction::Atlas;

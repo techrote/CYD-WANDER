@@ -23,7 +23,9 @@ class World {
             bool retainCourse=false,int dragX=0);
   void freeStep(int turnPixels,int throttlePercent,unsigned pace,unsigned sensitivity);
   void stopFreeWalk();
-  int objectiveBearing(int xQ8,int laneQ8) const;
+  int objectiveBearing(int xQ8,int laneQ8) const; // -1 left, 0 ahead, 1 right, 2 behind
+  int objectiveRange(int xQ8,int laneQ8) const;
+  int viewEye() const;
   void prepare(visions::ComputeExecutor* compute=nullptr,bool calm=false);
   void renderSpan(int x,int y,int count,uint16_t* pixels) const;
   WorldPose pose() const;
@@ -50,7 +52,7 @@ class World {
   visions::Palette palette_{};
   size_t arenaUsed_=0;
   unsigned region_=0;
-  bool blocked_=false;
+  bool blocked_=false, lowView_=false;
   int freeVelocity_=0,freeRemainder_=0;
 };
 } // namespace wander

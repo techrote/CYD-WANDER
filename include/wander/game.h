@@ -23,6 +23,7 @@ class Game {
   void key(Key key,bool down);
   void cancelInput();
   void menu();
+  void physicalBoot();
   void activate(UiAction action);
   void prepareFrame(visions::ComputeExecutor* compute=nullptr);
   void renderSpan(int x,int y,int count,uint16_t* output) const;
@@ -44,7 +45,7 @@ class Game {
   bool hasSave_=false,savePending_=false,saveFailed_=false,endingContinuation_=false,endingHidden_=false,endingLiving_=false;
   bool walking_=false,reverse_=false,pressed_=false,needsRelease_=false,dragged_=false;
   int pressX_=0,pressY_=0,touchSteer_=0;
-  bool routeSteering_=false, freeWalk_=false;
+  bool routeSteering_=false, freeWalk_=false, cleanView_=false;
   int freeTurn_=0,freeDrive_=0;
   bool activeFreeWalk() const {return freeWalk_&&supportsFreeWalk(campaign_.currentRegion());}
   int lastDragX_=0,queuedDragX_=0,contactDragX_=0;
@@ -55,6 +56,7 @@ class Game {
   const char* messageBody_="";
   const char* notice_="";
   const char* mechanismFeedback_="";
+  char cleanNotice_[80]{};
   char actionText_[32]{},detailText_[100]{},journalTitle_[64]{},journalBody_[640]{};
   struct PhysicalLight { ProjectedPoint point; uint8_t kind=0; bool lit=false; };
   PhysicalLight lights_[8]{};

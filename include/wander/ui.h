@@ -26,7 +26,7 @@ enum class UiAction : uint8_t {
 // stay alive for one complete frame. No allocation or state changes in drawing.
 struct UiModel {
   Screen screen = Screen::Title;
-  bool freeWalk = false;
+  bool freeWalk = false, cleanView = false;
   uint8_t region = 0;
   uint8_t selectedRegion = 0;
   uint16_t unlockedMask = 1;

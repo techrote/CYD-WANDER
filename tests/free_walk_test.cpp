@@ -70,6 +70,35 @@ int main(){
 #endif
   // Actual footer hit path: all three discoveries and beacon, with a full
   // three-world-unit longitude approach that the old 2-unit gate refused.
+  auto clean=initialAt(29*256,0,true);assert(g->initialize(clean.data(),clean.size()));
+  tap(*g,160,163);assert(g->ui().screen==Screen::Explore);
+  assert(g->world().viewEye()<=g->world().pose().eye-8);
+  g->physicalBoot();assert(g->ui().cleanView);
+  assert(hitTest(g->ui(),290,8)==UiAction::None&&hitTest(g->ui(),30,225)==UiAction::None);
+  std::array<uint16_t,kWidth> drawn{},terrain{};
+  const auto frameDiff=[&](){
+    unsigned differing=0;
+    g->prepareFrame();
+    for(int y=0;y<kHeight;++y){
+      g->renderSpan(0,y,kWidth,drawn.data());g->world().renderSpan(0,y,kWidth,terrain.data());
+      for(int x=0;x<kWidth;++x)if(drawn[x]!=terrain[x])++differing;
+    }
+    return differing;
+  };
+  assert(frameDiff()==0); // clean means the actual display is exactly terrain
+  tap(*g,160,120); // anywhere on the clear view when a site is in range
+  assert(g->campaign().surveyCount(0)==1&&g->ui().screen==Screen::Explore&&frameDiff()>0);
+  g->saved(true);assert(g->ui().notice&&g->ui().notice[0]=='S'); // keep survey feedback on autosave
+  tick(*g,150);assert(frameDiff()==0);
+  g->physicalBoot();assert(!g->ui().cleanView&&hitTest(g->ui(),290,8)==UiAction::Pause&&frameDiff()>0);
+  assert(w->objectiveBearing(w->pose().xQ8,w->pose().laneQ8)==0);
+  // +Y-facing view: the opposite lateral direction is behind, not a
+  // noisy left/right arrow. Near-centre variations must agree.
+  assert(w->objectiveBearing(w->pose().xQ8,0)==2);
+  assert(w->objectiveBearing(w->pose().xQ8+128,0)==2);
+  assert(w->objectiveBearing(w->pose().xQ8-128,0)==2);
+  assert(w->objectiveBearing(w->pose().xQ8+12*256,w->pose().laneQ8)==-1);
+  assert(w->objectiveBearing(w->pose().xQ8-12*256,w->pose().laneQ8)==1);
   auto surveys=initialAt(29*256,0,true);assert(g->initialize(surveys.data(),surveys.size()));
   for(unsigned i=0;i<3;++i){
     if(i){Campaign c;c.setFreeWalk(true);assert(c.deserialize(surveys.data(),surveys.size()));
@@ -84,5 +113,5 @@ int main(){
   Campaign c;assert(c.deserialize(surveys.data(),surveys.size()));c.updateLocation(88*256,0,0);
   assert(c.serialize(surveys.data(),surveys.size())==surveys.size()&&g->initialize(surveys.data(),surveys.size()));
   tap(*g,160,163);tap(*g,160,219);assert(g->campaign().lit(0));
-  std::printf("PASS free walk: full yaw=%d, true U-turn travel delta=%d, off-route lane=%d, swipe never toggles walking, 3 surveys and beacon\n",totalYaw,ended.xQ8-before.xQ8,w->pose().laneQ8);
+  std::printf("PASS free walk: full yaw=%d, true U-turn travel delta=%d, off-route lane=%d, swipe never toggles walking, 3 surveys and beacon, clean frame/toast expiry, rear/side bearing\n",totalYaw,ended.xQ8-before.xQ8,w->pose().laneQ8);
 }
